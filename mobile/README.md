@@ -1,17 +1,42 @@
-# rescuflow
+# RescuFlow Mobile
 
-A new Flutter project.
+Sprint 0 foundation for the Citizen and Volunteer Flutter application.
 
-## Getting Started
+## Current structure
 
-This project is a starting point for a Flutter application.
+```text
+lib/
+  main.dart
+  app.dart
+  core/
+    routing/
+      app_router.dart
+  features/
+    bootstrap/
+      bootstrap_page.dart
+```
 
-A few resources to get you started if this is your first Flutter project:
+- `main.dart` starts Flutter inside Riverpod's `ProviderScope`.
+- `app.dart` configures `MaterialApp.router` and reads the router provider.
+- `core/routing/app_router.dart` defines the root route and unknown-route fallback. Riverpod owns and disposes the router.
+- `features/bootstrap/bootstrap_page.dart` is a temporary startup destination, not an approved Citizen or Volunteer design.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+New features will be grouped under `features/` when implemented. A `shared/` folder will be added when reusable models or widgets exist; empty layers are intentionally omitted.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Only `/` is registered. Role screens, authentication guards, Firebase, and application state are not implemented yet. No final design tokens have been selected.
+
+## Development
+
+From this directory, with Flutter on PATH:
+
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+flutter devices
+flutter run -d emulator-5554
+```
+
+Replace the device ID with the Android device listed by `flutter devices`.
+
+The widget tests cover startup and recovery from an unknown route to `/`.

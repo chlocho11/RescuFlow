@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:rescuflow/main.dart';
+import 'package:rescuflow/app.dart';
+import 'package:rescuflow/core/routing/app_router.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('startup displays the application shell', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: RescuFlowApp()));
+    await tester.pumpAndSettle();
+    expect(find.text('RescuFlow'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('an unknown route can recover to the startup route', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const ProviderScope(child: RescuFlowApp()));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(RescuFlowApp)),
+    );
+    final router = container.read(appRouterProvider);
+    router.go('/unknown');
+    await tester.pumpAndSettle();
+    expect(find.text('Page not found'), findsOneWidget);
+    expect(find.text('RescuFlow'), findsNothing);
+    router.go('/');
+    await tester.pumpAndSettle();
+    expect(find.text('RescuFlow'), findsOneWidget);
+    expect(find.text('Page not found'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }
