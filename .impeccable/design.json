@@ -1,0 +1,12 @@
+{
+  "surface": "mobile role selection",
+  "mode": "operate",
+  "platform": "flutter-android",
+  "colors": {
+    "background": "#F6F8FA", "ink": "#182B3A", "secondary": "#526271",
+    "citizen": "#B44343", "volunteer": "#244F80", "border": "#D9E1E5"
+  },
+  "typography": { "family": "Source Sans 3", "weights": [400, 600] },
+  "layout": { "maxContentWidth": 480, "horizontalPadding": 24, "panelRadius": 16 },
+  "scope": "Approved direction only; login placeholders are not final UI."
+}

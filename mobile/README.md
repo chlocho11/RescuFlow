@@ -1,33 +1,39 @@
 # RescuFlow Mobile
 
-Sprint 0 foundation for the Citizen and Volunteer Flutter application.
+Flutter application for Citizen and Volunteer roles. Current Sprint 0 progress:
+role selection, Riverpod application scope, go_router navigation, and login placeholders.
 
-## Current structure
+## Structure
 
 ```text
 lib/
   main.dart
   app.dart
   core/
-    routing/
-      app_router.dart
+    routing/app_router.dart
+    theme/app_theme.dart
   features/
-    bootstrap/
-      bootstrap_page.dart
+    auth/
+      role_selection_page.dart
+      login_placeholder_page.dart
+assets/fonts/
 ```
 
-- `main.dart` starts Flutter inside Riverpod's `ProviderScope`.
-- `app.dart` configures `MaterialApp.router` and reads the router provider.
-- `core/routing/app_router.dart` defines the root route and unknown-route fallback. Riverpod owns and disposes the router.
-- `features/bootstrap/bootstrap_page.dart` is a temporary startup destination, not an approved Citizen or Volunteer design.
+`main.dart` creates the Riverpod scope. `app.dart` applies the theme and router.
+The router owns `/`, `/citizen/login`, and `/volunteer/login`. Riverpod disposes
+it when its scope ends. Auth feature widgets stay together; no empty shared layers
+or backend services are created.
 
-New features will be grouped under `features/` when implemented. A `shared/` folder will be added when reusable models or widgets exist; empty layers are intentionally omitted.
+`app_theme.dart` contains the initial colour and typography direction.
+Source Sans 3 Regular and Semibold are bundled locally with Adobe's SIL OFL licence.
+No runtime font downloads are required.
 
-Only `/` is registered. Role screens, authentication guards, Firebase, and application state are not implemented yet. No final design tokens have been selected.
+Role selection uses direct actions and scrolls for small screens or large text.
+Login destinations are explicitly placeholders; no login fields, Firebase,
+authorization, or volunteer approval logic is implemented. Selecting a role does
+not grant permissions.
 
 ## Development
-
-From this directory, with Flutter on PATH:
 
 ```powershell
 flutter pub get
@@ -37,6 +43,5 @@ flutter devices
 flutter run -d emulator-5554
 ```
 
-Replace the device ID with the Android device listed by `flutter devices`.
-
-The widget tests cover startup and recovery from an unknown route to `/`.
+Use the device ID returned by `flutter devices`. Tests verify each role's route,
+back navigation, unknown-route recovery, and a small viewport with enlarged text.
