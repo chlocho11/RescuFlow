@@ -1,37 +1,33 @@
 # RescuFlow Mobile
 
-Flutter application for Citizen and Volunteer roles. Current Sprint 0 progress:
-role selection, Riverpod application scope, go_router navigation, and login placeholders.
+Flutter application for Citizen and Volunteer roles. Current UI increment includes
+role selection and CP1 authentication flows as explicitly labelled previews.
 
 ## Structure
 
-```text
-lib/
-  main.dart
-  app.dart
-  core/
-    routing/app_router.dart
-    theme/app_theme.dart
-  features/
-    auth/
-      role_selection_page.dart
-      login_placeholder_page.dart
-assets/fonts/
-```
+- `main.dart` creates the Riverpod scope; `app.dart` applies theme and routing.
+- `core/routing/app_router.dart` owns role selection and role-specific auth routes.
+- `core/theme/app_theme.dart` defines the approved colours and local Source Sans 3.
+- `features/auth/auth_entry_page.dart` contains login and registration details.
+- `features/auth/auth_draft.dart` keeps separate role drafts in memory only.
+- `features/auth/auth_layout.dart` provides responsive layout and password fields.
+- `features/auth/registration_steps.dart` provides OTP, password and completion previews.
+- `features/auth/volunteer_documents_page.dart` selects local IC/certificate filenames.
+- `features/auth/role_selection_page.dart` remains the application entry point.
 
-`main.dart` creates the Riverpod scope. `app.dart` applies the theme and router.
-The router owns `/`, `/citizen/login`, and `/volunteer/login`. Riverpod disposes
-it when its scope ends. Auth feature widgets stay together; no empty shared layers
-or backend services are created.
+Citizen: phone/password login; signup details → OTP preview → password setup.
+Volunteer: Volunteer ID/password login; signup details → OTP preview → documents.
+Volunteer approval and issuance of an ID remain future backend work.
 
-`app_theme.dart` contains the initial colour and typography direction.
-Source Sans 3 Regular and Semibold are bundled locally with Adobe's SIL OFL licence.
-No runtime font downloads are required.
+## Preview limits
 
-Role selection uses direct actions and scrolls for small screens or large text.
-Login destinations are explicitly placeholders; no login fields, Firebase,
-authorization, or volunteer approval logic is implemented. Selecting a role does
-not grant permissions.
+No Firebase, SMS, password recovery, sign-in, uploads or account creation is connected.
+Any four digits advance the OTP preview; this is not phone verification.
+The 8-character password check is a preview rule, not a final security policy.
+Form drafts are not persisted. Passwords and OTPs are not stored in Riverpod.
+Selected file contents are never read or uploaded. Leaving documents clears selections.
+Refreshing/restarting loses drafts. Entering later signup routes without a draft
+shows a Start signup action. Role selection never grants authorization.
 
 ## Development
 
@@ -39,9 +35,10 @@ not grant permissions.
 flutter pub get
 flutter analyze
 flutter test
-flutter devices
-flutter run -d emulator-5554
+flutter run -d chrome
 ```
 
-Use the device ID returned by `flutter devices`. Tests verify each role's route,
-back navigation, unknown-route recovery, and a small viewport with enlarged text.
+Use Chrome DevTools device mode at 390 × 844 for routine UI previews.
+Android remains the mobile deployment target and requires subsequent device validation.
+Tests cover routing, registration validation, citizen preview completion, required
+volunteer documents, and narrow layouts with enlarged text.

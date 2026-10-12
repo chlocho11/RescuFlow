@@ -1,45 +1,191 @@
-# RescuFlow visual direction
+# RescuFlow design specification
 
-Approved for the role-selection screen on 6 October 2026.
+Approved React-era direction: 13 October 2026.
 
-The interface serves citizens seeking flood information or rescue and volunteers
-responding to validated missions. Role selection precedes authentication.
-Citizen phone/password and Volunteer ID/password flows remain as specified in CP1;
-new volunteer accounts require administrator approval.
+## Authority and scope
 
-## Initial tokens
+This document defines the approved visual and interaction language for the React + Vite + TypeScript RescuFlow applications. [AGENTS.md](AGENTS.md) and the [v3 architecture handover](docs/RescuFlow_CP2_Architecture_Handover_v3.md) govern functionality, authentication, security and scope.
 
-- Background: #F6F8FA
-- Primary text: #182B3A
-- Secondary text: #526271
-- Citizen identity: #B44343
-- Volunteer identity: #244F80
-- Border: #D9E1E5
-- On filled role actions: #FFFFFF
-- Error colours use Material's separate semantic error roles, not Citizen identity.
+Citizen and Volunteer share the mobile-first user-web component language. Admin uses the same typography and tokens with desktop-oriented layouts. This specification does not imply that these applications or components have been implemented.
 
-Source Sans 3 is bundled locally: 400 for body text and 600 for headings/actions.
-The initial type scale is headline 32, brand/title 24, action 18, and body 16 logical
-pixels, respecting system text scaling. Use Material type roles through the theme.
+CP1/Figma establishes required content, fields, information architecture and flow; its old visual styling is not the target. Approved CP2 authentication amendments take precedence. `/mobile` remains historical Flutter prototype work and must not be changed as part of this design migration.
 
-## Composition
+## Visual direction and principles
 
-A left-aligned wordmark, one clear heading, a short instruction, and two full-width
-role actions. Citizen appears first; Volunteer remains equally legible and distinct.
-Use Material icons and explicit text, never colour alone. Role panels use 16-pixel
-corners, 24-pixel internal padding, and a 16-pixel gap. No gradients, hero images,
-shadows, entrance animations, or decorative emergency-service emblems.
+A calm, precise flood-rescue interface: light neutral backgrounds, white working surfaces, readable dark text, restrained rounded controls and purposeful spacing. Apple-inspired clarity informs hierarchy and wording; RescuFlow retains its own role colours and product font.
 
-Safe areas, scrolling, and a maximum content width of 480 logical pixels keep the
-screen usable on narrow phones and larger displays. Touch targets exceed 48 logical
-pixels. The present direction is light; a future dark scheme requires a separate
-review and is not implemented as a quick colour inversion.
+- Make the next action obvious and urgent information easy to find.
+- Prioritise emergency tasks over statistics, supporting content or decoration.
+- Use meaningful grouping, not a card around every element.
+- Identify roles and states with words/icons as well as colour.
+- Separate confirmed server state from estimates, processing state and stale observations.
+- Explain permission failures and recovery where the user encounters them.
+- Keep the component language consistent across roles and screens.
+- Default to a light scheme. Dark mode requires a separately approved, tested palette.
 
-## Scope
+## Colour tokens
 
-Only role selection is visually designed. The two login pages remain neutral
-routing placeholders. No final login design, emergency scoring palette, Firebase,
-or role authorization is implied by these tokens.
+| Token | Value | Usage |
+| --- | --- | --- |
+| Citizen | `#B44343` | Citizen primary actions and identity |
+| Volunteer | `#244F80` | Volunteer primary actions and identity |
+| Background | `#F6F8FA` | Page canvas |
+| Surface | `#FFFFFF` | Forms, cards, sheets and navigation |
+| Ink | `#182B3A` | Primary text |
+| Secondary | `#526271` | Supporting text |
+| Divider | `#D9E1E5` | Quiet surface boundaries |
+| On role action | `#FFFFFF` | Text/icons on filled role buttons |
 
-Font source: https://github.com/adobe-fonts/source-sans/tree/release/TTF
-Licence: mobile/assets/fonts/LICENSE.md
+Preserve Citizen red and Volunteer blue. White text against these colours has approximately 5.49:1 and 8.38:1 contrast respectively. This does not certify all component states; verify actual combinations.
+
+Define separate semantic tokens for error, warning and success/completion when components are implemented. Their exact values are not locked here. Never derive priority, error or completion meaning from the user's role colour. Input boundaries and focus indicators need stronger contrast than the subtle divider token. Decorative boundaries may remain quiet; actionable controls must be identifiable.
+
+## Typography
+
+**Source Sans 3 remains the active RescuFlow product font.** Do not replace it with a system UI font stack. Bundle licensed font assets for the React application when authorised; existing Flutter font assets and licence remain untouched. A generic sans-serif fallback is only a loading/failure fallback, not the design choice.
+
+Use 400 for ordinary text and 600 for headings, buttons and emphasis.
+
+| Role | Size | Guidance |
+| --- | --- | --- |
+| Page heading | 28–32px | Semibold; line height around 1.2 |
+| Section heading | 20–22px | Semibold; line height around 1.3 |
+| Body / form input | 16–17px | Regular; line height around 1.45–1.5 |
+| Button | 16–17px | Semibold; permit wrapping |
+| Supporting metadata | 14px | Regular; readable contrast |
+
+Implement scalable units and respect zoom/text enlargement. Do not compress text to fit fixed-height containers. Keep operational copy left-aligned, use sentence case, and avoid excessive tracking, all-caps labels or tiny grey instructions.
+
+## Spacing, grid and responsive layout
+
+Use a 4px-based spacing scale: **4, 8, 12, 16, 24, 32, 48**. A 20px form gap/phone gutter is an intentional multiple of the same base.
+
+- Phone gutters: 20px, reducing to 16px on narrow screens.
+- Form field separation: approximately 20px; section separation: 24–32px.
+- Card padding: 16–24px according to content density.
+- Authentication and single-column forms: approximately 480px maximum content width.
+- Maps and operational views expand into useful desktop layouts rather than a fixed phone frame.
+- Content may reflow at fit-driven breakpoints; no framework-specific breakpoint values are locked.
+
+Account for browser keyboards, safe-area insets, dynamic viewport height and sticky controls. Provide enough bottom space so actions/navigation never obscure the final field or content. Do not simulate a phone's status bar or device frame inside the application.
+
+## Buttons and action hierarchy
+
+Primary buttons use **12px corners**, role colour, white text and a minimum height of 52–56px. Allow content-driven height when labels wrap. Secondary actions use quiet surfaces or clear outlines; text actions remain readable with generous hit areas. Icon controls have at least 48×48px hit areas and accessible names.
+
+Use one dominant action per task. Citizen emergency access is explicitly labelled **Request rescue**; a telephone icon must not ambiguously represent SOS submission. Hotline calls and rescue requests are distinct actions.
+
+Keep loading labels informative and prevent duplicate activation without hiding progress. Explain validation errors instead of relying on unexplained disabled buttons. Distinguish pressed, focused, disabled, loading and error states. Avoid heavy shadows, ornamental arrows and pill shapes on every control.
+
+## Cards, lists and surfaces
+
+Use **16px card corners** for meaningful objects such as an active request, mission summary or flood advisory. Repeated settings/notifications use grouped rows with restrained dividers. Not every statistic needs a separate card.
+
+Use white surfaces and quiet borders. Subtle elevation is reserved for floating map controls and overlays; ordinary content does not need a shadow. Avoid nested cards, decorative KPI grids and rounded containers solely to fill space.
+
+## Forms and authentication
+
+Use visible, persistent labels, single-column flow, explicit required/optional guidance and errors adjacent to the affected field. Place concise supporting instructions before they are needed. Inputs use 12px corners and generous touch height. Selection controls wrap with sufficiently large targets; placeholders never replace labels.
+
+- Role selection precedes authentication; Citizen appears first with Volunteer equally clear.
+- Citizen and Volunteer register/log in with Firebase Phone Authentication: phone number + OTP.
+- No Citizen password setup/login or Volunteer ID/password login.
+- OTP uses one accessible input supporting paste/autofill. Length, verification, expiry and resend follow Firebase's actual contract; do not hard-code the historical preview assumption.
+- Describe the action precisely: **Send code**, **Verify phone number**, **Change phone number**.
+- Volunteer profile/contact information and IC/certificates follow authentication. Pending applicants stay restricted until approval.
+- Volunteer ID is an operational identifier, not a credential. Successful OTP verification does not mean Volunteer approval.
+- Admin authentication remains a separate unresolved architecture decision.
+
+Preserve required CP1 content without importing irrelevant reference fields. Use **Full name as shown on your IC** rather than imposing First name/Last name or adding date of birth without a requirement.
+
+Document selection shows filenames, removal, upload progress and recoverable errors when actual uploads exist. Optional SOS photos must not dominate the form or block durable emergency receipt unnecessarily. Show location permission, accuracy/unavailability and recovery honestly; do not present unverified fallback data as GPS.
+
+## Navigation and role distinction
+
+Use labelled mobile bottom navigation for the approved destinations. Citizen tracking and Volunteer missions may use task-appropriate labels while retaining the required information architecture. Active destinations use the role accent plus a visible selection treatment.
+
+Place Request rescue prominently on Citizen Home and within easy reach of other relevant Citizen screens. Avoid an unexplained floating centre icon competing with navigation. Authentication and focused forms reduce unrelated navigation clutter; users retain clear back/recovery paths.
+
+Desktop layouts may use a rail/header; Admin is desktop-first. Use one consistent icon family with matching weight, roughly 20–24px glyphs and larger hit areas. Icons supplement labels rather than replace important instructions. Do not mix emoji, mismatched line icons and decorative emergency emblems.
+
+Citizen uses red actions and a Citizen label, with rescue intake/tracking emphasis. Volunteer uses blue actions and a Volunteer label, with validated missions/progress emphasis. Pending Volunteers see an application-status experience, not an operational dashboard. Colour and route selection never confer permissions.
+
+## Progress, priority, freshness and approval
+
+These are separate presentation dimensions:
+
+| Dimension | Treatment |
+| --- | --- |
+| Request/mission progress | Labelled timeline with confirmed timestamps; vertical on narrow screens |
+| Priority | Compact text badge with a supporting icon and separate semantic tokens |
+| Freshness | Explicit update time and stale/disconnected treatment |
+| Volunteer approval | Dedicated pending/approved/rejected presentation with permitted next steps |
+
+Do not invent final priority categories or operational enums through visual design; consult the approved domain decisions. Show current/completed steps distinctly without conveying progress through colour alone. Do not mark request receipt as approval or mission acceptance.
+
+Missing AI analysis must not look like low urgency. Location freshness is distinct from current server-confirmed mission status. Rejection explanations must remain visible and readable.
+
+## Maps and progressive disclosure
+
+Map-first views use a small number of controls and readable detail sheets:
+
+- Clear Flood/Cases selection and labelled legend.
+- Accessible location/layer controls and a list alternative to pins.
+- Mostly opaque white sheets with explicit expand/close controls; dragging is optional, never the sole interaction.
+- One coherent list-to-detail transition rather than stacked sheets.
+- On desktop, a map plus side panel using the same content hierarchy.
+- Keep provider attribution visible and controls clear of navigation/actions.
+
+Avoid glass effects behind operational text, gesture-only navigation, tiny filter chips, colour-only markers and case carousels as the only browsing method. Location/map controls must not disclose private victim information beyond the authorised view.
+
+Only show routes, ETA or live-position treatments when supported by reliable data and approved functionality. External navigation may suspend browser tracking. Never imply flood-safe routing, guaranteed background GPS or continuously live positions.
+
+## Writing and feedback
+
+Apple-inspired writing means clear, conversational and helpful language, not promotional copy. State what happened and what the user can do next.
+
+| Purpose | Example wording |
+| --- | --- |
+| Phone entry | Enter your phone number |
+| OTP action | Send code / Verify phone number |
+| SOS final action | Request rescue |
+| Durable receipt | Request received — awaiting review |
+| Volunteer claim | Accept mission |
+| Pending application | Your application is awaiting review |
+| Stale observation | Location last updated 5 minutes ago |
+| Permission recovery | Allow location access in your browser, then try again |
+
+Examples apply only when the corresponding state is true. Do not say a code was sent, a file uploaded or rescue accepted before confirmation. Avoid “Welcome back” before knowing the user, unexplained “Error,” invented waiting-time promises, unnecessary exclamation marks and threats in emergency instructions.
+
+Use inline feedback for field errors and persistent notices for important ongoing state. Preserve incomplete form input on recoverable errors where safe; do not store OTP or sensitive identity information casually in browser storage. Reserve modal alerts for decisions needing attention, not every update.
+
+## Accessibility and interaction checks
+
+Verify 320px narrow layouts, phone/tablet/desktop reflow, enlarged text/zoom, keyboard navigation, screen-reader labels/status announcements and visible focus. Body text should meet at least 4.5:1 contrast; essential control boundaries/indicators should meet applicable non-text contrast requirements. Never use colour alone.
+
+All primary touch interactions have at least 48px targets with adequate separation. Sheets need accessible focus handling, dismissal and return focus. Sticky areas must not cover content. Use native keyboard/input affordances; do not build a custom numeric keyboard from a screenshot.
+
+Respect reduced motion. Keep transitions short and functional; no entrance animation sequences, looping emergency pulses or movement that distracts from SOS tasks. Real-phone testing remains necessary for permissions, keyboards, lifecycle, file selection and push; desktop phone-sized previews are insufficient.
+
+## Reference adoption and anti-patterns
+
+The supplied screenshots inform patterns, not literal reproduction:
+
+- New phone/profile references: focused headings, visible labels, a clear primary action and simple back navigation. Reject copied branding, heavy button shadows, unrelated fields and vague action labels.
+- Product-form reference: orderly field rhythm and clear submission. Reject oversized upload areas and low-contrast placeholder-only guidance.
+- Welcome reference: concise introduction and entry action. Reject a mandatory illustration carousel or marketing delay before role selection.
+- Map/directions reference: map-to-sheet hierarchy and compact controls. Reject glass-heavy operational text, unnecessary travel modes and unsupported ETA.
+- CP1/Figma home, SOS, map, tracking and settings screens: retain required content/flows and useful grouping. Reject tiny controls, ambiguous floating phone actions, nested cards and cramped timelines.
+
+Chat, ratings, saved addresses, role switching and other prototype extras do not enter scope through a reference screenshot. Source screenshots remain read-only reference material.
+
+GetDesign's Apple analysis and the installed Apple reference contribute hierarchy/restraint, not Apple's single-blue palette, cinematic imagery, oversized marketing sections or product-specific fonts. Preserve Source Sans 3 and both role identities. No excessive gradients, hero imagery, dashboard decoration or unverified emergency claims.
+
+## Provenance and remaining details
+
+- Approved direction: owner's screenshot review and typography refinement, 13 October 2026.
+- [GetDesign Apple reference](https://getdesign.md/apple/design-md): independent analysis, not an official RescuFlow specification.
+- [Apple Writing for interfaces](https://developer.apple.com/videos/play/wwdc2022/10037/): wording guidance.
+- [Source Sans 3](https://github.com/adobe-fonts/source-sans/tree/release/TTF); historical licence reference: `mobile/assets/fonts/LICENSE.md`.
+
+Exact semantic colour values, component state tokens and fit-driven breakpoints require contrast/interaction checks during authorised implementation. Final priority/status models, OTP operational policies and backend contracts remain governed by v3 and are not invented here. No React implementation, Flutter changes or design-system packages are authorised by this document update.

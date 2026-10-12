@@ -1,713 +1,131 @@
 # AGENTS.md — RescuFlow CP2 Development Guide
 
-## 1. Project Overview
+## 1. Purpose and source of truth
 
-RescuFlow is a Final Year Capstone Project developed at Sunway University.
+RescuFlow is a Sunway University capstone: **An AI-Assisted Geospatial Platform for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coordination**.
 
-Project title:
+CP1 completed research, requirements and design. CP2 implements and evaluates the system. Do not assume planned features exist.
 
-"An AI-Assisted Geospatial Platform for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coordination"
+- Current detailed technical source of truth: [CP2 Architecture Handover v3](docs/RescuFlow_CP2_Architecture_Handover_v3.md), owner-approved and updated on 12 October 2026.
+- CP1 remains authoritative for objectives and functional requirements, except explicitly approved CP2 amendments documented in v3.
+- Approved CP2 platform and authentication decisions supersede conflicting Flutter/password/Volunteer-ID-login assumptions. Record requirement changes; do not claim supervisor approval without evidence.
+- The CP1 proposal and v2 handover remain historical requirement/design references. Suggestions are not approved decisions.
+- If a requirement conflicts with implementation plans, explain it before changing scope. Read the relevant v3 sections rather than duplicating the entire handover here.
 
-Capstone Project 1 (CP1) completed the research, requirements analysis, system design, architecture, database design, diagrams, Figma prototypes, and development planning.
+## 2. Approved architecture and repository boundaries
 
-Capstone Project 2 (CP2) is the implementation, testing, evaluation, and refinement stage.
+- `/user-web`: React + Vite + TypeScript; mobile-first Citizen and Volunteer application.
+- `/admin-web`: separate React + Vite + TypeScript; desktop-first Administrator application.
+- Firebase Authentication: identity and sessions; Firestore: primary database; Storage: required uploads.
+- Node.js Cloud Functions: secure application commands, mission locking, AI orchestration, notifications, scheduled operations and application logic.
+- Python + FastAPI + Pydantic: dedicated AI-processing service using Gemini.
+- Firebase Hosting and Cloud Scheduler remain planned infrastructure.
+- Google Maps JavaScript API and browser geolocation replace native map/location assumptions. Geohash proximity queries remain a design option.
 
-IMPORTANT:
-At the beginning of CP2, no production implementation exists yet.
-Do not assume that features described in CP1 have already been implemented.
+Use simple feature-oriented folders and create shared code only when there is actual reuse. Do not introduce empty layers, monorepo tooling or shared packages without a clear benefit. Frontend routing/state packages are not locked. Riverpod/go_router apply only to historical Flutter work.
 
-The CP1 proposal is the authoritative source for project requirements and scope.
+## 3. Roles and locked authentication
 
----
+Role selection occurs before registration/login. Selecting a role is navigation intent, never authorisation.
 
-## 2. Problem Being Solved
+**Citizen**
 
-During major floods in Malaysia, rescue requests may be scattered across platforms such as WhatsApp, Facebook, and other social media.
+- Register and log in through Firebase Phone Authentication: phone number + OTP.
+- No separate password login, password setup or password-recovery flow.
+- Complete required profile information; access flood/weather maps, submit GPS-associated SOS requests and track rescue status.
 
-This creates several coordination problems:
+**Volunteer**
 
-1. No structured intake channel for rescue requests.
-2. Duplicate volunteer responses because there is no mission-locking mechanism.
-3. No dynamic method of prioritising rescue cases.
-4. No shared operational map showing rescue requests and response progress.
+- Register and subsequently log in through Firebase Phone Authentication: phone number + OTP.
+- After Firebase authentication, submit required profile information, email and IC/certificates.
+- Remain restricted in `pending` until Admin approval; authentication alone does not grant operational access.
+- Approval generates a unique Volunteer ID. It is an operational/business identifier, **not a Firebase login credential**.
+- Operational access requires the authenticated Firebase UID to link to an approved Volunteer profile. Enforce this in rules and server commands, not just route guards.
+- Approved volunteers view validated missions, accept atomically, navigate and update permitted statuses.
 
-RescuFlow aims to provide a shared platform connecting:
+**Administrator**
 
-- Citizens requiring rescue
-- Community volunteers
-- Administrators coordinating and validating operations
+- Review SOS and Volunteer applications, approve/reject, monitor missions and verified flood/weather information.
+- Admin authentication/provisioning remains unresolved. Do not infer that Citizen/Volunteer OTP decisions automatically determine Admin login.
+- No public admin signup or client-assigned administrative roles.
 
----
+Email is Volunteer contact/profile information, not a login alternative. Do not implement dummy email aliases, ID/password mappings or custom password databases. OTP length, verification, expiry and resend must follow Firebase's actual contract; the Flutter four-digit preview is not authoritative. Phone changes/recovery, SMS abuse controls and web reCAPTCHA/domain configuration remain to be designed.
 
-## 3. Core Project Objectives
+## 4. Core workflow and AI boundary
 
-The system must support the following major objectives:
+Preserve structured SOS intake, geospatial monitoring, human validation, dynamic priority and duplicate-response prevention.
 
-1. Structured SOS submission by flood victims.
-2. AI-assisted interpretation of unstructured emergency messages.
-3. Shared geospatial operational mapping.
-4. Volunteer mission acceptance with mission locking.
-5. Dynamic priority scoring of active SOS requests.
+1. Validate and durably store the original SOS before AI processing; acknowledge receipt independently of Gemini latency.
+2. Functions orchestrates an authenticated server-to-server FastAPI request. Browser clients do not call Gemini or the AI service directly.
+3. Gemini assists multilingual/informal SOS understanding, structured extraction, vulnerability/contextual risk identification and concise summaries.
+4. Prefer one primary Gemini analysis call per SOS input version. Bound retries and make orchestration idempotent; do not promise exactly-once provider calls.
+5. Pydantic validates structure and constraints. Semantic checks, unknown values, provenance and admin review are still required; schema validity does not prove truth.
+6. Final priority is deterministic and explainable. Keep one authoritative engine; v3 recommends Functions ownership. Do not let Gemini generate final scores or dispatch decisions.
+7. Admin reviews original/enriched input and approves/rejects. Approved cases become available to eligible volunteers.
+8. Volunteer acceptance atomically locks assignment; permitted progress updates lead to completion/resolution.
 
-The AI component is ASSISTIVE.
+FastAPI must not duplicate Firebase CRUD, authentication, approvals, notifications or mission writes. Keep raw citizen facts separate from AI enrichment; do not overwrite facts with model guesses. If AI fails, retain the SOS and allow admin review. Do not fabricate summaries or default failed cases to low urgency. Processing labels are separate from operational statuses; final enums are unresolved.
 
-It must not autonomously make rescue or dispatch decisions.
+## 5. Transactions, schema and security
 
----
+- Enforce mission acceptance through a server-side Firestore transaction or equivalent atomic mechanism. Two distinct volunteers must not both claim the same available mission.
+- Authorise identity, approved eligibility, availability, ownership and transitions server-side. Do not rely on disabled buttons or client lock flags.
+- Keep external side effects outside retryable transaction callbacks; deduplicate subsequent notifications.
+- CP1 collections are references, not a final schema. Explain significant schema changes before implementation.
+- Do not invent final priority weights/formulas/categories, Firestore schemas, FastAPI contracts, mission release policies or deployment settings.
+- Use least-privilege Firestore/Storage rules. Protect IC/certificates, raw SOS and precise locations. Design limited case views where needed; public maps must not expose private records by default.
+- Admin SDK bypasses Firestore rules: Functions must perform their own authorisation and validation.
+- Keep Gemini/external secrets and service-account credentials server-side. Never put secrets in `VITE_*` variables or commit credentials.
+- Firebase web configuration is public configuration, not a privileged secret. Rules, appropriate abuse controls and restricted Maps keys protect resources.
+- Secure the FastAPI service boundary with authenticated service identity; CORS is not authentication. Restrict payload size, retries and concurrency; minimise/redact sensitive logs and AI payloads.
+- File-picker filters are not upload security. Enforce ownership and approved file constraints at the trusted boundary.
 
-## 4. User Roles
+## 6. Browser, maps and notification constraints
 
-### Citizen
+- Design user-web for narrow phones, touch, enlarged text, accessible labels/errors, visible focus and keyboard/screen-reader use. Preserve CP1 flows and approved visual direction; avoid decorative emergency UI.
+- Request location permission in context. Handle denial, timeout, unavailable/inaccurate location, stale readings and reconnect/resume explicitly.
+- Foreground geolocation is the supported direction; do not guarantee continuous background tracking after screen lock, app switching or external navigation.
+- Distinguish confirmed mission status from last reported position. Show freshness; never present stale positions as live.
+- Realtime in-app updates are core. Web push is supplementary where browser capability and permission allow; document the CP1 notification amendment and tested device matrix.
+- Service-worker push/Home Screen opt-in does not imply offline/PWA functionality is core. Do not guarantee native notification parity.
+- Navigation handoff to external Maps is a v3 recommendation, not proof of continuous tracking or flood-safe routing.
+- Verify external source access, terms, quotas and freshness before integrating OpenWeatherMap, FloodHub, JPS, MetMalaysia or data.gov.my. Do not assume APIs/scraping remain available.
+- Preserve the CP1 15-minute data-fetch target unless explicitly amended. Trigger flood alerts from verified external data and show stale/source-failure states.
 
-Platform:
-Flutter mobile application.
+## 7. Scope control and unresolved decisions
 
-Main responsibilities/features:
+Prioritise CP1 MUST requirements. Citizen/Volunteer history, preparedness information and mission decline are lower priority. Chat, ratings, saved addresses, role switching and other prototype extras require explicit approval.
 
-- Register and log in.
-- Grant location permission.
-- View current weather/flood information.
-- View flood and rescue information on a map.
-- Submit structured SOS requests.
-- Automatically attach GPS location to SOS requests.
-- Track rescue request status.
-- Receive relevant notifications.
+Out of core scope: government dispatch/BOMBA/PDRM integration, autonomous AI rescue decisions, biometric/government identity verification, non-flood disasters, offline/PWA functionality and guaranteed background GPS. Do not add PostgreSQL/another database, Redis, RAG, vector databases, LangChain, custom ML or unnecessary services without a genuine requirement.
 
-### Volunteer
+Consult v3 section 38 for unresolved details: Admin auth, OTP operational/recovery policies, pending/approved access details, schemas/statuses, priority policy, AI contracts/model/prompt/retries, privacy/retention, external sources, browser support, notification guarantees and deployment/billing. Citizen/Volunteer OTP authentication and operational-only Volunteer ID are already locked and must not be reopened as unresolved by default.
 
-Platform:
-Same Flutter application with volunteer-specific UI.
+## 8. Current status and Flutter preservation
 
-Main responsibilities/features:
+CP1 is complete. CP2 has a Flutter foundation and unfinished authentication UI preview work, including existing uncommitted changes. No production auth/backend or new React/FastAPI implementation was found during the v3 review; inspect actual files before making later status claims.
 
-- Register as a volunteer.
-- Upload identification and relevant certificates.
-- Wait for administrator approval.
-- Receive a unique Volunteer ID after approval.
-- Log in after approval.
-- View validated rescue missions.
-- View missions geographically.
-- Accept an available mission.
-- Navigate to the victim.
-- Update mission status.
-- Receive relevant notifications.
+`/mobile` is preserved historical Flutter prototype work. Do not delete, modify, reformat, update dependencies or continue features there unless the owner explicitly reopens it. Its password screens, fake OTP and document filename selection are historical previews, not the current authentication contract.
 
-### Administrator
+## 9. Incremental development and verification
 
-Platform:
-Separate React + Vite web application.
+For each authorised increment: inspect code and relevant v3 requirements, explain consequential choices/files, implement the smallest useful change, run appropriate checks, report evidence and limitations. Keep the student able to understand and defend the work. Avoid generating the entire application at once.
 
-Main responsibilities/features:
+Recommended checks, selected when relevant:
 
-- Review SOS requests.
-- Approve or reject SOS requests.
-- Review volunteer applications.
-- Approve or reject volunteers.
-- Monitor active missions.
-- Monitor flood/weather information.
-- Monitor operational activity through the admin dashboard.
+- React type checking, lint/build, component/form/route accessibility tests and a small end-to-end suite.
+- Firebase Emulator Suite/rules tests for ownership, private documents and pending/rejected/revoked Volunteer denial.
+- Functions tests for approval/unique ID consistency, duplicate submissions, permitted transitions and concurrent mission claims.
+- pytest for FastAPI/Pydantic and controlled AI failures, malformed output, stale results and retry/idempotency behaviour.
+- Deterministic priority tests after policy approval; no tests that imply unapproved weights are final.
+- Real-phone permission/lifecycle/navigation/upload/push checks. Phone-sized desktop previews are not sufficient evidence for mobile browser behaviour.
+- Small controlled evaluation of roughly 50–100 simulated multilingual SOS messages; retain a held-out subset and report extraction errors, hallucinations, schema validity, latency and usage. No real identifiers.
 
----
+No feature is complete merely because the UI renders. Do not claim availability/performance targets or test success without evidence.
 
-## 5. Confirmed Technology Stack
+## 10. Immediate next increment and Git
 
-### Mobile
+Architecture and authentication are approved; documentation is updated. **Do not start implementation until the owner approves the next increment.**
 
-- Flutter
-- Dart
-- One mobile codebase for Citizen and Volunteer
+The recommended next step after approval is Node/package environment inspection and a minimal user-web foundation with routing, role selection and approved visual tokens. Resolve relevant browser/permission details before production integration. Do not automatically scaffold admin-web, FastAPI, Firebase resources or a complete schema.
 
-### Admin Web
-
-- React
-- Vite
-
-### Backend
-
-Firebase:
-
-- Firebase Authentication
-- Cloud Firestore
-- Firebase Storage
-- Firebase Cloud Functions
-- Firebase Cloud Messaging (FCM)
-- Firebase Hosting
-- Cloud Scheduler
-
-Cloud Functions use Node.js.
-
-### AI
-
-- Gemini API
-
-Primary AI responsibility:
-
-- Normalise unstructured/panic SOS text.
-- Extract useful structured information.
-- Assist SOS classification/processing.
-
-Do not allow the LLM alone to make autonomous rescue decisions.
-
-### Maps / Geospatial
-
-- Google Maps SDK
-- GPS/location services
-- Geohash / GeoFire-style proximity querying
-
-### External Data
-
-Planned sources include:
-
-- OpenWeatherMap
-- Google FloodHub
-- JPS Public InfoBanjir
-- JPS Selangor
-- MetMalaysia
-- data.gov.my
-
-Some external integrations may require investigation during CP2.
-
-Do not assume an API is currently available or stable without verifying it.
-
----
-
-## 6. Core Functional Requirements
-
-Prioritise requirements marked as MUST in CP1.
-
-### Citizen MUST Features
-
-- Mode selection
-- Registration
-- Login
-- Location permission
-- Weather dashboard
-- Flood map / alert layers
-- Flood notifications
-- SOS submission
-- Real-time rescue tracking
-
-### Volunteer MUST Features
-
-- Mode selection
-- Registration
-- IC/certificate submission
-- Administrator approval
-- Volunteer ID
-- Login
-- New mission notifications
-- Mission list
-- Mission map
-- Mission acceptance
-- Mission locking
-- GPS navigation
-- Mission status updates
-- Flood notifications
-
-### System MUST Features
-
-- External flood data retrieval
-- AI-assisted SOS parsing/classification
-- Priority scoring
-- Mission locking
-- Push notifications
-
----
-
-## 7. Lower-Priority / WANT Features
-
-The following should NOT take priority over core requirements:
-
-- Citizen request history
-- Volunteer mission history
-- Emergency/preparedness information
-- Mission decline functionality
-
-Other prototype ideas such as:
-
-- victim-volunteer chat
-- post-rescue rating
-- saved addresses
-- role switching
-- notification preferences
-
-must NOT automatically be treated as required CP2 features.
-
-Ask before implementing them.
-
----
-
-## 8. Explicitly Out of Scope
-
-Do NOT implement these unless the project scope is formally changed:
-
-- Government emergency-service dispatch
-- BOMBA/PDRM integration
-- Offline operation
-- Autonomous AI rescue decisions
-- Biometric volunteer verification
-- Government identity database verification
-- Non-flood disaster support
-
-RescuFlow is currently flood-specific.
-
----
-
-## 9. Planned High-Level Architecture
-
-Clients:
-
-Flutter Mobile App
-    |
-    |-- Citizen UI
-    |
-    `-- Volunteer UI
-
-React + Vite Admin Dashboard
-
-        |
-        v
-
-Firebase Backend
-
-- Authentication
-- Firestore
-- Storage
-- Cloud Functions
-- FCM
-- Scheduler
-
-        |
-        v
-
-External Services
-
-- Gemini
-- Google Maps
-- Flood/weather APIs
-- Government/open datasets
-
----
-
-## 10. Firestore Baseline
-
-CP1 proposed the following main collections:
-
-- users
-- volunteerProfiles
-- sosRequests
-- missions
-- floodAlerts
-- notifications
-
-However:
-
-DO NOT blindly implement the CP1 data dictionary.
-
-Several schema gaps were identified during the CP1-to-CP2 handover.
-
-Examples include:
-
-- emergency type
-- urgency
-- flood water level
-- vulnerability indicators
-- volunteer live location
-- geohash/location querying
-- shelter/flood datasets
-
-These must be resolved during implementation design.
-
-Any significant schema change should be explained before implementation.
-
----
-
-## 11. SOS Workflow
-
-Expected high-level flow:
-
-Citizen submits SOS
-        ↓
-SOS stored
-        ↓
-AI assists with text processing
-        ↓
-Priority calculated
-        ↓
-Admin reviews request
-        ↓
-Approved / Rejected
-        ↓
-Approved case becomes visible to volunteers
-        ↓
-Volunteer accepts
-        ↓
-Mission is atomically locked
-        ↓
-Volunteer travels to victim
-        ↓
-Status updates
-        ↓
-Mission completed
-        ↓
-Case resolved
-
-SOS status naming must remain consistent across frontend, backend, and database.
-
-Do not invent new states without discussing them first.
-
----
-
-## 12. Mission Locking
-
-Mission locking is a critical RescuFlow feature.
-
-Two volunteers must NOT successfully claim the same mission.
-
-The final implementation should enforce locking server-side.
-
-Prefer an atomic Firestore transaction / equivalent server-side operation through Cloud Functions rather than relying on client-side state.
-
-Mission locking must eventually have automated tests.
-
----
-
-## 13. Priority Scoring
-
-The CP1 proposal identifies factors including:
-
-- number of victims
-- vulnerability
-- flood severity
-- elapsed waiting time
-
-Other proposal sections also mention location.
-
-The exact formula and weights were not finalised in CP1.
-
-Therefore:
-
-DO NOT invent a permanent scoring formula without discussion.
-
-Preferred implementation direction:
-
-1. Gemini assists in normalising/extracting structured information.
-2. Structured values are validated.
-3. Application logic calculates a deterministic priority score.
-4. Waiting time may cause scores to change over time.
-5. Administrators remain part of the validation process.
-
-This preserves the project's "AI-assisted" scope rather than making AI an autonomous dispatcher.
-
----
-
-## 14. Authentication
-
-Firebase Authentication is the authentication platform.
-
-Known requirements:
-
-Citizen:
-- phone/OTP registration
-- phone-based login
-
-Volunteer:
-- registration
-- admin approval
-- unique Volunteer ID
-- login using Volunteer ID according to CP1
-
-Admin:
-- administrator authentication
-
-IMPORTANT:
-
-The exact implementation of Volunteer ID login with Firebase Authentication is not yet resolved.
-
-Do not create a fragile workaround without discussing the architecture first.
-
-Role-based access must be enforced securely and not only hidden in the UI.
-
----
-
-## 15. Security
-
-Security must be considered during development, not added only at the end.
-
-Important principles:
-
-- Never expose Gemini or external service secrets in Flutter/React clients.
-- Sensitive operations belong in Cloud Functions.
-- Firestore Security Rules must enforce role-based access.
-- Storage rules must protect uploaded documents.
-- Volunteer IC/certification data is sensitive.
-- Citizens must not be allowed to manipulate administrative fields.
-- Volunteers must not be able to bypass mission locking.
-- Client input must not be blindly trusted.
-
----
-
-## 16. Development Approach
-
-The project follows Agile/Scrum.
-
-Development should be incremental.
-
-Do NOT attempt to generate the entire application at once.
-
-For each feature:
-
-1. Inspect existing implementation.
-2. Identify relevant requirements.
-3. Explain the proposed approach.
-4. Identify files that need modification.
-5. Implement the smallest working increment.
-6. Run formatting/static analysis/tests where applicable.
-7. Verify existing functionality was not broken.
-8. Summarise what changed.
-9. Identify remaining work.
-
-Prefer simple, maintainable implementations appropriate for a university capstone project.
-
-Avoid unnecessary abstraction and overengineering.
-
----
-
-## 17. Coding Expectations
-
-Code should be:
-
-- readable
-- modular
-- reasonably documented
-- maintainable
-- testable
-- consistent with existing architecture
-
-Do not:
-
-- create duplicate services/repositories
-- silently change database schemas
-- silently change requirements
-- add unnecessary dependencies
-- hard-code API keys/secrets
-- implement future features without being asked
-- rewrite working modules unnecessarily
-- hide errors with fake fallback data unless explicitly intended for mock/demo mode
-
-If a major architectural decision is required, explain the alternatives before implementation.
-
----
-
-## 18. Flutter Project Direction
-
-Use a feature-oriented structure.
-
-Initial direction:
-
-lib/
-  core/
-  features/
-  shared/
-
-Example:
-
-lib/
-  core/
-    config/
-    routing/
-    theme/
-    services/
-
-  features/
-    auth/
-    citizen/
-    volunteer/
-    sos/
-    missions/
-    map/
-    notifications/
-
-  shared/
-    models/
-    widgets/
-
-Do not create empty architecture layers simply for the sake of architecture.
-
-The structure may evolve as implementation grows.
-
-State management and routing decisions should remain consistent once selected.
-
-Current recommended starting direction:
-
-- Riverpod for state management
-- go_router for navigation
-
-If a different approach is proposed, explain why before changing this direction.
-
----
-
-## 19. Admin Project Direction
-
-The administrator interface is a separate React + Vite application.
-
-Do not start the admin dashboard until the current sprint requires it.
-
-Its planned areas include:
-
-- Live Ops
-- Case Review
-- SOS Approval Queue
-- Volunteer Approvals
-- Mission Monitoring
-- Weather and Alerts
-
----
-
-## 20. Testing
-
-Testing is part of implementation.
-
-Planned tools:
-
-- Flutter Test
-- Jest
-- Postman where useful for API testing
-
-High-priority logic requiring tests includes:
-
-- priority scoring
-- mission locking
-- authentication/authorization behaviour
-- SOS state transitions
-
-Do not claim a feature is complete solely because the UI renders.
-
----
-
-## 21. Git Workflow
-
-Use Git throughout CP2.
-
-Prefer small, meaningful commits.
-
-Examples:
-
-feat: initialise Flutter mobile application
-
-feat: add citizen and volunteer role selection
-
-feat: configure application routing
-
-chore: configure Firebase
-
-feat: add citizen authentication flow
-
-fix: prevent duplicate mission claims
-
-Do not bundle unrelated large changes into one commit where avoidable.
-
-Never commit API keys, credentials, service-account files, or other secrets.
-
----
-
-## 22. Source of Truth
-
-Priority of information:
-
-1. Submitted CP1 proposal
-2. Confirmed CP2 decisions made after CP1
-3. CP1 technical handover
-4. Suggestions from AI assistants
-
-If an AI suggestion conflicts with the submitted proposal, do not silently follow it.
-
-Flag the conflict and ask before changing project scope or major requirements.
-
----
-
-## 23. Current Development Status
-
-Current status:
-
-CP1:
-COMPLETE
-
-CP2 implementation:
-NOT STARTED
-
-Completed before implementation:
-
-- research
-- requirements
-- architecture planning
-- system models
-- data dictionary
-- Figma prototypes
-- technology selection
-- development plan
-
-No existing production implementation should be assumed.
-
----
-
-## 24. Immediate Sprint — Sprint 0
-
-Current objective:
-
-Create the initial working CP2 development foundation.
-
-Priority order:
-
-1. Create Git repository.
-2. Initialise Flutter application.
-3. Confirm application runs successfully.
-4. Establish sensible project structure.
-5. Configure routing.
-6. Connect Flutter application to Firebase.
-7. Create initial Citizen / Volunteer role-selection screen.
-8. Navigate to role-specific login placeholders.
-9. If time permits, begin the Citizen Home shell based on the approved Figma prototype.
-10. Document current architecture and progress in README.
-
-Do NOT implement during Sprint 0:
-
-- Gemini integration
-- priority scoring
-- mission locking
-- flood API integrations
-- push notifications
-- full Firestore schema
-- admin dashboard
-- complete authentication workflow
-
-The objective of Sprint 0 is a clean, runnable foundation rather than maximum feature count.
-
----
-
-## 25. How Codex Should Work With the Student
-
-The project owner is a Computer Science student and must understand and defend the implementation during supervisor consultations and viva.
-
-Do not merely generate large amounts of unexplained code.
-
-When introducing an important concept:
-
-- briefly explain what it does
-- explain why it is needed in RescuFlow
-- keep explanations practical
-- identify important trade-offs
-
-For large tasks, work incrementally rather than changing the entire repository in one operation.
-
-When finishing a task, report:
-
-1. What was implemented
-2. Important files changed
-3. How the implementation works
-4. How it was verified
-5. Remaining work / known limitations
-
-The goal is not only to produce a working application.
-
-The student must remain able to understand, explain, modify, test, and defend the system.
+Keep commits small and meaningful. Preserve unrelated/pre-existing edits. Never commit secrets. Do not commit or deploy unless authorised. Report changed files, behaviour, verification and remaining decisions at completion.
