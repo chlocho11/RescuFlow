@@ -46,11 +46,11 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
   }
 
   return (
-    <Page role="volunteer" backTo="/volunteer/home">
+    <Page role="volunteer" backTo="/volunteer/home" layout="form">
       <h1>Volunteer application</h1>
-      <p>After phone verification, your details and documents are reviewed before operational access is available.</p>
-      <DemoNotice>Phone verification was simulated. Use fictional profile details and sample files. Only filenames are displayed; nothing is uploaded or submitted.</DemoNotice>
-      <form className="form-stack" noValidate onSubmit={submit}>
+      <p>Provide your details and supporting documents for review.</p>
+      <DemoNotice>Phone verification was simulated. Use fictional details and sample files; nothing is uploaded or submitted.</DemoNotice>
+      <form className="form-stack profile-form" noValidate onSubmit={submit}>
         <div className="field">
           <label htmlFor="full-name">Full name as shown on your IC</label>
           <input ref={nameInput} id="full-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required aria-invalid={Boolean(errors.name)} aria-describedby="name-error" />
@@ -97,8 +97,10 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
             </>
           )}
         </div>
-        <button className="button primary" type="submit">Preview pending application</button>
-        <p className="field-help">This sets only a local pending example. No application or Volunteer ID is created.</p>
+        <div className="form-actions">
+          <button className="button primary" type="submit">Preview pending application</button>
+          <p className="field-help">This sets only a local pending example. No application or Volunteer ID is created.</p>
+        </div>
       </form>
     </Page>
   )

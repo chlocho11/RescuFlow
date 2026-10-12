@@ -6,12 +6,13 @@ import type { SosPreview } from './sosPreview'
 
 export default function RequestPreview({ request }: { request: SosPreview | null }) {
   return (
-    <Page role="citizen" navigation={<BottomNav role="citizen" />}>
+    <Page role="citizen" layout="detail" navigation={<BottomNav role="citizen" />}>
       <h1>{request ? 'Request preview created' : 'No request preview yet'}</h1>
       <DemoNotice>No rescue request was sent or persisted. No administrator or volunteer has received it.</DemoNotice>
       {request ? (
         <>
-          <section className="surface">
+          <section className="surface request-details">
+            <span className="status-badge">Local preview</span>
             <h2>Your entered details</h2>
             <dl className="info-list">
               <div><dt>Emergency</dt><dd>{request.emergency}</dd></div>
@@ -24,7 +25,7 @@ export default function RequestPreview({ request }: { request: SosPreview | null
             </dl>
             <p className="description-text">{request.description}</p>
           </section>
-          <section className="section-gap">
+          <section className="surface timeline-panel">
             <h2>What happens next in the full service</h2>
             <ol className="timeline">
               <li><strong>Backend receipt</strong><span>Not performed in this demo.</span></li>

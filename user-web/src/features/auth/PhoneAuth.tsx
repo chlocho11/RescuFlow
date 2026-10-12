@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { Smartphone } from 'lucide-react'
+import OtpInput from './OtpInput'
+import DemoNotice from '../../shared/DemoNotice'
 import Page from '../../shared/Page'
 import type { UserRole } from './roles'
 
@@ -62,38 +63,50 @@ export default function PhoneAuth({ role, onVerified }: {
   }
 
   return (
-    <Page role={role} backTo="/">
-      <Smartphone className="page-symbol" aria-hidden="true" />
-      <h1>{step === 'phone' ? 'Enter your phone number' : 'Verify your phone number'}</h1>
-      <p>{step === 'phone' ? 'Use your Malaysian mobile number to preview the sign-in flow.' : `Code entry preview for ${phone}.`}</p>
-      <div className="demo-notice">
-        <strong>Frontend demo</strong>
-        <p>{step === 'phone' ? 'No account is created. Use sample details, not personal information.' : 'No SMS was sent. Enter demo code 123456. This does not verify your phone.'}</p>
+    <Page role={role} backTo="/" layout="auth">
+      <div className={`auth-content ${step === 'code' ? 'code-step' : ''}`}>
+        <div className="auth-intro">
+          <h1>{step === 'phone' ? 'Enter your phone number' : 'Enter OTP'}</h1>
+          <p>{step === 'phone' ? 'Access your account through your phone number.' : 'Enter the verification code for'}</p>
+          {step === 'code' && <strong className="verified-phone">{phone}</strong>}
+        </div>
+        <form noValidate onSubmit={submit} className="form-stack auth-form" aria-busy={busy}>
+          {step === 'phone' ? (
+            <div className="field">
+              <label htmlFor="phone">Phone number</label>
+              <div className="phone-control">
+                <span className="country-label" aria-label="Malaysia">MY</span>
+                <input id="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="012 345 6789" value={phone} onChange={(event) => setPhone(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? 'auth-error phone-help' : 'phone-help'} />
+              </div>
+              <p id="phone-help" className="field-help">Malaysian mobile number, including 0 or +60.</p>
+            </div>
+          ) : (
+            <>
+              <OtpInput value={code} onChange={setCode} length={DEMO_CODE.length} inputRef={codeInput} invalid={Boolean(error)} />
+              <p id="code-help" className="field-help">Demo code: {DEMO_CODE}. No real verification is performed.</p>
+            </>
+          )}
+          <p id="auth-error" className="field-error" role="alert">{error}</p>
+          <button className="button primary" disabled={busy} type="submit">
+            {busy ? (step === 'phone' ? 'Preparing preview…' : 'Checking demo code…') : (step === 'phone' ? 'Send code' : 'Verify phone number')}
+          </button>
+          {step === 'code' && (
+            <div className="text-actions">
+              <button className="text-button" type="button" disabled={busy} onClick={() => {
+                setStep('phone')
+                setError('')
+                setCode('')
+                setNotice('')
+              }}>Change phone number</button>
+              <button className="text-button" type="button" disabled={busy} onClick={() => setNotice('Demo code remains 123456. No SMS was resent.')}>Resend code</button>
+            </div>
+          )}
+          {notice && <p className="field-help" role="status">{notice}</p>}
+        </form>
+        <DemoNotice>
+          {step === 'phone' ? 'No account is created. Use sample details, not personal information.' : 'No SMS was sent. Enter demo code 123456. This does not verify your phone.'}
+        </DemoNotice>
       </div>
-      <form noValidate onSubmit={submit} className="form-stack" aria-busy={busy}>
-        {step === 'phone' ? (
-          <div className="field">
-            <label htmlFor="phone">Phone number</label>
-            <input id="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? 'auth-error phone-help' : 'phone-help'} />
-            <p id="phone-help" className="field-help">For example, 012 345 6789 or +60 12 345 6789.</p>
-          </div>
-        ) : (
-          <div className="field">
-            <label htmlFor="code">Verification code</label>
-            <input ref={codeInput} id="code" type="text" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} aria-invalid={Boolean(error)} aria-describedby="code-help auth-error" />
-            <p id="code-help" className="field-help">123456 is a development example, not a production OTP requirement.</p>
-          </div>
-        )}
-        <p id="auth-error" className="field-error" role="alert">{error}</p>
-        <button className="button primary" disabled={busy} type="submit">{busy ? (step === 'phone' ? 'Preparing preview…' : 'Checking demo code…') : (step === 'phone' ? 'Send code' : 'Verify phone number')}</button>
-        {step === 'code' && (
-          <div className="text-actions">
-            <button className="text-button" type="button" disabled={busy} onClick={() => { setStep('phone'); setError(''); setCode(''); setNotice('') }}>Change phone number</button>
-            <button className="text-button" type="button" disabled={busy} onClick={() => setNotice('Demo code remains 123456. No SMS was resent.')}>Resend code</button>
-          </div>
-        )}
-        <p className="field-help" role="status">{notice}</p>
-      </form>
     </Page>
   )
 }

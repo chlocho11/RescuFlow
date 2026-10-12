@@ -1,27 +1,24 @@
 import { Link } from 'react-router'
-import { ArrowRight, HandHelping, LifeBuoy } from 'lucide-react'
+import { HandHelping, LifeBuoy, Waves } from 'lucide-react'
 import Page from '../../shared/Page'
 
 export default function RoleSelection() {
   return (
-    <Page>
+    <Page layout="welcome">
+      <div className="welcome-mark" aria-hidden="true"><Waves /></div>
       <div className="intro">
         <h1>How will you use RescuFlow?</h1>
-        <p>Find flood information and request help, or support your community as a volunteer.</p>
+        <p>Flood information and rescue coordination for your community.</p>
       </div>
       <div className="role-options">
-        <section className="role-option citizen">
-          <LifeBuoy className="role-icon" aria-hidden="true" />
-          <h2>I’m a Citizen</h2>
-          <p>Stay informed about floods and request rescue when you need help.</p>
-          <Link className="button primary" to="/citizen/login">Continue as Citizen <ArrowRight aria-hidden="true" /></Link>
-        </section>
-        <section className="role-option volunteer">
-          <HandHelping className="role-icon" aria-hidden="true" />
-          <h2>I’m a Volunteer</h2>
-          <p>Apply to volunteer and respond to validated rescue missions after approval.</p>
-          <Link className="button primary" to="/volunteer/login">Continue as Volunteer <ArrowRight aria-hidden="true" /></Link>
-        </section>
+        <div className="citizen">
+          <Link className="button primary" to="/citizen/login"><LifeBuoy aria-hidden="true" />Continue as Citizen</Link>
+          <p className="role-description">Stay informed and request rescue.</p>
+        </div>
+        <div className="volunteer">
+          <Link className="button primary" to="/volunteer/login"><HandHelping aria-hidden="true" />Continue as Volunteer</Link>
+          <p className="role-description">Apply to help with validated rescue missions.</p>
+        </div>
       </div>
       <p className="quiet-note">Role selection does not create an account or grant access.</p>
     </Page>

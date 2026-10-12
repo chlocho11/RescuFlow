@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import Page from '../../shared/Page'
+import BottomNav from '../../shared/BottomNav'
+import ChoiceField from '../../shared/ChoiceField'
+import { MapPin } from 'lucide-react'
 import DemoNotice from '../../shared/DemoNotice'
 import type { SosPreview } from './sosPreview'
 
@@ -44,61 +47,56 @@ export default function SosForm({ onPreview }: { onPreview: (preview: SosPreview
   }
 
   return (
-    <Page role="citizen" backTo="/citizen/home">
-      <h1>Request rescue</h1>
-      <p>Tell us where help is needed and who is affected.</p>
-      <DemoNotice>This creates a local form preview only. Nothing is sent to a rescue team. Do not enter real emergency or personal information.</DemoNotice>
-      <section className="location-notice">
-        <h2>Current location</h2>
-        <p>No GPS is captured in this demo. The full service will request your location before sending a rescue request.</p>
-      </section>
+    <Page role="citizen" backTo="/citizen/home" layout="form" navigation={<BottomNav role="citizen" />}>
+      <h1>SOS request form</h1>
+      <DemoNotice>Local preview only. Nothing is sent to a rescue team. Use fictional details.</DemoNotice>
+      <div className="location-notice">
+        <div className="section-heading"><strong>Current location</strong><span className="field-help">GPS not connected</span></div>
+        <div className="location-value"><MapPin aria-hidden="true" /><span>No location captured in this demo</span></div>
+      </div>
       <form className="form-stack" noValidate onSubmit={submit} aria-busy={busy}>
-        <div className="field">
-          <label htmlFor="emergency">Emergency type</label>
-          <select id="emergency" value={emergency} onChange={(event) => setEmergency(event.target.value)}>
-            <option>Trapped by floodwater</option><option>Medical emergency during flooding</option><option>Building damage during flooding</option><option>Other flood emergency</option>
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="urgency">How urgent does the situation feel?</label>
-          <select id="urgency" value={urgency} onChange={(event) => setUrgency(event.target.value)} aria-describedby="urgency-help">
-            <option>Not sure</option><option>Low</option><option>Moderate</option><option>High</option>
-          </select>
-          <p className="field-help" id="urgency-help">Your assessment, not a calculated rescue priority.</p>
-        </div>
-        <div className="field">
-          <label htmlFor="water">Water level around you</label>
-          <select id="water" value={waterLevel} onChange={(event) => setWaterLevel(event.target.value)}>
-            <option>Not sure</option><option>Ankle deep</option><option>Knee to waist</option><option>Above waist</option>
-          </select>
-        </div>
+        <ChoiceField legend="Emergency type" name="emergency" labels={{ "Medical emergency during flooding": "Medical emergency", "Building damage during flooding": "Building damage", "Other flood emergency": "Other" }} value={emergency} onChange={setEmergency} choices={['Trapped by floodwater', 'Medical emergency during flooding', 'Building damage during flooding', 'Other flood emergency']} />
+        <ChoiceField legend="Reported urgency" name="urgency" value={urgency} onChange={setUrgency} choices={['Not sure', 'Low', 'Moderate', 'High']} help="Your assessment, not a calculated rescue priority." />
+        <ChoiceField legend="Water level around you" name="water" value={waterLevel} onChange={setWaterLevel} choices={['Not sure', 'Ankle deep', 'Knee to waist', 'Above waist']} />
         <div className="field">
           <label htmlFor="people">Number of people affected</label>
           <input ref={peopleInput} id="people" type="number" inputMode="numeric" min="1" step="1" value={people} onChange={(event) => setPeople(event.target.value)} aria-invalid={Boolean(errors.people)} aria-describedby="people-error" />
           <p id="people-error" className="field-error" role="alert">{errors.people}</p>
         </div>
         <fieldset className="choice-group">
-          <legend>Does anyone need additional support? <span className="optional">Optional</span></legend>
-          {vulnerableGroups.map((group) => (
-            <label className="check-row" key={group}>
-              <input type="checkbox" checked={vulnerabilities.includes(group)} onChange={(event) => setVulnerabilities(event.target.checked ? [...vulnerabilities, group] : vulnerabilities.filter((value) => value !== group))} />{group}
-            </label>
-          ))}
+          <legend>Additional support <span className="optional">Optional</span></legend>
+          <div className="support-grid">
+            {vulnerableGroups.map((group) => (
+              <label className="check-row" key={group}>
+                <input type="checkbox" checked={vulnerabilities.includes(group)} onChange={(event) => setVulnerabilities(event.target.checked ? [...vulnerabilities, group] : vulnerabilities.filter((value) => value !== group))} />{group}
+              </label>
+            ))}
+          </div>
         </fieldset>
-        <div className="field">
-          <label htmlFor="description">Situation description</label>
-          <textarea ref={descriptionInput} id="description" value={description} onChange={(event) => setDescription(event.target.value)} aria-invalid={Boolean(errors.description)} aria-describedby="description-help description-error" />
-          <p className="field-help" id="description-help">Describe what is happening and the help needed. English, Bahasa Malaysia or mixed language is welcome.</p>
-          <p id="description-error" className="field-error" role="alert">{errors.description}</p>
-        </div>
-        <div className="field">
+        <div className="field upload-field">
           <label htmlFor="photos">Supporting photos <span className="optional">Optional</span></label>
           <input ref={photoInput} id="photos" type="file" accept="image/*" multiple onChange={(event) => setPhotoNames(Array.from(event.target.files ?? []).map((file) => file.name))} aria-describedby="photo-help" />
-          <p id="photo-help" className="field-help">Only filenames are shown. Images are not read or uploaded.</p>
-          {photoNames.length > 0 && <><ul>{photoNames.map((name, index) => <li key={`${name}-${index}`}>{name}</li>)}</ul><button className="text-button" type="button" onClick={() => { setPhotoNames([]); if (photoInput.current) photoInput.current.value = '' }}>Remove photos</button></>}
+          <p id="photo-help" className="field-help">Select sample images. Only filenames are displayed; nothing is uploaded.</p>
+          {photoNames.length > 0 && (
+            <>
+              <ul>{photoNames.map((name, index) => <li key={`${name}-${index}`}>{name}</li>)}</ul>
+              <button className="text-button" type="button" onClick={() => {
+                setPhotoNames([])
+                if (photoInput.current) photoInput.current.value = ''
+              }}>Remove photos</button>
+            </>
+          )}
         </div>
-        <p className="field-help">In the full service, sending a request does not guarantee immediate rescue. Admin validation and volunteer acceptance are separate steps.</p>
-        <button className="button primary" type="submit" disabled={busy}>{busy ? 'Creating local preview…' : 'Request rescue'}</button>
+        <div className="field">
+          <label htmlFor="description">Situation description</label>
+          <textarea ref={descriptionInput} id="description" placeholder="Describe your situation and the help needed" value={description} onChange={(event) => setDescription(event.target.value)} aria-invalid={Boolean(errors.description)} aria-describedby="description-help description-error" />
+          <p className="field-help" id="description-help">English, Bahasa Malaysia or mixed language is welcome.</p>
+          <p id="description-error" className="field-error" role="alert">{errors.description}</p>
+        </div>
+        <div className="form-actions">
+          <button className="button primary" type="submit" disabled={busy}>{busy ? 'Creating local preview…' : 'Request rescue'}</button>
+          <p className="field-help">This demonstration does not send a request. In the full service, admin review and volunteer acceptance follow receipt.</p>
+        </div>
       </form>
     </Page>
   )
