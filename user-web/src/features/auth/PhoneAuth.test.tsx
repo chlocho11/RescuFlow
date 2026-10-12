@@ -28,7 +28,7 @@ describe('demo phone flow', () => {
       await userEvent.clear(screen.getByLabelText('Verification code'))
       await userEvent.type(screen.getByLabelText('Verification code'), '123456')
       await userEvent.click(screen.getByRole('button', { name: 'Verify phone number' }))
-      expect(await screen.findByRole('heading', { name: role === 'citizen' ? 'Citizen application preview' : 'Volunteer application preview' })).toBeInTheDocument()
+      expect(await screen.findByRole('heading', { name: role === 'citizen' ? 'Flood support, close at hand.' : 'Volunteer application' })).toBeInTheDocument()
     })
   }
 

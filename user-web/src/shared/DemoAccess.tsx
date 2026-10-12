@@ -1,12 +1,11 @@
-import { Link } from 'react-router'
-import type { ReactNode } from 'react'
+import { Link, Outlet } from 'react-router'
 import Page from './Page'
 import type { UserRole } from '../features/auth/roles'
 
-export default function DemoAccess({ role, activeRole, children }: {
+// This local gate demonstrates navigation only. It is not authentication.
+export default function DemoAccess({ role, activeRole }: {
   role: UserRole
   activeRole: UserRole | null
-  children: ReactNode
 }) {
   if (activeRole !== role) {
     return (
@@ -17,5 +16,5 @@ export default function DemoAccess({ role, activeRole, children }: {
       </Page>
     )
   }
-  return children
+  return <Outlet />
 }

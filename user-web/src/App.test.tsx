@@ -19,4 +19,3 @@ describe('role routing', () => {
     expect(screen.getByRole('heading', { name: 'How will you use RescuFlow?' })).toBeInTheDocument()
   })
 })
-

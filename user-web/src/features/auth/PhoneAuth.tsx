@@ -32,6 +32,7 @@ export default function PhoneAuth({ role, onVerified }: {
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (busy) return
     setError('')
     if (step === 'phone') {
       const normalised = phone.replace(/[\s-]/g, '')

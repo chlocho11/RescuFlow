@@ -1,14 +1,25 @@
 import { useEffect, useState } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { Link, Route, Routes, useLocation, useNavigate } from 'react-router'
 import RoleSelection from './features/auth/RoleSelection'
 import PhoneAuth from './features/auth/PhoneAuth'
 import type { UserRole } from './features/auth/roles'
+import CitizenHome from './features/citizen/CitizenHome'
+import SosForm from './features/citizen/SosForm'
+import RequestPreview from './features/citizen/RequestPreview'
+import type { SosPreview } from './features/citizen/sosPreview'
+import VolunteerHome from './features/volunteer/VolunteerHome'
+import VolunteerApplication from './features/volunteer/VolunteerApplication'
+import type { DemoApproval } from './features/volunteer/demoApproval'
 import Page from './shared/Page'
 import DemoAccess from './shared/DemoAccess'
+import UnavailablePage from './shared/UnavailablePage'
 
 export default function App() {
   const location = useLocation()
+  const navigate = useNavigate()
   const [demoRole, setDemoRole] = useState<UserRole | null>(null)
+  const [request, setRequest] = useState<SosPreview | null>(null)
+  const [approval, setApproval] = useState<DemoApproval>('not-submitted')
 
   useEffect(() => {
     document.title = 'RescuFlow'
@@ -16,13 +27,35 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [location.pathname])
 
+  function previewRequest(value: SosPreview) {
+    setRequest(value)
+    navigate('/citizen/request')
+  }
+
+  function previewApplication() {
+    setApproval('pending')
+    navigate('/volunteer/home')
+  }
+
   return (
     <Routes>
       <Route path="/" element={<RoleSelection />} />
       <Route path="/citizen/login" element={<PhoneAuth key="citizen" role="citizen" onVerified={setDemoRole} />} />
       <Route path="/volunteer/login" element={<PhoneAuth key="volunteer" role="volunteer" onVerified={setDemoRole} />} />
-      <Route path="/citizen/home" element={<DemoAccess role="citizen" activeRole={demoRole}><Page role="citizen" backTo="/"><h1>Citizen application preview</h1><p>No real authentication took place. Operational screens follow in the next increment.</p></Page></DemoAccess>} />
-      <Route path="/volunteer/apply" element={<DemoAccess role="volunteer" activeRole={demoRole}><Page role="volunteer" backTo="/"><h1>Volunteer application preview</h1><p>Next: profile details, email and identification documents. Phone sign-in does not grant operational access.</p></Page></DemoAccess>} />
+      <Route element={<DemoAccess role="citizen" activeRole={demoRole} />}>
+        <Route path="/citizen/home" element={<CitizenHome hasRequest={request !== null} />} />
+        <Route path="/citizen/sos" element={<SosForm onPreview={previewRequest} />} />
+        <Route path="/citizen/request" element={<RequestPreview request={request} />} />
+        <Route path="/citizen/map" element={<UnavailablePage role="citizen" title="Map preview unavailable" />} />
+        <Route path="/citizen/account" element={<UnavailablePage role="citizen" title="Account preview unavailable" />} />
+      </Route>
+      <Route element={<DemoAccess role="volunteer" activeRole={demoRole} />}>
+        <Route path="/volunteer/apply" element={<VolunteerApplication onPreview={previewApplication} />} />
+        <Route path="/volunteer/home" element={<VolunteerHome status={approval} onScenarioChange={setApproval} />} />
+        <Route path="/volunteer/map" element={<UnavailablePage role="volunteer" title="Map preview unavailable" />} />
+        <Route path="/volunteer/missions" element={<UnavailablePage role="volunteer" title="Mission operations unavailable" />} />
+        <Route path="/volunteer/account" element={<UnavailablePage role="volunteer" title="Account preview unavailable" />} />
+      </Route>
       <Route path="*" element={<Page><h1>Page not found</h1><p>This page is not available.</p><Link className="button primary" to="/">Choose your role</Link></Page>} />
     </Routes>
   )

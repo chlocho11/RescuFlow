@@ -3,13 +3,14 @@ import { ArrowLeft, Waves } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { UserRole } from '../features/auth/roles'
 
-export default function Page({ children, role, backTo }: {
+export default function Page({ children, role, backTo, navigation }: {
   children: ReactNode
   role?: UserRole
   backTo?: string
+  navigation?: ReactNode
 }) {
   return (
-    <div className={`page ${role ?? ''}`}>
+    <div className={`page ${role ?? ''} ${navigation ? 'operational' : ''}`}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="page-header">
         {backTo && <Link className="icon-button" to={backTo} aria-label="Back"><ArrowLeft aria-hidden="true" /></Link>}
@@ -19,6 +20,7 @@ export default function Page({ children, role, backTo }: {
         {role && <span className="role-label">{role === 'citizen' ? 'Citizen' : 'Volunteer'}</span>}
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
+      {navigation}
     </div>
   )
 }
