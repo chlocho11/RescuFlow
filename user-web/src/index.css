@@ -80,3 +80,17 @@ p { color: var(--secondary); font-size: 1.0625rem; line-height: 1.5; margin-bott
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+.page-symbol { color: var(--accent); width: 32px; height: 32px; margin-bottom: 24px; }
+.demo-notice { background: #eaf0f5; border-radius: 12px; padding: 16px; margin-bottom: 24px; color: var(--ink); }
+.demo-notice p { margin: 4px 0 0; font-size: 0.875rem; color: var(--ink); }
+.form-stack { display: grid; gap: 20px; }
+.field { display: grid; gap: 8px; }
+.field label, legend { font-weight: 600; font-size: 1rem; }
+input:not([type='checkbox']):not([type='radio']), textarea, select { width: 100%; min-height: 54px; border: 1px solid var(--control-border); border-radius: 12px; background: white; color: var(--ink); padding: 12px 16px; font-size: 1.0625rem; }
+input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: var(--error); }
+textarea { min-height: 128px; resize: vertical; }
+.field-help { font-size: 0.875rem; color: var(--secondary); margin: 0; }
+.field-error { font-size: 1rem; color: var(--error); margin: 0; }
+.field-error:empty { display: none; }
+.text-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.text-button { border: 0; background: transparent; color: var(--accent); min-height: 48px; padding: 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
