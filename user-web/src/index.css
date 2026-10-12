@@ -102,7 +102,15 @@ small { font-size: 0.875rem; }
 
 /* Welcome and phone screens follow the focused entry-screen references. */
 .layout-welcome, .layout-auth { background: white; }
-.layout-welcome main { display: flex; flex-direction: column; justify-content: center; min-height: calc(100dvh - 140px); text-align: center; }
+.layout-welcome .page-header { display: none; }
+.layout-welcome main { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: calc(100dvh - 52px); padding: clamp(24px, 6dvh, 64px) 0 clamp(32px, 8dvh, 72px); text-align: center; }
+.welcome-content { width: 100%; margin: auto 0; }
+.rescue-illustration { display: block; width: min(100%, 340px); height: auto; margin: 0 auto 24px; animation: welcome-float 6s ease-in-out infinite; }
+.welcome-content h1 { margin: 0 0 8px; font-size: 1.625rem; line-height: 1.2; }
+.welcome-content p { margin: 0 auto; max-width: 300px; font-size: 1rem; color: var(--secondary); }
+.layout-welcome .role-options { width: 100%; margin-top: 36px; gap: 20px; }
+@keyframes welcome-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.layout-welcome .button { min-height: 56px; font-size: 1.125rem; }
 .welcome-mark { display: grid; place-items: center; width: 88px; height: 88px; margin: 20px auto 28px; border-radius: 24px; background: #edf2f8; color: var(--volunteer); }
 .welcome-mark svg { width: 44px; height: 44px; }
 .intro { max-width: 360px; margin: 0 auto 32px; }
@@ -276,7 +284,9 @@ ul { overflow-wrap: anywhere; }
 
 @media (max-height: 650px) {
   .code-step { padding-top: 36px; }
-  .layout-welcome main { justify-content: flex-start; }
+  .layout-welcome main { padding-top: 12px; padding-bottom: 20px; }
+  .rescue-illustration { width: min(100%, 200px); margin-bottom: 16px; }
+  .layout-welcome .role-options { margin-top: 24px; gap: 16px; }
 }
 
 @media (min-width: 720px) {
@@ -286,5 +296,6 @@ ul { overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rescue-illustration { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }

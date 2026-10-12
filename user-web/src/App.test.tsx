@@ -16,6 +16,6 @@ describe('role routing', () => {
   it('recovers from an unknown route', async () => {
     render(<MemoryRouter initialEntries={['/missing']}><App /></MemoryRouter>)
     await userEvent.click(screen.getByRole('link', { name: 'Choose your role' }))
-    expect(screen.getByRole('heading', { name: 'How will you use RescuFlow?' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Welcome to RescuFlow' })).toBeInTheDocument()
   })
 })
