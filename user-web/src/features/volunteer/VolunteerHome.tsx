@@ -25,8 +25,8 @@ export default function VolunteerHome({ status, onScenarioChange }: {
       ) : (
         <>
           <section className="volunteer-summary home-section">
-            <div><strong>Approved example</strong><span className="status-badge">Demo approval</span></div>
-            <p>Volunteer ID: DEMO-V001</p>
+            <div><strong>Approved example</strong><span className="status-badge">Approved</span></div>
+            <p>Volunteer ID: RF-V001</p>
             <small>Business identifier only — never a login credential.</small>
             <Link className="button primary full-width" to="/volunteer/map"><Map aria-hidden="true" />View map preview</Link>
           </section>
@@ -40,14 +40,14 @@ export default function VolunteerHome({ status, onScenarioChange }: {
           <section className="home-section">
             <h2 className="section-title">Sample available missions</h2>
             <ul className="mission-list">
-              <li><CircleAlert aria-hidden="true" /><div><h3>Household needs evacuation</h3><p>Sample area: Subang Jaya</p><small>3 people · older adult present</small></div><span className="status-badge">Demo</span></li>
-              <li><CircleAlert aria-hidden="true" /><div><h3>Family stranded by floodwater</h3><p>Sample area: Shah Alam</p><small>4 people · children present</small></div><span className="status-badge">Demo</span></li>
+              <li><CircleAlert aria-hidden="true" /><div><h3>Household needs evacuation</h3><p>Sample area: Subang Jaya</p><small>3 people · older adult present</small></div><span className="status-badge">Example</span></li>
+              <li><CircleAlert aria-hidden="true" /><div><h3>Family stranded by floodwater</h3><p>Sample area: Shah Alam</p><small>4 people · children present</small></div><span className="status-badge">Example</span></li>
             </ul>
           </section>
         </>
       )}
       <div className="field scenario-selector home-section">
-        <label htmlFor="approval-scenario">Demo approval scenario</label>
+        <label htmlFor="approval-scenario">Approval status</label>
         <select id="approval-scenario" value={status} onChange={(event) => onScenarioChange(event.target.value as DemoApproval)}>
           <option value="not-submitted">Application not submitted</option>
           <option value="pending">Pending review</option>

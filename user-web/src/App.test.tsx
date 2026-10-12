@@ -9,7 +9,7 @@ describe('role routing', () => {
     it(`opens the ${role} authentication destination`, async () => {
       render(<MemoryRouter><App /></MemoryRouter>)
       await userEvent.click(screen.getByRole('link', { name: `Continue as ${role}` }))
-      expect(screen.getByRole('heading', { name: 'Enter your phone number' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeInTheDocument()
     })
   }
 

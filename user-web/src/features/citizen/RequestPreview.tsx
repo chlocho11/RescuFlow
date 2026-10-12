@@ -28,7 +28,7 @@ export default function RequestPreview({ request }: { request: SosPreview | null
           <section className="surface timeline-panel">
             <h2>What happens next in the full service</h2>
             <ol className="timeline">
-              <li><strong>Backend receipt</strong><span>Not performed in this demo.</span></li>
+              <li><strong>Backend receipt</strong><span>Not performed yet.</span></li>
               <li><strong>Processing and admin review</strong><span>Not started. Receipt and approval are separate.</span></li>
               <li><strong>Volunteer acceptance</strong><span>No mission or rescue assignment exists.</span></li>
             </ol>

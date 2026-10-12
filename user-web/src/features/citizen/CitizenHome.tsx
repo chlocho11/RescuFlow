@@ -27,7 +27,7 @@ export default function CitizenHome({ hasRequest }: { hasRequest: boolean }) {
       </section>
       <section className="home-section">
         <h2 className="section-title">Flood information</h2>
-        <Link className="summary-row" to="/citizen/map"><Map aria-hidden="true" /><span><strong>Flood map</strong><small>Map services are not connected in this demo</small></span><ChevronRight aria-hidden="true" /></Link>
+        <Link className="summary-row" to="/citizen/map"><Map aria-hidden="true" /><span><strong>Flood map</strong><small>Map services are not connected yet</small></span><ChevronRight aria-hidden="true" /></Link>
       </section>
       <DemoNotice>No live flood data, GPS or rescue service is connected. Requests stay in this browser session.</DemoNotice>
     </Page>

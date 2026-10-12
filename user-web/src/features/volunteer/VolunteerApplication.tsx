@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
+import { useLocation } from 'react-router'
 import Page from '../../shared/Page'
-import DemoNotice from '../../shared/DemoNotice'
+import { Check } from 'lucide-react'
 
 type ApplicationErrors = {
   name?: string
@@ -12,17 +13,24 @@ type ApplicationErrors = {
 }
 
 export default function VolunteerApplication({ onPreview }: { onPreview: () => void }) {
-  const [name, setName] = useState('')
+  const { state } = useLocation()
+  const [name, setName] = useState(typeof state?.fullName === 'string' ? state.fullName : '')
   const [email, setEmail] = useState('')
-  const [nric, setNric] = useState('')
+  const [nric, setNric] = useState(typeof state?.nric === 'string' ? state.nric : '')
   const [icName, setIcName] = useState('')
   const [certificates, setCertificates] = useState<string[]>([])
   const [errors, setErrors] = useState<ApplicationErrors>({})
+  const [submitted, setSubmitted] = useState(false)
+  const confirmation = useRef<HTMLDialogElement>(null)
   const nameInput = useRef<HTMLInputElement>(null)
   const emailInput = useRef<HTMLInputElement>(null)
   const nricInput = useRef<HTMLInputElement>(null)
   const icInput = useRef<HTMLInputElement>(null)
   const certificateInput = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (submitted) confirmation.current?.showModal()
+  }, [submitted])
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -42,14 +50,13 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
       else certificateInput.current?.focus()
       return
     }
-    onPreview()
+    setSubmitted(true)
   }
 
   return (
-    <Page role="volunteer" backTo="/volunteer/home" layout="form">
+    <Page role="volunteer" backTo="/volunteer/home" layout="auth">
+      <div className="auth-content auth-reveal">
       <h1>Volunteer application</h1>
-      <p>Provide your details and supporting documents for review.</p>
-      <DemoNotice>Phone verification was simulated. Use fictional details and sample files; nothing is uploaded or submitted.</DemoNotice>
       <form className="form-stack profile-form" noValidate onSubmit={submit}>
         <div className="field">
           <label htmlFor="full-name">Full name as shown on your IC</label>
@@ -59,13 +66,13 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
         <div className="field">
           <label htmlFor="email">Email</label>
           <input ref={emailInput} id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required aria-invalid={Boolean(errors.email)} aria-describedby="email-help email-error" />
-          <p id="email-help" className="field-help">Contact information, not a login credential.</p>
+          <span id="email-help" className="sr-only">Contact information, not a login credential.</span>
           <p id="email-error" className="field-error" role="alert">{errors.email}</p>
         </div>
         <div className="field">
           <label htmlFor="nric">NRIC</label>
           <input ref={nricInput} id="nric" value={nric} onChange={(event) => setNric(event.target.value)} inputMode="numeric" required aria-invalid={Boolean(errors.nric)} aria-describedby="nric-help nric-error" />
-          <p id="nric-help" className="field-help">12 digits without dashes. Use fictional information in this demo.</p>
+          <span id="nric-help" className="sr-only">12 digits without dashes.</span>
           <p id="nric-error" className="field-error" role="alert">{errors.nric}</p>
         </div>
         <div className="field">
@@ -74,7 +81,7 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
           <p id="ic-error" className="field-error" role="alert">{errors.ic}</p>
           {icName && (
             <>
-              <p className="field-help">{icName} — not uploaded</p>
+              <p className="field-help">{icName}</p>
               <button type="button" className="text-button" onClick={() => {
                 setIcName('')
                 if (icInput.current) icInput.current.value = ''
@@ -85,11 +92,11 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
         <div className="field">
           <label htmlFor="certificate-files">Certificates</label>
           <input ref={certificateInput} id="certificate-files" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple onChange={(event) => setCertificates(Array.from(event.target.files ?? []).map((file) => file.name))} required aria-invalid={Boolean(errors.certificates)} aria-describedby="certificate-help certificate-error" />
-          <p id="certificate-help" className="field-help">Select sample PDF, JPG or PNG files. File filters are not production upload validation.</p>
+          <span id="certificate-help" className="sr-only">Select PDF, JPG or PNG files.</span>
           <p id="certificate-error" className="field-error" role="alert">{errors.certificates}</p>
           {certificates.length > 0 && (
             <>
-              <ul>{certificates.map((file, index) => <li key={`${file}-${index}`}>{file} — not uploaded</li>)}</ul>
+              <ul>{certificates.map((file, index) => <li key={`${file}-${index}`}>{file}</li>)}</ul>
               <button type="button" className="text-button" onClick={() => {
                 setCertificates([])
                 if (certificateInput.current) certificateInput.current.value = ''
@@ -98,10 +105,17 @@ export default function VolunteerApplication({ onPreview }: { onPreview: () => v
           )}
         </div>
         <div className="form-actions">
-          <button className="button primary" type="submit">Preview pending application</button>
-          <p className="field-help">This sets only a local pending example. No application or Volunteer ID is created.</p>
+          <button className="button primary" type="submit" disabled={submitted}>Submit application</button>
         </div>
       </form>
+      <dialog ref={confirmation} className="submission-dialog" aria-labelledby="submission-title" aria-describedby="submission-description" onCancel={(event) => { event.preventDefault(); onPreview() }}>
+        <div className="submission-check"><Check aria-hidden="true" /></div>
+        <h2 id="submission-title">Application submitted</h2>
+        <p id="submission-description">Your application is awaiting review. Please wait for an approval email with your unique Volunteer ID before logging in.</p>
+        <p className="submission-email">Check your inbox at<br /><strong>{email.trim()}</strong></p>
+        <button className="button primary" type="button" autoFocus onClick={onPreview}>Back to log in</button>
+      </dialog>
+      </div>
     </Page>
   )
 }

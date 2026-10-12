@@ -52,7 +52,7 @@ export default function SosForm({ onPreview }: { onPreview: (preview: SosPreview
       <DemoNotice>Local preview only. Nothing is sent to a rescue team. Use fictional details.</DemoNotice>
       <div className="location-notice">
         <div className="section-heading"><strong>Current location</strong><span className="field-help">GPS not connected</span></div>
-        <div className="location-value"><MapPin aria-hidden="true" /><span>No location captured in this demo</span></div>
+        <div className="location-value"><MapPin aria-hidden="true" /><span>No location captured yet</span></div>
       </div>
       <form className="form-stack" noValidate onSubmit={submit} aria-busy={busy}>
         <ChoiceField legend="Emergency type" name="emergency" labels={{ "Medical emergency during flooding": "Medical emergency", "Building damage during flooding": "Building damage", "Other flood emergency": "Other" }} value={emergency} onChange={setEmergency} choices={['Trapped by floodwater', 'Medical emergency during flooding', 'Building damage during flooding', 'Other flood emergency']} />
@@ -95,7 +95,7 @@ export default function SosForm({ onPreview }: { onPreview: (preview: SosPreview
         </div>
         <div className="form-actions">
           <button className="button primary" type="submit" disabled={busy}>{busy ? 'Creating local preview…' : 'Request rescue'}</button>
-          <p className="field-help">This demonstration does not send a request. In the full service, admin review and volunteer acceptance follow receipt.</p>
+          <p className="field-help">This version does not send a request. In the full service, admin review and volunteer acceptance follow receipt.</p>
         </div>
       </form>
     </Page>

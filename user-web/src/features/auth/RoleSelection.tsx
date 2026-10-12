@@ -5,7 +5,13 @@ export default function RoleSelection() {
   return (
     <Page layout="welcome">
       <div className="welcome-content">
-        <img className="rescue-illustration" src="/rescue-welcome.png" width="504" height="514" alt="" />
+        <div className="welcome-art" aria-hidden="true">
+          <img className="rescue-illustration" src="/rescue-welcome.png" width="504" height="514" alt="" />
+          <img className="art-notification art-notification-warning" src="/rescue-welcome.png" alt="" />
+          <img className="art-notification art-notification-team" src="/rescue-welcome.png" alt="" />
+          <img className="art-notification art-notification-support" src="/rescue-welcome.png" alt="" />
+          <span className="art-pin-pulse" />
+        </div>
         <h1>Welcome to RescuFlow</h1>
         <p>Flood updates and rescue support, together.</p>
       </div>
