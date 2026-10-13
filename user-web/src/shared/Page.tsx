@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ArrowLeft, MapPin, Waves } from 'lucide-react'
+import { ArrowLeft, Bell, MapPin, Waves } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { UserRole } from '../features/auth/roles'
 
@@ -8,9 +8,9 @@ export default function Page({ children, role, backTo, navigation, layout = 'sta
   role?: UserRole
   backTo?: string
   navigation?: ReactNode
-  layout?: 'standard' | 'auth' | 'welcome' | 'home' | 'form' | 'detail'
+  layout?: 'standard' | 'auth' | 'welcome' | 'home' | 'citizen-home' | 'form' | 'detail'
 }) {
-  const home = layout === 'home'
+  const home = layout === 'home' || layout === 'citizen-home'
 
   return (
     <div className={`page ${role ?? ''} ${navigation ? 'operational' : ''} layout-${layout}`}>
@@ -28,6 +28,7 @@ export default function Page({ children, role, backTo, navigation, layout = 'sta
               <span><small>Example location</small><strong>Subang Jaya, Selangor</strong></span>
             </Link>
             <span className="role-label">{role === 'citizen' ? 'Citizen' : 'Volunteer'} mode</span>
+            {layout === 'citizen-home' && <a href="#updates" className="icon-button" aria-label="View flood updates"><Bell aria-hidden="true" /></a>}
           </>
         ) : (
           <Link className="brand" to="/" aria-label="RescuFlow role selection">

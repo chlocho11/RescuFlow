@@ -47,7 +47,7 @@ export default function SosForm({ onPreview }: { onPreview: (preview: SosPreview
   }
 
   return (
-    <Page role="citizen" backTo="/citizen/home" layout="form" navigation={<BottomNav role="citizen" />}>
+    <Page role="citizen" backTo="/citizen/sos" layout="form" navigation={<BottomNav role="citizen" />}>
       <h1>SOS request form</h1>
       <DemoNotice>Local preview only. Nothing is sent to a rescue team. Use fictional details.</DemoNotice>
       <div className="location-notice">

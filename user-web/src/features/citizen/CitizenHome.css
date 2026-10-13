@@ -98,12 +98,6 @@
 .ch-preparedness summary small { display: flex; align-items: center; gap: 3px; margin-left: auto; color: #435b70; font-size: 0.75rem; }
 .ch-preparedness small svg { width: 12px; height: 12px; }
 .ch-preparedness details > p { margin: 12px 0 0; font-size: 0.8125rem; line-height: 1.45; }
-.ch-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 600px); padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--ch-border); background: white; }
-.ch-nav > a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 64px; font-size: 0.75rem; text-decoration: none; color: var(--ch-muted); }
-.ch-nav > a > svg { width: 22px; height: 22px; }
-.ch-nav > a[aria-current='page'] { color: #b44343; font-weight: 600; }
-.ch-call-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-top: -24px; border: 1px solid #e6cbcb; border-radius: 50%; background: #fff8f7; box-shadow: 0 0 0 5px white; }
-.ch-call-icon svg { width: 25px; height: 25px; color: #b44343; }
 @media (min-width: 480px) { .ch-risk summary { grid-template-columns: 26px minmax(0, 1fr) auto; } .ch-detail-link { grid-column: auto; } }
 @media (max-width: 360px) { .ch-header { padding: 16px; gap: 7px; } .ch-location strong { font-size: 0.75rem; } .ch-mode { font-size: 0.625rem; padding: 4px; } .ch-bell { min-width: 32px; } .citizen-home main { padding-left: 16px; padding-right: 16px; } .ch-action { padding: 10px; gap: 6px; font-size: 0.8125rem; } .ch-action svg { width: 18px; } .ch-conditions > div { padding-right: 7px; padding-left: 7px; } .ch-conditions dt { font-size: 0.6875rem; } .ch-preparedness { gap: 7px; } .ch-preparedness details { padding: 12px 8px; } }
 @media (prefers-reduced-motion: reduce) { .ch-action { transition: none; } }

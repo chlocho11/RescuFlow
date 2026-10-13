@@ -1,5 +1,6 @@
-import { Link, NavLink } from 'react-router'
-import { Bell, BookOpen, ChevronDown, ChevronRight, CloudRain, Droplets, HeartPulse, House, Map, MapPin, Menu, Phone, ShieldPlus, TriangleAlert, Waves, Clock3 } from 'lucide-react'
+import { Link } from 'react-router'
+import { Bell, BookOpen, ChevronDown, ChevronRight, CloudRain, Droplets, HeartPulse, MapPin, ShieldPlus, TriangleAlert, Waves } from 'lucide-react'
+import BottomNav from '../../shared/BottomNav'
 import { citizenHomeData as data } from './citizenHomeData'
 import './CitizenHome.css'
 
@@ -74,13 +75,7 @@ export default function CitizenHome({ hasRequest }: { hasRequest: boolean }) {
           })}</div>
         </section>
       </main>
-      <nav className="ch-nav" aria-label="Citizen navigation">
-        <NavLink to="/citizen/home"><House aria-hidden="true" /><span>Home</span></NavLink>
-        <NavLink to="/citizen/map"><Map aria-hidden="true" /><span>Map</span></NavLink>
-        <a className="ch-call" href="tel:999" aria-label="Call emergency services on 999"><span className="ch-call-icon"><Phone aria-hidden="true" /></span><span>Call</span></a>
-        <NavLink to="/citizen/request"><Clock3 aria-hidden="true" /><span>Track</span></NavLink>
-        <NavLink to="/citizen/account"><Menu aria-hidden="true" /><span>More</span></NavLink>
-      </nav>
+      <BottomNav role="citizen" />
     </div>
   )
 }
