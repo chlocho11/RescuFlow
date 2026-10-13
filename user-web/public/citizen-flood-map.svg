@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="0 0 520 260">
+  <!-- Static illustrative map artwork; coordinates are not navigation or risk data. -->
+  <rect width="520" height="260" fill="#ecefeb"/>
+  <g fill="#dce7d9"><path d="M0 0h86v52H0zM196 0h65v48h-65zM392 19h76v56h-76zM20 161h54v71H20zM285 187h73v73h-73zM451 171h69v89h-69z"/></g>
+  <g fill="#e1e4df"><path d="M91 29h33v24H91zM34 73h29v35H34zM210 63h43v34h-43zM273 27h45v34h-45zM378 105h37v30h-37zM292 112h27v29h-27zM383 192h39v42h-39zM91 204h46v31H91z"/></g>
+  <g stroke="#fff" stroke-width="5" fill="none"><path d="M0 58h520M0 112h520M0 168h520M0 222h520M29 0v260M84 0v260M142 0v260M206 0v260M264 0v260M323 0v260M378 0v260M438 0v260M492 0v260"/><path d="M0 35 520 209M65 0 284 260M520 4 278 260"/></g>
+  <path d="M167-20c-26 53 60 48 52 88s-62 26-38 72 91 54 56 138" fill="none" stroke="#bfd9e5" stroke-width="18"/>
+  <path d="M5 246 152 123 375 81 532 32" fill="none" stroke="#d1d8d9" stroke-width="12"/>
+  <path d="M5 246 152 123 375 81 532 32" fill="none" stroke="#fafafa" stroke-width="8"/>
+  <path d="M36 136 200 174 418 257" fill="none" stroke="#d1d8d9" stroke-width="9"/>
+  <path d="M36 136 200 174 418 257" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <path d="M127 95c-25 12-62 49-29 87s115 26 128-13-35-80-99-74Z" fill="#98bdd5" opacity=".48"/>
+  <path d="M305 41c-26 19-30 63 3 81s93 2 96-36-70-65-99-45Z" fill="#dda49b" opacity=".45"/>
+  <path d="M334 143c-44 11-43 45-5 65s93 2 75-28-43-44-70-37Z" fill="#dda49b" opacity=".4"/>
+  <g font-family="Arial,sans-serif" font-size="10" fill="#67746d"><text x="110" y="70">SS15</text><text x="79" y="211">USJ</text><text x="310" y="28">SUNWAY</text><text x="401" y="142">PUCHONG</text><text x="247" y="241">SUBANG JAYA</text></g>
+  <g fill="#b44343" stroke="white" stroke-width="3"><circle cx="342" cy="85" r="10"/><circle cx="255" cy="195" r="10"/></g>
+  <g stroke="white" stroke-width="2" stroke-linecap="round"><path d="M342 80v6m0 4v.2M255 190v6m0 4v.2"/></g>
+  <circle cx="166" cy="141" r="19" fill="#244f80" opacity=".12"/>
+  <circle cx="166" cy="141" r="8" fill="#244f80" stroke="white" stroke-width="4"/>
+</svg>
