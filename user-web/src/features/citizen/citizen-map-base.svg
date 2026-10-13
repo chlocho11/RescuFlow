@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="780" viewBox="0 0 520 780">
+  <!-- Local basemap artwork only. Place coordinates and domain layers are separate fixtures. -->
+  <defs><pattern id="streets" width="88" height="72" patternUnits="userSpaceOnUse"><rect width="88" height="72" fill="#eceee9"/><path d="M0 0h88M0 36h88M0 72h88M0 0v72M44 0v72M88 0v72" fill="none" stroke="#fff" stroke-width="4"/><path d="M10 10h22v15H10zM52 43h23v18H52z" fill="#e1e5df"/></pattern></defs>
+  <rect width="520" height="780" fill="url(#streets)"/>
+  <g fill="#d7e4d4"><path d="M18 34h116v92H18zM344 29h112v83H344zM24 490h66v118H24zM355 429h86v132h-86zM151 662h117v118H151z"/></g>
+  <path d="M114-20c-42 85 75 126 51 220s-51 94-17 189 80 66 61 166-3 162 40 253" fill="none" stroke="#c0dbe8" stroke-width="20"/>
+  <g fill="none" stroke="#cbd2d2" stroke-width="12"><path d="M-20 196 300 53 540 145M-20 449 323 225 540 332M-20 701 184 576 540 659M330-20 268 818"/></g>
+  <g fill="none" stroke="#fafaf8" stroke-width="8"><path d="M-20 196 300 53 540 145M-20 449 323 225 540 332M-20 701 184 576 540 659M330-20 268 818"/></g>
+  <g fill="none" stroke="#fff" stroke-width="5"><path d="M72 118 478 381M31 330 465 708M38 615 417 442M213 9 83 766"/></g>
+  <g font-family="Arial,sans-serif" fill="#77817b"><text x="82" y="181" font-size="12">SS16</text><text x="194" y="287" font-size="13">SUBANG JAYA</text><text x="95" y="364" font-size="12">SS15</text><text x="331" y="194" font-size="12">SUNWAY</text><text x="212" y="481" font-size="12">USJ 1</text><text x="85" y="558" font-size="12">USJ 9</text><text x="285" y="732" font-size="12">PUTRA HEIGHTS</text><text x="358" y="604" font-size="12">PUCHONG</text></g>
+  <g font-family="Arial,sans-serif" font-size="9" fill="#8a918b"><text x="374" y="366">Persiaran Kewajipan</text><text x="21" y="275">Jalan SS15</text><text x="81" y="747">Persiaran Subang</text></g>
+</svg>

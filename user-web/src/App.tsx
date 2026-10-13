@@ -4,6 +4,7 @@ import RoleSelection from './features/auth/RoleSelection'
 import PhoneAuth from './features/auth/PhoneAuth'
 import type { UserRole } from './features/auth/roles'
 import CitizenHome from './features/citizen/CitizenHome'
+import CitizenMap from './features/citizen/CitizenMap'
 import SosForm from './features/citizen/SosForm'
 import RequestPreview from './features/citizen/RequestPreview'
 import type { SosPreview } from './features/citizen/sosPreview'
@@ -54,7 +55,7 @@ export default function App() {
         <Route path="/citizen/home" element={<CitizenHome hasRequest={request !== null} />} />
         <Route path="/citizen/sos" element={<SosForm onPreview={previewRequest} />} />
         <Route path="/citizen/request" element={<RequestPreview request={request} />} />
-        <Route path="/citizen/map" element={<UnavailablePage role="citizen" title="Map preview unavailable" />} />
+        <Route path="/citizen/map" element={<CitizenMap />} />
         <Route path="/citizen/account" element={<UnavailablePage role="citizen" title="Account preview unavailable" />} />
       </Route>
       <Route element={<DemoAccess role="volunteer" activeRole={demoRole} />}>
