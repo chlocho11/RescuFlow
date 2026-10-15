@@ -50,6 +50,7 @@ import "../../user-web/src/experience/ios.css";
 import "./AdminOverview.css";
 import "./LiveOperations.css";
 import "./RequestQueue.css";
+import "./SosReview.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -420,7 +421,7 @@ function SosReview({ mission = false }: { mission?: boolean }) {
   const a = s.analyses[r.id];
   const p = s.priorities[r.id];
   return (
-    <>
+    <div className="admin-sos-review">
       <Heading
         title={`${r.id} · ${mission ? "Mission detail" : "SOS review"}`}
         subtitle={r.area}
@@ -431,7 +432,7 @@ function SosReview({ mission = false }: { mission?: boolean }) {
         <span className="rf-muted">Received {timeLabel(r.created)} MYT</span>
       </div>
       <div className="rf-admin-columns">
-        <div>
+        <div className="admin-evidence-column">
           <Section title="Original Citizen submission">
             <RequestFacts request={r} />
             <p className="rf-description">{r.description}</p>
@@ -468,7 +469,7 @@ function SosReview({ mission = false }: { mission?: boolean }) {
             <Timeline request={r} />
           </Section>
         </div>
-        <div>
+        <div className="admin-assessment-column">
           <Section title="AI interpretation">
             <Badge>{a?.state || "Unavailable"}</Badge>
             {a?.summary && <p>{a.summary}</p>}
@@ -594,7 +595,7 @@ function SosReview({ mission = false }: { mission?: boolean }) {
           <p>Filename only. No photo was uploaded in this frontend build.</p>
         </Dialog>
       )}
-    </>
+    </div>
   );
 }
 function Volunteers() {
