@@ -47,6 +47,7 @@ import { Chat } from "../../user-web/src/experience/Secondary";
 import { AdminSettings } from "./AdminSettings";
 import "../../user-web/src/experience/experience.css";
 import "../../user-web/src/experience/ios.css";
+import "./AdminOverview.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -83,7 +84,7 @@ function AdminShell() {
   useEffect(() => {
     clear();
     window.scrollTo(0, 0);
-    document.getElementById("rf-admin-main")?.focus();
+    document.getElementById("rf-admin-main")?.focus({ preventScroll: true });
   }, [pathname]);
   if (session?.role !== "admin") return <Navigate to="/login" replace />;
   return (
@@ -168,12 +169,12 @@ function AdminShell() {
 function Overview() {
   const s = useScenario();
   return (
-    <>
+    <div className="admin-overview">
       <Heading
         title="Operational overview"
         subtitle="Review what needs attention, then open its workspace."
       />
-      <div className="rf-overview-summary">
+      <nav className="rf-overview-summary" aria-label="Operational queues">
         {[
           [
             s.requests.filter((r) => r.status === "Under review").length,
@@ -208,7 +209,7 @@ function Overview() {
             <ArrowUpRight size={17} />
           </Link>
         ))}
-      </div>
+      </nav>
       <div className="rf-admin-columns">
         <Section title="Rescue situation">
           <MapView role="admin" compact />
@@ -230,7 +231,7 @@ function Overview() {
       <Section title="Recent operations">
         <Audit limit={6} />
       </Section>
-    </>
+    </div>
   );
 }
 function Escalation({ id }: { id: string }) {
