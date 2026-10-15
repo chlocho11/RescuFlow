@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { Send } from "lucide-react";
+import { Bell, MapPin, Send } from "lucide-react";
+import { MobilePage } from "./MobilePage";
 import { timeLabel } from "../../../prototype/scenario";
 import { useScenario, useSession } from "./context";
 import { Empty, Heading, Section } from "./ui";
@@ -68,40 +69,35 @@ export function Profile({ volunteer = false }: { volunteer?: boolean }) {
 export function Settings() {
   const s = useScenario();
   const { run } = useSession();
+  const volunteer = useLocation().pathname.startsWith("/volunteer");
   return (
-    <>
-      <Heading
-        title="Settings"
-        subtitle="Preferences for this local experience."
-      />
-      <Section title="Notifications">
-        <label className="rf-toggle">
-          <span>
-            <strong>In-app update preference</strong>
-            <small>Critical rescue status remains visible in Track.</small>
-          </span>
+    <MobilePage title="Settings" large back={volunteer?"/volunteer/more":"/"} backLabel={volunteer?"More":"Home"}>
+      <h2 className="ios-section-caption">Notifications</h2>
+      <div className="ios-inset-group">
+        <label className="ios-settings-row">
+          <span className="ios-settings-icon red"><Bell size={20}/></span>
+          <span>In-app updates</span>
+          <span className="rf-toggle">
           <input
+            aria-label="In-app update preference"
             type="checkbox"
             checked={s.settings.inApp}
             onChange={(e) =>
               run({ type: "settings", ...s.settings, inApp: e.target.checked })
             }
           />
-        </label>
-        <p className="rf-note">
-          Web push is not connected. Browser permission and device support will
-          be handled during integration.
-        </p>
-      </Section>
-      <Section title="Location">
-        <label className="rf-toggle">
-          <span>
-            <strong>Foreground location preference</strong>
-            <small>
-              Permission is requested when you choose a location action.
-            </small>
           </span>
+        </label>
+      </div>
+      <p className="ios-footer-copy">Critical rescue status remains visible in Track. Web push is not connected; device support and permission will be handled during integration.</p>
+      <h2 className="ios-section-caption">Location</h2>
+      <div className="ios-inset-group">
+        <label className="ios-settings-row">
+          <span className="ios-settings-icon blue"><MapPin size={20}/></span>
+          <span>Foreground location</span>
+          <span className="rf-toggle">
           <input
+            aria-label="Foreground location preference"
             type="checkbox"
             checked={s.settings.location}
             onChange={(e) =>
@@ -112,10 +108,11 @@ export function Settings() {
               })
             }
           />
+          </span>
         </label>
-        <p>No continuous background tracking is promised.</p>
-      </Section>
-    </>
+      </div>
+      <p className="ios-footer-copy">Permission is requested when you choose a location action. This preference does not grant browser permission or enable continuous background tracking.</p>
+    </MobilePage>
   );
 }
 export function Preparedness() {
