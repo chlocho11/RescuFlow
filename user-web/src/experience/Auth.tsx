@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router";
 import { useScenario, useSession } from "./context";
-import { Heading } from "./ui";
+import { Phone } from "lucide-react";
+import { MobilePage } from "./MobilePage";
+import "./Auth.css";
 import { Restricted } from "./Shell";
 
 export function Auth({ volunteer = false }: { volunteer?: boolean }) {
@@ -39,24 +41,9 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
     } else navigate(safeReturn);
   }
   return (
-    <div className="rf-auth">
-      <Heading
-        title={
-          step === "phone"
-            ? "Continue with your phone"
-            : step === "code"
-              ? "Verify your phone"
-              : "Complete your profile"
-        }
-        subtitle={
-          volunteer
-            ? "Volunteer access · Approval is required before missions."
-            : "Sign in to manage your own rescue requests."
-        }
-        back="/"
-      />
-      <form
-        className="rf-form"
+    <MobilePage title={volunteer?"Volunteer access":"Citizen access"}><div className="ios-auth">
+      <div className="ios-auth-intro"><span><Phone size={29}/></span><h2>{step==="phone"?"Continue with your phone":step==="code"?"Verify your phone":"Complete your profile"}</h2><p>{volunteer?"Volunteer access · Approval is required before missions.":"Sign in to manage your own rescue requests."}</p></div>
+      <form className="ios-auth-form"
         onSubmit={async (e) => {
           e.preventDefault();
           setError("");
@@ -197,7 +184,7 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
         This is a frontend simulation, not Firebase authentication.
       </p>
       {!volunteer && <Link to="/volunteer/login">Volunteer access</Link>}
-    </div>
+    </div></MobilePage>
   );
 }
 export function Protected({
