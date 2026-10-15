@@ -1,8 +1,10 @@
 import { MobilePage } from "./MobilePage";
 import "./RequestDetail.css";
+import "./Track.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
+  ChevronRight,
   MapPin,
   ShieldCheck,
   TriangleAlert,
@@ -20,7 +22,6 @@ import {
   Heading,
   LocationStatus,
   RequestFacts,
-  RequestRow,
   Section,
   Timeline,
 } from "./ui";
@@ -355,34 +356,12 @@ export function Track() {
   const active = mine.filter(
     (r) => !["Completed", "Rejected", "Cancelled"].includes(r.status),
   );
-  return (
-    <>
-      <Heading
-        title="Your rescue requests"
-        subtitle="Follow the review and rescue process."
-      />
-      <Section title="Active request">
-        {active.length ? (
-          active.map((r) => (
-            <RequestRow key={r.id} request={r} to={`/requests/${r.id}`} />
-          ))
-        ) : (
-          <Empty title="No active request">
-            If you need help due to flooding,{" "}
-            <Link to="/sos">request rescue</Link>.
-          </Empty>
-        )}
-      </Section>
-      <Section title="Previous requests">
-        {mine
-          .filter((r) => !active.includes(r))
-          .map((r) => (
-            <RequestRow key={r.id} request={r} to={`/requests/${r.id}`} />
-          ))}
-      </Section>
-    </>
-  );
+  return <MobilePage title="Track" large>
+    <div className="ios-track-list"><h2>Active request</h2><div className="ios-inset-group">{active.length?active.map(r=><Link className="ios-track-row" to={`/requests/${r.id}`} key={r.id}><span className="ios-track-status"><ShieldCheck size={22}/></span><span><strong>{r.area}</strong><small>{r.id} · {r.people} people reported</small><Badge>{r.status}</Badge></span><ChevronRight size={18}/></Link>):<div className="ios-track-empty"><ShieldCheck size={30}/><h3>No active request</h3><p>If you need help due to flooding, <Link to="/sos">request rescue</Link>.</p></div>}</div>
+    <h2>Previous requests</h2><div className="ios-inset-group">{mine.filter(r=>!active.includes(r)).map(r=><Link className="ios-track-row previous" to={`/requests/${r.id}`} key={r.id}><span className="ios-track-status"><ShieldCheck size={22}/></span><span><strong>{r.area}</strong><small>{r.id} · {timeLabel(r.created)} MYT</small><Badge>{r.status}</Badge></span><ChevronRight size={18}/></Link>)}</div></div>
+  </MobilePage>;
 }
+
 export function RequestDetail() {
   const { id } = useParams();
   const s = useScenario();
@@ -591,3 +570,4 @@ export function AlertDetail({ admin = false }: { admin?: boolean }) {
     </Empty>
   );
 }
+
