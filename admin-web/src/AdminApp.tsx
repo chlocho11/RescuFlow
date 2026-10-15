@@ -58,6 +58,7 @@ import "./SourceDetail.css";
 import "./AdminActivity.css";
 import "./AdminEntry.css";
 import "./AdminAlertDetail.css";
+import "./AdminChat.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -1009,7 +1010,7 @@ export default function AdminApp() {
           <Route path="sources/:id" element={<SourceDetail />} />
           <Route path="activity" element={<AdminActivity />} />
           <Route path="settings" element={<AdminSettings />} />
-          <Route path="chat/:id" element={<Chat role="admin" />} />
+          <Route path="chat/:id" element={<div className="admin-chat-record"><Chat role="admin" /></div>} />
           <Route
             path="*"
             element={
