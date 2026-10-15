@@ -3,6 +3,7 @@ import "./RequestDetail.css";
 import "./Track.css";
 import "./SosForm.css";
 import "./Received.css";
+import "./Alerts.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -432,11 +433,12 @@ export function Alerts({ admin = false }: { admin?: boolean }) {
       `${n.title} ${n.detail}`.toLowerCase().includes(search.toLowerCase()),
   );
   return (
-    <>
-      <Heading
+    <MobilePage title="Alerts" large desktop={admin}>
+      <div className={admin?undefined:"ios-alerts"}>
+      {admin && <Heading
         title="Alerts"
         subtitle="Warnings, source context and rescue updates."
-      />
+      />}
       <div className="rf-toolbar">
         <div className="rf-segments">
           {["Flood & Weather", "Rescue Updates"].map((v) => (
@@ -498,7 +500,8 @@ export function Alerts({ admin = false }: { admin?: boolean }) {
           updates.
         </Empty>
       )}
-    </>
+      </div>
+    </MobilePage>
   );
 }
 export function AlertDetail({ admin = false }: { admin?: boolean }) {
