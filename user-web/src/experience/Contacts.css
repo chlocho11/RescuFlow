@@ -1,0 +1,7 @@
+.ios-contacts-intro { text-align:center; padding:22px 16px 18px; }
+.ios-contacts-symbol { display:flex; width:64px; height:64px; border-radius:18px; background:#d52d3d; color:white; margin:0 auto 18px; align-items:center; justify-content:center; }
+.ios-contacts-intro h2 { font-size:24px; letter-spacing:-.5px; line-height:1.2; margin:0 0 12px; }
+.ios-contacts-intro p { font-size:17px; line-height:1.45; color:#636368; }
+.ios-contact-dial { display:flex; align-items:center; justify-content:space-between; min-height:76px; padding:16px; gap:16px; text-decoration:none; color:#1c1c1e; }
+.ios-contact-dial strong { display:block; font-size:17px; font-weight:500; }.ios-contact-dial small { display:block; color:#636368; font-size:13px; margin-top:4px; }
+.ios-contact-number { display:flex; align-items:center; gap:7px; color:#d52d3d; font-size:20px; font-weight:600; }

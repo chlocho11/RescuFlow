@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { Bell, ChevronRight, MapPin, Send } from "lucide-react";
+import { Bell, ChevronRight, MapPin, Phone, Send } from "lucide-react";
 import { MobilePage } from "./MobilePage";
 import "./Preparedness.css";
+import "./Contacts.css";
 import { timeLabel } from "../../../prototype/scenario";
 import { useScenario, useSession } from "./context";
 import { Empty, Heading, Section } from "./ui";
@@ -146,25 +147,15 @@ export function Preparedness() {
 }
 
 export function Contacts() {
-  return (
-    <>
-      <Heading
-        title="Emergency contacts"
-        subtitle="Choose the service before opening your phone dialer."
-      />
-      <Section title="Malaysia emergency services">
-        <p>For immediate danger or a life-threatening emergency.</p>
-        <a className="rf-button emergency" href="tel:999">
-          Call 999
-        </a>
-      </Section>
-      <p className="rf-note">
-        RescuFlow does not directly dispatch government services. Contact
-        details require release verification.
-      </p>
-    </>
-  );
+  return <MobilePage title="Emergency contacts" back="/" backLabel="Home">
+    <div className="ios-contacts-intro"><span className="ios-contacts-symbol"><Phone size={30}/></span><h2>Need immediate help?</h2><p>For immediate danger or a life-threatening emergency, contact emergency services.</p></div>
+    <h2 className="ios-section-caption">Malaysia emergency services</h2>
+    <a className="ios-contact-dial ios-inset-group" href="tel:999"><span><strong>Emergency services</strong><small>Police, fire and ambulance</small></span><span className="ios-contact-number"><Phone size={18}/>999</span></a>
+    <p className="ios-footer-copy">Opens your phone dialer. RescuFlow does not directly dispatch government services. Contact details require release verification.</p>
+    <Link className="ios-prepared-contact" to="/sos">Request rescue through RescuFlow<ChevronRight size={18}/></Link>
+  </MobilePage>;
 }
+
 export function About() {
   return (
     <>
