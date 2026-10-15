@@ -43,7 +43,8 @@ import {
 } from "../../user-web/src/experience/ui";
 import { MapView } from "../../user-web/src/experience/MapView";
 import { Alerts, AlertDetail } from "../../user-web/src/experience/Citizen";
-import { Chat, Settings } from "../../user-web/src/experience/Secondary";
+import { Chat } from "../../user-web/src/experience/Secondary";
+import { AdminSettings } from "./AdminSettings";
 import "../../user-web/src/experience/experience.css";
 import "../../user-web/src/experience/ios.css";
 
@@ -995,7 +996,7 @@ export default function AdminApp() {
           <Route path="sources" element={<Sources />} />
           <Route path="sources/:id" element={<SourceDetail />} />
           <Route path="activity" element={<AdminActivity />} />
-          <Route path="settings" element={<Settings />} />
+          <Route path="settings" element={<AdminSettings />} />
           <Route path="chat/:id" element={<Chat role="admin" />} />
           <Route
             path="*"
