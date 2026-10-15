@@ -1,3 +1,6 @@
+import { MobilePage } from "./MobilePage";
+import { MissionRow } from "./MissionRow";
+import "./VolunteerHome.css";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
@@ -156,76 +159,15 @@ export function VolunteerHome() {
       r.volunteerId === v.id &&
       ["Assigned", "En route", "Assistance in progress"].includes(r.status),
   );
-  return (
-    <>
-      <Heading
-        title={active ? "Your active mission" : "Ready to assist"}
-        subtitle={`${v.name} · ${v.id} · Approved Volunteer`}
-      />
-      {active ? (
-        <div className="rf-active-mission">
-          <Badge>{active.status}</Badge>
-          <h2>
-            {active.id} · {active.area}
-          </h2>
-          <p>
-            {active.people} people reported · {active.emergency}
-          </p>
-          <Link
-            className="rf-button primary"
-            to={`/volunteer/missions/${active.id}`}
-          >
-            Continue mission
-            <ArrowUpRight size={17} />
-          </Link>
-        </div>
-      ) : (
-        <div className="rf-readiness">
-          <ShieldCheck />
-          <div>
-            <h2>No active assignment</h2>
-            <p>
-              Review approved missions before accepting. You may have one active
-              mission at a time.
-            </p>
-          </div>
-        </div>
-      )}
-      <Section
-        title="Available nearby"
-        action={<Link to="/volunteer/missions">All missions</Link>}
-      >
-        {s.requests
-          .filter((r) => r.status === "Approved")
-          .slice(0, 3)
-          .map((r) => (
-            <RequestRow
-              key={r.id}
-              request={r}
-              to={`/volunteer/missions/${r.id}`}
-            />
-          ))}
-      </Section>
-      <Section
-        title="Mission map"
-        action={<Link to="/volunteer/map">Explore map</Link>}
-      >
-        <MapView role="volunteer" compact />
-      </Section>
-      <Section title="Recent activity">
-        {s.requests
-          .filter((r) => r.volunteerId === v.id && r.status === "Completed")
-          .map((r) => (
-            <RequestRow
-              key={r.id}
-              request={r}
-              to={`/volunteer/missions/${r.id}`}
-            />
-          ))}
-      </Section>
-    </>
-  );
+  return <MobilePage title="Home" large back="/volunteer/more" backLabel="More">
+    <p className="ios-volunteer-greeting">{v.name} · {v.id} · Approved Volunteer</p>
+    <section className="ios-duty-card"><Badge>{active?active.status:"Ready to assist"}</Badge><h2>{active?"Your active mission":"No active assignment"}</h2>{active?<><p>{active.area}<br/>{active.people} people reported · {active.emergency}</p><Link to={`/volunteer/missions/${active.id}`}>Continue mission<ArrowUpRight size={18}/></Link></>:<p>Review approved missions before accepting. You may have one active mission at a time.</p>}</section>
+    <section className="ios-volunteer-section"><header><h2>Available nearby</h2><Link to="/volunteer/missions">All missions</Link></header><div className="ios-inset-group">{s.requests.filter(r=>r.status==="Approved").slice(0,3).map(r=><MissionRow request={r} key={r.id}/>)}</div></section>
+    <section className="ios-volunteer-section"><header><h2>Mission map</h2><Link to="/volunteer/map">Explore map</Link></header><div className="ios-inset-group"><MapView role="volunteer" compact/></div></section>
+    <section className="ios-volunteer-section"><header><h2>Recent activity</h2><Link to="/volunteer/activity">View all</Link></header><div className="ios-inset-group">{s.requests.filter(r=>r.volunteerId===v.id&&r.status==="Completed").map(r=><MissionRow request={r} key={r.id}/>)}</div></section>
+  </MobilePage>;
 }
+
 export function Missions({ activity = false }: { activity?: boolean }) {
   const s = useScenario();
   const [search, setSearch] = useState("");
