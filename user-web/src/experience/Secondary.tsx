@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { Bell, ChevronRight, MapPin, Phone, Send } from "lucide-react";
+import { Bell, ChevronRight, MapPin, Phone, Send, ShieldCheck } from "lucide-react";
 import { MobilePage } from "./MobilePage";
 import "./Preparedness.css";
 import "./Contacts.css";
+import "./About.css";
 import { timeLabel } from "../../../prototype/scenario";
 import { useScenario, useSession } from "./context";
-import { Empty, Heading, Section } from "./ui";
+import { Empty, Heading } from "./ui";
 
 export function Profile({ volunteer = false }: { volunteer?: boolean }) {
   const s = useScenario();
@@ -157,37 +158,17 @@ export function Contacts() {
 }
 
 export function About() {
-  return (
-    <>
-      <Heading
-        title="About RescuFlow"
-        subtitle="Flood awareness and rescue coordination for Selangor."
-      />
-      <Section title="Understand, request, coordinate">
-        <p>
-          RescuFlow brings local flood information, structured SOS reporting and
-          human-reviewed rescue coordination into one product.
-        </p>
-        <p>
-          AI assists interpretation. Administrators review requests and approved
-          Volunteers accept missions.
-        </p>
-      </Section>
-      <Section title="This design-validation build">
-        <p>
-          All flood values, identities, documents, source health and rescue
-          operations are synthetic. No real authentication, backend
-          authorization, mission locking or rescue dispatch is connected.
-        </p>
-        <p>
-          Final architecture: React, Firebase, Cloud Functions, FastAPI, Gemini
-          and Google Maps. Browser location is foreground only; ordinary
-          external navigation is not flood-safe routing.
-        </p>
-      </Section>
-    </>
-  );
+  return <MobilePage title="About RescuFlow">
+    <div className="ios-about-identity"><ShieldCheck size={42}/><h2>RescuFlow</h2><p>Flood awareness and rescue coordination for Selangor.</p></div>
+    <h2 className="ios-section-caption">Understand, request, coordinate</h2>
+    <div className="ios-inset-group ios-about-copy"><p>Local flood information, structured SOS reporting and human-reviewed rescue coordination in one place.</p><p>AI assists interpretation. Administrators review requests and approved Volunteers accept missions.</p></div>
+    <h2 className="ios-section-caption">Design-validation build</h2>
+    <div className="ios-inset-group ios-about-copy"><p>All flood values, identities, documents, source health and rescue operations are synthetic. Real authentication, backend authorization, mission locking and rescue dispatch are not connected.</p></div>
+    <h2 className="ios-section-caption">Planned services</h2>
+    <div className="ios-inset-group ios-about-copy"><p>React, Firebase, Cloud Functions, FastAPI, Gemini and Google Maps.</p><p>Browser location is foreground only. External navigation is not flood-safe routing.</p></div>
+  </MobilePage>;
 }
+
 export function Chat({
   role = "citizen",
 }: {
