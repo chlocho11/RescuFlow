@@ -6,6 +6,7 @@ import "./RequestDetail.css";
 import "./MissionDetail.css";
 import "./VolunteerMore.css";
 import "./ApplicationStatus.css";
+import "./VolunteerApplication.css";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowUpRight, BookOpen, ChevronRight, FileCheck, Info, LogOut, MapPin, Phone, Settings as SettingsIcon, ShieldCheck, User } from "lucide-react";
@@ -17,7 +18,6 @@ import {
   Badge,
   Dialog,
   Empty,
-  Heading,
   LocationStatus,
   RequestFacts,
   Section,
@@ -36,13 +36,10 @@ export function VolunteerApplication() {
   const [ic, setIc] = useState("");
   const [cert, setCert] = useState("");
   return (
-    <>
-      <Heading
-        title="Volunteer application"
-        subtitle="Submit identity evidence and rescue/volunteer certification for Admin review."
-      />
+    <MobilePage title="Volunteer application" back="/volunteer/more" backLabel="More">
+      <p className="ios-footer-copy">Submit identity evidence and volunteer or rescue certification for Admin review.</p>
       <form
-        className="rf-form"
+        className="ios-application-form"
         onSubmit={async (e) => {
           e.preventDefault();
           if (
@@ -57,6 +54,7 @@ export function VolunteerApplication() {
             navigate("/volunteer/application-status");
         }}
       >
+        <h2 className="ios-section-caption">Your details</h2><div className="ios-inset-group">
         <label>
           Full name as shown on IC
           <input
@@ -83,6 +81,7 @@ export function VolunteerApplication() {
             onChange={(e) => setOrganisation(e.target.value)}
           />
         </label>
+        </div><h2 className="ios-section-caption">Credentials</h2><div className="ios-inset-group">
         <label>
           Identity document
           <input
@@ -103,7 +102,8 @@ export function VolunteerApplication() {
           />
         </label>
         {cert && <p>{cert}</p>}
-        <p className="rf-note">
+        </div>
+        <p className="ios-footer-copy">
           Use sample files only. This UI records filenames; nothing is uploaded.
           RescuFlow reviews eligibility and does not legally certify Volunteers.
         </p>
@@ -113,7 +113,7 @@ export function VolunteerApplication() {
         </label>
         <button className="rf-button primary">Submit application</button>
       </form>
-    </>
+    </MobilePage>
   );
 }
 export function ApplicationStatus() {
