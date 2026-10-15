@@ -4,9 +4,10 @@ import "./VolunteerHome.css";
 import "./Missions.css";
 import "./RequestDetail.css";
 import "./MissionDetail.css";
+import "./VolunteerMore.css";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronRight, FileCheck, Info, LogOut, MapPin, Phone, Settings as SettingsIcon, ShieldCheck, User } from "lucide-react";
 import { nextStatus } from "../../../prototype/awareness";
 import { approximateArea } from "../../../prototype/scenario";
 import type { Status } from "../../../prototype/scenario";
@@ -425,26 +426,14 @@ export function MissionDetail() {
 }
 export function VolunteerMore() {
   const { signOut } = useSession();
-  return (
-    <>
-      <Heading title="More" />
-      <div className="rf-drawer-links">
-        {[
-          ["/volunteer/profile", "Profile"],
-          ["/volunteer/settings", "Settings"],
-          ["/volunteer/application-status", "Application and credentials"],
-          ["/preparedness", "Preparedness"],
-          ["/contacts", "Emergency contacts"],
-          ["/about", "About RescuFlow"],
-        ].map(([path, text]) => (
-          <Link key={path} to={path}>
-            {text}
-          </Link>
-        ))}
-        <Link to="/" onClick={signOut}>
-          Sign out
-        </Link>
-      </div>
-    </>
-  );
+  const groups=[[
+    {to:"/volunteer/profile",text:"Profile",icon:User,color:"#677585"},
+    {to:"/volunteer/settings",text:"Settings",icon:SettingsIcon,color:"#677585"},
+    {to:"/volunteer/application-status",text:"Application and credentials",icon:FileCheck,color:"#2563eb"},
+  ],[
+    {to:"/preparedness",text:"Preparedness",icon:BookOpen,color:"#248a55"},
+    {to:"/contacts",text:"Emergency contacts",icon:Phone,color:"#d52d3d"},
+    {to:"/about",text:"About RescuFlow",icon:Info,color:"#2563eb"},
+  ]];
+  return <MobilePage title="More" large back="/volunteer/home" backLabel="Home"><div className="ios-more">{groups.map((group,i)=><div className="ios-inset-group" key={i}>{group.map(({to,text,icon:Icon,color})=><Link to={to} key={to}><span style={{background:color}}><Icon size={20}/></span><strong>{text}</strong><ChevronRight size={17}/></Link>)}</div>)}<Link className="ios-signout" to="/" onClick={signOut}><LogOut size={20}/>Sign out</Link></div></MobilePage>;
 }
