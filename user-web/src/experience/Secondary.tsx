@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { Bell, MapPin, Send } from "lucide-react";
+import { Bell, ChevronRight, MapPin, Send } from "lucide-react";
 import { MobilePage } from "./MobilePage";
+import "./Preparedness.css";
 import { timeLabel } from "../../../prototype/scenario";
 import { useScenario, useSession } from "./context";
 import { Empty, Heading, Section } from "./ui";
@@ -134,40 +135,16 @@ export function Preparedness() {
       "Seek appropriate help for injury or illness.",
     ],
   };
-  return (
-    <>
-      <Heading
-        title="Flood preparedness"
-        subtitle="Basic safety information, not a recovery or aid application."
-      />
-      <div className="rf-segments">
-        {Object.keys(content).map((v) => (
-          <button
-            key={v}
-            aria-pressed={stage === v}
-            onClick={() => setStage(v)}
-          >
-            {v} a flood
-          </button>
-        ))}
-      </div>
-      <Section title={`${stage} a flood`}>
-        <ul className="rf-guidance">
-          {content[stage].map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </Section>
-      <Link className="rf-button secondary" to="/contacts">
-        Emergency contacts
-      </Link>
-      <p className="rf-meta">
-        General draft guidance. Content and official references require
-        verification before release.
-      </p>
-    </>
-  );
+  return <MobilePage title="Preparedness" backLabel="Home">
+    <p className="ios-footer-copy">Flood preparedness</p>
+    <div className="ios-prepared-segments" aria-label="Flood stage">{Object.keys(content).map(v=><button key={v} aria-pressed={stage===v} onClick={()=>setStage(v)}>{v}</button>)}</div>
+    <h2 className="ios-prepared-title">{stage} a flood</h2>
+    <ul className="ios-inset-group ios-guidance">{content[stage].map((c,i)=><li key={c}><span aria-hidden="true">{i+1}</span><p>{c}</p></li>)}</ul>
+    <Link className="ios-prepared-contact" to="/contacts">Emergency contacts <ChevronRight size={18}/></Link>
+    <p className="ios-footer-copy">General draft guidance. Content and official references require verification before release. This is not a recovery or aid application.</p>
+  </MobilePage>;
 }
+
 export function Contacts() {
   return (
     <>
