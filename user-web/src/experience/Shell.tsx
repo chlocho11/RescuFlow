@@ -15,6 +15,8 @@ import type { Role } from "../../../prototype/scenario";
 import { citizenNotifications } from "../../../prototype/scenario";
 import { useSession, useScenario, service } from "./context";
 import { Brand, Dialog, Feedback, PrototypeNotice } from "./ui";
+import { MobilePage } from "./MobilePage";
+import "./Restricted.css";
 
 export function CallSheet({ onClose }: { onClose(): void }) {
   return (
@@ -199,13 +201,13 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
 }
 export function Restricted({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rf-restricted">
+    <MobilePage title="Volunteer access" back="/volunteer/more" backLabel="More"><div className="rf-restricted ios-restricted">
       <ShieldCheck />
       <h2>Restricted operational access</h2>
       {children}
       <Link className="rf-button" to="/volunteer/application-status">
         View application status
       </Link>
-    </div>
+    </div></MobilePage>
   );
 }
