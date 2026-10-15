@@ -608,11 +608,12 @@ function Volunteers() {
       `${v.name} ${v.id}`.toLowerCase().includes(search.toLowerCase()),
   );
   return (
-    <>
+    <div className="admin-request-queue">
       <Heading
         title="Volunteers"
         subtitle="Credential review and operational eligibility."
       />
+      <section className="admin-queue-surface" aria-label="Volunteer applications">
       <div className="rf-toolbar">
         <input
           aria-label="Search volunteers"
@@ -629,9 +630,10 @@ function Volunteers() {
             <option key={v}>{v}</option>
           ))}
         </select>
+        <span className="rf-result-count">{records.length} {records.length===1?"application":"applications"}</span>
       </div>
       <div className="rf-table-wrap">
-        <table className="rf-table">
+        <table className="rf-table"><caption className="rf-sr">Volunteer applications and operational eligibility</caption>
           <thead>
             <tr>
               <th>Applicant</th>
@@ -666,7 +668,8 @@ function Volunteers() {
           Try another search or filter.
         </Empty>
       )}
-    </>
+      </section>
+    </div>
   );
 }
 function VolunteerReview() {
