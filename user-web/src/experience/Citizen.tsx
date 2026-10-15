@@ -4,6 +4,7 @@ import "./Track.css";
 import "./SosForm.css";
 import "./Received.css";
 import "./Alerts.css";
+import "./AlertDetail.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -512,8 +513,8 @@ export function AlertDetail({ admin = false }: { admin?: boolean }) {
   const a = awareness.find((a) => a.id === id);
   if (n && session?.role === "citizen")
     return (
-      <>
-        <Heading title={n.title} back="/alerts" />
+      <MobilePage title="Rescue update" back="/alerts" backLabel="Alerts" desktop={admin}>
+        <div className={admin?undefined:"ios-alert-detail"}><h2>{n.title}</h2>
         <p>{n.detail}</p>
         <p>{timeLabel(n.time)} MYT</p>
         <button
@@ -525,11 +526,12 @@ export function AlertDetail({ admin = false }: { admin?: boolean }) {
         <Link className="rf-button primary" to={`/requests/${n.requestId}`}>
           View request
         </Link>
-      </>
+        </div>
+      </MobilePage>
     );
   return a ? (
-    <>
-      <Heading title={a.title} back="/alerts" />
+    <MobilePage title="Alert details" back="/alerts" backLabel="Alerts" desktop={admin}>
+      <div className={admin?undefined:"ios-alert-detail"}>{admin?<Heading title={a.title} back="/alerts" />:<h2>{a.title}</h2>}
       <Badge>{a.status}</Badge>
       <Section
         title={
@@ -549,7 +551,8 @@ export function AlertDetail({ admin = false }: { admin?: boolean }) {
           View map
         </Link>
       </Section>
-    </>
+      </div>
+    </MobilePage>
   ) : (
     <Empty title="Alert unavailable">
       Return to <Link to="/alerts">Alerts</Link>.
