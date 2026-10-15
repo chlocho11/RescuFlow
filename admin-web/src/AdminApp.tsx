@@ -57,6 +57,7 @@ import "./Sources.css";
 import "./SourceDetail.css";
 import "./AdminActivity.css";
 import "./AdminEntry.css";
+import "./AdminAlertDetail.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -1003,7 +1004,7 @@ export default function AdminApp() {
           <Route path="volunteers" element={<Volunteers />} />
           <Route path="volunteers/:id" element={<VolunteerReview />} />
           <Route path="alerts" element={<AdminAlerts />} />
-          <Route path="alerts/:id" element={<AlertDetail admin />} />
+          <Route path="alerts/:id" element={<div className="admin-alert-detail"><AlertDetail admin /></div>} />
           <Route path="sources" element={<Sources />} />
           <Route path="sources/:id" element={<SourceDetail />} />
           <Route path="activity" element={<AdminActivity />} />
