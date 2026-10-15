@@ -52,6 +52,7 @@ import "./LiveOperations.css";
 import "./RequestQueue.css";
 import "./SosReview.css";
 import "./VolunteerReview.css";
+import "./Sources.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -827,11 +828,12 @@ function Sources() {
   const s = useScenario();
   const [filter, setFilter] = useState("All");
   return (
-    <>
+    <div className="admin-request-queue admin-source-queue">
       <Heading
         title="Data Sources"
         subtitle="Retrieval health and actual data freshness are different signals."
       />
+      <section className="admin-queue-surface" aria-label="External source health">
       <div className="rf-toolbar">
         <select
           aria-label="Source health"
@@ -854,7 +856,7 @@ function Sources() {
         </p>
       </div>
       <div className="rf-table-wrap">
-        <table className="rf-table rf-sources">
+        <table className="rf-table rf-sources"><caption className="rf-sr">Source retrieval health and distinct freshness timestamps</caption>
           <thead>
             <tr>
               <th>Source / data</th>
@@ -888,11 +890,12 @@ function Sources() {
           </tbody>
         </table>
       </div>
+      </section>
       <p className="rf-note">
         All telemetry is illustrative. A successful check can still return stale
         source data. No external requests are made.
       </p>
-    </>
+    </div>
   );
 }
 function SourceDetail() {
