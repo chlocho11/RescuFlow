@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./MobileMap.css";
 import { Link } from "react-router";
 import {
   Crosshair,
@@ -207,7 +208,7 @@ export function MapView({
     );
   return (
     <div
-      className={`rf-map ${compact ? "compact" : ""} ${role === "admin" ? "rf-admin-map" : ""}`}
+      className={`rf-map ${compact ? "compact" : ""} ${role === "admin" ? "rf-admin-map" : !compact ? "rf-ios-map" : ""}`}
     >
       <div
         className="rf-map-surface"
@@ -383,6 +384,7 @@ export function MapView({
           </button>
         </div>
       )}
+      {!compact && role !== "admin" && !item && !list && <button className="ios-map-overview" onClick={()=>setList(true)}><strong>Flood map</strong><span>{items.length} sample items in this view</span></button>}
       {list && (
         <div className="rf-map-list">
           <h2>Visible map items</h2>
