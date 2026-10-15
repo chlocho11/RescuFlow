@@ -51,6 +51,7 @@ import "./AdminOverview.css";
 import "./LiveOperations.css";
 import "./RequestQueue.css";
 import "./SosReview.css";
+import "./VolunteerReview.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -683,7 +684,7 @@ function VolunteerReview() {
   if (!v)
     return <Empty title="Application not found">Return to Volunteers.</Empty>;
   return (
-    <>
+    <div className="admin-credential-review">
       <Heading
         title={v.name}
         subtitle="Volunteer credential review"
@@ -715,6 +716,7 @@ function VolunteerReview() {
             certify rescue personnel.
           </p>
         </Section>
+        <div>
         <Section title="Submitted credentials">
           {v.documents.map((d, i) => (
             <button
@@ -731,7 +733,6 @@ function VolunteerReview() {
             or verified.
           </p>
         </Section>
-      </div>
       <Section title="Review notes">
         <p>{v.note || "No review note recorded."}</p>
         {v.status === "Pending" && (
@@ -760,6 +761,8 @@ function VolunteerReview() {
           </>
         )}
       </Section>
+        </div>
+      </div>
       {preview && (
         <Dialog title="Credential preview" onClose={() => setPreview(null)}>
           <div className="rf-document-preview">
@@ -817,7 +820,7 @@ function VolunteerReview() {
           </button>
         </Dialog>
       )}
-    </>
+    </div>
   );
 }
 function Sources() {
