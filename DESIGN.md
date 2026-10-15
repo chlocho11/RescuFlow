@@ -1,5 +1,26 @@
 # RescuFlow design specification
 
+## Active owner-approved override — 15 October 2026
+
+The owner's latest global iOS-inspired redesign request supersedes the earlier slate proposal and the historical 13 October reference below. The UI/UX Product Specification v1 still governs product flow. Technical/security constraints remain governed by AGENTS.md and v3. See [the implemented frontend guide](docs/Frontend_Experience.md).
+
+- Citizen and Volunteer share one accent: **RescuFlow blue `#2563EB`**, with `#EFF6FF` selected/tinted surfaces. Admin belongs to the same system, retaining a charcoal `#222A32` navigation rail and light workspace.
+- Surfaces: white `#FFFFFF`, page `#F5F6F8`, supporting neutral `#F1F3F6`. Ink `#1C1C1E`, secondary text `#626B78` (contrast refinement of the initial `#6B7280`), divider `#E5E7EB`. Actionable boundaries use stronger contrast than dividers.
+- Semantic colours: green approved/completed `#248A55`, yellow caution/review, orange elevated warning `#D97706`, red emergency/high priority `#D52D3D` (contrast refinement of the initial `#DC3545`), grey unavailable/inactive. Badge text uses darker companion colours on solid tints. Every state has a readable label.
+- Source Sans 3, 400/600. Mobile titles 24–26px, sections 17–18px, body/input 15–16px, metadata 12–14px. Admin uses denser 14px tables and 26px titles.
+- Eight-pixel rhythm with four-pixel refinements; phone gutters 16–20px. Grouped white surfaces use 14–16px corners and 16px padding; buttons 11px corners and at least 44px height. Related list rows share a container and dividers. Section headers sit consistently above their groups.
+- **No gradients anywhere in the active application.** Use solid surfaces and semantic tints. No fake phone status bars, glass effects or decorative colour transitions.
+- Shared `Section` wraps content in `.rf-section-body`; `ios.css` owns the active global visual system while `experience.css` retains layout/map geometry. Both app entries import them in that order. Settings uses inset groups; maps use contextual panels/sheets; tracking uses grouped progress, Volunteer and original-submission sections.
+- Timeline timestamps come only from actual scenario events. Future stages are explicitly labelled “Not reached” without timestamps. Current, completed and upcoming stages have distinct text/icon treatments.
+- Public Citizen Home is the landing page. Navigation: **Home | Map | Call | Track | Alerts**. Call opens contact selection. Secondary destinations use the drawer. No notification bell.
+- Volunteer navigation: **Home | Missions | Map | Activity | More**. Active missions lead; weather does not dominate.
+- Admin is desktop-first: dominant operational map, compact navigation, contextual panels, and dedicated queues/tables. Overview is a concise attention summary, not a decorative analytics dashboard.
+- Four supplied screenshot collages inform map/sheet hierarchy, compact tracking, row-based settings and desktop map/list coordination. They do not authorize transport features, payments, saved places, unsupported ETA, flood-safe routing or continuously live tracking.
+- The owner's additional Apple Health, Maps, Settings and activity references establish grouped containers, inset lists and readable hierarchy. [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) informs these patterns; the owner's solid-colour/no-gradient instruction takes precedence over current Apple material effects.
+- Synthetic records and development-only access do not imply backend completion. All operational privacy and locking must be enforced by future trusted services.
+
+## Historical reference — superseded where inconsistent above
+
 Approved React-era direction: 13 October 2026.
 
 ## Authority and scope

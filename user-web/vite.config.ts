@@ -1,8 +1,15 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
   plugins: [react()],
+  resolve: { dedupe: ['react', 'react-dom', 'react-router', 'lucide-react'] },
+  server: {
+    host: '127.0.0.1', port: 5173, strictPort: true,
+    fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
+    proxy: { '/admin': { target: 'http://127.0.0.1:5174', changeOrigin: true, ws: true } },
+  },
   test: {
     environment: 'jsdom',
     pool: 'threads',
