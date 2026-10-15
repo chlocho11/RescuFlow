@@ -6,6 +6,7 @@ import "./Preparedness.css";
 import "./Contacts.css";
 import "./About.css";
 import "./Profile.css";
+import "./Chat.css";
 import { timeLabel } from "../../../prototype/scenario";
 import { useScenario, useSession } from "./context";
 import { Empty, Heading } from "./ui";
@@ -188,8 +189,9 @@ export function Chat({
     );
   const readOnly = role === "admin" || r.status === "Completed";
   return (
-    <>
-      <Heading
+    <MobilePage title="Messages" back={role==="volunteer"?`/volunteer/missions/${id}`:`/requests/${id}`} backLabel="Rescue" desktop={role==="admin"}>
+      <div className={role==="admin"?undefined:"ios-conversation"}>
+      {role==="admin" && <Heading
         title={`Mission chat · ${r.id}`}
         subtitle={
           readOnly
@@ -203,7 +205,8 @@ export function Chat({
               ? `/volunteer/missions/${id}`
               : `/requests/${id}`
         }
-      />
+      />}
+      {role!=="admin" && <div className="ios-conversation-person"><span>{role==="citizen"?s.volunteers.find(v=>v.id===r.volunteerId)?.name.slice(0,1):s.profiles.citizen.name.slice(0,1)}</span><h2>{role==="citizen"?s.volunteers.find(v=>v.id===r.volunteerId)?.name:s.profiles.citizen.name}</h2><p>{r.id} · {readOnly?"Read-only record":"Assigned rescue conversation"}</p></div>}
       <div className="rf-chat" aria-live="polite">
         {s.messages.filter((m) => m.requestId === id).length === 0 && (
           <p className="rf-note">
@@ -258,6 +261,7 @@ export function Chat({
           </button>
         </form>
       )}
-    </>
+      </div>
+    </MobilePage>
   );
 }
