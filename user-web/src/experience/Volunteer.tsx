@@ -2,6 +2,8 @@ import { MobilePage } from "./MobilePage";
 import { MissionRow } from "./MissionRow";
 import "./VolunteerHome.css";
 import "./Missions.css";
+import "./RequestDetail.css";
+import "./MissionDetail.css";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
@@ -253,16 +255,30 @@ export function MissionDetail() {
   const next = nextStatus[r.status as keyof typeof nextStatus] as
     Status | undefined;
   return (
-    <>
-      <Heading
-        title={r.id}
-        subtitle={mine ? r.area : approximateArea(r.area)}
-        back="/volunteer/missions"
-      />
+    <MobilePage title="Mission details" back="/volunteer/missions" backLabel="Missions">
+      <div className="ios-request-summary"><p>{r.id}</p><h2>{mine?r.area:approximateArea(r.area)}</h2></div>
+      <div className="ios-request-content ios-mission-detail">
       <div className="rf-row-heading">
         <Badge>{r.status}</Badge>
         <Badge>{priority?.category || "Unassessed"}</Badge>
       </div>
+      {mine && (          <Section title="Progress">
+            <Timeline request={r} />
+            {next && (
+              <button
+                className="rf-button primary"
+                onClick={() =>
+                  run({ type: "progress", id: r.id, status: next })
+                }
+              >
+                {next === "En route"
+                  ? "Start journey · En route"
+                  : next === "Assistance in progress"
+                    ? "Arrived · Begin assistance"
+                    : "Complete mission"}
+              </button>
+            )}
+          </Section>)}
       <Section title="Rescue information">
         <RequestFacts
           request={{
@@ -310,23 +326,7 @@ export function MissionDetail() {
             </a>
             <small>Ordinary directions, not flood-safe routing.</small>
           </Section>
-          <Section title="Progress">
-            <Timeline request={r} />
-            {next && (
-              <button
-                className="rf-button primary"
-                onClick={() =>
-                  run({ type: "progress", id: r.id, status: next })
-                }
-              >
-                {next === "En route"
-                  ? "Start journey · En route"
-                  : next === "Assistance in progress"
-                    ? "Arrived · Begin assistance"
-                    : "Complete mission"}
-              </button>
-            )}
-          </Section>
+
           <div className="rf-actions">
             <Link
               className="rf-button secondary"
@@ -419,7 +419,8 @@ export function MissionDetail() {
           )}
         </Dialog>
       )}
-    </>
+      </div>
+    </MobilePage>
   );
 }
 export function VolunteerMore() {
