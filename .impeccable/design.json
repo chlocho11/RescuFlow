@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-15T16:22:14.3864687+08:00",
+  "generatedAt": "2026-10-15T18:18:37.971206+08:00",
   "title": "Design System: RescuFlow",
   "extensions": {
     "colorMeta": {
@@ -88,20 +88,25 @@
         "displayName": "Unavailable and inactive text",
         "canonical": "#626B78",
         "role": "semantic"
+      },
+      "mobile-grouped-bg": {
+        "displayName": "iOS grouped background",
+        "canonical": "#F2F2F7",
+        "role": "neutral"
       }
     },
     "typographyMeta": {
       "headline": {
-        "displayName": "Source Sans 3 semibold",
-        "purpose": "Source Sans 3, weights 400/600; mobile titles 26px/1.2, reducing to 24px at 380px; Admin titles 26px."
+        "displayName": "Mobile system navigation titles",
+        "purpose": "Mobile system stack: 34px/700 large titles, 17px/600 compact detail navigation. Admin retains Source Sans 3 and 26px titles."
       },
       "title": {
         "displayName": "Section heading",
-        "purpose": "Source Sans 3, 18px/1.3, weight 600; narrow-phone and Admin section headings 17px."
+        "purpose": "Mobile system headline 17px/600, section titles 20px. Admin section headings 17px."
       },
       "body": {
         "displayName": "Body and input",
-        "purpose": "Source Sans 3, 16px; paragraph line-height 1.5. Admin tables use 14px."
+        "purpose": "Mobile system body/input 17px; subheadline 15px, footnote 13px, caption 12px. Admin Source Sans 3 tables 15px."
       },
       "label": {
         "displayName": "Metadata and field label",
@@ -164,26 +169,26 @@
     {
       "name": "Shared primary action",
       "kind": "button",
-      "description": "Shared solid blue action for Citizen and Volunteer; 44px minimum height and 11px corners.",
+      "description": "Reference preview only; current page-specific JSX/CSS controls the application.",
       "html": "<button class=\"rf-preview-primary\">Continue</button>",
-      "css": ".rf-preview-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 11px 16px; border: 1px solid transparent; border-radius: 11px; font: 600 15px/1.35 'Source Sans 3', sans-serif; text-align: center; color: #fff; background: var(--rf-accent, #2563eb); box-shadow: 0 2px 4px #2563eb14; cursor: pointer; } .rf-preview-primary:hover:not(:disabled) { filter: brightness(0.94); } .rf-preview-primary:focus-visible { outline: 3px solid var(--rf-accent, #2563eb); outline-offset: 3px; } .rf-preview-primary:disabled { opacity: 0.6; cursor: not-allowed; }"
+      "css": ".rf-preview-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 11px 16px; border: 1px solid transparent; border-radius: 12px; font: 600 15px/1.35 -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-align: center; color: #fff; background: var(--rf-accent, #2563eb); box-shadow: 0 2px 4px #2563eb14; cursor: pointer; } .rf-preview-primary:hover:not(:disabled) { filter: brightness(0.94); } .rf-preview-primary:focus-visible { outline: 3px solid var(--rf-accent, #2563eb); outline-offset: 3px; } .rf-preview-primary:disabled { opacity: 0.6; cursor: not-allowed; }"
     },
     {
-      "description": "White grouped content surface with 16px corners and padding; Admin groups use 14px corners.",
-      "css": ".rf-preview-group { background: #fff; color: var(--rf-ink, #1c1c1e); border: 1px solid #e8ebef; border-radius: 16px; padding: 16px; box-shadow: var(--rf-shadow, 0 2px 8px #18233606); font-family: 'Source Sans 3', sans-serif; } .rf-preview-group h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.15px; } .rf-preview-group p { margin: 10px 0 0; color: var(--rf-muted, #626b78); font-size: 16px; line-height: 1.5; }",
+      "description": "Reference preview only; current page-specific JSX/CSS controls the application.",
+      "css": ".rf-preview-group { background: #fff; color: var(--rf-ink, #1c1c1e); border: 1px solid #e8ebef; border-radius: 13px; padding: 16px; box-shadow: var(--rf-shadow, 0 2px 8px #18233606); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .rf-preview-group h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.15px; } .rf-preview-group p { margin: 10px 0 0; color: var(--rf-muted, #626b78); font-size: 16px; line-height: 1.5; }",
       "name": "Grouped section",
       "html": "<section class=\"rf-preview-group\"><h2>Request details</h2><p>Original submitted information</p></section>",
       "kind": "card"
     }
   ],
   "narrative": {
-    "overview": "The active owner-approved override in DESIGN.md dated 15 October 2026 governs this metadata. Active values are extracted from user-web/src/experience/ios.css, imported after experience.css; the latter retains shared layout, map geometry, font loading and inherited interaction rules. The global iOS-inspired system uses shared RescuFlow blue, grouped white surfaces and an off-white page. Admin retains a charcoal rail and light workspace. Source Sans 3 remains the product font. DESIGN.md currently has no token frontmatter; canonical metadata describes observed CSS rather than replacing it. Synthetic scenarios do not establish production readiness.",
+    "overview": "Owner-directed native iOS visual-system replacement. MobilePage and page-specific JSX/CSS provide system typography, large and inline navigation, inset groups, Messages-style chat, and full map compositions. Solid RescuFlow blue; no gradients. Admin remains a separate desktop console with charcoal navigation and Source Sans 3. Historical experience.css/ios.css remain lower-level fallbacks. Synthetic service limitations remain explicit.",
     "keyCharacteristics": [
-      "Source Sans 3 regular and semibold",
-      "Grouped white surfaces with 14-16px corners, 16px padding and related divided rows",
-      "Shared solid blue actions with 11px corners and 44px minimum height",
-      "Eight-pixel rhythm with four-pixel refinements and 16-20px phone gutters",
-      "Mobile contextual sheets and desktop-first Admin operations"
+      "Mobile iOS system font stack; Source Sans 3 on Admin",
+      "34px main-tab titles and 17px compact detail navigation",
+      "13px grouped corners, 16px gutters, shared inset row separators",
+      "Solid semantic colours and explicit status labels",
+      "Desktop Admin tables and review panels"
     ],
     "rules": [
       {

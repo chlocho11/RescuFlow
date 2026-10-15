@@ -1,6 +1,6 @@
 # RescuFlow frontend design-validation build
 
-Owner-authorized frontend-only implementation, 15 October 2026. The current UI/UX Product Specification v1 and the owner's latest iOS-inspired blue visual direction govern the experience, superseding the earlier slate palette. The approved production architecture remains unchanged.
+Owner-authorized frontend-only implementation, 15 October 2026. The current UI/UX Product Specification v1 and the owner's latest native iOS visual-system replacement govern the experience, superseding the earlier slate palette. The approved production architecture remains unchanged.
 
 ## Start both applications
 
@@ -80,3 +80,11 @@ The subsequent visual revision adds a shared solid-colour blue theme, white grou
 - Browser workflow exercised: local OTP/profile → RF-1024 submission → separate Admin review/sample analysis/approval → V-018 acceptance → En route → two-way chat → assistance escalation/Admin acknowledgement → assistance in progress → completion → Citizen history and Admin mission record → read-only chat.
 - Browser checks covered Citizen at 390px, Volunteer at 320px, desktop Admin, Call sheet, map selection/context panels and source-error details. No horizontal document overflow was reported on the checked phone screens. These are desktop browser viewports, not real-device certification.
 - Independent source review found and prompted fixes for public-address projection, notification ownership, Admin map audiences, assigned coordinates, Volunteer identity consistency, the Admin alert link and idle-map freshness.
+
+## Page-by-page native replacement — 15 October 2026
+
+The owner approved a baseline commit followed by separate page commits. [The contribution record](Frontend_Page_Contributions.md) lists the actual sequence. Mobile pages now use the iOS system font stack, 34px main-tab titles, 17px compact detail navigation, inset grouped rows, segmented views, progress-first mission details, a Messages-style composer and full map panels. Admin retains its desktop rail, tables, diagnostics and read-only transcript. Source records, service commands and routes remain shared.
+
+The complete isolated test run passed **62 tests in 17 files**. Both application production builds and focused lint checks passed. Browser inspections covered phone-sized mobile views and desktop Admin pages, including a separate localhost-origin new-Volunteer application with synthetic image filenames and pending operational-access denial. The main 127.0.0.1 scenario was not reset. Test images contain no identity evidence and the mock service stores filenames only. Real device, Firebase/security, upload validation and external-service verification remain pending.
+
+After the final restricted-access layout, the focused navigation/timeline/mission-row checks passed **8 tests in 3 files**. The full-suite result above precedes that layout-only wrapper; its unchanged access condition was additionally exercised in the isolated browser flow.
