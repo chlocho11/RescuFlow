@@ -55,13 +55,13 @@ import "./VolunteerReview.css";
 import "./Sources.css";
 import "./SourceDetail.css";
 import "./AdminActivity.css";
+import "./AdminEntry.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
   if (session?.role === "admin") return <Navigate to="/operations" replace />;
   return (
-    <div className="rf-admin-entry">
-      <Brand />
+    <div className="admin-entry-page"><aside><Brand/><div><h2>Operations workspace</h2><p>Review requests. Coordinate missions. Monitor source health.</p></div><small>RescuFlow · Selangor</small></aside><div className="admin-entry-content"><div className="rf-admin-entry">
       <Heading
         title="Operations access"
         subtitle="RescuFlow administrative workspace"
@@ -81,7 +81,7 @@ function AdminEntry() {
         </p>
       )}
       <a href="/">Open public application</a>
-    </div>
+    </div></div></div>
   );
 }
 function AdminShell() {
