@@ -1,6 +1,7 @@
 import { MobilePage } from "./MobilePage";
 import "./RequestDetail.css";
 import "./Track.css";
+import "./SosForm.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -104,19 +105,15 @@ export function SosForm() {
     );
   }
   return (
-    <>
-      <Heading
-        title="Request rescue"
-        subtitle="One form for your emergency. This build saves only a synthetic request locally."
-        back="/"
-      />
+    <MobilePage title="Request rescue">
+      <p className="ios-footer-copy">One form for your emergency. This build saves only a synthetic request locally.</p>
       {active ? (
         <Empty title="You have an active request">
           <Link to={`/requests/${active.id}`}>Open {active.id}</Link>
         </Empty>
       ) : (
         <form
-          className="rf-form"
+          className="ios-intake-form"
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);
@@ -325,7 +322,7 @@ export function SosForm() {
           </p>
         </form>
       )}
-    </>
+    </MobilePage>
   );
 }
 export function Received() {
@@ -570,4 +567,3 @@ export function AlertDetail({ admin = false }: { admin?: boolean }) {
     </Empty>
   );
 }
-
