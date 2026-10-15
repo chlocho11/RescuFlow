@@ -1,3 +1,5 @@
+import { MobilePage } from "./MobilePage";
+import "./RequestDetail.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -395,8 +397,9 @@ export function RequestDetail() {
     );
   const v = s.volunteers.find((v) => v.id === r.volunteerId);
   return (
-    <>
-      <Heading title={r.id} subtitle={r.area} back="/track" status={<Badge>{r.status}</Badge>} />
+    <MobilePage title="Rescue details" back="/track" backLabel="Track">
+      <div className="ios-request-summary"><p>{r.id}</p><h2>{r.area}</h2><Badge>{r.status}</Badge></div>
+      <div className="ios-request-content">
       <Section title="Rescue progress">
         <Timeline request={r} />
         {r.status === "Approved" && (
@@ -419,18 +422,19 @@ export function RequestDetail() {
             </div>
           </div>
           <LocationStatus requestId={r.id} />
-          <Link className="rf-button primary" to={`/chat/${r.id}`}>
+          <Link className="ios-request-message" to={`/chat/${r.id}`}>
             Message Volunteer
           </Link>
         </Section>
       )}
-      <Section title="Your original submission">
+      <details className="ios-original-report"><summary>Your original submission</summary>
         <RequestFacts request={r} />
         <p className="rf-description">{r.description}</p>
         {r.photoNames.length > 0 && (
           <p>Selected filenames: {r.photoNames.join(", ")}</p>
         )}
-      </Section>
+      </details>
+      </div>
       {["Under review", "Approved"].includes(r.status) && (
         <button className="rf-button secondary" onClick={() => setCancel(true)}>
           Cancel request
@@ -453,7 +457,7 @@ export function RequestDetail() {
           </button>
         </Dialog>
       )}
-    </>
+    </MobilePage>
   );
 }
 export function Alerts({ admin = false }: { admin?: boolean }) {
