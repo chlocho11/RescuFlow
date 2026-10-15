@@ -262,7 +262,7 @@ export function MapView({
             )}
             <g
               fill="#68766d"
-              fontFamily="Source Sans 3, sans-serif"
+              fontFamily="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
               fontSize="17"
             >
               <text x="100" y="150">
@@ -384,7 +384,7 @@ export function MapView({
           </button>
         </div>
       )}
-      {!compact && role !== "admin" && !item && !list && <button className="ios-map-overview" onClick={()=>setList(true)}><strong>Flood map</strong><span>{items.length} sample items in this view</span></button>}
+      {!compact && role !== "admin" && !item && !list && <button className="ios-map-overview" onClick={()=>setList(true)}><strong>{mode === "Cases" ? "Rescue cases" : "Flood map"}</strong><span>{items.length} sample items in this view</span></button>}
       {list && (
         <div className="rf-map-list">
           <h2>Visible map items</h2>
