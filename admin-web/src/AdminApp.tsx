@@ -49,6 +49,7 @@ import "../../user-web/src/experience/experience.css";
 import "../../user-web/src/experience/ios.css";
 import "./AdminOverview.css";
 import "./LiveOperations.css";
+import "./RequestQueue.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -302,7 +303,7 @@ function Requests({ missions = false }: { missions?: boolean }) {
         .includes(search.toLowerCase()),
   );
   return (
-    <>
+    <div className="admin-request-queue">
       <Heading
         title={missions ? "Missions" : "SOS Requests"}
         subtitle={
@@ -311,6 +312,7 @@ function Requests({ missions = false }: { missions?: boolean }) {
             : "Review original submissions separately from AI interpretation."
         }
       />
+      <section className="admin-queue-surface" aria-label={missions?"Mission queue":"SOS review queue"}>
       <div className="rf-toolbar">
         <input
           aria-label="Search requests"
@@ -347,10 +349,10 @@ function Requests({ missions = false }: { missions?: boolean }) {
             <option key={v}>{v}</option>
           ))}
         </select>
-        <span className="rf-result-count">{filtered.length} records</span>
+        <span className="rf-result-count">{filtered.length} {filtered.length===1?"record":"records"}</span>
       </div>
       <div className="rf-table-wrap">
-        <table className="rf-table">
+        <table className="rf-table"><caption className="rf-sr">{missions?"Mission assignments and progress":"SOS submissions for human review"}</caption>
           <thead>
             <tr>
               <th>Request</th>
@@ -399,7 +401,8 @@ function Requests({ missions = false }: { missions?: boolean }) {
           </Empty>
         )}
       </div>
-    </>
+      </section>
+    </div>
   );
 }
 function SosReview({ mission = false }: { mission?: boolean }) {
