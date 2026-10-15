@@ -53,6 +53,7 @@ import "./RequestQueue.css";
 import "./SosReview.css";
 import "./VolunteerReview.css";
 import "./Sources.css";
+import "./SourceDetail.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -906,9 +907,9 @@ function SourceDetail() {
   if (!source)
     return <Empty title="Source not found">Return to Data Sources.</Empty>;
   return (
-    <>
+    <div className="admin-source-detail">
       <Heading title={source.provider} subtitle={source.type} back="/sources" />
-      <Badge>{source.status}</Badge>
+      <div className="admin-source-status"><Badge>{source.status}</Badge><span>{source.method}</span></div>
       <div className="rf-admin-columns">
         <Section title="Health and freshness">
           <dl className="rf-facts">
@@ -964,7 +965,7 @@ function SourceDetail() {
           </table>
         </div>
       </Section>
-    </>
+    </div>
   );
 }
 function Audit({ limit }: { limit?: number }) {
