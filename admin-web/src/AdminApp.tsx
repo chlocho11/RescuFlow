@@ -48,6 +48,7 @@ import { AdminSettings } from "./AdminSettings";
 import "../../user-web/src/experience/experience.css";
 import "../../user-web/src/experience/ios.css";
 import "./AdminOverview.css";
+import "./LiveOperations.css";
 
 function AdminEntry() {
   const { session, signIn } = useSession();
@@ -260,7 +261,7 @@ function Escalation({ id }: { id: string }) {
 function LiveOperations() {
   const s = useScenario();
   return (
-    <>
+    <div className="admin-operations">
       <div className="rf-ops-heading">
         <Heading
           title="Live Operations"
@@ -277,14 +278,14 @@ function LiveOperations() {
           </Badge>
         </Link>
       </div>
-      <MapView role="admin" />
+      <div className="admin-operations-stage"><MapView role="admin" /><aside className="admin-operations-queue"><header><h2>Active assignments</h2><p>Confirmed mission status</p></header>{s.requests.filter(r=>["Assigned","En route","Assistance in progress"].includes(r.status)).map(r=><Link to={`/missions/${r.id}`} key={r.id}><strong>{r.id}</strong><Badge>{r.status}</Badge><span>{r.area}</span><small>{r.people} people reported</small></Link>)}<footer>Positions and mission status are separate records. Map positions are synthetic.</footer></aside></div>
       <div className="rf-ops-foot">
         <span>
           Synthetic latest positions only · Foreground reporting not connected
         </span>
         <Link to="/missions">Open mission queue</Link>
       </div>
-    </>
+    </div>
   );
 }
 function Requests({ missions = false }: { missions?: boolean }) {
