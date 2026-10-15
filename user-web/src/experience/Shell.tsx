@@ -96,7 +96,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         { to: "/alerts", label: "Alerts", icon: Bell },
       ];
   return (
-    <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}`}>
+    <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${path === "/" ? " rf-home-screen" : ""}`}>
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>

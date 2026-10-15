@@ -5,12 +5,12 @@ import { Auth, Protected } from "./Auth";
 import {
   AlertDetail,
   Alerts,
-  CitizenHome,
   Received,
   RequestDetail,
   SosForm,
   Track,
 } from "./Citizen";
+import { CitizenHome } from "./CitizenHome";
 import {
   About,
   Chat,

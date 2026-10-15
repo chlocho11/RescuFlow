@@ -12,7 +12,7 @@ describe("public first experience", () => {
       </MemoryRouter>,
     );
     expect(
-      screen.getByRole("heading", { name: "Your local flood situation" }),
+      screen.getByRole("heading", { name: "Home" }),
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Call" }));
     expect(

@@ -1,0 +1,44 @@
+.rf-home-screen { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif; background:#f2f2f7; color:#1c1c1e; }
+.rf-home-screen .rf-main { padding:8px 16px 28px; }
+.rf-home-screen .rf-user-header { height:44px; min-height:44px; padding:0 16px; border:0; background:#f2f2f7; box-shadow:none; }
+.rf-home-screen .rf-user-header .rf-brand { font-size:17px; }
+.rf-home-screen .rf-user-header .rf-icon { background:transparent; border:0; width:44px; height:44px; }
+.rf-home-screen .rf-bottom { background:#fafafc; border-top:1px solid #c6c6c8; box-shadow:none; padding-top:5px; padding-bottom:calc(5px + env(safe-area-inset-bottom)); min-height:60px; }
+.rf-home-screen .rf-bottom a,.rf-home-screen .rf-bottom button { border-radius:0; background:transparent; font-size:10px; gap:3px; min-height:49px; }
+.rf-home-screen .rf-bottom svg { width:24px; height:24px; }
+.rf-home-screen .rf-bottom a.active { background:transparent; color:#2563eb; }
+.ios-home-title { margin:8px 0 20px; }
+.ios-home h1 { font-size:34px; font-weight:700; line-height:1.18; letter-spacing:-1px; margin:0 0 4px; }
+.ios-home-title p { font-size:15px; line-height:1.4; margin:0; color:#636368; }
+.ios-home-area { display:flex; align-items:center; gap:6px; margin-bottom:16px; color:#2563eb; }
+.ios-home-area select { border:0; background:transparent; padding:0; min-height:44px; font-size:17px; font-weight:600; flex:1; }
+.ios-home-area>span:last-child { color:#636368; font-size:13px; }
+.ios-home-warning { border-radius:13px; background:#fff3e5; padding:16px; margin-bottom:16px; }
+.ios-home-warning-label { display:flex; gap:7px; color:#964600; align-items:center; font-size:13px; font-weight:600; }
+.ios-home-warning h2 { font-size:20px; line-height:1.25; letter-spacing:-.4px; margin:9px 0; }
+.ios-home-warning p { font-size:15px; line-height:1.45; color:#393939; margin:0 0 10px; }
+.ios-home-warning small { font-size:12px; line-height:1.4; display:block; color:#6c521f; }
+.ios-home-warning>a { display:flex; justify-content:space-between; align-items:center; min-height:44px; border-top:1px solid #e8d9c4; margin-top:12px; padding-top:8px; color:#9c4700; font-size:15px; font-weight:600; text-decoration:none; }
+.ios-home-warning.normal { background:#eaf7ef; }.ios-home-warning.unavailable { background:#e5e5ea; }
+.ios-home-group { background:white; border-radius:13px; overflow:hidden; box-shadow:none; }
+.ios-home-row,.ios-home-rescue { display:flex; align-items:center; gap:12px; min-height:58px; padding:12px 16px; text-decoration:none; color:#1c1c1e; }
+.ios-home-rescue { background:#fff; border-radius:13px; margin-bottom:26px; }
+.ios-home-row>span:nth-child(2),.ios-home-rescue>span:nth-child(2) { flex:1; min-width:0; }
+.ios-home-row strong,.ios-home-rescue strong { display:block; font-size:17px; line-height:1.3; font-weight:600; }
+.ios-home-row small,.ios-home-rescue small { display:block; margin-top:3px; font-size:12px; line-height:1.4; color:#636368; }
+.ios-home-row>svg,.ios-home-rescue>svg { color:#8e8e93; }
+.ios-home-row+.ios-home-row { position:relative; }.ios-home-row+.ios-home-row:before { content:""; position:absolute; left:60px; right:0; top:0; border-top:1px solid #dedee1; }
+.ios-home-icon { width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; color:white; flex-shrink:0; }
+.ios-home-icon.blue { background:#2563eb; }.ios-home-icon.cyan { background:#087ba5; }.ios-home-icon.red { background:#d52d3d; }.ios-home-icon.orange { background:#bc5800; }.ios-home-icon.green { background:#248a55; }
+.ios-home-value { float:right; font-size:17px; font-weight:600; margin-left:8px; }
+.ios-home-section { margin:0 0 26px; }
+.ios-home-section h2 { font-size:20px; line-height:1.3; font-weight:700; letter-spacing:-.3px; margin:0 0 9px; }
+.ios-home-section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.ios-home-section-head>a { font-size:15px; color:#2563eb; display:flex; align-items:center; text-decoration:none; }
+.ios-home-footnote { font-size:12px!important; line-height:1.4!important; color:#636368; margin:7px 12px 0; }
+.ios-home-forecast { display:flex; padding:16px 4px; }
+.ios-home-forecast>div { flex:1; display:flex; flex-direction:column; align-items:center; gap:10px; padding:0 4px; text-align:center; }
+.ios-home-forecast>div+div { border-left:1px solid #e5e5ea; }
+.ios-home-forecast span { font-size:13px; color:#636368; }.ios-home-forecast svg { color:#2563eb; }.ios-home-forecast strong { font-size:12px; font-weight:500; }
+.ios-home-map .rf-map { border:0; border-radius:0; }
+@media(min-width:700px) { .rf-home-screen .rf-main { max-width:600px; } }

@@ -1,17 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
-  ArrowUpRight,
-  CloudRain,
   MapPin,
   ShieldCheck,
   TriangleAlert,
-  Waves,
 } from "lucide-react";
-import { awareness, forecast } from "../../../prototype/awareness";
+import { awareness } from "../../../prototype/awareness";
 import {
   citizenNotifications,
-  scenarioDate,
   timeLabel,
 } from "../../../prototype/scenario";
 import { service, useScenario, useSession } from "./context";
@@ -26,154 +22,6 @@ import {
   Section,
   Timeline,
 } from "./ui";
-import { MapView } from "./MapView";
-
-export function CitizenHome() {
-  const [area, setArea] = useState("Subang Jaya");
-  const [state, setState] = useState("warning");
-  return (
-    <>
-      <div className="rf-location">
-        <MapPin size={18} />
-        <label>
-          <span>Selected area</span>
-          <select value={area} onChange={(e) => setArea(e.target.value)}>
-            <option>Subang Jaya</option>
-            <option>Shah Alam</option>
-            <option>Klang</option>
-            <option>Petaling Jaya</option>
-          </select>
-        </label>
-        <small>Selangor</small>
-      </div>
-      <Heading
-        title="Your local flood situation"
-        subtitle={`${scenarioDate} · Illustrative conditions`}
-      />
-      <div className="rf-situation">
-        <div className="rf-row-heading">
-          <TriangleAlert size={22} />
-          <Badge>
-            {state === "warning"
-              ? "Official warning example"
-              : state === "normal"
-                ? "No current warning in sample"
-                : "Data unavailable"}
-          </Badge>
-        </div>
-        <h2>
-          {state === "warning"
-            ? "Heavy rain may affect low-lying areas"
-            : state === "normal"
-              ? "Stay aware of changing conditions"
-              : "Current conditions cannot be confirmed"}
-        </h2>
-        <p>
-          {state === "unavailable"
-            ? "A missing feed does not mean the area is safe. Check official guidance and local conditions."
-            : `For ${area}, prepare essentials and monitor water around you. Avoid walking or driving through floodwater.`}
-        </p>
-        <small>
-          METMalaysia-style sample · Issued 08:45 MYT · Valid until 12:00
-        </small>
-        <Link to="/alerts/warning-usj">
-          Read warning details
-          <ArrowUpRight size={15} />
-        </Link>
-      </div>
-      <div className="rf-home-actions">
-        <Link className="rf-button emergency" to="/sos">
-          <TriangleAlert size={19} />
-          Request rescue
-        </Link>
-        <Link className="rf-button secondary" to="/preparedness">
-          <ShieldCheck size={19} />
-          Preparedness guide
-        </Link>
-      </div>
-      <Section title="Current observations">
-        <div className="rf-observations">
-          <Link to="/alerts/station-usj">
-            <Waves />
-            <div>
-              <small>Sample station SJ-01 · Sungai Damansara basin</small>
-              <h3>
-                4.20 m <Badge>Alert</Badge>
-              </h3>
-              <p>Station datum, not local flood depth</p>
-              <small>Observed 07:30 MYT · JPS-style sample · Stale</small>
-            </div>
-          </Link>
-          <Link to="/alerts/rain-usj">
-            <CloudRain />
-            <div>
-              <small>Sample rainfall station SJ-02</small>
-              <h3>32 mm over 1 hour</h3>
-              <p>Observation period 06:30–07:30 MYT</p>
-              <small>JPS-style sample · Source error</small>
-            </div>
-          </Link>
-        </div>
-      </Section>
-      <Section title="Short forecast">
-        <div className="rf-forecast">
-          {forecast.map((f) => (
-            <div key={f.time}>
-              <small>{f.time}</small>
-              <CloudRain size={23} />
-              <strong>{f.condition}</strong>
-            </div>
-          ))}
-        </div>
-        <p className="rf-meta">
-          Forecast example · Issued 09:00 MYT · METMalaysia-style sample
-        </p>
-      </Section>
-      <Section
-        title="Nearby warnings"
-        action={<Link to="/alerts">All alerts</Link>}
-      >
-        <Link className="rf-list-row" to="/alerts/warning-usj">
-          <span>
-            <strong>Heavy rain warning</strong>
-            <small>Subang Jaya and surrounding areas · 08:45 MYT</small>
-          </span>
-          <Badge>Warning</Badge>
-        </Link>
-      </Section>
-      <Section title="Flood map" action={<Link to="/map">View full map</Link>}>
-        <MapView compact />
-      </Section>
-      <Section title="Nearby areas">
-        <div className="rf-list">
-          {["Shah Alam", "Petaling Jaya", "Klang"].map((name) => (
-            <Link className="rf-list-row" to="/map" key={name}>
-              <span>
-                <strong>{name}</strong>
-                <small>Sample warning context · Check area details</small>
-              </span>
-              <MapPin size={17} />
-            </Link>
-          ))}
-        </div>
-      </Section>
-      {import.meta.env.DEV && (
-        <details className="rf-state-controls">
-          <summary>Development: awareness state</summary>
-          <select
-            aria-label="Awareness scenario"
-            value={state}
-            onChange={(e) => setState(e.target.value)}
-          >
-            <option value="warning">Warning</option>
-            <option value="normal">Normal</option>
-            <option value="unavailable">Unavailable</option>
-          </select>
-        </details>
-      )}
-    </>
-  );
-}
 
 export function SosForm() {
   const s = useScenario();
