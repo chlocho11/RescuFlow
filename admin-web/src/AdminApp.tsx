@@ -42,7 +42,8 @@ import {
   Timeline,
 } from "../../user-web/src/experience/ui";
 import { MapView } from "../../user-web/src/experience/MapView";
-import { Alerts, AlertDetail } from "../../user-web/src/experience/Citizen";
+import { AlertDetail } from "../../user-web/src/experience/Citizen";
+import { AdminAlerts } from "./AdminAlerts";
 import { Chat } from "../../user-web/src/experience/Secondary";
 import { AdminSettings } from "./AdminSettings";
 import "../../user-web/src/experience/experience.css";
@@ -1001,7 +1002,7 @@ export default function AdminApp() {
           <Route path="missions/:id" element={<SosReview mission />} />
           <Route path="volunteers" element={<Volunteers />} />
           <Route path="volunteers/:id" element={<VolunteerReview />} />
-          <Route path="alerts" element={<Alerts admin />} />
+          <Route path="alerts" element={<AdminAlerts />} />
           <Route path="alerts/:id" element={<AlertDetail admin />} />
           <Route path="sources" element={<Sources />} />
           <Route path="sources/:id" element={<SourceDetail />} />
