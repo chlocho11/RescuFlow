@@ -2,6 +2,7 @@ import { MobilePage } from "./MobilePage";
 import "./RequestDetail.css";
 import "./Track.css";
 import "./SosForm.css";
+import "./Received.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -327,26 +328,11 @@ export function SosForm() {
 }
 export function Received() {
   const { id } = useParams();
-  return (
-    <>
-      <Heading
-        title="Request received locally"
-        subtitle={`${id} · Awaiting review`}
-      />
-      <div className="rf-receipt">
-        <ShieldCheck size={40} />
-        <h2>Your details are saved in this scenario</h2>
-        <p>
-          Receipt is separate from approval and Volunteer assignment. No real
-          rescue request was sent.
-        </p>
-        <Link className="rf-button primary" to={`/requests/${id}`}>
-          Track request
-        </Link>
-      </div>
-    </>
-  );
+  return <MobilePage title="Request received" back="/track" backLabel="Track">
+    <div className="ios-received"><span className="ios-received-symbol"><ShieldCheck size={36}/></span><h2>Request received locally</h2><p className="ios-received-id">{id}</p><div className="ios-inset-group"><h3>Awaiting review</h3><p>Your details are saved in this scenario. Receipt is separate from approval and Volunteer assignment.</p></div><p className="ios-footer-copy">No real rescue request was sent.</p><Link to={`/requests/${id}`} className="rf-button primary">Track request</Link></div>
+  </MobilePage>;
 }
+
 export function Track() {
   const s = useScenario();
   const mine = s.requests.filter((r) => r.citizenId === "C-001");
