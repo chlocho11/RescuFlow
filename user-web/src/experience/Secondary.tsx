@@ -5,6 +5,7 @@ import { MobilePage } from "./MobilePage";
 import "./Preparedness.css";
 import "./Contacts.css";
 import "./About.css";
+import "./Profile.css";
 import { timeLabel } from "../../../prototype/scenario";
 import { useScenario, useSession } from "./context";
 import { Empty, Heading } from "./ui";
@@ -18,13 +19,10 @@ export function Profile({ volunteer = false }: { volunteer?: boolean }) {
   const navigate = useNavigate();
   const returnTo = new URLSearchParams(useLocation().search).get("returnTo");
   return (
-    <>
-      <Heading
-        title="Your profile"
-        subtitle="Only the information needed for your account."
-      />
+    <MobilePage title="Your profile" back={volunteer?"/volunteer/more":"/"} backLabel={volunteer?"More":"Home"}>
+      <div className="ios-profile-identity"><span>{profile.name.slice(0,1) || "?"}</span><h2>{profile.name || "Your account"}</h2><p>{volunteer?"Volunteer":"Citizen"}</p></div>
       <form
-        className="rf-form"
+        className="ios-profile-form"
         onSubmit={async (e) => {
           e.preventDefault();
           const ok = await run({
@@ -50,9 +48,7 @@ export function Profile({ volunteer = false }: { volunteer?: boolean }) {
           Authenticated phone
           <input value={profile.phone} readOnly />
         </label>
-        <small>
-          Phone changes require a separate verified flow in the final system.
-        </small>
+        <p className="ios-footer-copy">Phone changes require a separate verified flow in the final system.</p>
         {volunteer && (
           <label>
             Contact email
@@ -66,7 +62,7 @@ export function Profile({ volunteer = false }: { volunteer?: boolean }) {
         )}
         <button className="rf-button primary">Save changes</button>
       </form>
-    </>
+    </MobilePage>
   );
 }
 export function Settings() {
