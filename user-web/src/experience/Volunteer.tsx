@@ -1,6 +1,7 @@
 import { MobilePage } from "./MobilePage";
 import { MissionRow } from "./MissionRow";
 import "./VolunteerHome.css";
+import "./Missions.css";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
@@ -15,7 +16,6 @@ import {
   Heading,
   LocationStatus,
   RequestFacts,
-  RequestRow,
   Section,
   Timeline,
 } from "./ui";
@@ -190,15 +190,9 @@ export function Missions({ activity = false }: { activity?: boolean }) {
         (s.priorities[b.id]?.category === "High" ? -1 : 1),
   );
   return (
-    <>
-      <Heading
-        title={activity ? "Mission activity" : "Available missions"}
-        subtitle={
-          activity
-            ? "Your current and completed assignments."
-            : "Admin-approved cases. Review the details before accepting."
-        }
-      />
+    <MobilePage title={activity?"Activity":"Missions"} large back="/volunteer/home" backLabel="Home">
+      <p className="ios-footer-copy">{activity?"Your current and completed assignments.":"Admin-approved cases. Review details before accepting."}</p>
+      <div className="ios-missions">
       <div className="rf-toolbar">
         <input
           aria-label="Search missions"
@@ -224,20 +218,19 @@ export function Missions({ activity = false }: { activity?: boolean }) {
           <option>Newest</option>
         </select>
       </div>
+      <p className="ios-mission-count">{requests.length} {activity?(requests.length===1?"assignment":"assignments"):(requests.length===1?"mission available":"missions available")}</p>
+      <div className="ios-inset-group">
       {requests.length ? (
         requests.map((r) => (
-          <RequestRow
-            key={r.id}
-            request={r}
-            to={`/volunteer/missions/${r.id}`}
-          />
+          <MissionRow key={r.id} request={r}/>
         ))
       ) : (
         <Empty title="No matching missions">
           Try another filter or check back after Admin approval.
         </Empty>
       )}
-    </>
+      </div></div>
+    </MobilePage>
   );
 }
 export function MissionDetail() {
