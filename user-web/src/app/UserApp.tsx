@@ -1,0 +1,97 @@
+import { Navigate,Route,Routes } from "react-router";
+import { MapView } from "../components/maps/MapView";
+import { Empty } from "../components/ui";
+import { Auth } from "../pages/auth/Auth";
+import { AlertDetail } from "../pages/citizen/AlertDetail";
+import { Alerts } from "../pages/citizen/Alerts";
+import { CitizenHome } from "../pages/citizen/CitizenHome";
+import { Received } from "../pages/citizen/Received";
+import { RequestDetail } from "../pages/citizen/RequestDetail";
+import { SosForm } from "../pages/citizen/SosForm";
+import { Track } from "../pages/citizen/Track";
+import { About } from "../pages/common/About";
+import { Chat } from "../pages/common/Chat";
+import { Contacts } from "../pages/common/Contacts";
+import { Preparedness } from "../pages/common/Preparedness";
+import { Profile } from "../pages/common/Profile";
+import { Settings } from "../pages/common/Settings";
+import { ApplicationStatus } from "../pages/volunteer/ApplicationStatus";
+import { MissionDetail } from "../pages/volunteer/MissionDetail";
+import { Missions } from "../pages/volunteer/Missions";
+import { VolunteerApplication } from "../pages/volunteer/VolunteerApplication";
+import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
+import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
+import { Protected } from "./Protected";
+import { Provider } from "./Provider";
+import { UserShell } from "./layouts/UserShell";
+
+
+
+
+
+
+
+
+
+
+
+
+
+export default function UserApp() {
+  return (
+    <Provider>
+      <Routes>
+        <Route element={<UserShell />}>
+          <Route index element={<CitizenHome />} />
+          <Route path="map" element={<MapView />} />
+          <Route path="alerts" element={<Alerts />} />
+          <Route path="alerts/:id" element={<AlertDetail />} />
+          <Route path="login" element={<Auth />} />
+          <Route path="preparedness" element={<Preparedness />} />
+          <Route path="contacts" element={<Contacts />} />
+          <Route path="about" element={<About />} />
+          <Route path="settings" element={<Settings />} />
+          <Route element={<Protected />}>
+            <Route path="profile" element={<Profile />} />
+            <Route path="sos" element={<SosForm />} />
+            <Route path="track" element={<Track />} />
+            <Route path="requests/:id" element={<RequestDetail />} />
+            <Route path="requests/:id/received" element={<Received />} />
+            <Route path="chat/:id" element={<Chat />} />
+          </Route>
+          <Route path="citizen/home" element={<Navigate to="/" replace />} />
+          <Route path="citizen/*" element={<Navigate to="/" replace />} />
+        </Route>
+        <Route path="volunteer" element={<UserShell role="volunteer" />}>
+          <Route index element={<Navigate to="home" replace />} />
+          <Route path="login" element={<Auth volunteer />} />
+          <Route element={<Protected volunteer />}>
+            <Route path="apply" element={<VolunteerApplication />} />
+            <Route path="application-status" element={<ApplicationStatus />} />
+            <Route path="profile" element={<Profile volunteer />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="more" element={<VolunteerMore />} />
+            <Route element={<Protected volunteer operational />}>
+              <Route path="home" element={<VolunteerHome />} />
+              <Route path="missions" element={<Missions />} />
+              <Route path="missions/:id" element={<MissionDetail />} />
+              <Route path="map" element={<MapView role="volunteer" />} />
+              <Route path="activity" element={<Missions activity />} />
+              <Route path="chat/:id" element={<Chat role="volunteer" />} />
+            </Route>
+          </Route>
+        </Route>
+        <Route element={<UserShell />}>
+          <Route
+            path="*"
+            element={
+              <Empty title="Page not found">
+                <a href="/">Return Home</a>
+              </Empty>
+            }
+          />
+        </Route>
+      </Routes>
+    </Provider>
+  );
+}

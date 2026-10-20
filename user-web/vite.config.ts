@@ -11,6 +11,7 @@ export default defineConfig({
     proxy: { '/admin': { target: 'http://127.0.0.1:5174', changeOrigin: true, ws: true } },
   },
   test: {
+    include: ['src/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
     pool: 'threads',
     maxWorkers: 1,

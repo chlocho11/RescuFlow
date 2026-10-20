@@ -41,12 +41,12 @@ Development persona/reset controls are behind `import.meta.env.DEV`. They are ab
 
 ## Code and replacement boundaries
 
-- `prototype/scenario.ts`: typed synthetic records, seed, provisional lifecycle policy, local transitions, public-safe case projection and Citizen-owned notification selection.
-- `prototype/service.ts`: `RescueService` snapshot/subscription/async command interface and local-storage adapter. Screens call through the provider, not direct storage operations. Both apps use the same seed and transitions.
-- `prototype/awareness.ts`: coherent illustrative observations, forecast, warning and shelter records with context and timestamps.
-- `user-web/src/experience/`: new user screens and genuinely reused shell, map, provider, form/display components and tokens.
+- `dev-mocks/scenario.ts`: typed synthetic records, seed, provisional lifecycle policy, local transitions, public-safe case projection and Citizen-owned notification selection.
+- `dev-mocks/service.ts`: `RescueService` snapshot/subscription/async command interface and local-storage adapter. Screens call through the provider, not direct storage operations. Both apps use the same seed and transitions.
+- `dev-mocks/awareness.ts`: coherent illustrative observations, forecast, warning and shelter records with context and timestamps.
+- `user-web/src/app/`, `pages/`, `components/` and `styles/`: routes/providers/layouts, individual screens, reused components and styles. See [the folder guide](Folder_Structure.md).
 - `admin-web/src/`: separate Admin entry/application, reusing the common components and service boundary.
-- The old `App.tsx`, feature screens, related uncommitted work and tests are preserved. `main.tsx` now mounts the new experience. `/mobile` is untouched.
+- The owner subsequently removed the old inactive React screens manually. The folder reorganisation preserves those deletions and the active experience. `/mobile` is untouched.
 
 The model groups are not final Firestore collections. Replace the local adapter with authenticated services and feature-specific read projections as backend contracts are approved. Keep original SOS, analysis and priority records separate. Real Functions must validate ownership, eligibility, transitions and atomic mission claims. FastAPI/Gemini remains private server-to-server analysis, orchestrated after durable receipt. No frontend guard, projection or local transition is a security boundary.
 

@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "lint": "oxlint src",
-    "test": "npm --prefix ../user-web test -- src/experience"
+    "test": "npm --prefix ../user-web test"
   },
   "dependencies": {
     "lucide-react": "^1.55.0",

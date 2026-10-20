@@ -17,11 +17,15 @@
   "include": [
     "src",
     "vite.config.ts",
-    "../user-web/src/experience/**/*.tsx",
-    "../prototype"
+    "../user-web/src/app",
+    "../user-web/src/components",
+    "../user-web/src/pages",
+    "../dev-mocks"
   ],
   "exclude": [
-    "../user-web/src/experience/**/*.test.tsx",
-    "../user-web/src/experience/**/*.test.ts"
+    "../user-web/src/**/*.test.tsx",
+    "../user-web/src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.test.ts"
   ]
 }
