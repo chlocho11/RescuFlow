@@ -6,3 +6,10 @@
 .rf-ios-map .rf-map-list { left:0; right:0; bottom:40px; top:auto; max-height:55%; overflow:auto; border-radius:18px 18px 0 0; padding:16px 20px; }.rf-ios-map .rf-map-list h2 { font-size:20px; }.rf-ios-map .rf-map-list button { min-height:48px; font-size:17px; background:transparent; border-bottom:1px solid #dedee1; }
 .rf-app:has(.rf-ios-map) .rf-bottom { background:#fafafc; border-top:1px solid #c6c6c8; box-shadow:none; min-height:60px; padding:5px 0 calc(5px + env(safe-area-inset-bottom)); }.rf-app:has(.rf-ios-map) .rf-bottom>a,.rf-app:has(.rf-ios-map) .rf-bottom>button { min-height:49px; font-size:10px; gap:3px; border-radius:0; background:transparent; }.rf-app:has(.rf-ios-map) .rf-bottom>a.active { color:#2563eb; background:transparent; }.rf-ios-map .rf-map-attribution { font-size:10px; bottom:2px; }.rf-ios-map .rf-map-caption { bottom:16px; font-size:11px; }
 .rf-app:has(.rf-ios-map) { padding-bottom:0; }
+.rf-google-map { position:absolute; inset:0; }
+.rf-google-map-status { position:absolute; top:145px; left:16px; right:74px; padding:16px; border-radius:12px; background:#fff; color:#263544; box-shadow:0 2px 12px #0002; line-height:1.5; }
+.compact .rf-google-map-status { top:20px; right:16px; }
+/* Reserve the provider attribution strip below application overlays. */
+.rf-map .rf-map-attribution { top:120px; bottom:auto; left:16px; right:auto; max-width:calc(100% - 90px); border-radius:4px; }
+.rf-map.compact .rf-map-attribution { top:auto; bottom:28px; }
+.rf-ios-map .rf-map-caption { bottom:26px; }

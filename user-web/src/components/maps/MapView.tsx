@@ -1,13 +1,9 @@
 import {
 Crosshair,
-Home,
 MapPin,
 Minus,
 Plus,
 Radio,
-ShieldCheck,
-TriangleAlert,
-Waves,
 } from "lucide-react";
 import { useEffect,useState } from "react";
 import { Link } from "react-router";
@@ -17,6 +13,7 @@ import type { Role } from "../../../../dev-mocks/scenario";
 import { publicCases } from "../../../../dev-mocks/scenario";
 import { useScenario } from "../../app/context";
 import { Badge } from "../ui";
+import { GoogleBasemap } from "./GoogleBasemap";
 
 
 
@@ -51,7 +48,8 @@ export function MapView({
     const timer = setInterval(() => setClock(Date.now()), 30000);
     return () => clearInterval(timer);
   }, []);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(12);
+  const [center, setCenter] = useState<google.maps.LatLngLiteral>();
   const [location, setLocation] = useState(
     "Selected area · Subang Jaya, Selangor",
   );
@@ -145,42 +143,6 @@ export function MapView({
           (item) => layer === "All layers" || item.kind === layer,
         );
   const item = items.find((item) => item.id === selected);
-  // Spread nearby schematic markers so each remains a reachable touch target.
-  const plotted: { left: number; top: number }[] = [];
-  const markerPositions = items.map((point) => {
-    const origin = {
-      left: Math.max(
-        12,
-        Math.min(88, 50 + (point.position.lng - 101.58) * 500),
-      ),
-      top: Math.max(18, Math.min(78, 53 - (point.position.lat - 3.05) * 500)),
-    };
-    const offsets = [
-      [0, 0],
-      [15, 0],
-      [-15, 0],
-      [0, 19],
-      [15, 19],
-      [-15, 19],
-      [0, -19],
-      [15, -19],
-      [-15, -19],
-    ];
-    const options = offsets.map(([x, y]) => ({
-      left: Math.max(10, Math.min(90, origin.left + x)),
-      top: Math.max(18, Math.min(80, origin.top + y)),
-    }));
-    const result =
-      options.find((p) =>
-        plotted.every(
-          (other) =>
-            Math.abs(p.left - other.left) > 13 ||
-            Math.abs(p.top - other.top) > 17,
-        ),
-      ) || options[0];
-    plotted.push(result);
-    return result;
-  });
   function locate() {
     if (!navigator.geolocation) {
       setLocation("Location unavailable. Choose a Selangor area instead.");
@@ -190,8 +152,9 @@ export function MapView({
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setLocating(false);
+        setCenter({ lat: position.coords.latitude, lng: position.coords.longitude });
         setLocation(
-          `Position received · Accuracy ±${Math.round(position.coords.accuracy)} m. Map remains in the selected sample area.`,
+          `Position received · Accuracy ±${Math.round(position.coords.accuracy)} m. Map centred on this reading; sample markers remain illustrative.`,
         );
       },
       (error) => {
@@ -205,115 +168,12 @@ export function MapView({
       { timeout: 10000, maximumAge: 0 },
     );
   }
-  const icon = (kind: MapItem["kind"]) =>
-    kind === "shelter" ? (
-      <Home size={17} />
-    ) : kind === "station" || kind === "rainfall" ? (
-      <Waves size={17} />
-    ) : kind === "case" ? (
-      <ShieldCheck size={17} />
-    ) : (
-      <TriangleAlert size={17} />
-    );
   return (
     <div
       className={`rf-map ${compact ? "compact" : ""} ${role === "admin" ? "rf-admin-map" : !compact ? "rf-ios-map" : ""}`}
     >
-      <div
-        className="rf-map-surface"
-        role="region"
-        aria-label="Interactive synthetic Selangor map"
-      >
-        <div
-          className="rf-map-geography"
-          style={{ transform: `scale(${zoom})` }}
-        >
-          <svg
-            viewBox="0 0 900 650"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <rect width="900" height="650" fill="#edf0ed" />
-            <path
-              d="M0 100L250 80 370 210 290 390 100 460 0 400Z M600 0L900 0 900 300 720 260 650 140Z M450 480L670 400 900 500 900 650 510 650Z"
-              fill="#dce7db"
-            />
-            <path
-              d="M0 260C150 180 240 310 350 290S500 160 580 260 700 400 900 370"
-              fill="none"
-              stroke="#b2d1df"
-              strokeWidth="23"
-            />
-            <g fill="none" stroke="#fff" strokeWidth="12">
-              <path d="M0 100L900 550M80 650L720 0M0 480L900 160M300 0L480 650M0 350L900 460" />
-              <path
-                d="M110 0L250 650M490 0L630 650M760 0L820 650M0 180L900 280"
-                strokeWidth="6"
-              />
-            </g>
-            <g fill="none" stroke="#cbd2d1" strokeWidth="1">
-              <path d="M0 100L900 550M80 650L720 0M0 480L900 160M300 0L480 650M0 350L900 460M110 0L250 650M490 0L630 650M760 0L820 650M0 180L900 280" />
-            </g>
-            <path
-              d="M0 590Q280 530 470 350T900 90"
-              fill="none"
-              stroke="#e5d5a8"
-              strokeWidth="8"
-            />
-            {mode === "Flood" && (
-              <path
-                d="M350 200L570 180 650 300 510 380 340 310Z"
-                fill="#d2b37c"
-                fillOpacity=".24"
-                stroke="#ad853d"
-                strokeDasharray="6 5"
-              />
-            )}
-            <g
-              fill="#68766d"
-              fontFamily="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-              fontSize="17"
-            >
-              <text x="100" y="150">
-                Shah Alam
-              </text>
-              <text x="490" y="155">
-                Subang Jaya
-              </text>
-              <text x="370" y="450">
-                USJ
-              </text>
-              <text x="680" y="510">
-                Puchong
-              </text>
-              <text x="170" y="560">
-                Putra Heights
-              </text>
-            </g>
-            <text x="160" y="295" fill="#54798b" fontSize="13">
-              Sungai Damansara · schematic
-            </text>
-          </svg>
-          {items.map((point, index) => (
-            <button
-              key={point.id}
-              className={`rf-marker ${point.kind} ${point.status === 'High' ? 'priority-high' : point.status === 'Medium' ? 'priority-medium' : ''} ${selected === point.id ? "selected" : ""}`}
-              style={{
-                left: `${markerPositions[index].left}%`,
-                top: `${markerPositions[index].top}%`,
-              }}
-              aria-label={`Select ${point.title}`}
-              aria-pressed={selected === point.id}
-              onClick={() => setSelected(point.id)}
-            >
-              {icon(point.kind)}
-            </button>
-          ))}
-          <span className="rf-map-position" style={{ left: "52%", top: "57%" }}>
-            <span />
-            Selected area
-          </span>
-        </div>
+      <div className="rf-map-surface" role="region" aria-label="Interactive Selangor map">
+        <GoogleBasemap items={items} onSelect={setSelected} zoom={zoom} center={center} />
       </div>
       {!compact && (
         <div className="rf-map-toolbar">
@@ -368,13 +228,13 @@ export function MapView({
         <div className="rf-map-controls">
           <button
             aria-label="Zoom in"
-            onClick={() => setZoom((z) => Math.min(1.8, z + 0.2))}
+            onClick={() => setZoom((z) => Math.min(20, z + 1))}
           >
             <Plus />
           </button>
           <button
             aria-label="Zoom out"
-            onClick={() => setZoom((z) => Math.max(1, z - 0.2))}
+            onClick={() => setZoom((z) => Math.max(3, z - 1))}
           >
             <Minus />
           </button>
@@ -465,7 +325,7 @@ export function MapView({
         </p>
       )}
       <span className="rf-map-attribution">
-        Schematic sample map · Illustrative locations, not for navigation
+        Sample overlays · Water levels, warnings and cases are not live
       </span>
     </div>
   );

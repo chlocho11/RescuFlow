@@ -37,7 +37,30 @@ not implemented. Unknown routes have a recovery action.
 
 ## Demo boundaries
 
-No Firebase or other backend is configured. No real SMS, OTP verification,
+### Local phone authentication test
+
+With the Firebase CLI installed, run from the repository root:
+
+```powershell
+firebase emulators:start --only auth --project demo-rescuflow
+```
+
+In another terminal, run `npm run dev` from `user-web`, then open
+`http://127.0.0.1:5173/dev/phone-auth`. Use a fictional international number,
+such as `+16505553434`. Read the generated verification code from the emulator
+terminal or `http://127.0.0.1:4000/auth`. Test an incorrect code, a correct code,
+refresh, requesting a new code, and signing out.
+
+This development-only route uses a separate Firebase app connected exclusively
+to the local `demo-rescuflow` Authentication emulator. It sends no SMS and never
+falls back to live authentication. Console-configured test numbers/codes do not
+apply to the emulator. Accounts are local and reset when the emulator restarts.
+It does not create a product role session, profile, approval or mission access.
+The existing `/login` and `/volunteer/login` routes remain local UI simulations.
+The test route and its Firebase code are excluded from production builds.
+Real SMS, reCAPTCHA and deployed-domain behaviour remain unverified.
+
+The product preview routes have no connected backend. No real SMS verification,
 account creation, uploads, SOS persistence, approval, Volunteer ID generation,
 mission acceptance, priority scoring, maps, geolocation, notifications or live
 flood/weather data exists.

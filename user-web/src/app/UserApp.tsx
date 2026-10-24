@@ -1,4 +1,5 @@
 import { Navigate,Route,Routes } from "react-router";
+import { lazy, Suspense } from "react";
 import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
 import { Auth } from "../pages/auth/Auth";
@@ -25,6 +26,10 @@ import { Protected } from "./Protected";
 import { Provider } from "./Provider";
 import { UserShell } from "./layouts/UserShell";
 
+const PhoneAuthTest = import.meta.env.DEV
+  ? lazy(() => import("../pages/auth/PhoneAuthTest").then((module) => ({ default: module.PhoneAuthTest })))
+  : null;
+
 
 
 
@@ -41,6 +46,9 @@ export default function UserApp() {
   return (
     <Provider>
       <Routes>
+        {PhoneAuthTest && <Route path="/dev/phone-auth" element={
+          <Suspense fallback={<p role="status">Loading authentication test…</p>}><PhoneAuthTest /></Suspense>
+        } />}
         <Route element={<UserShell />}>
           <Route index element={<CitizenHome />} />
           <Route path="map" element={<MapView />} />
