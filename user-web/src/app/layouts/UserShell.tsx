@@ -1,23 +1,12 @@
-import {
-Activity,
-Bell,
-ClipboardList,
-Home,
-Map,
-MapPin,
-Menu,
-Phone,
-ShieldCheck,
-User,
-} from "lucide-react";
+import { MapPin, Menu, ShieldCheck, User } from "lucide-react";
 import { useEffect,useState } from "react";
-import { Link,NavLink,Outlet,useLocation,useSearchParams } from "react-router";
+import { Link,Outlet,useLocation,useSearchParams } from "react-router";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 import type { Role } from "../../../../dev-mocks/scenario";
-import { citizenNotifications } from "../../../../dev-mocks/scenario";
 import { Brand,Dialog,Feedback,PrototypeNotice } from "../../components/ui";
-import { service,useScenario,useSession } from "../context";
+import { service,useSession } from "../context";
 import { MobilePage } from "./MobilePage";
+import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 
 
 
@@ -28,24 +17,6 @@ import { MobilePage } from "./MobilePage";
 
 
 
-export function CallSheet({ onClose }: { onClose(): void }) {
-  return (
-    <Dialog title="Emergency contacts" onClose={onClose}>
-      <p>Select a contact before opening your phone dialer.</p>
-      <a className="rf-contact" href="tel:999">
-        <Phone />
-        <span>
-          <strong>Malaysia emergency services</strong>
-          <small>999 · Immediate danger or life-threatening emergency</small>
-        </span>
-      </a>
-      <p className="rf-muted">
-        Contact information should be verified before production release. This
-        application does not dispatch government services.
-      </p>
-    </Dialog>
-  );
-}
 export function DevTools() {
   const { signOut } = useSession();
   const [open, setOpen] = useState(false);
@@ -82,9 +53,7 @@ export function DevTools() {
 }
 export function UserShell({ role = "citizen" }: { role?: Role }) {
   const [drawer, setDrawer] = useState(false);
-  const [call, setCall] = useState(false);
   const { session, signOut, clear } = useSession();
-  const s = useScenario();
   const path = useLocation().pathname;
   const [homeParams, setHomeParams] = useSearchParams();
   useEffect(() => {
@@ -93,28 +62,13 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
     document.getElementById("rf-main")?.focus({ preventScroll: true });
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
-  const items = volunteer
-    ? [
-        { to: "/volunteer/home", label: "Home", icon: Home },
-        { to: "/volunteer/missions", label: "Missions", icon: ClipboardList },
-        { to: "/volunteer/map", label: "Map", icon: Map },
-        { to: "/volunteer/activity", label: "Activity", icon: Activity },
-        { to: "/volunteer/more", label: "More", icon: Menu },
-      ]
-    : [
-        { to: "/", label: "Home", icon: Home },
-        { to: "/map", label: "Map", icon: Map },
-        { to: "#call", label: "Call", icon: Phone },
-        { to: "/track", label: "Track", icon: ClipboardList },
-        { to: "/alerts", label: "Alerts", icon: Bell },
-      ];
   return (
-    <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${path === "/" ? " rf-home-screen" : ""}`}>
+    <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${path === "/" ? " rf-home-screen" : path === "/map" ? " rf-citizen-map-screen" : ""}`}>
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {path !== "/" && <PrototypeNotice liveAuth />}
-      <header className="rf-user-header">
+      {path !== "/" && path !== "/map" && <PrototypeNotice liveAuth />}
+      {path !== "/map" && <header className="rf-user-header">
         <button
           className="rf-icon"
           onClick={() => setDrawer(true)}
@@ -134,7 +88,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         >
           <User />
         </Link>}
-      </header>
+      </header>}
       <main
         id="rf-main"
         tabIndex={-1}
@@ -143,36 +97,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         <Feedback />
         <Outlet />
       </main>
-      <nav
-        className="rf-bottom"
-        aria-label={volunteer ? "Volunteer navigation" : "Citizen navigation"}
-      >
-        {items.map(({ to, label, icon: Icon }) =>
-          to === "#call" ? (
-            <button
-              key={label}
-              className="rf-call"
-              onClick={() => setCall(true)}
-            >
-              <Icon />
-              <span>Call</span>
-            </button>
-          ) : (
-            <NavLink
-              key={label}
-              to={to}
-              end={to === "/" || to.endsWith("/home")}
-            >
-              <Icon />
-              <span>{label}</span>
-              {label === "Alerts" &&
-                citizenNotifications(s).some((n) => !n.read) &&
-                session?.role === "citizen" && <i className="rf-unread" />}
-            </NavLink>
-          ),
-        )}
-      </nav>
-      {call && <CallSheet onClose={() => setCall(false)} />}
+      <BottomNavigation volunteer={volunteer} />
       {drawer && (
         <Dialog title="RescuFlow menu" onClose={() => setDrawer(false)}>
           <div className="rf-drawer-links">
@@ -210,7 +135,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
           </div>
         </Dialog>
       )}
-      <DevTools />
+      {path !== "/map" && <DevTools />}
     </div>
   );
 }

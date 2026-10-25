@@ -3,7 +3,7 @@
 > Execution guidance: use the executing-plans skill for one page at a time. The owner's page review gates override batch execution. This document authorises no automatic implementation, commits or deployment.
 
 **Date:** 25 October 2026  
-**Status:** C01 Citizen Home implemented for review after the owner's instruction to start. Other page increments remain unstarted. Individual page designs remain subject to owner review.  
+**Status:** C01 Home approved and saved in `4c4d858`. C02 Citizen Map and its approved shared navigation amendment are implemented for review; later pages remain unstarted.
 **Goal:** Evolve all approved React pages into a calm, aligned, rounded and spacious RescuFlow interface while preparing honest, replaceable data integration boundaries.
 
 **Architecture:** Retain the separate mobile-first user-web and desktop-first admin-web applications. Present page-specific view models through replaceable services; preserve Firebase Google identity and keep synthetic development scenarios isolated from real authenticated users. Secure commands belong to Cloud Functions, with Functions orchestrating the dedicated FastAPI/Gemini analysis service.
@@ -14,7 +14,7 @@
 
 ## 1. Approval and preservation rules
 
-- The owner first approved the roadmap, then explicitly authorised starting the step-by-step build. C01 is the active increment; subsequent pages still wait for C01 review/approval and its focused commit.
+- The owner approved Home, then reviewed/revised a Map image preview and explicitly authorised C02. C02 now awaits rendered-page review; later pages remain gated by its approval and focused commit.
 - Work sequentially: one page, review, corrections, approval, focused commit, then the next page. Do not redesign all pages in one pass.
 - The owner's page-by-page commit instruction applies after page approval; stage only that page and necessary reviewed dependencies. Never sweep existing edits into a commit.
 - Preserve all pre-existing uncommitted changes, including current authentication work. Inspect `git status` and the relevant diff before editing or staging.
@@ -43,7 +43,7 @@ The agreed direction is muted blue, neutral light surfaces and charcoal structur
 
 Validate actual foreground/background contrast, focus indicators, disabled states and error colours. Hex choices alone are not accessibility verification. Dark mode is not approved by these references.
 
-Citizen navigation stays **Home | Map | Call | Track | Alerts**; secondary destinations remain in the drawer. Preserve the existing Volunteer navigation **Home | Missions | Map | Activity | More**. Generated boards showing a different Volunteer tab bar do not authorise changing it. Admin keeps labelled desktop navigation and a light working area.
+Owner-approved navigation amendment during C02: Citizen navigation is **Home | Map | SOS | Track | Alerts**; SOS opens rescue intake, while Emergency Contacts remains in the drawer. One shared component defines geometry across Citizen pages. Black outline icons and a red-outline-only SOS; no filled SOS box. Preserve Volunteer destinations **Home | Missions | Map | Activity | More**. Admin keeps labelled desktop navigation and a light working area.
 
 ## 3. Inspected baseline and integration truth
 
@@ -242,7 +242,21 @@ Unlisted inventory IDs remain **Not started**. Add a row when work is authorised
 
 | Page ID | Status | Owner approval evidence | Data mode / remaining integration | Verification | Commit |
 | --- | --- | --- | --- | --- | --- |
-| C01 | Awaiting review | Owner authorised implementation; visual approval pending | Existing Firebase identity retained; real Google basemap with no sample markers. New injectable HomeDataSource defaults to unavailable awareness/request data; no persistent reads/writes added | 11 targeted Home/auth tests passed using forks; build/lint and responsive review recorded below | None; waits for visual approval |
+| C01 | Committed | Owner approved Home and asked to continue its style | Existing Firebase identity retained; Home public development fixtures isolated through its source, no real owned request or private profile mocked | See C01 record and latest C02 regression results | `4c4d858` |
+| C02 | Awaiting review | Map preview revised and implementation explicitly authorised; rendered approval pending | Real basemap, replaceable CitizenMapSource; source examples in development only, production unavailable state. No backend writes or secure case publication implemented | 38 tests passed across 10 files; user/admin builds and user lint passed; browser flow checked | None; waits for owner review |
+
+### C02 implementation record
+
+- `components/maps/CitizenMap.tsx/.css` owns the Citizen-only interaction; `MapView.tsx` delegates full Citizen maps while retaining existing Admin/Volunteer/compact implementations.
+- `citizenMapData.ts` defines typed public view records and a replaceable load interface. Development public awareness and approved seed cases are dynamically sourced from existing fixtures; no private identity/profile/phone is added to the map. Production returns unavailable without silently showing samples. Realtime service integration is still outstanding.
+- Left panel supports independent Flood warnings, Water level, Rainfall, Shelters/PPS and the retained Forecast layer. Clear removes overlays. Cases keeps existing priority labels as provisional UI categories; no scoring weights/policy were invented. Case examples use approximate public locations and no private detail link.
+- No sheet is shown until View list or a marker is selected. Grouped enabled-layer lists link to details, with Back to list restoring scroll. Layer/mode changes dismiss incompatible selections. Entry/exit motion respects reduced motion. No prominent Delayed badge; original observation and source-failure metadata remain.
+- Marker styling is optional in the existing GoogleBasemap and enabled only for Citizen Map. Google attribution is reserved below the sheet. Location is requested only through the explicit control; denial/error and accuracy/time are surfaced. Continuous/background location is not claimed.
+- `components/navigation/BottomNavigation.tsx/.css` is the single shared navigation. Citizen changes to Home/Map/SOS/Track/Alerts; Volunteer destinations stay unchanged. Home composition is preserved except the explicitly authorised common navigation geometry. No synthetic unread Citizen badge is inferred from development scenario data.
+- Regressions: 38 tests across 10 files passed using threads, including layer selection, list/detail/back, hidden selection removal, empty layers, production fixture isolation, public-safe sample shape and Google SOS access intent. User-web build/lint and Admin build passed. Browser checks covered map default/filter/list/station states; permission prompts were not accepted on the user's behalf.
+- Some initial test-worker starts timed out before any test ran; rerunning with the existing threads pool succeeded without changing test configuration. This is not evidence of a feature failure.
+- No commit/deployment for C02 before rendered review. Preserve `/mobile` and the existing Home commit.
+- Final browser checks: real Google station marker activated with Enter, list/detail flow and Case public summary rendered, 320px layout had no horizontal document overflow. Home and Map both reported a 70px navigation bar with identical Home/Map/SOS/Track/Alerts destinations. This remains desktop browser emulation, not real-device certification.
 
 ### C01 implementation record
 
@@ -277,9 +291,21 @@ After each owner-approved revision, record the page ID, date, accepted compositi
 
 ## 10. Next action
 
-The current increment is **C01 Citizen Home only**, awaiting owner visual review. Correct Home if requested, record approval and make the focused commit before proceeding to C02. Do not begin Map while Home review is pending.
+The current increment is **C02 Citizen Map plus its approved shared navigation**. Wait for the owner's rendered review, correct Map if requested, then make its focused commit before starting the next page. Show a design image for the next page before code changes, per the owner's updated workflow.
 
 ### Change log
 
 - 25 October 2026: Created the owner-requested page-by-page roadmap and explicit data integration placeholder strategy. Only this new Markdown file was created; existing design specifications and application code were not changed.
 - 25 October 2026: Owner authorised starting implementation. C01 delivered for visual review with scoped styles, real basemap and explicit replaceable data interface. Later pages, canonical design approval and the page commit remain pending.
+
+
+### C02 owner revision: persistent category sheet (25 October 2026)
+
+This supersedes earlier C02 notes about an initially absent sheet, grouped lists and a View list action. Keep the white sheet visible in collapsed and expanded states. Its category buttons select independent lists for flood warnings, water level, rainfall, shelters/PPS and forecast; Cases mode shows approved public cases. Category selection expands the sheet. Use grey list tiles with 10px corners inside the white sheet. Animate expansion and respect reduced motion. Collapse retains the handle and categories.
+
+Layer checkboxes control map overlays only; clearing them does not remove category records or selected details. Remove both View list in the layer panel and the separate list tool. Keep source/freshness metadata and the replaceable public-data interface. Lower Flood/Cases to 28px from the map top. No live-data/backend integration is added by this visual revision. C02 remains awaiting owner review; no next page or commit yet.
+
+
+### C02 review correction: footer and Cases cards (25 October 2026)
+
+Remove the exposed map-credit strip below the information sheet: anchor the sheet at the navigation boundary and size the basemap above it so Google attribution remains visible. Override shared Citizen bottom padding only on Map to avoid document overflow. Cases list now expands on mode selection into horizontally swipeable, scroll-snapping cards: urgency, operational status, approximate area/title, people and situation summary, plus View for existing in-map detail. Public citizen names remain excluded. Flood categories retain their vertical grey rows. Cards use existing public-safe service records; no backend or real-data integration is implied. Await owner review before commit or the next page.

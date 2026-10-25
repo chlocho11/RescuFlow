@@ -31,8 +31,9 @@ describe("Firebase Google access", () => {
   it("keeps public Home accessible without sign-in", async () => {
     open();
     expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Call" }));
-    expect(screen.getByRole("dialog", { name: "Emergency contacts" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getByRole("link", { name: "Emergency Contacts" })).toHaveAttribute("href", "/contacts");
   }, 15000);
   it("uses Google sign-in and displays the authenticated account", async () => {
     open("/login");
@@ -43,6 +44,12 @@ describe("Firebase Google access", () => {
     await userEvent.click(screen.getAllByRole("button", { name: "Sign out" })[0]);
     expect(await screen.findByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
     expect(firebase.firebaseSignOut).toHaveBeenCalledOnce();
+  });
+  it("keeps SOS as an authenticated rescue intent from the public Map", async () => {
+    open("/map");
+    await userEvent.click(screen.getByRole("link", { name: "SOS" }));
+    expect(await screen.findByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
+    expect(firebase.googleSignIn).not.toHaveBeenCalled();
   });
   it("shows a recoverable popup error without creating a session", async () => {
     firebase.googleSignIn.mockRejectedValue({ code: "auth/popup-blocked" });

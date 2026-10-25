@@ -4,11 +4,12 @@ import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 
 let configured = false;
-export function GoogleBasemap({ items, onSelect, zoom, center }: {
-  items: MapItem[];
+export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false }: {
+  items: (MapItem & { sample?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
   center?: google.maps.LatLngLiteral;
+  publicMarkers?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -60,9 +61,23 @@ export function GoogleBasemap({ items, onSelect, zoom, center }: {
   useEffect(() => {
     if (!ready || !map.current) return;
     const markers = items.map(item => {
+      const content = publicMarkers ? document.createElement('div') : undefined;
+      if (content) {
+        content.className = `citizen-map-marker ${item.kind}`;
+        const shapes: Record<string, string> = {
+          station: '<path d="M3 8q3-4 6 0t6 0 6 0M3 15q3-4 6 0t6 0 6 0"/>',
+          warning: '<path d="m12 3 10 18H2Z"/><path d="M12 9v5m0 3v1"/>',
+          shelter: '<path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/>',
+          rainfall: '<path d="M4 13a5 5 0 1 1 10-6 4 4 0 0 1 5 7M7 16l-1 4m6-4-1 4m6-4-1 4"/>',
+          forecast: '<path d="M4 13a5 5 0 1 1 10-6 4 4 0 0 1 5 7M7 16l-1 4m6-4-1 4m6-4-1 4"/>',
+          case: '<path d="M12 4v16M4 12h16"/>',
+        };
+        content.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[item.kind] || shapes.case}</svg>`;
+      }
       const marker = new google.maps.marker.AdvancedMarkerElement({
         map: map.current, position: item.position,
-        title: `Sample: ${item.title}`,
+        title: `${item.sample === false ? '' : 'Sample: '}${item.title}`,
+        ...(content ? { content, gmpClickable: true } : {}),
       });
       const listener = marker.addListener('click', () => select.current(item.id));
       return { marker, listener };
@@ -71,7 +86,7 @@ export function GoogleBasemap({ items, onSelect, zoom, center }: {
       listener.remove();
       marker.map = null;
     });
-  }, [items, ready]);
+  }, [items, ready, publicMarkers]);
   return <>
     <div ref={host} className="rf-google-map" aria-label="Google map of Selangor" />
     {status && <div className="rf-google-map-status" role="status">{status}</div>}

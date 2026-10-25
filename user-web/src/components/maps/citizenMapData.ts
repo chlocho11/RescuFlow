@@ -1,0 +1,66 @@
+// Public page models only, not a Firestore schema or a source of authorisation.
+export type CitizenMapKind = "warning" | "station" | "rainfall" | "shelter" | "forecast" | "case";
+export type CitizenMapRecord = {
+  id: string;
+  kind: CitizenMapKind;
+  title: string;
+  position: { lat: number; lng: number };
+  summary: string;
+  meta: string;
+  status: string;
+  sample: boolean;
+  fields?: { label: string; value: string }[];
+  detailPath?: string;
+};
+export type CitizenMapSnapshot = { records: CitizenMapRecord[]; status: "ready" | "unavailable" };
+export interface CitizenMapSource {
+  // Real sources must return public-safe records and enforce publication on the
+  // trusted boundary. Never send private requests to the browser to filter here.
+  load(input: { signal: AbortSignal }): Promise<CitizenMapSnapshot>;
+}
+export const citizenMapSource: CitizenMapSource = {
+  async load({ signal }) {
+    if (!import.meta.env.DEV || signal.aborted) return { records: [], status: "unavailable" };
+    const [{ awareness }, { publicCases, seed }] = await Promise.all([
+      import("../../../../dev-mocks/awareness"), import("../../../../dev-mocks/scenario"),
+    ]);
+    if (signal.aborted) return { records: [], status: "unavailable" };
+    const records: CitizenMapRecord[] = awareness.filter(item => item.kind !== "volunteer" && item.kind !== "case").map(item => {
+      const record: CitizenMapRecord = { ...item, title: item.title.replace(/^Sample PPS · |^Sample /, "").replace(/^station /, "Station ").replace(/^rainfall station /, "Rainfall station "), kind: item.kind as CitizenMapKind, sample: true, detailPath: `/alerts/${item.id}` };
+      if (item.kind === "station") record.fields = [
+        { label: "Station", value: "SJ-01 · Sungai Damansara basin" }, { label: "Level", value: "4.20 m" },
+        { label: "Station status", value: "Alert" }, { label: "Observed", value: "07:30 MYT" },
+        { label: "Source", value: "JPS-style sample" },
+      ];
+      if (item.kind === "rainfall") record.fields = [
+        { label: "Rainfall", value: "32 mm" }, { label: "Period", value: "06:30–07:30 MYT · One hour" },
+        { label: "Source", value: "JPS-style sample" },
+      ];
+      if (item.kind === "warning") record.fields = [
+        { label: "Area", value: "Subang Jaya" }, { label: "Issued", value: "08:45 MYT" },
+        { label: "Valid until", value: "12:00 MYT" }, { label: "Source", value: "METMalaysia-style sample" },
+      ];
+      if (item.kind === "shelter") {
+        record.detailPath = undefined;
+        record.fields = [
+          { label: "Opening", value: "Unverified directory example" }, { label: "Distance", value: "Not calculated" },
+          { label: "Source", value: "PPS-style sample" },
+        ];
+      }
+      if (item.kind === "station") record.summary = "Station datum, not flood depth at a home.";
+      return record;
+    });
+    // Fixed public-safe development cases, isolated from authenticated accounts
+    // and raw records. Realtime publication needs a separately connected service.
+    for (const item of publicCases(seed()).filter(item => ["Approved", "Assigned", "En route", "Assistance in progress"].includes(item.status))) {
+      records.push({ id: item.id, kind: "case", title: item.area, position: item.position,
+        summary: `${item.people} people reported · ${item.emergency}`,
+        meta: `${item.status} · ${item.priority} priority · Approximate area · Sample case`,
+        status: item.priority, sample: true,
+        fields: [{ label: "Area", value: item.area }, { label: "People reported", value: String(item.people) },
+          { label: "Situation", value: item.emergency }, { label: "Status", value: item.status }],
+      });
+    }
+    return { records, status: "ready" };
+  },
+};

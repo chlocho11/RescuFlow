@@ -14,6 +14,7 @@ import { publicCases } from "../../../../dev-mocks/scenario";
 import { useScenario } from "../../app/context";
 import { Badge } from "../ui";
 import { GoogleBasemap } from "./GoogleBasemap";
+import { CitizenMap } from "./CitizenMap";
 
 
 
@@ -25,7 +26,11 @@ import { GoogleBasemap } from "./GoogleBasemap";
 
 
 
-export function MapView({
+export function MapView(props: { role?: Role; compact?: boolean; missionId?: string }) {
+  if ((!props.role || props.role === "citizen") && !props.compact && !props.missionId) return <CitizenMap />;
+  return <OperationalMapView {...props} />;
+}
+function OperationalMapView({
   role = "citizen",
   compact = false,
   missionId,

@@ -23,3 +23,5 @@
 @import "../pages/volunteer/VolunteerApplication.css";
 @import "./experience.css";
 @import "./ios.css";
+@import "../components/maps/CitizenMap.css";
+@import "../components/navigation/BottomNavigation.css";

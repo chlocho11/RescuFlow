@@ -1,6 +1,18 @@
 # RescuFlow design specification
 
-## Active owner-approved override — 15 October 2026
+## Active owner-approved direction — 25 October 2026
+
+The owner approved the revised Citizen Home styling and its continuation page by page. Home is recorded in commit `4c4d858`. The Map direction was previewed, revised and authorised for implementation; its rendered implementation still awaits review. This section supersedes older conflicting palette/navigation guidance below; it does not approve a whole-app restyle in one operation. See [the migration roadmap](docs/superpowers/plans/2026-10-25-whole-app-design-migration.md).
+
+- Muted blue `#365F7D`, pale weather background `#EAF0F4`, white working surfaces, near-black `#1C1C1E` text and dark `#3F454A` supporting text. System sans-serif; approximately 19–21px section titles, 15–16px body/row titles and 12–14px supporting text. Retain solid colours; no gradients or decorative emergency effects.
+- White grouped content uses 20px outer corners, 18px padding, inset dividers and restrained downward shadows. Small actions and category tiles use 8–10px corners. The Home header has a slight shadow, no wordmark and a descending-length menu glyph. Preserve original content through redesign unless the owner explicitly removes a duplicate.
+- Home order: rainfall/short forecast, river level, warning, Rescue/Shelters/Preparedness category links, map, nearby warnings and owned-request information. The duplicate shelter list was explicitly removed. View alert uses muted red `#B95159`, compact 4px/8px padding and a 44px minimum touch height.
+- Owner-approved navigation amendment: **Home | Map | SOS | Track | Alerts** replaces Call with rescue intake. Emergency Contacts remains in the drawer. One `BottomNavigation` component owns destinations and spacing. Black outline icons; SOS has a muted-red outline only, no filled icon box. Volunteer retains its existing five destinations.
+- Citizen Map has no top Home header or location bar. It uses a slim Flood/Cases switch, a collapsible left multi-select layer panel, and explicit View list access to grouped enabled records. No default bottom summary. Selecting a pin/list row opens item details; Back to list restores list position. Sheets enter/exit smoothly and respect reduced motion. Remove the prominent Delayed badge, retain observation/source freshness text.
+- Public Cases views contain only approved, public-safe approximate records; private case details remain restricted. Development examples do not establish production publication/security. The Citizen map has a replaceable public-data source with no production fixture fallback. Source-level sample provenance remains visible where examples are shown.
+- Google sign-in is the current approved identity mechanism; phone contact is unverified unless independently verified. Visual work does not establish persistent profiles, rescue commands or Volunteer eligibility.
+
+## Earlier override — 15 October 2026 (superseded where inconsistent above)
 
 The owner's latest native iOS visual-system replacement and page-by-page implementation request supersedes the earlier slate proposal and the historical 13 October reference below. The UI/UX Product Specification v1 still governs product flow. Technical/security constraints remain governed by AGENTS.md and v3. See [the implemented frontend guide](docs/Frontend_Experience.md).
 
@@ -210,3 +222,15 @@ GetDesign's Apple analysis and the installed Apple reference contribute hierarch
 - [Source Sans 3](https://github.com/adobe-fonts/source-sans/tree/release/TTF); historical licence reference: `mobile/assets/fonts/LICENSE.md`.
 
 Exact semantic colour values, component state tokens and fit-driven breakpoints require contrast/interaction checks during authorised implementation. Final priority/status models, OTP operational policies and backend contracts remain governed by v3 and are not invented here. No React implementation, Flutter changes or design-system packages are authorised by this document update.
+
+
+### C02 owner revision: persistent category sheet (25 October 2026)
+
+This supersedes earlier C02 notes about an initially absent sheet, grouped lists and a View list action. Keep the white sheet visible in collapsed and expanded states. Its category buttons select independent lists for flood warnings, water level, rainfall, shelters/PPS and forecast; Cases mode shows approved public cases. Category selection expands the sheet. Use grey list tiles with 10px corners inside the white sheet. Animate expansion and respect reduced motion. Collapse retains the handle and categories.
+
+Layer checkboxes control map overlays only; clearing them does not remove category records or selected details. Remove both View list in the layer panel and the separate list tool. Keep source/freshness metadata and the replaceable public-data interface. Lower Flood/Cases to 28px from the map top. No live-data/backend integration is added by this visual revision. C02 remains awaiting owner review; no next page or commit yet.
+
+
+### C02 review correction: footer and Cases cards (25 October 2026)
+
+Remove the exposed map-credit strip below the information sheet: anchor the sheet at the navigation boundary and size the basemap above it so Google attribution remains visible. Override shared Citizen bottom padding only on Map to avoid document overflow. Cases list now expands on mode selection into horizontally swipeable, scroll-snapping cards: urgency, operational status, approximate area/title, people and situation summary, plus View for existing in-map detail. Public citizen names remain excluded. Flood categories retain their vertical grey rows. Cards use existing public-safe service records; no backend or real-data integration is implied. Await owner review before commit or the next page.

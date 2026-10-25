@@ -1,0 +1,10 @@
+/* One navigation geometry, after legacy page styles, for every Citizen route. */
+.rf-app.rf-citizen { max-width:640px; --rf-nav-height:70px; padding-bottom:calc(var(--rf-nav-height) + 12px + env(safe-area-inset-bottom)); }
+.rf-app .rf-bottom.rf-bottom-shared { width:100%; max-width:inherit; min-height:70px; height:calc(70px + env(safe-area-inset-bottom)); padding:4px 10px calc(4px + env(safe-area-inset-bottom)); border-top:1px solid #e5e9ec; background:#fff; box-shadow:0 -3px 12px #20282d08; gap:0; z-index:40; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link { flex:1; min-width:0; min-height:60px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; padding:6px 2px; border:0; border-radius:0; background:transparent; color:#1c1c1e; font-size:12px; line-height:1.2; font-weight:500; text-decoration:none; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link.active { background:transparent; color:#1c1c1e; font-weight:700; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link svg { width:23px; height:23px; fill:none; color:#1c1c1e; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-sos svg { color:#b95159; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link.active::after { content:""; position:absolute; bottom:3px; width:15px; height:2px; border-radius:1px; background:#365f7d; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-sos.active::after { background:#b95159; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link:focus-visible { outline:3px solid #365f7d; outline-offset:-3px; }
