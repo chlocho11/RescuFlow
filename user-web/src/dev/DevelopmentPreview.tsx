@@ -1,14 +1,21 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Account } from "../pages/auth/Account";
 import { SosForm } from "../pages/citizen/SosForm";
 import type { SosInput } from "../pages/citizen/sosModel";
 import type { SosReceipt, SosSubmissionService } from "../pages/citizen/sosService";
+import { Track } from "../pages/citizen/Track";
+import { canRequestCancellation } from "../pages/citizen/trackingData";
+import type { TrackingSource } from "../pages/citizen/trackingData";
+import { fromPreviewSubmission, previewTrackingRecords } from "./previewTracking";
 import { BottomNavigation } from "../components/navigation/BottomNavigation";
 export type PreviewSubmission = { input: SosInput; receipt: SosReceipt };
 export default function DevelopmentPreview() {
   const { screen } = useParams();
+  useEffect(() => { window.scrollTo(0, 0); }, [screen]);
   const [submissions, setSubmissions] = useState<PreviewSubmission[]>([]);
+  const [requests, setRequests] = useState(previewTrackingRecords);
+  const [version, setVersion] = useState(0);
   const receipts = useRef(new Map<string, SosReceipt>());
   const submissionService = useMemo<SosSubmissionService>(() => ({
     async submit(input, command) {
@@ -18,15 +25,29 @@ export default function DevelopmentPreview() {
       const receipt = { reference: `PREVIEW-${receipts.current.size + 1}`, receivedAt: new Date().toISOString() };
       receipts.current.set(command.submissionKey, receipt);
       setSubmissions(previous => [{ input, receipt }, ...previous]);
+      setRequests(previous => [fromPreviewSubmission(input, receipt), ...previous]);
       return receipt;
     },
   }), []);
+  const dataSource = useMemo<TrackingSource>(() => ({
+    async load() { return { status: "ready", records: requests }; },
+    async cancel(reference, context) {
+      if (context.signal.aborted) throw new Error("Preview closed");
+      const record = requests.find(item => item.reference === reference);
+      if (!record || !canRequestCancellation(record.status)) throw new Error("This request can no longer be cancelled before assignment.");
+      const updated = { ...record, status: "Cancelled" as const, history: [...record.history, { label: "Cancelled", at: new Date().toISOString() }] };
+      setRequests(previous => previous.map(item => item.reference === reference ? updated : item));
+      return updated;
+    },
+  }), [requests]);
   return <div className="rf-preview-root">
-    <aside className="rf-preview-notice">Development preview · No real submissions <Link to="/dev/preview">Screens</Link><Link to="/">Exit</Link></aside>
-    {screen === "profile" ? <Account preview /> : screen === "volunteer-profile" ? <Account preview volunteer /> : screen === "sos" ? <div className="rf-app rf-citizen rf-preview-app"><SosForm preview submissionService={submissionService} /><BottomNavigation preview /></div> : <section className="access-page">
+    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setSubmissions([]); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link to="/">Exit</Link></aside>
+    <div key={version}>
+    {screen === "profile" ? <Account preview /> : screen === "volunteer-profile" ? <Account preview volunteer /> : (screen === "sos" || screen === "track") ? <div className="rf-app rf-citizen rf-preview-app">{screen === "sos" ? <SosForm preview submissionService={submissionService} /> : <Track preview dataSource={dataSource} />}<BottomNavigation preview /></div> : <section className="access-page">
       <header><h1>Screen previews</h1><p>Browse without signing in. No account is created.</p></header>
-      <div className="access-form"><Link className="access-google" to="/dev/preview/sos">SOS submission</Link><Link className="access-google" to="/dev/preview/profile">Citizen profile</Link><Link className="access-google" to="/dev/preview/volunteer-profile">Volunteer application</Link></div>
+      <div className="access-form"><Link className="access-google" to="/dev/preview/sos">SOS submission</Link><Link className="access-google" to="/dev/preview/track">Rescue tracking</Link><Link className="access-google" to="/dev/preview/profile">Citizen profile</Link><Link className="access-google" to="/dev/preview/volunteer-profile">Volunteer application</Link></div>
       {!!submissions.length && <p>{submissions.length} request preview(s) in memory. Leaving this preview resets them.</p>}
     </section>}
+    </div>
   </div>;
 }

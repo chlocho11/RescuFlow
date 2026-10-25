@@ -1,25 +1,46 @@
-import {
-ChevronRight,
-ShieldCheck
-} from "lucide-react";
-import { Link } from "react-router";
-import {
-timeLabel
-} from "../../../../dev-mocks/scenario";
-import { useScenario } from "../../app/context";
-import { MobilePage } from "../../app/layouts/MobilePage";
-import {
-Badge
-} from "../../components/ui";
-
-export function Track() {
-  const s = useScenario();
-  const mine = s.requests.filter((r) => r.citizenId === "C-001");
-  const active = mine.filter(
-    (r) => !["Completed", "Rejected", "Cancelled"].includes(r.status),
-  );
-  return <MobilePage title="Track" large>
-    <div className="ios-track-list"><h2>Active request</h2><div className="ios-inset-group">{active.length?active.map(r=><Link className="ios-track-row" to={`/requests/${r.id}`} key={r.id}><span className="ios-track-status"><ShieldCheck size={22}/></span><span><strong>{r.area}</strong><small>{r.id} · {r.people} people reported</small><Badge>{r.status}</Badge></span><ChevronRight size={18}/></Link>):<div className="ios-track-empty"><ShieldCheck size={30}/><h3>No active request</h3><p>If you need help due to flooding, <Link to="/sos">request rescue</Link>.</p></div>}</div>
-    <h2>Previous requests</h2><div className="ios-inset-group">{mine.filter(r=>!active.includes(r)).map(r=><Link className="ios-track-row previous" to={`/requests/${r.id}`} key={r.id}><span className="ios-track-status"><ShieldCheck size={22}/></span><span><strong>{r.area}</strong><small>{r.id} · {timeLabel(r.created)} MYT</small><Badge>{r.status}</Badge></span><ChevronRight size={18}/></Link>)}</div></div>
-  </MobilePage>;
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import { useSession } from "../../app/context";
+import { Dialog } from "../../components/ui";
+import { TrackList } from "./TrackList";
+import { TrackingDetail } from "./TrackingDetail";
+import { trackingSource } from "./trackingData";
+import { SosProgress } from "./SosProgress";
+import type { TrackingSnapshot, TrackingSource } from "./trackingData";
+export function Track({ preview = false, dataSource = trackingSource }: { preview?: boolean; dataSource?: TrackingSource }) {
+  const { session } = useSession();
+  const actorUid = preview ? undefined : session?.uid;
+  return <TrackingWorkspace key={preview ? "preview" : actorUid || "guest"} actorUid={actorUid} preview={preview} dataSource={dataSource} />;
+}
+function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: string; preview: boolean; dataSource: TrackingSource }) {
+  const [snapshot, setSnapshot] = useState<TrackingSnapshot>();
+  const [error, setError] = useState(false), [retry, setRetry] = useState(0), [selected, setSelected] = useState<string>();
+  const opener = useRef<HTMLElement | null>(null);
+  const lifecycle = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const controller = new AbortController(); lifecycle.current = controller;
+    if (!actorUid && !preview) return () => controller.abort();
+    let updates = 0;
+    void dataSource.load({ actorUid, signal: controller.signal }).then(value => { if (!controller.signal.aborted && updates === 0) { setSnapshot(value); setError(false); } }).catch(() => { if (!controller.signal.aborted) setError(true); });
+    const unsubscribe = dataSource.subscribe?.({ actorUid, signal: controller.signal }, value => { if (!controller.signal.aborted) { updates++; setSnapshot(value); setError(false); } });
+    return () => { controller.abort(); unsubscribe?.(); };
+  }, [dataSource, actorUid, preview, retry]);
+  const records = snapshot?.status === "ready" ? snapshot.records : [];
+  const record = records.find(item => item.reference === selected);
+  function close() { setSelected(undefined); requestAnimationFrame(() => opener.current?.focus({ preventScroll: true })); }
+  async function cancel() {
+    if (!record || !lifecycle.current) throw new Error("Request information is unavailable.");
+    const updated = await dataSource.cancel(record.reference, { actorUid, signal: lifecycle.current.signal });
+    if (lifecycle.current.signal.aborted) return;
+    if (updated.reference !== record.reference || updated.status !== "Cancelled") throw new Error("Cancellation has not been confirmed. Refresh the request.");
+    setSnapshot(previous => previous && ({ ...previous, records: previous.records.map(item => item.reference === updated.reference ? updated : item) }));
+  }
+  const pageDetail = record && ["Assigned", "En route", "Assistance in progress"].includes(record.status);
+  return <section className="track-page">
+    <header className="track-page-heading">{pageDetail && <button type="button" className="sos-back" aria-label="Back to Track" onClick={close}><ArrowLeft size={20} /></button>}<h1>{pageDetail ? "Rescue progress" : "Track"}</h1></header>
+    {pageDetail ? <><SosProgress step={2} labels={["Received", "Reviewed", "Assigned", "Completed"]} ariaLabel="Rescue progress" /><TrackingDetail record={record} onCancel={cancel} /></> : <>
+      {error || snapshot?.status === "unavailable" || (!actorUid && !preview) ? <div className="track-empty" role="status"><p>Request information is unavailable.</p><button className="sos-secondary" type="button" onClick={() => setRetry(value => value + 1)}>Try again</button></div> : !snapshot ? <p role="status">Loading your requests…</p> : <TrackList records={records} rescuePath={preview ? "/dev/preview/sos" : "/sos"} onOpen={value => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSelected(value.reference); }} />}
+      {record && <Dialog title={record.status === "Completed" ? "Rescue details" : "Rescue progress"} onClose={close}><TrackingDetail record={record} onCancel={cancel} /></Dialog>}
+    </>}
+  </section>;
 }

@@ -20,3 +20,46 @@
 .track-empty .sos-submit { text-decoration:none; }
 .track-page button:focus-visible,.track-page a:focus-visible { outline:3px solid #365f7d; outline-offset:3px; }
 @media(max-width:350px) { .track-page { padding-inline:16px; } .track-request-row { padding:14px; gap:7px; } .track-status { max-width:80px; font-size:10px; } }
+
+.track-page-heading { display:flex; align-items:center; gap:8px; margin-bottom:22px; }
+.track-page-heading h1 { margin:0; }
+.tracking-detail { color:#1c1c1e; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.track-reference { display:block; font-size:12px; line-height:1.5; color:#46535d; margin:0 0 12px; overflow-wrap:anywhere; }
+.tracking-detail > .track-status { margin-bottom:14px; max-width:none; font-size:12px; }
+.tracking-detail > h2 { font-size:22px; margin:0 0 14px; line-height:1.3; }
+.tracking-detail p { font-size:15px; line-height:1.5; color:#3f454a; margin:10px 0 16px; overflow-wrap:anywhere; }
+.tracking-white-box,.tracking-timeline-box { padding:18px; background:white; border-radius:20px; margin:14px 0; box-shadow:0 2px 8px #20282d06; }
+.tracking-detail h3 { font-size:16px; margin:0 0 14px; line-height:1.4; }
+.tracking-timeline-box { background:#edf2f6; }
+.tracking-timeline-box ol { list-style:none; padding:0; margin:0; }
+.tracking-timeline-box li { position:relative; margin-left:10px; padding:0 0 25px 23px; border-left:2px solid #bdccd8; line-height:1.4; }
+.tracking-timeline-box li:last-child { padding-bottom:0; border-color:transparent; }
+.tracking-timeline-box li::before { content:""; position:absolute; left:-8px; top:2px; width:14px; height:14px; border:2px solid #98a9b7; border-radius:50%; background:#edf2f6; }
+.tracking-timeline-box li.is-confirmed::before { border-color:#365f7d; background:#365f7d; }
+.tracking-timeline-box strong { display:block; font-size:15px; font-weight:600; }
+.tracking-timeline-box small { display:block; margin-top:4px; font-size:12px; color:#46535d; }
+.tracking-volunteer { display:flex; align-items:center; gap:12px; }
+.tracking-avatar { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:#e7ebee; font-size:16px; flex-shrink:0; }
+.tracking-volunteer strong { display:block; font-size:16px; }
+.tracking-volunteer small { display:block; font-size:12px; color:#46535d; margin-top:5px; }
+.tracking-contact-actions { display:flex; gap:10px; margin-top:16px; }
+.tracking-contact-actions button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; flex:1; border:1px solid #b9cbd9; background:white; color:#365f7d; border-radius:14px; padding:10px; font-size:14px; }
+.tracking-original summary { font-size:15px; font-weight:600; min-height:44px; align-content:center; cursor:pointer; }
+.tracking-original dl { margin:14px 0; }
+.tracking-original dl > div { display:grid; grid-template-columns:1fr 1.5fr; gap:12px; font-size:14px; line-height:1.5; padding:10px 0; border-bottom:1px solid #edf0f2; }
+.tracking-original dd { margin:0; overflow-wrap:anywhere; }
+.track-cancel-button { min-height:48px; width:100%; border:1px solid #b95159; color:#9d3f47; background:white; border-radius:16px; padding:12px; margin-top:12px; font-size:15px; }
+.track-position-freshness { display:block; margin-top:10px; font-size:12px; line-height:1.5; color:#46535d; }
+.tracking-map .citizen-map-marker.volunteer { background:#365f7d; }
+.rf-dialog:has(> .tracking-detail),.rf-dialog:has(.track-cancel-content),.rf-dialog:has(.track-conversation) { position:fixed; inset:0; margin:auto; width:calc(100% - 32px); max-width:460px; height:fit-content; max-height:88dvh; border-radius:24px; padding:22px; }
+.rf-dialog:has(> .tracking-detail)::before,.rf-dialog:has(.track-cancel-content)::before,.rf-dialog:has(.track-conversation)::before { display:none; }
+.rf-dialog:has(> .tracking-detail) > header h2 { font-size:22px; line-height:1.3; }
+.track-cancel-content p,.track-conversation p { font-size:15px; line-height:1.5; }
+.tracking-detail button:focus-visible,.tracking-detail summary:focus-visible { outline:3px solid #365f7d; outline-offset:3px; }
+
+.rf-preview-notice button { min-height:32px; border:0; padding:4px 8px; background:transparent; color:inherit; text-decoration:underline; font-size:12px; }
+
+.rf-preview-notice { flex-wrap:nowrap; gap:8px; font-size:11px; padding:6px 12px; }
+.rf-preview-notice > span { flex:1; min-width:0; }
+.rf-preview-notice a { margin-left:0; flex-shrink:0; }
+.rf-preview-notice button { flex-shrink:0; padding:4px; }
