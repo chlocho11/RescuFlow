@@ -14,3 +14,39 @@
 .sos-picker-content p { font-size:14px; line-height:1.5; }
 .rf-dialog:has(.sos-picker-content) { border-radius:24px; max-width:520px; max-height:92dvh; width:calc(100% - 24px); inset:0; margin:auto; height:fit-content; padding:20px; }
 .rf-dialog:has(.sos-picker-content)::before { display:none; }
+
+.sos-page { max-width:640px; margin:0 auto; background:#f5f6f8; padding:20px 24px 28px; color:#1c1c1e; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.sos-page > header { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+.sos-page h1 { font-size:26px; line-height:1.25; letter-spacing:-.4px; margin:0; font-weight:650; }
+.sos-page h2,.sos-details-form legend,.sos-field-label,.sos-description,.sos-upload { font-size:16px; font-weight:600; line-height:1.5; }
+.sos-page h2 { margin:0 0 12px; }
+.sos-details-form { display:flex; flex-direction:column; gap:26px; }
+.sos-details-form fieldset { padding:0; margin:0; border:0; min-width:0; }
+.sos-details-form legend { margin-bottom:12px; }
+.sos-choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sos-choice-grid label { position:relative; display:flex; align-items:center; justify-content:center; min-height:50px; border:1px solid #d4dbe1; border-radius:14px; padding:10px; background:white; text-align:center; font-size:14px; font-weight:400; cursor:pointer; }
+.sos-choice-grid label.is-selected { border-color:#b95159; background:#fcf1f2; color:#8b3038; }
+.sos-choice-grid input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+.sos-choice-grid label:has(input:focus-visible) { outline:3px solid #365f7d; outline-offset:3px; }
+.sos-people-count { display:flex; width:190px; align-items:center; border:1px solid #cbd3da; border-radius:16px; background:white; margin-top:12px; }
+.sos-people-count button { display:flex; justify-content:center; align-items:center; border:0; width:48px; min-height:48px; background:transparent; color:#253b4b; }
+.sos-people-count input { min-width:0; width:90px; min-height:48px; border:0; padding:8px; text-align:center; background:transparent; font-size:18px; color:#1c1c1e; }
+.sos-field-hint { margin-top:-18px; color:#46535d; font-size:13px; line-height:1.5; }
+.sos-description { display:flex; flex-direction:column; gap:10px; }
+.sos-description textarea { width:100%; min-height:136px; resize:vertical; border:1px solid #cbd3da; border-radius:16px; padding:14px; background:white; color:#1c1c1e; font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.sos-upload { display:flex; flex-direction:column; gap:10px; position:relative; }
+.sos-upload > span { min-height:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:1px dashed #b9c6d0; border-radius:16px; background:white; font-size:14px; font-weight:400; color:#365f7d; }
+.sos-upload > input { position:absolute; bottom:0; width:100%; height:110px; opacity:0; cursor:pointer; }
+.sos-upload:has(input:focus-visible) > span { outline:3px solid #365f7d; outline-offset:3px; }
+.sos-photo-list { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.sos-photo-list > div { display:flex; align-items:center; gap:8px; min-width:0; font-size:13px; }
+.sos-photo-list img { width:48px; height:48px; object-fit:cover; border-radius:8px; }
+.sos-photo-list span { flex:1; overflow-wrap:anywhere; }
+.sos-photo-list button { min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center; background:white; border:1px solid #d4dbe1; border-radius:12px; }
+.sos-contact-group { padding:18px; background:white; border-radius:20px; box-shadow:0 2px 9px #20282d08; }
+.sos-contact-group p { margin:0; font-size:14px; line-height:1.5; color:#46535d; }
+.sos-submit { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 16px; border:0; border-radius:16px; background:#b95159; color:white; font-size:18px; font-weight:650; line-height:1.4; }
+.sos-submit:disabled { opacity:.5; cursor:not-allowed; }
+.sos-error { border-radius:14px; background:#fcedee; padding:14px; color:#8b3038; font-size:14px; line-height:1.5; }
+.sos-page button:focus-visible,.sos-page input:focus-visible,.sos-page textarea:focus-visible,.sos-page a:focus-visible { outline:3px solid #365f7d; outline-offset:3px; }
+.sos-location-map .citizen-map-marker { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; border:2px solid white; background:#b95159; color:white; box-shadow:0 2px 6px #20282d33; }
