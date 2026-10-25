@@ -27,3 +27,5 @@
 @import "../components/navigation/BottomNavigation.css";
 
 @import "../pages/auth/Access.css";
+
+@import "../pages/citizen/SosFlow.css";

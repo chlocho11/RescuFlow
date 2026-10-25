@@ -1,0 +1,16 @@
+.sos-location-map { position:relative; height:150px; overflow:hidden; border-radius:16px; background:#e9eff2; }
+.sos-location-map.is-picker { height:280px; }
+.sos-location-map .rf-google-map { position:absolute; inset:0; height:100%; min-height:0; }
+.sos-location-map .rf-google-map-status { position:absolute; inset:8px 8px auto; padding:10px; background:#fff; font-size:12px; line-height:1.4; border-radius:10px; }
+.sos-location-actions { display:flex; gap:10px; margin:12px 0; }
+.sos-location-actions button { display:flex; align-items:center; justify-content:center; gap:6px; flex:1; min-height:44px; padding:8px; border:1px solid #bfcdd8; border-radius:12px; color:#365f7d; background:white; font-size:14px; font-weight:600; }
+.sos-address { display:flex; flex-direction:column; gap:8px; margin:14px 0; font-size:14px; }
+.sos-location input:not([type=checkbox]),.sos-coordinate-fields input { width:100%; min-height:50px; padding:12px; border:1px solid #cbd3da; border-radius:16px; background:white; color:#1c1c1e; font-size:16px; }
+.sos-coordinate-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+.sos-coordinate-fields label { display:flex; flex-direction:column; gap:8px; min-width:0; font-size:14px; }
+.sos-check { display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; line-height:1.5; }
+.sos-check input { flex-shrink:0; width:19px; height:19px; accent-color:#365f7d; }
+.sos-location-message,.sos-coordinates { display:block; font-size:12px; line-height:1.5; color:#46535d; margin:8px 0; }
+.sos-picker-content p { font-size:14px; line-height:1.5; }
+.rf-dialog:has(.sos-picker-content) { border-radius:24px; max-width:520px; max-height:92dvh; width:calc(100% - 24px); inset:0; margin:auto; height:fit-content; padding:20px; }
+.rf-dialog:has(.sos-picker-content)::before { display:none; }

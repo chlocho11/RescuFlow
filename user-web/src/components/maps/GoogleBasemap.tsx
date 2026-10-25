@@ -4,12 +4,14 @@ import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 
 let configured = false;
-export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false }: {
+export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, mapLabel = "Google map of Selangor" }: {
   items: (MapItem & { sample?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
   center?: google.maps.LatLngLiteral;
   publicMarkers?: boolean;
+  onPickPosition?: (point: google.maps.LatLngLiteral) => void;
+  mapLabel?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -56,6 +58,13 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
       map.current = null;
     };
   }, [key]);
+  useEffect(() => {
+    if (!ready || !map.current || !onPickPosition) return;
+    const listener = map.current.addListener("click", (event: google.maps.MapMouseEvent) => {
+      if (event.latLng) onPickPosition(event.latLng.toJSON());
+    });
+    return () => listener.remove();
+  }, [ready, onPickPosition]);
   useEffect(() => { if (ready) map.current?.setZoom(zoom); }, [zoom, ready]);
   useEffect(() => { if (ready && center) map.current?.panTo(center); }, [center, ready]);
   useEffect(() => {
@@ -88,7 +97,7 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
     });
   }, [items, ready, publicMarkers]);
   return <>
-    <div ref={host} className="rf-google-map" aria-label="Google map of Selangor" />
+    <div ref={host} className="rf-google-map" aria-label={mapLabel} />
     {status && <div className="rf-google-map-status" role="status">{status}</div>}
   </>;
 }
