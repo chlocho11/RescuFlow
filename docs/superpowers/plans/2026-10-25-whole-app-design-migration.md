@@ -330,3 +330,14 @@ updating that expectation, affected Home and access suites passed all 17 tests. 
 390x844 confirmed role selection, both auth layouts, Volunteer navigation, centred SOS prompt and
 Not now returning Home. No Firebase console changes, live account creation, verification/reset
 email delivery, uploads, profile writes, deployment or commit were performed. /mobile is untouched.
+
+
+### Owner-approved incremental SOS/Track build — 26 October 2026
+
+Owner approved the revised image boards and explicitly requested small, separate commits.
+Commit order: (1) isolated development preview entry and profile preview, (2) SOS details/location,
+(3) SOS review/receipt service boundary, (4) tracking list and progress details. Blue progress bars,
+muted red rescue actions, 16px controls, white grouped review boxes and shared navigation are locked.
+Preview routes and fixtures must be development-only, with no synthetic Firebase session, UID,
+profile saving, real submission, eligibility or mission locking. Production protected routes stay
+restricted until real profile/request services are integrated. Preserve /mobile.

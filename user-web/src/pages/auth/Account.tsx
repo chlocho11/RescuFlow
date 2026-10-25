@@ -6,16 +6,18 @@ import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, safeReturnTo } from "./accessFlow";
 import { onboardingService } from "./onboardingService";
 import type { OnboardingService } from "./onboardingService";
-export function Account({ volunteer = false, profileService = onboardingService }: { volunteer?: boolean; profileService?: OnboardingService }) {
-  const { session, authReady, signOut, refreshAuth } = useSession();
+export function Account({ volunteer = false, preview = false, profileService = onboardingService }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService }) {
+  const context = useSession();
+  const { authReady, signOut, refreshAuth } = context;
+  const session = preview ? null : context.session;
   const [params] = useSearchParams();
   const [fullName, setName] = useState(session?.name || ""), [phone, setPhone] = useState(""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   if (!authReady) return <p role="status">Checking sign-in…</p>;
-  if (!session) return <Navigate to={volunteer ? "/volunteer/login" : "/login"} replace />;
-  const requiresVerification = session.requiresVerification;
+  if (!session && !preview) return <Navigate to={volunteer ? "/volunteer/login" : "/login"} replace />;
+  const requiresVerification = session?.requiresVerification;
   async function verify(check: boolean) {
     setBusy(true); setError(""); setNotice("");
     try {
@@ -26,11 +28,11 @@ export function Account({ volunteer = false, profileService = onboardingService 
   return <section className="access-page onboarding-page">
     <Link className="access-back" to="/"><ArrowLeft size={19} />Home</Link>
     <header><h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
-    <div className="access-identity">{session.email}</div>
+    <div className="access-identity">{session?.email || "Profile preview"}</div>
     {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :
     <form className="access-form" onSubmit={async event => {
       event.preventDefault(); setBusy(true); setError(""); setNotice("");
-      if (!session.uid) { setError("Sign in again before saving your profile."); setBusy(false); return; }
+      if (!session?.uid || preview) { setError("This preview does not save details. Sign in to use your account."); setBusy(false); return; }
       try {
         await profileService.submit(session.uid, volunteer ? "volunteer" : "citizen", { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate });
         setNotice(volunteer ? "Application submitted for review. Mission access requires Admin approval." : "Your profile was saved.");
@@ -53,7 +55,7 @@ export function Account({ volunteer = false, profileService = onboardingService 
     </form>}
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
     {notice && !requiresVerification && !volunteer && <Link className="access-guest" to={safeReturnTo(params.get("returnTo"))}>Continue</Link>}
-    <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
+    {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
     <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`}>Choose a different role</Link>
   </section>;
 }

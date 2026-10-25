@@ -26,6 +26,8 @@ import { Protected } from "./Protected";
 import { GoogleProvider } from "./GoogleProvider";
 import { UserShell } from "./layouts/UserShell";
 
+const DevelopmentPreview = import.meta.env.DEV ? lazy(() => import("../dev/DevelopmentPreview")) : null;
+
 const PhoneAuthTest = import.meta.env.DEV
   ? lazy(() => import("../pages/auth/PhoneAuthTest").then((module) => ({ default: module.PhoneAuthTest })))
   : null;
@@ -46,6 +48,7 @@ export default function UserApp() {
   return (
     <GoogleProvider>
       <Routes>
+        {DevelopmentPreview && <Route path="/dev/preview/:screen?" element={<Suspense fallback={<p role="status">Loading preview…</p>}><DevelopmentPreview /></Suspense>} />}
         {PhoneAuthTest && <Route path="/dev/phone-auth" element={
           <Suspense fallback={<p role="status">Loading authentication test…</p>}><PhoneAuthTest /></Suspense>
         } />}

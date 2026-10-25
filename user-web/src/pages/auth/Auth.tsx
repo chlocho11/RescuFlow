@@ -39,5 +39,6 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
     </form>
     {!reset && <><div className="access-divider"><span>or</span></div><button className="access-google" disabled={!authReady || busy} onClick={() => { void perform(async () => { await signIn(volunteer ? "volunteer" : "citizen"); }); }}>Continue with Google</button>
     <p className="access-switch">{signup ? "Already have an account?" : "New here?"} <Link to={`${prefix}/${signup ? "login" : "signup"}${query}`} onClick={() => { setError(""); setPassword(""); setConfirm(""); }}>{signup ? "Sign in" : "Sign up"}</Link></p></>}
+    {import.meta.env.DEV && <Link className="access-guest" to="/dev/preview">Skip login · development preview</Link>}
   </section>;
 }
