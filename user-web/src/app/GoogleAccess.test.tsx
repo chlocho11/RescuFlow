@@ -1,0 +1,72 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import UserApp from "./UserApp";
+
+const firebase = vi.hoisted(() => ({
+  observer: null as null | ((user: unknown) => void),
+  restored: null as unknown,
+  observeIdentity: vi.fn(), googleSignIn: vi.fn(), firebaseSignOut: vi.fn(),
+}));
+vi.mock("../lib/googleAuth", async () => ({
+  ...await vi.importActual("../lib/googleAuth"), ...firebase,
+}));
+const identity = { uid: "real-uid", displayName: "Test Citizen", email: "person@example.test" };
+function open(path = "/") {
+  render(<MemoryRouter initialEntries={[path]}><UserApp /></MemoryRouter>);
+}
+describe("Firebase Google access", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    firebase.restored = null;
+    firebase.observeIdentity.mockImplementation((callback) => {
+      firebase.observer = callback;
+      callback(firebase.restored);
+      return () => { firebase.observer = null; };
+    });
+    firebase.googleSignIn.mockImplementation(async () => firebase.observer?.(identity));
+    firebase.firebaseSignOut.mockImplementation(async () => firebase.observer?.(null));
+  });
+  it("keeps public Home accessible without sign-in", async () => {
+    open();
+    expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Call" }));
+    expect(screen.getByRole("dialog", { name: "Emergency contacts" })).toBeInTheDocument();
+  }, 15000);
+  it("uses Google sign-in and displays the authenticated account", async () => {
+    open("/login");
+    expect(screen.queryByLabelText("Verification code")).not.toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "Continue with Google" }));
+    expect(await screen.findByText("person@example.test")).toBeInTheDocument();
+    expect(firebase.googleSignIn).toHaveBeenCalledOnce();
+    await userEvent.click(screen.getAllByRole("button", { name: "Sign out" })[0]);
+    expect(await screen.findByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
+    expect(firebase.firebaseSignOut).toHaveBeenCalledOnce();
+  });
+  it("shows a recoverable popup error without creating a session", async () => {
+    firebase.googleSignIn.mockRejectedValue({ code: "auth/popup-blocked" });
+    open("/login");
+    await userEvent.click(await screen.findByRole("button", { name: "Continue with Google" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("popup");
+    expect(screen.getByRole("button", { name: "Continue with Google" })).toBeEnabled();
+  });
+  it("restores Firebase identity without another popup", async () => {
+    firebase.restored = identity;
+    open("/account");
+    expect(await screen.findByText("person@example.test")).toBeInTheDocument();
+    expect(firebase.googleSignIn).not.toHaveBeenCalled();
+  });
+  it("does not grant Volunteer operations to a Google-authenticated user", async () => {
+    firebase.restored = identity;
+    open("/volunteer/missions");
+    expect(await screen.findByText(/approval.*not connected/i)).toBeInTheDocument();
+    expect(screen.queryByText("Accept mission")).not.toBeInTheDocument();
+  });
+  it("does not present scenario profiles as the signed-in person's records", async () => {
+    firebase.restored = identity;
+    open("/profile");
+    expect(await screen.findByText(/profile storage.*not connected/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText("Authenticated phone")).not.toBeInTheDocument();
+  });
+});

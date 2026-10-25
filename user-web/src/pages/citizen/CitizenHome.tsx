@@ -1,37 +1,130 @@
-import { ChevronRight,CloudRain,MapPin,ShieldCheck,TriangleAlert,Waves } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router";
-import { forecast } from "../../../../dev-mocks/awareness";
-import { MapView } from "../../components/maps/MapView";
+import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, MapPin, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
+import { useSession } from "../../app/context";
+import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
+import { homeAreas, homeDataSource, resolveHomeArea } from "./homeData";
+import type { HomeDataSource, HomeSnapshot } from "./homeData";
 
+const noMarkers: [] = [];
+const timeFormat = new Intl.DateTimeFormat("en-MY", {
+  day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur",
+});
+function SourceTime({ value }: { value: string | null }) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? <>Time unavailable</> : <time dateTime={value}>{timeFormat.format(date)} MYT</time>;
+}
+type LoadState = { key: string; status: "ready"; data: HomeSnapshot } | { key: string; status: "error" };
 
+export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: HomeDataSource }) {
+  const { session } = useSession();
+  const [params] = useSearchParams();
+  const area = resolveHomeArea(params.get("area"));
+  const uid = session?.uid || null;
+  const key = JSON.stringify([area, uid]);
+  const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState<LoadState | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    void dataSource.load({ area, uid, signal: controller.signal }).then(data => {
+      if (!controller.signal.aborted) setLoaded({ key, status: "ready", data });
+    }).catch(() => {
+      if (!controller.signal.aborted) setLoaded({ key, status: "error" });
+    });
+    return () => controller.abort();
+  }, [area, uid, key, attempt, dataSource]);
+  // Never show the previous area's or previous account's data while loading.
+  const result = loaded?.key === key ? loaded : null;
+  const awareness = result?.status === "ready" ? result.data.awareness : null;
+  const advisory = awareness && awareness.status !== "unavailable" ? awareness.advisory : null;
+  const rainfall = awareness && awareness.status !== "unavailable" ? awareness.rainfall : null;
+  const request = uid && result?.status === "ready" ? result.data.request : null;
+  const content = result?.status === "ready" ? result.data.content : undefined;
 
+  return <div className="home-page">
+    <h1 className="home-page-title">Home</h1>
 
-
-
-
-export function CitizenHome() {
-  const [area, setArea] = useState("Subang Jaya");
-  const [state, setState] = useState("warning");
-  return <div className="ios-home">
-    <header className="ios-home-title"><h1>Home</h1><p>Your local flood situation</p></header>
-    <label className="ios-home-area"><MapPin size={19}/><select aria-label="Selected area" value={area} onChange={e=>setArea(e.target.value)}>{["Subang Jaya","Shah Alam","Klang","Petaling Jaya"].map(a=><option key={a}>{a}</option>)}</select><span>Selangor</span></label>
-    <section className={`ios-home-warning ${state}`} aria-labelledby="home-warning-title">
-      <div className="ios-home-warning-label"><TriangleAlert size={19}/><span>{state==="warning"?"Warning example":state==="normal"?"No current warning in sample":"Data unavailable"}</span></div>
-      <h2 id="home-warning-title">{state==="warning"?"Heavy rain may affect low-lying areas":state==="normal"?"Stay aware of changing conditions":"Current conditions cannot be confirmed"}</h2>
-      <p>{state==="unavailable"?"A missing feed does not mean the area is safe. Check official guidance and local conditions.":`For ${area}, prepare essentials and monitor water around you. Avoid walking or driving through floodwater.`}</p>
-      <small>METMalaysia-style sample · Issued 08:45 MYT · Valid until 12:00</small>
-      <Link to="/alerts/warning-usj">Read warning details<ChevronRight size={17}/></Link>
+    <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
+      <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
+      <div className="home-current-rain">
+        <CloudRain size={36} aria-hidden="true" />
+        <div>
+          {rainfall?.alertId ? <Link className="home-current-reading" to={`/alerts/${encodeURIComponent(rainfall.alertId)}`}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
+          {rainfall && <span>{rainfall.detail}</span>}
+        </div>
+      </div>
+      {content?.forecast ? <div className="home-forecast-strip" aria-label="Short forecast">
+        {content.forecast.entries.map(entry => <div key={entry.time}>
+          <span>{entry.time}</span><CloudRain size={25} aria-hidden="true" /><strong>{entry.condition}</strong>
+        </div>)}
+      </div> : <p className="home-forecast-empty">{!result ? "Loading forecast…" : "Forecast unavailable"}</p>}
+      <div className="home-weather-source">
+        {rainfall && <small>{rainfall.source} · {rainfall.timeLabel || <>Observed <SourceTime value={rainfall.observedAt} /></>}</small>}
+        {rainfall?.fetchedAt && <small>Fetched <SourceTime value={rainfall.fetchedAt} /></small>}
+        {content?.forecast && <small>{content.forecast.source} · {content.forecast.timeLabel}</small>}
+        {!rainfall && <small>{!result ? "Checking local observations" : "No current rainfall measurements"}</small>}
+      </div>
     </section>
-    <Link className="ios-home-rescue" to="/sos"><span className="ios-home-icon red"><TriangleAlert size={21}/></span><span><strong>Request rescue</strong><small>Tell us where help is needed</small></span><ChevronRight size={19}/></Link>
-    <section className="ios-home-section" aria-labelledby="home-observations"><h2 id="home-observations">Current observations</h2><div className="ios-home-group">
-      <Link className="ios-home-row" to="/alerts/station-usj"><span className="ios-home-icon blue"><Waves size={21}/></span><span><strong>River level <b className="ios-home-value">4.20 m</b></strong><small>Sample station SJ-01 · Alert</small><small>07:30 MYT · Stale · JPS-style sample</small></span><ChevronRight size={17}/></Link>
-      <Link className="ios-home-row" to="/alerts/rain-usj"><span className="ios-home-icon cyan"><CloudRain size={21}/></span><span><strong>Rainfall <b className="ios-home-value">32 mm</b></strong><small>Sample station SJ-02 · Over 1 hour</small><small>06:30–07:30 MYT · Source error</small></span><ChevronRight size={17}/></Link>
-    </div><p className="ios-home-footnote">River level uses the station datum, not local flood depth.</p></section>
-    <section className="ios-home-section" aria-labelledby="home-forecast"><h2 id="home-forecast">Short forecast</h2><div className="ios-home-group ios-home-forecast">{forecast.map(f=><div key={f.time}><span>{f.time}</span><CloudRain size={25}/><strong>{f.condition}</strong></div>)}</div><p className="ios-home-footnote">Forecast example · Issued 09:00 MYT · METMalaysia-style sample</p></section>
-    <section className="ios-home-section" aria-labelledby="home-map"><div className="ios-home-section-head"><h2 id="home-map">Flood map</h2><Link to="/map">Open map<ChevronRight size={14}/></Link></div><div className="ios-home-group ios-home-map"><MapView compact/></div></section>
-    <section className="ios-home-section" aria-labelledby="home-nearby"><div className="ios-home-section-head"><h2 id="home-nearby">Nearby warnings</h2><Link to="/alerts">All alerts</Link></div><div className="ios-home-group"><Link className="ios-home-row" to="/alerts/warning-usj"><span className="ios-home-icon orange"><TriangleAlert size={21}/></span><span><strong>Heavy rain warning</strong><small>Subang Jaya and surrounding areas · 08:45 MYT</small></span><ChevronRight size={17}/></Link>{["Shah Alam","Petaling Jaya","Klang"].map(a=><Link className="ios-home-row" to="/map" key={a}><span className="ios-home-icon blue"><MapPin size={21}/></span><span><strong>{a}</strong><small>Sample warning context · Check area details</small></span><ChevronRight size={17}/></Link>)}</div></section>
-    <Link className="ios-home-row ios-home-group" to="/preparedness"><span className="ios-home-icon green"><ShieldCheck size={21}/></span><span><strong>Preparedness guide</strong><small>Before, during and after a flood</small></span><ChevronRight size={17}/></Link>
-    {import.meta.env.DEV&&<details className="rf-state-controls"><summary>Development: awareness state</summary><select aria-label="Awareness scenario" value={state} onChange={e=>setState(e.target.value)}><option value="warning">Warning</option><option value="normal">Normal</option><option value="unavailable">Unavailable</option></select></details>}
+
+    <Link className="home-river-observation" to={content?.river?.to || "/map"}>
+      <Waves size={22} />
+      <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
+      <span className="home-river-reading"><strong>{content?.river?.value || "No data"}</strong>{content?.river && <small>{content.river.timeLabel}</small>}</span>
+      <ChevronRight size={16} />
+    </Link>
+    {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
+
+    <section className={`home-advisory${advisory ? " has-warning" : ""}`} aria-labelledby="home-advisory-title" aria-busy={!result}>
+      <span className="home-advisory-icon">{advisory ? <TriangleAlert size={21} /> : <Info size={21} />}</span>
+      <div>
+        <h2 id="home-advisory-title">{!result ? "Checking alerts…" : result.status === "error" ? "Alerts could not load" : advisory ? advisory.title : awareness?.status === "unavailable" ? "Current conditions are unavailable" : "No advisory in the latest update"}</h2>
+        <p>{advisory ? advisory.detail : "Check official guidance and local conditions."}</p>
+        {advisory ? <>
+          <small>{advisory.source} · {advisory.timeLabel || <>Issued <SourceTime value={advisory.observedAt} /></>}</small>
+          <Link className="home-alert-button" to={`/alerts/${encodeURIComponent(advisory.alertId)}`}>View alert <ChevronRight size={15} /></Link>
+        </> : result?.status === "error" ? <button type="button" onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button> : null}
+      </div>
+    </section>
+
+    <nav className="home-shortcuts" aria-label="Quick actions">
+      <Link className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut" to="/map"><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut home-shortcut-wide" to="/preparedness"><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
+    </nav>
+
+
+
+    <section className="home-map-section" aria-labelledby="home-map-title">
+      <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link to="/map">Open map <ArrowUpRight size={15} /></Link></div>
+      <div className="home-map-preview" aria-label={`Map preview of ${area}`}>
+        <GoogleBasemap items={noMarkers} onSelect={() => {}} zoom={12} center={homeAreas[area]} />
+      </div>
+      <div className="home-map-caption"><MapPin size={14} /><span>{area}, Selangor</span><span>Basemap</span></div>
+    </section>
+
+    <section className="home-nearby" aria-labelledby="home-nearby-title">
+      <div className="home-section-heading"><h2 id="home-nearby-title">Nearby warnings</h2><Link to="/alerts">All alerts <ChevronRight size={15} /></Link></div>
+      <div className="home-nearby-group">
+        {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={item.to} key={item.title}>
+          <span className="home-row-icon">{item.to.startsWith("/alerts/") ? <TriangleAlert size={21} /> : <MapPin size={21} />}</span>
+          <span className="home-row-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={17} />
+        </Link>) : <p className="home-empty-row">Nearby warning information unavailable</p>}
+      </div>
+    </section>
+
+    <section className="home-requests" aria-labelledby="home-requests-title">
+      <div className="home-section-heading"><h2 id="home-requests-title">Your rescue request</h2><Link to="/track">Track <ChevronRight size={15} /></Link></div>
+      {request?.status === "ready" ? <Link className="home-request-row" to={`/requests/${encodeURIComponent(request.id)}`}>
+        <span className="home-row-icon"><ClipboardList size={23} /></span><span className="home-row-copy"><strong>{request.reference}</strong><span className="home-request-status">{request.label}</span><small>Submitted <SourceTime value={request.submittedAt} /></small></span><ChevronRight size={18} />
+      </Link> : <div className="home-request-row">
+        <span className="home-row-icon"><ClipboardList size={23} /></span><div className="home-row-copy">
+          <strong>{!uid ? "Your request updates" : request?.status === "empty" ? "No active rescue request" : "Your request updates"}</strong>
+          <p>{!uid ? "Sign in to view your request." : !result ? "Loading…" : result.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
+          {!uid && <Link to="/login">Sign in <ChevronRight size={14} /></Link>}
+        </div>
+      </div>}
+    </section>
+
   </div>;
 }

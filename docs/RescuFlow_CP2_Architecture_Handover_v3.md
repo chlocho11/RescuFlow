@@ -2,7 +2,7 @@
 
 Reviewed: 9 October 2026  
 Approved and updated: 12 October 2026  
-Status: Owner-approved architecture baseline, including phone OTP authentication. Documentation updates authorised; implementation requires separate approval.
+Status: Owner-approved architecture baseline. The owner-approved Google sign-in amendment dated 25 October 2026 at the end of this document supersedes earlier phone-OTP requirements. No supervisor approval is implied.
 
 ## Authority and decision labels
 
@@ -458,3 +458,21 @@ Repository inspection included AGENTS.md, v2 handover, DESIGN.md, Flutter depend
 Official technical references linked beside claims were consulted on 9 October 2026. Browser capability documentation establishes constraints, not a tested device-support guarantee. No external flood API availability, deployed Firebase resources, billing account, network endpoint or runtime integration was verified. No application tests were required for this documentation-only change; future test strategies are explicitly planned.
 
 Review outcome: the owner approved the architecture and locked phone OTP authentication for both roles on 12 October 2026. The handover and AGENTS.md have been updated; narrow AI ownership, durable submission/failure handling, secure transactions and explicit CP1 amendments remain the baseline. Stop for separate implementation approval.
+# Owner-approved amendment — 25 October 2026
+
+Citizen and Volunteer authentication changes from Firebase phone OTP to Firebase
+Google sign-in, explicitly approved by the owner in the implementation conversation
+to avoid SMS delivery costs. This amendment supersedes conflicting phone-OTP and
+email-as-contact-only login decisions in the original v3 text above. Supervisor
+approval is not established. CP1 authentication amendments must reflect this change.
+
+Firebase UID remains authoritative. Google account identity is not verified legal
+identity or approval to rescue. Contact phone numbers remain unverified without
+independent verification. Volunteer application/documents, trusted Admin approval,
+UID-linked eligibility and operational-only Volunteer ID remain required. Admin
+provisioning/authentication remains unresolved. No new Firestore schema is approved.
+
+The first Google increment connects live Firebase sign-in and sign-out and observes
+Firebase session restoration. Profile persistence, applications, approval and private
+workflows remain unavailable until trusted storage/access controls are implemented.
+The local Phone Auth emulator is retained only as a historical development test.

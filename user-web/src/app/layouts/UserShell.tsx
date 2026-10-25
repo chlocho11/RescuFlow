@@ -4,13 +4,15 @@ Bell,
 ClipboardList,
 Home,
 Map,
+MapPin,
 Menu,
 Phone,
 ShieldCheck,
 User,
 } from "lucide-react";
 import { useEffect,useState } from "react";
-import { Link,NavLink,Outlet,useLocation } from "react-router";
+import { Link,NavLink,Outlet,useLocation,useSearchParams } from "react-router";
+import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 import type { Role } from "../../../../dev-mocks/scenario";
 import { citizenNotifications } from "../../../../dev-mocks/scenario";
 import { Brand,Dialog,Feedback,PrototypeNotice } from "../../components/ui";
@@ -45,7 +47,7 @@ export function CallSheet({ onClose }: { onClose(): void }) {
   );
 }
 export function DevTools() {
-  const { signIn, signOut } = useSession();
+  const { signOut } = useSession();
   const [open, setOpen] = useState(false);
   if (!import.meta.env.DEV) return null;
   return (
@@ -58,11 +60,11 @@ export function DevTools() {
           <p>
             Synthetic state only. No secure access or transactional locking.
           </p>
-          <Link to="/" onClick={() => signIn("citizen")}>
-            Citizen session
+          <Link to="/login">
+            Citizen sign-in
           </Link>
-          <Link to="/volunteer/home" onClick={() => signIn("volunteer")}>
-            Volunteer session
+          <Link to="/volunteer/login">
+            Volunteer sign-in
           </Link>
           <a href="/admin/">Admin application</a>
           <button
@@ -84,6 +86,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const { session, signOut, clear } = useSession();
   const s = useScenario();
   const path = useLocation().pathname;
+  const [homeParams, setHomeParams] = useSearchParams();
   useEffect(() => {
     clear();
     window.scrollTo(0, 0);
@@ -110,23 +113,27 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      <PrototypeNotice />
+      {path !== "/" && <PrototypeNotice liveAuth />}
       <header className="rf-user-header">
         <button
           className="rf-icon"
           onClick={() => setDrawer(true)}
           aria-label="Open menu"
         >
-          <Menu />
+          {path === "/" ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" /></svg> : <Menu />}
         </button>
-        <Brand />
-        <Link
+        {path !== "/" && <Brand />}
+        {path === "/" ? <label className="home-area-control"><MapPin size={16} aria-hidden="true" /><select aria-label="Selected area" value={resolveHomeArea(homeParams.get("area"))} onChange={event => {
+          const next = new URLSearchParams(homeParams);
+          next.set("area", event.target.value);
+          setHomeParams(next, { replace: true });
+        }}>{Object.keys(homeAreas).map(area => <option key={area}>{area}</option>)}</select></label> : <Link
           className="rf-icon"
           to={volunteer ? "/volunteer/profile" : "/profile"}
           aria-label="Profile"
         >
           <User />
-        </Link>
+        </Link>}
       </header>
       <main
         id="rf-main"

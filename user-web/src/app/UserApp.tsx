@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
 import { Auth } from "../pages/auth/Auth";
+import { Account } from "../pages/auth/Account";
 import { AlertDetail } from "../pages/citizen/AlertDetail";
 import { Alerts } from "../pages/citizen/Alerts";
 import { CitizenHome } from "../pages/citizen/CitizenHome";
@@ -23,7 +24,7 @@ import { VolunteerApplication } from "../pages/volunteer/VolunteerApplication";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
 import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
 import { Protected } from "./Protected";
-import { Provider } from "./Provider";
+import { GoogleProvider } from "./GoogleProvider";
 import { UserShell } from "./layouts/UserShell";
 
 const PhoneAuthTest = import.meta.env.DEV
@@ -44,7 +45,7 @@ const PhoneAuthTest = import.meta.env.DEV
 
 export default function UserApp() {
   return (
-    <Provider>
+    <GoogleProvider>
       <Routes>
         {PhoneAuthTest && <Route path="/dev/phone-auth" element={
           <Suspense fallback={<p role="status">Loading authentication test…</p>}><PhoneAuthTest /></Suspense>
@@ -55,6 +56,7 @@ export default function UserApp() {
           <Route path="alerts" element={<Alerts />} />
           <Route path="alerts/:id" element={<AlertDetail />} />
           <Route path="login" element={<Auth />} />
+          <Route path="account" element={<Account />} />
           <Route path="preparedness" element={<Preparedness />} />
           <Route path="contacts" element={<Contacts />} />
           <Route path="about" element={<About />} />
@@ -73,6 +75,7 @@ export default function UserApp() {
         <Route path="volunteer" element={<UserShell role="volunteer" />}>
           <Route index element={<Navigate to="home" replace />} />
           <Route path="login" element={<Auth volunteer />} />
+          <Route path="account" element={<Account volunteer />} />
           <Route element={<Protected volunteer />}>
             <Route path="apply" element={<VolunteerApplication />} />
             <Route path="application-status" element={<ApplicationStatus />} />
@@ -100,6 +103,6 @@ export default function UserApp() {
           />
         </Route>
       </Routes>
-    </Provider>
+    </GoogleProvider>
   );
 }

@@ -1,4 +1,5 @@
 import type { Position } from "./scenario";
+import type { HomeArea, HomeSnapshot } from "../user-web/src/pages/citizen/homeData";
 export type MapItem = {
   id: string;
   title: string;
@@ -89,3 +90,36 @@ export const nextStatus = {
   "En route": "Assistance in progress",
   "Assistance in progress": "Completed",
 } as const;
+
+
+// Existing public awareness fixtures only. Never add a synthetic account,
+// approval or owned rescue request to a Firebase-authenticated user's Home.
+export function getHomePreview(area: HomeArea): HomeSnapshot {
+  const local = area === "Subang Jaya";
+  const warning = awareness.find(item => item.id === "warning-usj")!;
+  return {
+    awareness: local ? {
+      status: "stale",
+      advisory: { title: warning.title, detail: warning.summary, alertId: warning.id,
+        source: "METMalaysia-style sample", observedAt: null, fetchedAt: null, timeLabel: "Issued 08:45 MYT · Valid until 12:00" },
+      rainfall: { label: "32 mm", detail: "Over the preceding hour", source: "JPS-style sample", alertId: "rain-usj",
+        observedAt: null, fetchedAt: null, timeLabel: "06:30–07:30 MYT · Source error" },
+    } : { status: "unavailable" },
+    request: { status: "unavailable" },
+    content: {
+      sample: true,
+      ...(local ? {
+        forecast: { entries: forecast, source: "METMalaysia-style sample", timeLabel: "Issued 09:00 MYT" },
+        river: { value: "4.20 m", detail: "SJ-01 · Alert", timeLabel: "07:30 MYT · Delayed", to: "/alerts/station-usj" },
+      } : {}),
+      nearbyWarnings: [
+        { title: warning.title, detail: "Subang Jaya and surrounding areas · 08:45 MYT", to: `/alerts/${warning.id}` },
+        ...["Shah Alam", "Petaling Jaya", "Klang"].map(title => ({ title, detail: "Area map", to: "/map" })),
+      ],
+      shelters: awareness.filter(item => item.kind === "shelter").map(item => ({
+        title: item.title.replace("Sample PPS · ", ""),
+        detail: `${item.status} · Confirm opening before travelling`, to: "/map",
+      })),
+    },
+  };
+}

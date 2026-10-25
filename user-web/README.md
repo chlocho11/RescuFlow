@@ -3,6 +3,33 @@
 Mobile-first Citizen and Volunteer application using React, Vite and TypeScript.
 The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handover.
 
+## Current authentication — 25 October 2026
+
+`/login` and `/volunteer/login` now use real Firebase Google popup sign-in against
+the `rescuflow` project. `/account` and `/volunteer/account` display the name and
+email reported by Firebase. `GoogleProvider` observes Firebase auth restoration
+and calls Firebase sign-out; it cannot create a synthetic authenticated session.
+Google account control does not verify contact phone numbers or Volunteer approval.
+Private scenario workflows are blocked for real users until profiles, storage,
+rules and trusted commands are implemented. Admin retains its separate preview.
+
+Enable Google in Firebase Authentication, select a support email, and authorise
+`localhost` in Authentication Settings. Use `http://localhost:5173/login` for local
+testing. Allow sign-in popups. No Firebase emulator is needed for Google sign-in.
+Never enter a Google password into RescuFlow; complete Google's own sign-in window.
+Popup cancellation, blocking, network, provider and domain failures are displayed.
+Firebase's browser-local persistence restores sign-in after refresh, subject to
+browser storage availability. Real mobile/browser popup behaviour still needs testing.
+
+Manual acceptance: sign in, confirm the account page and the same UID in Firebase
+Console Authentication Users, refresh, sign out, and confirm restricted URLs
+return to login. A real Google account sign-in must be completed by the owner;
+unit tests mock the provider and cannot establish OAuth success.
+
+The route table and phone-preview notes below describe historical frontend work
+and are superseded by this section for authentication. The development phone
+emulator remains isolated and is not the current product login.
+
 ## Run and check
 
 Use Node 24 LTS and npm. From this folder:
@@ -56,7 +83,7 @@ to the local `demo-rescuflow` Authentication emulator. It sends no SMS and never
 falls back to live authentication. Console-configured test numbers/codes do not
 apply to the emulator. Accounts are local and reset when the emulator restarts.
 It does not create a product role session, profile, approval or mission access.
-The existing `/login` and `/volunteer/login` routes remain local UI simulations.
+The emulator does not affect the live Google login routes.
 The test route and its Firebase code are excluded from production builds.
 Real SMS, reCAPTCHA and deployed-domain behaviour remain unverified.
 

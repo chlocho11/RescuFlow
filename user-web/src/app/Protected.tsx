@@ -9,10 +9,11 @@ export function Protected({
   volunteer?: boolean;
   operational?: boolean;
 }) {
-  const { session } = useSession();
+  const { session, authReady } = useSession();
   const s = useScenario();
   const location = useLocation();
   const role = volunteer ? "volunteer" : "citizen";
+  if (authReady === false) return <p role="status">Checking sign-in…</p>;
   if (session?.role !== role)
     return (
       <Navigate
@@ -20,6 +21,9 @@ export function Protected({
         replace
       />
     );
+  if (session.uid) return <Restricted><p>{volunteer
+    ? "Volunteer profile storage and approval are not connected yet. Mission access remains restricted."
+    : "Profile storage and rescue workflows are not connected yet. Your account is signed in, but private records are not available."}</p></Restricted>;
   if (
     operational &&
     s.volunteers.find((v) => v.id === "V-018")?.status !== "Approved"

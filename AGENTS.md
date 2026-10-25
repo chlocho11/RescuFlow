@@ -1,5 +1,22 @@
 # AGENTS.md — RescuFlow CP2 Development Guide
 
+## Owner-approved authentication amendment — 25 October 2026
+
+The owner explicitly approved replacing Citizen/Volunteer phone OTP with Firebase
+Google sign-in to avoid SMS delivery costs. This amendment supersedes all phone-OTP-only
+requirements below and in the v3 handover. It is owner approval, not evidence of supervisor approval.
+Firebase UID remains authoritative identity. Phone numbers are contact information and
+must be labelled unverified unless independently verified. Google sign-in does not prove
+legal identity or Volunteer eligibility. Volunteer documents, trusted Admin approval,
+UID-linked eligibility and operational-only Volunteer ID remain required. Role selection
+is navigation intent only. Admin authentication remains separately unresolved.
+Do not introduce password login or WhatsApp OTP without a further approved decision.
+
+The current integration increment connects real Google sign-in, auth-state restoration
+and sign-out. Firestore profiles, application submission and approval are not implemented;
+real authenticated users must not inherit synthetic profiles or sample approval. Mock
+workflows are historical development references, not functioning backend operations.
+
 ## 1. Purpose and source of truth
 
 RescuFlow is a Sunway University capstone: **An AI-Assisted Geospatial Platform for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coordination**.
