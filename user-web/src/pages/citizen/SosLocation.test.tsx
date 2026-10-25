@@ -26,3 +26,11 @@ it("invalidates confirmation whenever the map location changes", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Choose map point" }));
   expect(screen.getByRole("checkbox", { name: "I confirm this location is correct." })).not.toBeChecked();
 });
+
+it("requires confirmation again when the rescue address changes", async () => {
+  render(<Example />);
+  await userEvent.click(screen.getByRole("button", { name: "Choose map point" }));
+  await userEvent.click(screen.getByRole("checkbox", { name: "I confirm this location is correct." }));
+  await userEvent.type(screen.getByLabelText("Rescue address or landmark (optional)"), "Different landmark");
+  expect(screen.getByRole("checkbox", { name: "I confirm this location is correct." })).not.toBeChecked();
+});

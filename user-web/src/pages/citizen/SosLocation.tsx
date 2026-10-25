@@ -43,7 +43,7 @@ export function SosLocation({ value, onChange }: { value: RescueLocation; onChan
   function map(large = false) { return <div className={`sos-location-map${large ? " is-picker" : ""}`}><GoogleBasemap items={items} onSelect={() => {}} zoom={value.point ? 16 : 12} center={value.point} onPickPosition={select} mapLabel="Rescue location map" publicMarkers /></div>; }
   return <div className="sos-location">
     {map()}
-    <label className="sos-address">Rescue address or landmark (optional)<input value={value.address} autoComplete="street-address" placeholder="Add an address or landmark" onChange={event => onChange({ ...value, address: event.target.value })} /></label>
+    <label className="sos-address">Rescue address or landmark (optional)<input value={value.address} autoComplete="street-address" placeholder="Add an address or landmark" onChange={event => onChange({ ...value, address: event.target.value, confirmed: false })} /></label>
     <div className="sos-location-actions"><button type="button" disabled={busy} onClick={locate}><Crosshair size={18} />{busy ? "Locating…" : "Use my location"}</button><button type="button" onClick={() => setPicker(true)}><MapPin size={18} />Set manually</button></div>
     {message && <p className="sos-location-message" role="status">{message}</p>}
     {value.point && <small className="sos-coordinates">{value.point.lat.toFixed(5)}, {value.point.lng.toFixed(5)}{value.observedAt ? ` · Recorded ${new Date(value.observedAt).toLocaleTimeString("en-MY", { hour: "2-digit", minute: "2-digit" })}` : " · Manually selected"}</small>}

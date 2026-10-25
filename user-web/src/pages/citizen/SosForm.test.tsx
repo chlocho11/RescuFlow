@@ -4,7 +4,8 @@ import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
 import { SosForm } from "./SosForm";
 import { emptySosInput } from "./sosModel";
-vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: "test-uid" } }) }));
+const identity = vi.hoisted(() => ({ uid: "test-uid" }));
+vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: identity.uid } }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Confirmed map</div> }));
 vi.mock("./SosDetails", () => ({ SosDetails: ({ onChange, onReview }: { onChange(value: unknown): void; onReview(): void }) => <button onClick={() => { onChange({ ...emptySosInput(), emergency: "Evacuation help", people: 3, description: "Need help", waterLevel: "Not sure", location: { point: { lat: 3, lng: 101 }, confirmed: true, address: "Example" } }); onReview(); }}>Review request</button> }));
 it("keeps unconfirmed submission in Review and reuses the retry key", async () => {
@@ -27,4 +28,15 @@ it("shows a receipt only after service acknowledgement and never passes preview 
   expect(screen.getByRole("link", { name: "Track request" })).toHaveAttribute("href", "/dev/preview/track");
   await userEvent.click(screen.getByRole("button", { name: "View submitted details" }));
   expect(screen.queryByRole("button", { name: "Submit SOS" })).not.toBeInTheDocument();
+});
+
+it("clears the original SOS draft when the authenticated UID changes", async () => {
+  const view = render(<MemoryRouter><SosForm /></MemoryRouter>);
+  await userEvent.click(screen.getByRole("button", { name: "Review request" }));
+  expect(screen.getByRole("heading", { name: "Review request" })).toBeInTheDocument();
+  identity.uid = "different-user";
+  view.rerender(<MemoryRouter><SosForm /></MemoryRouter>);
+  expect(screen.getByRole("heading", { name: "Request rescue" })).toBeInTheDocument();
+  expect(screen.queryByText("Need help")).not.toBeInTheDocument();
+  identity.uid = "test-uid";
 });

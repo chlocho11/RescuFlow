@@ -9,8 +9,13 @@ import { emptySosInput } from "./sosModel";
 import { sosSubmissionService } from "./sosService";
 import type { SosInput } from "./sosModel";
 import type { SosReceipt, SosSubmissionService } from "./sosService";
-export function SosForm({ preview = false, submissionService = sosSubmissionService }: { preview?: boolean; submissionService?: SosSubmissionService }) {
+type SosFormProps = { preview?: boolean; submissionService?: SosSubmissionService };
+export function SosForm({ preview = false, submissionService = sosSubmissionService }: SosFormProps) {
   const { session } = useSession();
+  const actorUid = preview ? undefined : session?.uid;
+  return <SosWorkspace key={preview ? "preview" : actorUid || "guest"} preview={preview} submissionService={submissionService} actorUid={actorUid} />;
+}
+function SosWorkspace({ preview, submissionService, actorUid }: { preview: boolean; submissionService: SosSubmissionService; actorUid?: string }) {
   const [value, setValue] = useState(emptySosInput);
   const [step, setStep] = useState(0), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [receipt, setReceipt] = useState<SosReceipt>();
@@ -26,7 +31,7 @@ export function SosForm({ preview = false, submissionService = sosSubmissionServ
     const controller = new AbortController(); pending.current = controller;
     setBusy(true); setError("");
     try {
-      const result = await submissionService.submit(value, { actorUid: preview ? undefined : session?.uid, submissionKey: submissionKey.current, signal: controller.signal });
+      const result = await submissionService.submit(value, { actorUid, submissionKey: submissionKey.current, signal: controller.signal });
       if (controller.signal.aborted) return;
       if (!result.reference || !Number.isFinite(Date.parse(result.receivedAt))) throw new Error("Submission could not be confirmed. Please try again.");
       setReceipt(result); setStep(2);

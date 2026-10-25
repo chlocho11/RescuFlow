@@ -63,3 +63,5 @@
 .rf-preview-notice > span { flex:1; min-width:0; }
 .rf-preview-notice a { margin-left:0; flex-shrink:0; }
 .rf-preview-notice button { flex-shrink:0; padding:4px; }
+
+.track-page h1:focus { outline:none; }

@@ -341,3 +341,48 @@ muted red rescue actions, 16px controls, white grouped review boxes and shared n
 Preview routes and fixtures must be development-only, with no synthetic Firebase session, UID,
 profile saving, real submission, eligibility or mission locking. Production protected routes stay
 restricted until real profile/request services are integrated. Preserve /mobile.
+
+
+### SOS/Track implementation record — 26 October 2026
+
+Implemented in separate local commits on codex/sos-tracking-ui:
+- f3f7bdd: isolated development preview access and profile forms, without a synthetic Firebase session.
+- 77e7f2e: empty SOS input model, validation, explicit GPS request and manual map/coordinate selection.
+- d2fba17: structured intake, water level, people, reported assessment, vulnerabilities and actual selected File objects.
+- 9119d3a: blue progress, white grouped review boxes, stable retry key, truthful receipt/error boundary, preview-only acknowledgement.
+- 3bbe1b6: compact tracking rows, filters and replaceable private tracking source.
+- 0ac0055: detail dialogs, assigned-progress page, timestamped reported positions, cancellation acknowledgement and development scenarios.
+
+Current actual behaviour: /dev/preview/sos and /dev/preview/track are reachable only in development.
+The sign-in/role screens and guest dialog provide a development shortcut. Preview acknowledgement
+adds an in-memory tracking record; Reset or leaving the preview discards those records. No Firebase
+identity, profile approval, mission lock, real rescue submission, upload or server write is simulated
+as production functionality. Scenario names and positions are fictional. Private IC is not included
+in the SOS payload or tracking record. Selected photo Blob URLs are revoked on removal/unmount.
+
+Production boundaries: SosSubmissionService is a page command contract, not a Firestore schema;
+the default adapter refuses submission. TrackingSource defaults to unavailable, never sample data,
+and provides load/cancel and an optional subscription contract for later real services. UID changes
+remount private tracking state; subscriptions and loads abort/unsubscribe on teardown. Cancellation
+controls reflect the provisional pre-assignment rule, but trusted commands must enforce it and handle
+races before integration. The client retry key alone does not establish server idempotency. Profile
+completion, owned request loading, Functions persistence/idempotency, media Storage, AI enrichment,
+deterministic priority, realtime delivery and Admin/Volunteer operations remain integration work.
+Messaging/contact buttons show an unavailable state; no messages or phone calls are fabricated.
+
+Browser validation with simulated values exercised manual coordinates, location reconfirmation,
+intake/review, preview receipt -> matching history record, cancellation -> updated status, assigned
+Volunteer detail, and a 320px viewport without horizontal overflow. Actual GPS permission was not
+accepted on the owner's behalf. Desktop emulation does not certify real-phone permission behaviour.
+Production output must exclude the preview entry, examples and bypass links. /mobile is unchanged.
+
+
+Final verification: full user-web suite passed 65 tests across 19 files. The subsequent SOS UID
+isolation regression and affected SOS/Track tests passed 4 tests across 2 files. Final build, lint
+and git diff --check passed. Production JS was inspected for absence of preview entry text, bypass
+links and PREVIEW-CASE fixtures. Browser screenshots are saved as sos-details-built.png,
+sos-review-built.png, tracking-list-built.png, tracking-progress-built.png and
+tracking-assigned-built.png under the task visualization directory. No actual Firebase request,
+media upload, message, call, backend deployment or mission assignment was performed.
+A final small hardening commit contains photo URL cleanup, draft/location reconfirmation,
+account-scoped draft/record state, detail scroll/focus handling, preview shortcut and this record.

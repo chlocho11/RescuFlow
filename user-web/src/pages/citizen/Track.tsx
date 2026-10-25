@@ -16,6 +16,8 @@ function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: strin
   const [snapshot, setSnapshot] = useState<TrackingSnapshot>();
   const [error, setError] = useState(false), [retry, setRetry] = useState(0), [selected, setSelected] = useState<string>();
   const opener = useRef<HTMLElement | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const listScroll = useRef(0);
   const lifecycle = useRef<AbortController | null>(null);
   useEffect(() => {
     const controller = new AbortController(); lifecycle.current = controller;
@@ -27,7 +29,7 @@ function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: strin
   }, [dataSource, actorUid, preview, retry]);
   const records = snapshot?.status === "ready" ? snapshot.records : [];
   const record = records.find(item => item.reference === selected);
-  function close() { setSelected(undefined); requestAnimationFrame(() => opener.current?.focus({ preventScroll: true })); }
+  function close() { setSelected(undefined); requestAnimationFrame(() => { if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }); else heading.current?.focus({ preventScroll: true }); window.scrollTo(0, listScroll.current); }); }
   async function cancel() {
     if (!record || !lifecycle.current) throw new Error("Request information is unavailable.");
     const updated = await dataSource.cancel(record.reference, { actorUid, signal: lifecycle.current.signal });
@@ -37,9 +39,9 @@ function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: strin
   }
   const pageDetail = record && ["Assigned", "En route", "Assistance in progress"].includes(record.status);
   return <section className="track-page">
-    <header className="track-page-heading">{pageDetail && <button type="button" className="sos-back" aria-label="Back to Track" onClick={close}><ArrowLeft size={20} /></button>}<h1>{pageDetail ? "Rescue progress" : "Track"}</h1></header>
+    <header className="track-page-heading">{pageDetail && <button type="button" className="sos-back" aria-label="Back to Track" onClick={close}><ArrowLeft size={20} /></button>}<h1 ref={heading} tabIndex={-1}>{pageDetail ? "Rescue progress" : "Track"}</h1></header>
     {pageDetail ? <><SosProgress step={2} labels={["Received", "Reviewed", "Assigned", "Completed"]} ariaLabel="Rescue progress" /><TrackingDetail record={record} onCancel={cancel} /></> : <>
-      {error || snapshot?.status === "unavailable" || (!actorUid && !preview) ? <div className="track-empty" role="status"><p>Request information is unavailable.</p><button className="sos-secondary" type="button" onClick={() => setRetry(value => value + 1)}>Try again</button></div> : !snapshot ? <p role="status">Loading your requests…</p> : <TrackList records={records} rescuePath={preview ? "/dev/preview/sos" : "/sos"} onOpen={value => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSelected(value.reference); }} />}
+      {error || snapshot?.status === "unavailable" || (!actorUid && !preview) ? <div className="track-empty" role="status"><p>Request information is unavailable.</p><button className="sos-secondary" type="button" onClick={() => setRetry(value => value + 1)}>Try again</button></div> : !snapshot ? <p role="status">Loading your requests…</p> : <TrackList records={records} rescuePath={preview ? "/dev/preview/sos" : "/sos"} onOpen={value => { listScroll.current = window.scrollY; opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSelected(value.reference); if (["Assigned", "En route", "Assistance in progress"].includes(value.status)) requestAnimationFrame(() => { window.scrollTo(0, 0); heading.current?.focus({ preventScroll: true }); }); }} />}
       {record && <Dialog title={record.status === "Completed" ? "Rescue details" : "Rescue progress"} onClose={close}><TrackingDetail record={record} onCancel={cancel} /></Dialog>}
     </>}
   </section>;

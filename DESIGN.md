@@ -243,3 +243,15 @@ Owner approved Choose your role, email/password alongside Google, IC for both Ci
 Role heading slides upward once (14px/400ms), disabled with reduced motion. Keep access pages outside
 the map/Home shell. Guest SOS/Track uses a modal; cancellation returns Home. Onboarding and Volunteer
 approval are separate from authentication. Real profile persistence is not connected in this increment.
+
+
+### Approved SOS and tracking revision — 26 October 2026
+
+Use the revised owner-approved boards: compact embedded location map, explicit Use my location,
+manual map/coordinate placement and reconfirmation after changes; blue Details/Review/Sent progress;
+red #B95159 rescue actions; white 20px grouped review boxes on a pale background; 16px controls and
+28px task headings. Keep original citizen facts apart from reported assessment and later priority.
+Tracking uses compact filtered rows, centred vertical-timeline dialogs before assignment/after
+completion and a full detail page with a small reported-position map after assignment. No ratings,
+automatic dispatch, guaranteed ETA or live/background-location claims. Keep the single shared
+Home/Map/SOS/Track/Alerts navigation. Development preview controls are isolated and absent in builds.
