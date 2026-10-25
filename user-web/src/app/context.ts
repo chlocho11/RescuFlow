@@ -6,7 +6,7 @@ import { createLocalService } from "../../../dev-mocks/service";
 
 
 export const service = createLocalService();
-export type Session = { role: Role; name: string; uid?: string; email?: string } | null;
+export type Session = { role: Role; name: string; uid?: string; email?: string; requiresVerification?: boolean } | null;
 export type SosDraft = {
   description: string;
   area: string;
@@ -21,6 +21,7 @@ export type SessionValue = {
   session: Session;
   authReady?: boolean;
   signIn(role: Role, name?: string): void | Promise<void>;
+  refreshAuth?(): Promise<boolean>;
   signOut(): void | Promise<void>;
   run(command: Command): Promise<boolean>;
   error: string;

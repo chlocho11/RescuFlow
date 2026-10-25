@@ -309,3 +309,24 @@ Layer checkboxes control map overlays only; clearing them does not remove catego
 ### C02 review correction: footer and Cases cards (25 October 2026)
 
 Remove the exposed map-credit strip below the information sheet: anchor the sheet at the navigation boundary and size the basemap above it so Google attribution remains visible. Override shared Citizen bottom padding only on Map to avoid document overflow. Cases list now expands on mode selection into horizontally swipeable, scroll-snapping cards: urgency, operational status, approximate area/title, people and situation summary, plus View for existing in-map detail. Public citizen names remain excluded. Flood categories retain their vertical grey rows. Cards use existing public-safe service records; no backend or real-data integration is implied. Await owner review before commit or the next page.
+
+
+### Access increment — owner-approved implementation, 25 October 2026
+
+- C02 Map was committed by the owner as dc4809e. This increment touches access and onboarding only; SOS intake redesign is not included yet.
+- Approved visual reference: six-panel access concept; heading Choose your role, one-time slide-up with reduced-motion alternative, no app logo, #408CCF primary buttons, 16px input/button corners, 22px role cards and 24px guest dialog.
+- Guest protected routes show a sign-in/signup dialog; dismissal returns Home. Sign-in/signup intent and a restricted local return path survive role selection and authentication.
+- Real Firebase SDK actions: Google popup, email/password signup and login, verification mail/resend/refresh, password-reset mail, auth restoration and sign-out. Email/password requires project provider configuration. Duplicate provider accounts are not automatically merged; secure explicit linking is deferred to account management.
+- Citizen and Volunteer profile forms collect full name, contact phone (unverified) and private IC number; Volunteer includes contact email, optional organisation, identity document and required certification. No synthetic defaults or local/session-storage persistence. Selected files remain File objects in component memory; no filename-only upload claim.
+- Replaceable OnboardingService receives UID, role and typed form values. Current adapter deliberately rejects saves: Firestore schema/rules, trusted ownership validation, Storage uploads, review/approval and persistence are pending. Successful saving and successful rescue submission must not be simulated.
+- Verification: component tests cover guest prompt dismissal, preserved intent, Firebase credential submission, mismatch rejection, reset flow, email verification, IC isolation and truthful save failure; existing Google and Volunteer-denial tests retained. Browser preview checks styling and navigation only; no real accounts/emails/documents submitted during visual QA.
+- Await owner visual review before committing this access increment or redesigning the SOS intake page. Preserve /mobile and unrelated edits.
+
+
+Access verification result: user-web build and lint passed; focused Google/access/redirect tests passed
+(16 tests before the final three added access cases). Full-suite run then passed 50 of 51 tests;
+the only failure was Home's old /login href expectation after the approved /access change. After
+updating that expectation, affected Home and access suites passed all 17 tests. Browser checks at
+390x844 confirmed role selection, both auth layouts, Volunteer navigation, centred SOS prompt and
+Not now returning Home. No Firebase console changes, live account creation, verification/reset
+email delivery, uploads, profile writes, deployment or commit were performed. /mobile is untouched.

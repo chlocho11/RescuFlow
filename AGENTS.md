@@ -1,5 +1,28 @@
 # AGENTS.md — RescuFlow CP2 Development Guide
 
+## Latest owner-approved access amendment — 25 October 2026
+
+In the design review the owner explicitly chose **Add email/password and Google**, then
+approved implementation. This supersedes the earlier Google-only prohibition on password
+login for Citizen/Volunteer; it does not change Admin provisioning. Use Firebase email/password
+and Google providers, Firebase email verification and password reset. Never request a Google
+password inside RescuFlow or automatically merge accounts on matching email. Account collision
+errors must direct users to their existing method; explicit secure linking remains a separate
+account-management increment.
+
+The owner also approved collecting IC number for both Citizen and Volunteer, after authentication,
+with full name and contact phone. Phone remains unverified contact information. IC data is private,
+not identity verification, and must never enter public map models, synthetic profiles or browser
+persistent storage. Role selection is navigation intent only. Volunteer document review, trusted
+Admin approval and UID-based eligibility remain required.
+
+This increment adds Firebase SDK authentication actions and styled access/onboarding pages.
+Profile saving, document uploads and application approval still have no persistent backend adapter;
+the onboarding service rejects saves explicitly and cannot grant operational access. Do not claim
+that the presence of these forms means profile registration or rescue workflows are connected.
+Firebase console provider enablement and real email delivery need environment verification.
+
+
 ## Owner-approved authentication amendment — 25 October 2026
 
 The owner explicitly approved replacing Citizen/Volunteer phone OTP with Firebase

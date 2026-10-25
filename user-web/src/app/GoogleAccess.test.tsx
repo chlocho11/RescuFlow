@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -48,7 +48,8 @@ describe("Firebase Google access", () => {
   it("keeps SOS as an authenticated rescue intent from the public Map", async () => {
     open("/map");
     await userEvent.click(screen.getByRole("link", { name: "SOS" }));
-    expect(await screen.findByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(within(screen.getByRole("dialog")).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Fsos"));
     expect(firebase.googleSignIn).not.toHaveBeenCalled();
   });
   it("shows a recoverable popup error without creating a session", async () => {
@@ -73,7 +74,8 @@ describe("Firebase Google access", () => {
   it("does not present scenario profiles as the signed-in person's records", async () => {
     firebase.restored = identity;
     open("/profile");
-    expect(await screen.findByText(/profile storage.*not connected/i)).toBeInTheDocument();
+    expect(await screen.findByLabelText("IC number")).toHaveValue("");
+    expect(screen.getByLabelText("Contact phone number")).toHaveValue("");
     expect(screen.queryByLabelText("Authenticated phone")).not.toBeInTheDocument();
   });
 });

@@ -25,3 +25,5 @@
 @import "./ios.css";
 @import "../components/maps/CitizenMap.css";
 @import "../components/navigation/BottomNavigation.css";
+
+@import "../pages/auth/Access.css";

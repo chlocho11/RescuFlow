@@ -234,3 +234,12 @@ Layer checkboxes control map overlays only; clearing them does not remove catego
 ### C02 review correction: footer and Cases cards (25 October 2026)
 
 Remove the exposed map-credit strip below the information sheet: anchor the sheet at the navigation boundary and size the basemap above it so Google attribution remains visible. Override shared Citizen bottom padding only on Map to avoid document overflow. Cases list now expands on mode selection into horizontally swipeable, scroll-snapping cards: urgency, operational status, approximate area/title, people and situation summary, plus View for existing in-map detail. Public citizen names remain excluded. Flood categories retain their vertical grey rows. Cards use existing public-safe service records; no backend or real-data integration is implied. Await owner review before commit or the next page.
+
+
+### Approved access screens — 25 October 2026
+
+Owner approved Choose your role, email/password alongside Google, IC for both Citizen and Volunteer,
+16px inputs/buttons, 22px role cards, 24px guest dialog, and flat #408CCF primary buttons. No app logo.
+Role heading slides upward once (14px/400ms), disabled with reduced motion. Keep access pages outside
+the map/Home shell. Guest SOS/Track uses a modal; cancellation returns Home. Onboarding and Volunteer
+approval are separate from authentication. Real profile persistence is not connected in this increment.

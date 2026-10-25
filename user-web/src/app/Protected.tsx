@@ -1,5 +1,8 @@
-import { Navigate,Outlet,useLocation } from "react-router";
+import { Navigate,Outlet,useLocation,useNavigate } from "react-router";
 import { useScenario,useSession } from "./context";
+import { CitizenHome } from "../pages/citizen/CitizenHome";
+import { Dialog } from "../components/ui";
+import { Link } from "react-router";
 import { Restricted } from "./layouts/UserShell";
 
 export function Protected({
@@ -12,15 +15,20 @@ export function Protected({
   const { session, authReady } = useSession();
   const s = useScenario();
   const location = useLocation();
+  const navigate = useNavigate();
   const role = volunteer ? "volunteer" : "citizen";
   if (authReady === false) return <p role="status">Checking sign-in…</p>;
-  if (session?.role !== role)
-    return (
-      <Navigate
-        to={`${volunteer ? "/volunteer/login" : "/login"}?returnTo=${encodeURIComponent(location.pathname)}`}
-        replace
-      />
-    );
+  if (session?.role !== role) return <>
+    <CitizenHome />
+    <Dialog title={location.pathname === "/track" ? "Sign in to track your rescue" : location.pathname === "/sos" ? "Sign in to request rescue" : "Sign in to continue"} onClose={() => navigate("/", { replace: true })}>
+      <div className="access-prompt"><p>Create an account or sign in to submit and track your request.</p>
+      <Link className="access-primary" to={`/access?returnTo=${encodeURIComponent(location.pathname)}`}>Sign in</Link>
+      <Link className="access-google" to={`/access?intent=signup&returnTo=${encodeURIComponent(location.pathname)}`}>Sign up</Link>
+      <button className="access-guest" onClick={() => navigate("/", { replace: true })}>Not now</button></div>
+    </Dialog>
+  </>;
+  if (session.requiresVerification) return <Navigate to={`${volunteer ? "/volunteer" : ""}/account?returnTo=${encodeURIComponent(location.pathname)}`} replace />;
+  if (session.uid && !volunteer) return <Navigate to={`/account?returnTo=${encodeURIComponent(location.pathname)}`} replace />;
   if (session.uid) return <Restricted><p>{volunteer
     ? "Volunteer profile storage and approval are not connected yet. Mission access remains restricted."
     : "Profile storage and rescue workflows are not connected yet. Your account is signed in, but private records are not available."}</p></Restricted>;

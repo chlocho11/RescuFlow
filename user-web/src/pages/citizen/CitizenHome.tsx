@@ -121,7 +121,7 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
         <span className="home-row-icon"><ClipboardList size={23} /></span><div className="home-row-copy">
           <strong>{!uid ? "Your request updates" : request?.status === "empty" ? "No active rescue request" : "Your request updates"}</strong>
           <p>{!uid ? "Sign in to view your request." : !result ? "Loading…" : result.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
-          {!uid && <Link to="/login">Sign in <ChevronRight size={14} /></Link>}
+          {!uid && <Link to="/access">Sign in <ChevronRight size={14} /></Link>}
         </div>
       </div>}
     </section>

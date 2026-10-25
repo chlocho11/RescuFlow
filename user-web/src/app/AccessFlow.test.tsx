@@ -1,0 +1,99 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+import { beforeEach, expect, it, vi } from "vitest";
+import UserApp from "./UserApp";
+const api = vi.hoisted(() => ({ observeIdentity: vi.fn(), googleSignIn: vi.fn(), emailSignIn: vi.fn(), emailSignUp: vi.fn(), resetPassword: vi.fn(), sendVerification: vi.fn(), refreshIdentity: vi.fn(), firebaseSignOut: vi.fn() }));
+vi.mock("../lib/googleAuth", async () => ({ ...await vi.importActual("../lib/googleAuth"), ...api }));
+function open(path: string) { render(<MemoryRouter initialEntries={[path]}><UserApp /></MemoryRouter>); }
+beforeEach(() => { vi.clearAllMocks(); api.observeIdentity.mockImplementation(next => { next(null); return () => {}; }); });
+it("asks guests to sign in for Track and returns Home when dismissed", async () => {
+  open("/track");
+  const dialog = await screen.findByRole("dialog");
+  expect(within(dialog).getByRole("link", { name: "Sign up" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Ftrack"));
+  await userEvent.click(within(dialog).getByRole("button", { name: "Not now" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
+});
+it("preserves the protected intent through role selection", async () => {
+  open("/access?returnTo=%2Fsos");
+  expect(screen.getByRole("heading", { name: "Choose your role" })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("radio", { name: /Citizen/ }));
+  await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(await screen.findByLabelText("Email")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Sign up" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Fsos"));
+});
+it("uses Firebase email sign-in with the entered credentials", async () => {
+  open("/login");
+  await userEvent.type(screen.getByLabelText("Email"), "citizen@example.test");
+  await userEvent.type(screen.getByLabelText("Password", { exact: true }), "A-test-passphrase");
+  await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+  expect(api.emailSignIn).toHaveBeenCalledWith("citizen@example.test", "A-test-passphrase");
+});
+it("does not create an account when passwords differ", async () => {
+  open("/signup");
+  await userEvent.type(screen.getByLabelText("Email"), "citizen@example.test");
+  await userEvent.type(screen.getByLabelText("Password", { exact: true }), "A-test-passphrase");
+  await userEvent.type(screen.getByLabelText("Confirm password"), "Different-passphrase");
+  await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Passwords do not match");
+  expect(api.emailSignUp).not.toHaveBeenCalled();
+});
+it("collects Citizen IC without inheriting a sample profile or storing it locally", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", displayName: "", emailVerified: true, providerData: [] }); return () => {}; });
+  const spy = vi.spyOn(Storage.prototype, "setItem");
+  open("/account");
+  expect(await screen.findByLabelText("IC number")).toHaveValue("");
+  expect(screen.getByLabelText("Full name" )).toHaveValue("");
+  expect(screen.getByLabelText("Contact phone number")).toHaveValue("");
+  expect(screen.getByText(/Unverified/)).toBeInTheDocument();
+  expect(spy).not.toHaveBeenCalled(); spy.mockRestore();
+});
+
+it("uses Firebase password recovery without exposing the account existence", async () => {
+  open("/reset-password");
+  await userEvent.type(screen.getByLabelText("Email"), "citizen@example.test");
+  await userEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+  expect(api.resetPassword).toHaveBeenCalledWith("citizen@example.test");
+  expect(await screen.findByRole("status")).toHaveTextContent("If an account is eligible");
+});
+it("requires email verification before collecting profile information", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "new-user", email: "person@example.test", emailVerified: false, providerData: [{ providerId: "password" }] }); return () => {}; });
+  open("/account");
+  expect(await screen.findByRole("heading", { name: "Verify your email" })).toBeInTheDocument();
+  expect(screen.queryByLabelText("IC number")).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Resend verification email" }));
+  expect(api.sendVerification).toHaveBeenCalledOnce();
+});
+it("does not report an unconnected profile as saved", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", displayName: "", emailVerified: true, providerData: [] }); return () => {}; });
+  open("/account");
+  await userEvent.type(await screen.findByLabelText("Full name"), "Simulated Citizen");
+  await userEvent.type(screen.getByLabelText("Contact phone number"), "+60000000000");
+  await userEvent.type(screen.getByLabelText("IC number"), "SIMULATED-IC");
+  await userEvent.click(screen.getByRole("button", { name: "Save and continue" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("have not been stored");
+  expect(screen.queryByText("Your profile was saved.")).not.toBeInTheDocument();
+});
+
+it("refreshes verified Firebase identity before showing the IC form", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "new-user", email: "person@example.test", emailVerified: false, providerData: [{ providerId: "password" }] }); return () => {}; });
+  api.refreshIdentity.mockResolvedValue({ uid: "new-user", email: "person@example.test", emailVerified: true, providerData: [{ providerId: "password" }] });
+  open("/account");
+  await userEvent.click(await screen.findByRole("button", { name: "I have verified my email" }));
+  expect(await screen.findByLabelText("IC number")).toBeInTheDocument();
+});
+it("keeps authenticated Citizen SOS intent in onboarding while storage is unavailable", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", emailVerified: true, providerData: [] }); return () => {}; });
+  open("/sos");
+  expect(await screen.findByRole("heading", { name: "Complete your profile" })).toBeInTheDocument();
+  expect(screen.queryByText("Request received")).not.toBeInTheDocument();
+});
+it("collects Volunteer IC and actual document selections without granting mission access", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", emailVerified: true, providerData: [] }); return () => {}; });
+  open("/volunteer/apply");
+  expect(await screen.findByLabelText("IC number")).toHaveValue("");
+  expect(screen.getByLabelText("Identity document")).toHaveAttribute("type", "file");
+  expect(screen.getByLabelText("Volunteer / rescue certification")).toBeRequired();
+  expect(screen.getByText("Approval is required before accessing missions.")).toBeInTheDocument();
+});

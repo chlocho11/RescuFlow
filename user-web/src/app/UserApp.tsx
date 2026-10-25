@@ -2,6 +2,7 @@ import { Navigate,Route,Routes } from "react-router";
 import { lazy, Suspense } from "react";
 import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
+import { ChooseRole } from "../pages/auth/ChooseRole";
 import { Auth } from "../pages/auth/Auth";
 import { Account } from "../pages/auth/Account";
 import { AlertDetail } from "../pages/citizen/AlertDetail";
@@ -15,12 +16,10 @@ import { About } from "../pages/common/About";
 import { Chat } from "../pages/common/Chat";
 import { Contacts } from "../pages/common/Contacts";
 import { Preparedness } from "../pages/common/Preparedness";
-import { Profile } from "../pages/common/Profile";
 import { Settings } from "../pages/common/Settings";
 import { ApplicationStatus } from "../pages/volunteer/ApplicationStatus";
 import { MissionDetail } from "../pages/volunteer/MissionDetail";
 import { Missions } from "../pages/volunteer/Missions";
-import { VolunteerApplication } from "../pages/volunteer/VolunteerApplication";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
 import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
 import { Protected } from "./Protected";
@@ -50,19 +49,28 @@ export default function UserApp() {
         {PhoneAuthTest && <Route path="/dev/phone-auth" element={
           <Suspense fallback={<p role="status">Loading authentication test…</p>}><PhoneAuthTest /></Suspense>
         } />}
+        <Route path="access" element={<ChooseRole />} />
+        <Route path="login" element={<Auth />} />
+        <Route path="signup" element={<Auth key="signup" />} />
+        <Route path="reset-password" element={<Auth key="reset" />} />
+        <Route path="account" element={<Account key="citizen-onboarding" />} />
+        <Route path="profile" element={<Account key="citizen-onboarding" />} />
+        <Route path="volunteer/login" element={<Auth volunteer />} />
+        <Route path="volunteer/signup" element={<Auth key="volunteer-signup" volunteer />} />
+        <Route path="volunteer/reset-password" element={<Auth key="volunteer-reset" volunteer />} />
+        <Route path="volunteer/account" element={<Account key="volunteer-onboarding" volunteer />} />
+        <Route path="volunteer/profile" element={<Account key="volunteer-onboarding" volunteer />} />
+        <Route path="volunteer/apply" element={<Account key="volunteer-onboarding" volunteer />} />
         <Route element={<UserShell />}>
           <Route index element={<CitizenHome />} />
           <Route path="map" element={<MapView />} />
           <Route path="alerts" element={<Alerts />} />
           <Route path="alerts/:id" element={<AlertDetail />} />
-          <Route path="login" element={<Auth />} />
-          <Route path="account" element={<Account />} />
           <Route path="preparedness" element={<Preparedness />} />
           <Route path="contacts" element={<Contacts />} />
           <Route path="about" element={<About />} />
           <Route path="settings" element={<Settings />} />
           <Route element={<Protected />}>
-            <Route path="profile" element={<Profile />} />
             <Route path="sos" element={<SosForm />} />
             <Route path="track" element={<Track />} />
             <Route path="requests/:id" element={<RequestDetail />} />
@@ -74,12 +82,8 @@ export default function UserApp() {
         </Route>
         <Route path="volunteer" element={<UserShell role="volunteer" />}>
           <Route index element={<Navigate to="home" replace />} />
-          <Route path="login" element={<Auth volunteer />} />
-          <Route path="account" element={<Account volunteer />} />
           <Route element={<Protected volunteer />}>
-            <Route path="apply" element={<VolunteerApplication />} />
             <Route path="application-status" element={<ApplicationStatus />} />
-            <Route path="profile" element={<Profile volunteer />} />
             <Route path="settings" element={<Settings />} />
             <Route path="more" element={<VolunteerMore />} />
             <Route element={<Protected volunteer operational />}>

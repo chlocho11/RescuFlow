@@ -96,6 +96,6 @@ describe("Citizen Home integration boundary", () => {
     await act(async () => { render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>); });
     expect(screen.getByText("Current conditions are unavailable")).toBeInTheDocument();
     expect(screen.queryByText("PRIVATE")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/access");
   });
 });

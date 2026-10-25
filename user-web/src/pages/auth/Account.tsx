@@ -1,22 +1,59 @@
-import { Navigate } from "react-router";
+import { useState } from "react";
+import { Link, Navigate, useSearchParams } from "react-router";
+import { ArrowLeft } from "lucide-react";
 import { useSession } from "../../app/context";
-import { MobilePage } from "../../app/layouts/MobilePage";
-
-export function Account({ volunteer = false }: { volunteer?: boolean }) {
-  const { session, authReady, signOut } = useSession();
+import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
+import { accessQuery, safeReturnTo } from "./accessFlow";
+import { onboardingService } from "./onboardingService";
+import type { OnboardingService } from "./onboardingService";
+export function Account({ volunteer = false, profileService = onboardingService }: { volunteer?: boolean; profileService?: OnboardingService }) {
+  const { session, authReady, signOut, refreshAuth } = useSession();
+  const [params] = useSearchParams();
+  const [fullName, setName] = useState(session?.name || ""), [phone, setPhone] = useState(""), [icNumber, setIc] = useState("");
+  const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
+  const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
+  const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   if (!authReady) return <p role="status">Checking sign-in…</p>;
   if (!session) return <Navigate to={volunteer ? "/volunteer/login" : "/login"} replace />;
-  return <MobilePage title="Your account">
-    <div className="ios-auth">
-      <div className="ios-auth-intro"><h2>You’re signed in</h2><p>Connected with your Google account.</p></div>
-      <dl className="rf-account-details">
-        <dt>Name</dt><dd>{session.name || "Not provided by Google"}</dd>
-        <dt>Email</dt><dd>{session.email || "Not provided by Google"}</dd>
-      </dl>
-      <p className="rf-note">{volunteer
-        ? "Volunteer application storage and approval are not connected yet. You have not been approved and cannot access missions."
-        : "Profile storage and rescue submission are not connected yet. Your Google sign-in is working; no rescue request has been submitted."}</p>
-      <button type="button" className="rf-button secondary" onClick={() => { void signOut(); }}>Sign out</button>
-    </div>
-  </MobilePage>;
+  const requiresVerification = session.requiresVerification;
+  async function verify(check: boolean) {
+    setBusy(true); setError(""); setNotice("");
+    try {
+      if (check) { const verified = await refreshAuth?.(); setNotice(verified ? "Email verified." : "Verification is still pending. Open the latest link in your inbox, then try again."); }
+      else { await sendVerification(); setNotice("Verification email sent. Check your inbox and spam folder."); }
+    } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(false); }
+  }
+  return <section className="access-page onboarding-page">
+    <Link className="access-back" to="/"><ArrowLeft size={19} />Home</Link>
+    <header><h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
+    <div className="access-identity">{session.email}</div>
+    {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :
+    <form className="access-form" onSubmit={async event => {
+      event.preventDefault(); setBusy(true); setError(""); setNotice("");
+      if (!session.uid) { setError("Sign in again before saving your profile."); setBusy(false); return; }
+      try {
+        await profileService.submit(session.uid, volunteer ? "volunteer" : "citizen", { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate });
+        setNotice(volunteer ? "Application submitted for review. Mission access requires Admin approval." : "Your profile was saved.");
+      } catch (issue) { setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
+      finally { setBusy(false); }
+    }}>
+      <label>Full name<input required autoComplete="name" value={fullName} onChange={e => setName(e.target.value)} /></label>
+      <label>Contact phone number<input required type="tel" autoComplete="tel" placeholder="+60" value={phone} onChange={e => setPhone(e.target.value)} aria-describedby="contact-phone-status" /></label>
+      <small id="contact-phone-status">Contact number · Unverified</small>
+      <label>IC number<input required autoComplete="off" value={icNumber} onChange={e => setIc(e.target.value)} aria-describedby="ic-privacy" /></label>
+      <small id="ic-privacy">Private identity information. This is not shown on public maps or case cards.</small>
+      {volunteer && <>
+        <label>Contact email<input type="email" required autoComplete="email" value={contactEmail} onChange={e => setEmail(e.target.value)} /></label>
+        <label>Organisation (optional)<input value={organisation} onChange={e => setOrganisation(e.target.value)} /></label>
+        <label>Identity document<input type="file" required accept=".pdf,.jpg,.jpeg,.png" onChange={e => setIdentity(e.target.files?.[0])} /></label>
+        <label>Volunteer / rescue certification<input type="file" required accept=".pdf,.jpg,.jpeg,.png" onChange={e => setCertificate(e.target.files?.[0])} /></label>
+        <small>Approval is required before accessing missions.</small>
+      </>}
+      <button className="access-primary" disabled={busy}>{busy ? "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
+    </form>}
+    {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
+    {notice && !requiresVerification && !volunteer && <Link className="access-guest" to={safeReturnTo(params.get("returnTo"))}>Continue</Link>}
+    <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
+    <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`}>Choose a different role</Link>
+  </section>;
 }
