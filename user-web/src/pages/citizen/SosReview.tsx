@@ -1,0 +1,15 @@
+import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
+import type { SosInput } from "./sosModel";
+export function SosReview({ value, onEdit, busy }: { value: SosInput; onEdit(): void; busy: boolean }) {
+  const rows = [["Emergency", value.emergency], ["People", String(value.people)], ["Water level", value.waterLevel], ["Extra help", value.extraHelp.join(", ") || "Not specified"], ...(value.reportedUrgency ? [["Your assessment", `${value.reportedUrgency} (reported)`]] : [])];
+  const point = value.location.point;
+  return <div className="sos-review-groups">
+    <section className="sos-review-box"><div className="sos-box-heading"><h2>Location</h2><button type="button" onClick={onEdit} disabled={busy}>Edit</button></div>
+      {point && <div className="sos-location-map"><GoogleBasemap items={[{ id: "review-point", title: "Confirmed rescue location", kind: "case", position: point, summary: "", meta: "", status: "Selected", sample: false }]} onSelect={() => {}} zoom={15} center={point} publicMarkers mapLabel="Confirmed rescue location" /></div>}
+      <p>{value.location.address || "Confirmed map location"}</p><small>{point?.lat.toFixed(5)}, {point?.lng.toFixed(5)}</small>
+    </section>
+    <section className="sos-review-box"><h2>People and emergency</h2><dl>{rows.map(([label, entry]) => <div key={label}><dt>{label}</dt><dd>{entry}</dd></div>)}</dl></section>
+    <section className="sos-review-box"><h2>Situation description</h2><p className="sos-original-description">{value.description}</p>{!!value.photos.length && <small>{value.photos.length} photo(s) selected: {value.photos.map(file => file.name).join(", ")}</small>}</section>
+    <section className="sos-review-box"><h2>Contact</h2><p>Contact details from your profile.</p></section>
+  </div>;
+}
