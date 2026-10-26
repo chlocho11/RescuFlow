@@ -22,6 +22,8 @@ describe("Citizen Home integration boundary", () => {
     expect(forecast.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(alert.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(map.compareDocumentPosition(nearby) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Emergency alarm/ })).toHaveAttribute("href", "/alarm");
+    expect(screen.getByRole("link", { name: "Request rescue" })).toHaveAttribute("href", "/sos");
     expect(screen.getByText("4.20 m")).toBeInTheDocument();
     expect(screen.getByText("32 mm")).toBeInTheDocument();
     expect(screen.getByText("10:00")).toBeInTheDocument();

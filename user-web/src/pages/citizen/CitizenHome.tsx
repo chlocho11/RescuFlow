@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, MapPin, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
+import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, MapPin, Megaphone, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useSession } from "../../app/context";
@@ -89,8 +89,9 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
 
     <nav className="home-shortcuts" aria-label="Quick actions">
       <Link className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut home-shortcut-alarm" to="/alarm"><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
       <Link className="home-shortcut" to="/map"><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
-      <Link className="home-shortcut home-shortcut-wide" to="/preparedness"><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut" to="/preparedness"><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
     </nav>
 
 

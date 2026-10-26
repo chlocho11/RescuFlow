@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
@@ -33,4 +33,11 @@ it("keeps the drawer open and reports failed sign-out", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Could not sign out");
   expect(onClose).not.toHaveBeenCalled();
+});
+
+it("returns focus to the menu opener after unmount", async () => {
+  const opener = document.createElement("button"); document.body.append(opener); opener.focus();
+  const { unmount } = render(<MemoryRouter><SideNavigation volunteer={false} signedIn={false} onClose={vi.fn()} onSignOut={vi.fn()} /></MemoryRouter>);
+  screen.getByRole("button", { name: "Close menu" }).focus();
+  unmount(); await waitFor(() => expect(document.activeElement).toBe(opener)); opener.remove();
 });

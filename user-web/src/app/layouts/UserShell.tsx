@@ -1,5 +1,5 @@
 import { MapPin, Menu, ShieldCheck, User } from "lucide-react";
-import { useEffect,useState } from "react";
+import { useEffect,useRef,useState } from "react";
 import { Link,Outlet,useLocation,useSearchParams } from "react-router";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 import type { Role } from "../../../../dev-mocks/scenario";
@@ -54,8 +54,10 @@ export function DevTools() {
 }
 export function UserShell({ role = "citizen" }: { role?: Role }) {
   const [drawer, setDrawer] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { session, signOut, clear } = useSession();
   const path = useLocation().pathname;
+  const alarmScreen = path === "/alarm";
   const notificationScreen = path === "/alerts" || path.startsWith("/alerts/");
   const homeScreen = path === "/" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
   const [homeParams, setHomeParams] = useSearchParams();
@@ -70,11 +72,12 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {!homeScreen && !notificationScreen && path !== "/map" && <PrototypeNotice liveAuth />}
-      {path !== "/map" && <header className="rf-user-header">
+      {!homeScreen && !notificationScreen && !alarmScreen && path !== "/map" && <PrototypeNotice liveAuth />}
+      {path !== "/map" && !alarmScreen && <header className="rf-user-header">
         <button
           className="rf-icon"
           onClick={() => setDrawer(true)}
+          ref={menuButton}
           aria-label="Open menu"
           aria-expanded={drawer}
           aria-haspopup="dialog"
@@ -103,8 +106,8 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         <Outlet />
       </main>
       <BottomNavigation volunteer={volunteer} />
-      {drawer && <SideNavigation volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
-      {path !== "/map" && !homeScreen && <DevTools />}
+      {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
+      {path !== "/map" && !homeScreen && !alarmScreen && <DevTools />}
     </div>
   );
 }

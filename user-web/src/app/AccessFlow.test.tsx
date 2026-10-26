@@ -120,3 +120,11 @@ it("uses contact saved in the Citizen profile preview without saving IC or creat
   expect(screen.queryByDisplayValue("PREVIEW-ID-ONLY")).not.toBeInTheDocument();
   expect(api.googleSignIn).not.toHaveBeenCalled();
 });
+
+it("opens the alarm as a guest without asking for sign-in or playing audio", async () => {
+  open("/alarm");
+  expect(await screen.findByRole("heading", { name: "Emergency alarm" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Sound alarm" })).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(api.googleSignIn).not.toHaveBeenCalled();
+});

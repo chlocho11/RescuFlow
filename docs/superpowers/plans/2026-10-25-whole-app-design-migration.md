@@ -431,3 +431,28 @@ coverage, all 5 affected tests passed. Browser tested list -> detail -> back rea
 types, MYT timestamps and 320px layout without horizontal overflow. Screenshots alerts-list-built.png
 and alert-detail-built.png are in the task visualization directory. No Firebase writes, map billing
 changes, push delivery, deployment or chat work performed.
+
+## Drawer then Home alarm — 26 October 2026
+
+198f00e implements the approved grouped, full-height left navigation separately. Citizen and
+Volunteer destinations are preserved; credentials/application status does not grant operational
+access. Native modal containment, scroll locking, reduced-motion handling and sign-out failure
+feedback are included. Follow-up fixes restore focus to the explicit menu button after dismissal;
+choosing a destination leaves focus handling to the destination. Existing authentication guards
+are unchanged. No saved address/contact-management features were invented.
+
+The subsequent Home increment adds the approved local Emergency alarm shortcut in the existing
+quick-action grid, without removing original Home content. /alarm is public. Tap to sound and Stop
+control a replaceable local AlarmPlayer using Web Audio, with pending-start cancellation, playback-
+failure/interruption handling, node/timer cleanup and stop-on-hide/exit. It sends no request, stores
+no personal data and requires no backend adapter. Tests inject a player so checks emit no sound.
+Actual phone loudness, silent-mode and output-device behaviour still require real-device testing;
+no background, volume override or rescue-delivery claim is made.
+
+Validation: full suite passed 89 tests across 26 files. Subsequent drawer-focus and tone-cleanup
+checks passed with all 13 affected tests. Browser verified the left drawer, dismissal/focus return,
+Home shortcut navigation and the alarm information control without sounding an alarm in the owner's
+browser. Screenshots: side-navigation-built.png, home-alarm-shortcuts-built.png and
+emergency-alarm-built.png in the task visualization folder. /mobile remains untouched. No deployment,
+Firebase writes, billing changes or production security changes.
+Final affected-page verification: 33 tests across 5 files passed; production build, lint and whitespace checks passed. Alarm layout also checked at 320px without horizontal overflow.

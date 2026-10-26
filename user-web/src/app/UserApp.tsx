@@ -12,6 +12,7 @@ import { Received } from "../pages/citizen/Received";
 import { RequestDetail } from "../pages/citizen/RequestDetail";
 import { About } from "../pages/common/About";
 import { Chat } from "../pages/common/Chat";
+import { EmergencyAlarm } from "../pages/common/EmergencyAlarm";
 import { Contacts } from "../pages/common/Contacts";
 import { Preparedness } from "../pages/common/Preparedness";
 import { Settings } from "../pages/common/Settings";
@@ -71,6 +72,7 @@ export default function UserApp() {
           <Route path="alerts/:id" element={<AlertDetail />} />
           <Route path="preparedness" element={<Preparedness />} />
           <Route path="contacts" element={<Contacts />} />
+          <Route path="alarm" element={<EmergencyAlarm />} />
           <Route path="about" element={<About />} />
           <Route path="settings" element={<Settings />} />
           <Route element={<Protected />}>

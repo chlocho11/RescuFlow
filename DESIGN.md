@@ -275,3 +275,19 @@ weight/white. Opening details marks read through NotificationSource. Details con
 message, relevant area/request context and MYT time; no source section or View map action.
 Use existing Home typography, 20px grouped surfaces and shared navigation. Admin remains unchanged.
 Development examples are labelled and isolated; persistent feeds/read receipts remain backend work.
+
+### Left navigation and Home alarm — approved 26 October 2026
+
+Replace the bottom menu dialog with a full-height left drawer: dim backdrop, sticky Menu/Close
+header, grouped white Account/Emergency/Preferences/About rows, readable inset dividers and role-
+appropriate destinations. Guests see Sign in / Create account; sign-out remains a real auth action.
+No synthetic Verified badge or operational availability toggle. Native dialog contains focus; Escape,
+backdrop and Close dismiss it. Restore focus after dismissal and release page scroll lock. Reduced
+motion disables the entrance animation. Drawer content scrolls on shorter devices.
+
+Home shortcuts are Request rescue | Emergency alarm, then Shelters | Preparedness guide. Existing
+weather, river, warnings, map and request content remains. Narrow phones retain the existing single-
+column fallback. Emergency alarm is guest-accessible at /alarm and opens without playing. A separate
+Sound alarm tap starts local audio; Stop remains available even during startup. Info explains device
+sound limitations. Stop on route exit, pagehide or hidden document. Never imply this sends an SOS,
+alerts a rescue service, overrides silent mode, or guarantees background/locked-screen audio.
