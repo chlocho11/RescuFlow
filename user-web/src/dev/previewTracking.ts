@@ -3,7 +3,7 @@ import type { SosInput } from "../pages/citizen/sosModel";
 import type { SosReceipt } from "../pages/citizen/sosService";
 // Fictional development scenarios. Never used as an authenticated user's records.
 export function fromPreviewSubmission(input: SosInput, receipt: SosReceipt): TrackingRecord {
-  return { reference: receipt.reference, title: input.emergency, area: input.location.address || "Selected map location", submittedAt: receipt.receivedAt, status: "Under review", original: { people: Number(input.people), emergency: input.emergency, waterLevel: input.waterLevel, description: input.description, extraHelp: [...input.extraHelp], reportedUrgency: input.reportedUrgency, point: input.location.point }, history: [{ label: "Received", at: receipt.receivedAt }] };
+  return { reference: receipt.reference, title: input.emergency, area: input.location.address || "Selected map location", submittedAt: receipt.receivedAt, status: "Under review", photos: input.photos.map(file => ({ name: file.name, file })), original: { people: Number(input.people), emergency: input.emergency, waterLevel: input.waterLevel, description: input.description, extraHelp: [...input.extraHelp], reportedUrgency: input.reportedUrgency, point: input.location.point }, history: [{ label: "Received", at: receipt.receivedAt }] };
 }
 export function previewTrackingRecords(): TrackingRecord[] {
   const statuses: RequestStatus[] = ["Under review", "Approved", "En route", "Assistance in progress", "Completed", "Rejected", "Cancelled"];

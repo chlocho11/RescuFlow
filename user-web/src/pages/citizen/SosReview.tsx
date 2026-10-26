@@ -1,3 +1,4 @@
+import { ReportPhotos } from "./ReportPhotos";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import type { SosInput } from "./sosModel";
 export function SosReview({ value, onEdit, busy }: { value: SosInput; onEdit(): void; busy: boolean }) {
@@ -9,7 +10,8 @@ export function SosReview({ value, onEdit, busy }: { value: SosInput; onEdit(): 
       <p>{value.location.address || "Confirmed map location"}</p><small>{point?.lat.toFixed(5)}, {point?.lng.toFixed(5)}</small>
     </section>
     <section className="sos-review-box"><h2>People and emergency</h2><dl>{rows.map(([label, entry]) => <div key={label}><dt>{label}</dt><dd>{entry}</dd></div>)}</dl></section>
-    <section className="sos-review-box"><h2>Situation description</h2><p className="sos-original-description">{value.description}</p>{!!value.photos.length && <small>{value.photos.length} photo(s) selected: {value.photos.map(file => file.name).join(", ")}</small>}</section>
+    <section className="sos-review-box"><h2>Situation description</h2><p className="sos-original-description">{value.description}</p></section>
+    <section className="sos-review-box"><h2>Photos</h2><ReportPhotos photos={value.photos.map(file => ({ name: file.name, file }))} emptyText="No photos selected." /></section>
     <section className="sos-review-box"><h2>Contact</h2><p>Contact details from your profile.</p></section>
   </div>;
 }

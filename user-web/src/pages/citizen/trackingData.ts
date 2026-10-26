@@ -1,3 +1,4 @@
+import type { ReportPhoto } from "./ReportPhotos";
 import type { RescuePoint } from "./sosModel";
 // Presentation labels, not a final database schema or server transition policy.
 export type RequestStatus = "Under review" | "Approved" | "Assigned" | "En route" | "Assistance in progress" | "Completed" | "Rejected" | "Cancelled";
@@ -5,6 +6,7 @@ export type TrackingRecord = {
   reference: string; title: string; area: string; submittedAt: string; status: RequestStatus;
   original: { people: number; emergency: string; waterLevel: string; extraHelp: string[]; description: string; point?: RescuePoint; reportedUrgency?: string };
   history: { label: string; at?: string }[];
+  photos?: ReportPhoto[];
   reviewNote?: string;
   volunteer?: { name: string; operationalId: string; position?: { point: RescuePoint; observedAt: string; accuracy?: number } };
 };
