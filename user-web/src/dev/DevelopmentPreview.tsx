@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import type { ProfileContact, ProfileContactSource } from "../pages/common/profileContact";
 import { Account } from "../pages/auth/Account";
 import { SosForm } from "../pages/citizen/SosForm";
@@ -10,9 +10,14 @@ import { canRequestCancellation } from "../pages/citizen/trackingData";
 import type { TrackingSource } from "../pages/citizen/trackingData";
 import { fromPreviewSubmission, previewTrackingRecords } from "./previewTracking";
 import { BottomNavigation } from "../components/navigation/BottomNavigation";
+import { Alerts } from "../pages/citizen/Alerts";
+import { AlertDetail } from "../pages/citizen/AlertDetail";
+import { createNotificationPreview } from "./previewNotifications";
 export type PreviewSubmission = { input: SosInput; receipt: SosReceipt };
 export default function DevelopmentPreview() {
   const { screen } = useParams();
+  const [params] = useSearchParams();
+  const [notifications, setNotifications] = useState(() => createNotificationPreview(true));
   useEffect(() => { window.scrollTo(0, 0); }, [screen]);
   const [submissions, setSubmissions] = useState<PreviewSubmission[]>([]);
   const [requests, setRequests] = useState(previewTrackingRecords);
@@ -45,11 +50,11 @@ export default function DevelopmentPreview() {
     },
   }), [requests]);
   return <div className="rf-preview-root">
-    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setSubmissions([]); setCitizenContact(undefined); setVolunteerContact(undefined); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link className="rf-preview-exit" to="/">Exit</Link></aside>
+    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setNotifications(createNotificationPreview(true)); setSubmissions([]); setCitizenContact(undefined); setVolunteerContact(undefined); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link className="rf-preview-exit" to="/">Exit</Link></aside>
     <div key={version}>
-    {screen === "profile" ? <Account preview previewContact={citizenContact} onPreviewContactSave={setCitizenContact} /> : screen === "volunteer-profile" ? <Account preview volunteer previewContact={volunteerContact} onPreviewContactSave={setVolunteerContact} /> : (screen === "sos" || screen === "track") ? <div className="rf-app rf-citizen rf-preview-app">{screen === "sos" ? <SosForm preview submissionService={submissionService} contactSource={contactSource} /> : <Track preview dataSource={dataSource} />}<BottomNavigation preview /></div> : <section className="access-page">
+    {screen === "profile" ? <Account preview previewContact={citizenContact} onPreviewContactSave={setCitizenContact} /> : screen === "volunteer-profile" ? <Account preview volunteer previewContact={volunteerContact} onPreviewContactSave={setVolunteerContact} /> : (screen === "sos" || screen === "track" || screen === "alerts") ? <div className="rf-app rf-citizen rf-preview-app">{screen === "alerts" ? params.get("id") ? <AlertDetail preview notificationId={params.get("id")!} dataSource={notifications} /> : <Alerts preview dataSource={notifications} /> : screen === "sos" ? <SosForm preview submissionService={submissionService} contactSource={contactSource} /> : <Track preview dataSource={dataSource} />}<BottomNavigation preview /></div> : <section className="access-page">
       <header><h1>Screen previews</h1><p>Browse without signing in. No account is created.</p></header>
-      <div className="access-form"><Link className="access-google" to="/dev/preview/sos">SOS submission</Link><Link className="access-google" to="/dev/preview/track">Rescue tracking</Link><Link className="access-google" to="/dev/preview/profile">Citizen profile</Link><Link className="access-google" to="/dev/preview/volunteer-profile">Volunteer application</Link></div>
+      <div className="access-form"><Link className="access-google" to="/dev/preview/alerts">Notifications</Link><Link className="access-google" to="/dev/preview/sos">SOS submission</Link><Link className="access-google" to="/dev/preview/track">Rescue tracking</Link><Link className="access-google" to="/dev/preview/profile">Citizen profile</Link><Link className="access-google" to="/dev/preview/volunteer-profile">Volunteer application</Link></div>
       {!!submissions.length && <p>{submissions.length} request preview(s) in memory. Leaving this preview resets them.</p>}
     </section>}
     </div>

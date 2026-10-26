@@ -24,3 +24,12 @@ it("shows an unavailable state without manufacturing notifications", async () =>
 });
 
 
+
+it("keeps preview read receipts separate for different identities", async () => {
+  const { createNotificationPreview } = await import("../../dev/previewNotifications");
+  const source = createNotificationPreview(true);
+  const signal = new AbortController().signal;
+  await source.markRead("preview-assigned", { actorUid: "first", signal });
+  expect((await source.load({ actorUid: "first", signal })).records.find(item => item.id === "preview-assigned")?.read).toBe(true);
+  expect((await source.load({ actorUid: "second", signal })).records.find(item => item.id === "preview-assigned")?.read).toBe(false);
+});

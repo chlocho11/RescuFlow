@@ -408,3 +408,26 @@ Verification: 72 tests passed across 21 files; production build, lint and diff w
 passed. Browser checked profile contact display, request contact editing and manual map confirmation.
 Photos remain local files in development; no Storage upload or production rescue persistence is
 claimed. Screenshot: location-picker-updated.png in the task visualization directory. /mobile untouched.
+
+## C08/C09 Alerts revision — 26 October 2026
+
+Owner replaced the earlier tabbed/searchable concept with one simple notifications list and
+message detail page. List committed separately as 15d2c80. Yellow warning and blue bell symbols
+identify flood/weather versus rescue updates. Read/unread is not colour-only. Opening a detail
+calls markRead; failure does not hide its message or pretend persistence succeeded. Unknown IDs,
+loading, unavailable and empty states are explicit. Shared bottom navigation is reused.
+
+NotificationSource is a page-facing replaceable interface, not a Firestore schema. The production
+adapter returns unavailable until the feed and owned read receipts are integrated. Future adapters
+must enforce recipient ownership at the trusted boundary and preserve original verified source
+metadata internally even though the simplified Citizen detail has no source section. No private
+mock rescue record is attached to real Firebase accounts. Development /alerts has only an example
+public warning. /dev/preview/alerts demonstrates both warning and rescue rows and in-memory read
+state; Reset clears it. Reload is not persistent read-state storage. Admin legacy views are
+preserved separately pending their own design increment. /mobile remains untouched.
+
+Validation: full suite 76 tests/23 files passed; after adding identity-separated preview receipt
+coverage, all 5 affected tests passed. Browser tested list -> detail -> back read effect, both icon
+types, MYT timestamps and 320px layout without horizontal overflow. Screenshots alerts-list-built.png
+and alert-detail-built.png are in the task visualization directory. No Firebase writes, map billing
+changes, push delivery, deployment or chat work performed.

@@ -1,69 +1,34 @@
-import { Link,useParams } from "react-router";
-import { awareness } from "../../../../dev-mocks/awareness";
-import {
-citizenNotifications,
-timeLabel,
-} from "../../../../dev-mocks/scenario";
-import { useScenario,useSession } from "../../app/context";
-import { MobilePage } from "../../app/layouts/MobilePage";
-import {
-Badge,
-Empty,
-Heading,
-Section
-} from "../../components/ui";
-
-export function AlertDetail({ admin = false }: { admin?: boolean }) {
+import { useEffect, useState } from "react";
+import { ArrowLeft, Bell, TriangleAlert } from "lucide-react";
+import { Link, useParams } from "react-router";
+import { useSession } from "../../app/context";
+import { AdminAlertDetailLegacy } from "./AdminAlertDetailLegacy";
+import { notificationSource, notificationTime } from "./notificationData";
+import type { NotificationSource } from "./notificationData";
+import { useNotifications } from "./useNotifications";
+export function AlertDetail({ admin = false, dataSource = notificationSource, notificationId, preview = false }: { admin?: boolean; dataSource?: NotificationSource; notificationId?: string; preview?: boolean }) {
   const { id = "" } = useParams();
-  const s = useScenario();
-  const { run, session } = useSession();
-  const n = citizenNotifications(s).find((n) => `update-${n.id}` === id);
-  const a = awareness.find((a) => a.id === id);
-  if (n && session?.role === "citizen")
-    return (
-      <MobilePage title="Rescue update" back="/alerts" backLabel="Alerts" desktop={admin}>
-        <div className={admin?undefined:"ios-alert-detail"}><h2>{n.title}</h2>
-        <p>{n.detail}</p>
-        <p>{timeLabel(n.time)} MYT</p>
-        <button
-          className="rf-button secondary"
-          onClick={() => run({ type: "read", id: n.id })}
-        >
-          {n.read ? "Marked as read" : "Mark as read"}
-        </button>
-        <Link className="rf-button primary" to={`/requests/${n.requestId}`}>
-          View request
-        </Link>
-        </div>
-      </MobilePage>
-    );
-  return a ? (
-    <MobilePage title="Alert details" back="/alerts" backLabel="Alerts" desktop={admin}>
-      <div className={admin?undefined:"ios-alert-detail"}>{admin?<Heading title={a.title} back="/alerts" />:<h2>{a.title}</h2>}
-      <Badge>{a.status}</Badge>
-      <Section
-        title={
-          a.kind === "warning" ? "Warning information" : "Observation context"
-        }
-      >
-        <p>{a.summary}</p>
-        <p className="rf-note">{a.meta}</p>
-        <p>
-          All values are synthetic examples for design validation. Consult
-          verified official information before making real decisions.
-        </p>
-        <Link
-          className="rf-button secondary"
-          to={admin ? "/operations" : "/map"}
-        >
-          View map
-        </Link>
-      </Section>
-      </div>
-    </MobilePage>
-  ) : (
-    <Empty title="Alert unavailable">
-      Return to <Link to="/alerts">Alerts</Link>.
-    </Empty>
-  );
+  const { session } = useSession();
+  const actorUid = preview ? undefined : session?.uid;
+  return admin ? <AdminAlertDetailLegacy admin /> : <CitizenAlertDetail key={`${actorUid || "guest"}:${notificationId || id}`} id={notificationId || id} actorUid={actorUid} dataSource={dataSource} back={preview ? "/dev/preview/alerts" : "/alerts"} />;
+}
+function CitizenAlertDetail({ id, actorUid, dataSource, back }: { id: string; actorUid?: string; dataSource: NotificationSource; back: string }) {
+  const { snapshot, error, retry } = useNotifications(dataSource, actorUid);
+  const item = snapshot?.records.find(record => record.id === id);
+  const [readError, setReadError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (item && !item.read) void dataSource.markRead(item.id, { actorUid, signal: controller.signal }).catch(() => {
+      if (!controller.signal.aborted) setReadError(true);
+    });
+    return () => controller.abort();
+  }, [item, dataSource, actorUid]);
+  return <section className="notification-page notification-detail"><header><Link to={back} aria-label="Back to Alerts"><ArrowLeft size={22} /><span>Alerts</span></Link></header>
+    {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>Notification details are unavailable.</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notification…</p> : !item ? <div className="notification-empty"><h1>Notification unavailable</h1><p>This notification could not be found.</p></div> : <article>
+      <div className="notification-detail-type"><span className={`notification-icon ${item.kind}`} aria-hidden="true">{item.kind === "warning" ? <TriangleAlert size={25} /> : <Bell size={25} />}</span><span>{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span></div>
+      <h1>{item.title}</h1><time dateTime={item.at}>{notificationTime(item.at)}</time>
+      <div className="notification-message"><p>{item.detail}</p>{item.area && <p className="notification-related">{item.area}</p>}{item.related && <p className="notification-related">{item.related}</p>}</div>
+      {readError && <p className="notification-read-error" role="alert">Read status could not be saved. You can still read this notification.</p>}
+    </article>}
+  </section>;
 }

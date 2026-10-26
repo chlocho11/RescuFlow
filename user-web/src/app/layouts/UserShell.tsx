@@ -55,6 +55,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const [drawer, setDrawer] = useState(false);
   const { session, signOut, clear } = useSession();
   const path = useLocation().pathname;
+  const notificationScreen = path === "/alerts" || path.startsWith("/alerts/");
   const homeScreen = path === "/" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
   const [homeParams, setHomeParams] = useSearchParams();
   useEffect(() => {
@@ -68,7 +69,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {!homeScreen && path !== "/map" && <PrototypeNotice liveAuth />}
+      {!homeScreen && !notificationScreen && path !== "/map" && <PrototypeNotice liveAuth />}
       {path !== "/map" && <header className="rf-user-header">
         <button
           className="rf-icon"
@@ -77,7 +78,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         >
           {homeScreen ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" /></svg> : <Menu />}
         </button>
-        {!homeScreen && <Brand />}
+        {!homeScreen && !notificationScreen && <Brand />}
         {homeScreen ? <label className="home-area-control"><MapPin size={16} aria-hidden="true" /><select aria-label="Selected area" value={resolveHomeArea(homeParams.get("area"))} onChange={event => {
           const next = new URLSearchParams(homeParams);
           next.set("area", event.target.value);

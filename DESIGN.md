@@ -265,3 +265,13 @@ billing blocks geocoding. Do not change billing. Keep the address lookup adapter
 Review and original-submission details retain photo holders and request-specific name/phone.
 Contact edits do not modify the profile. IC remains excluded. Dialog Close stays at top right
 while content scrolls. Real profile persistence and uploads remain integration work.
+
+### Citizen Alerts — owner-approved simplification, 26 October 2026
+
+One chronological notification list, no category tabs/search. Flood/weather warnings use yellow
+warning symbols; rescue updates use blue bells. Rows show title, short message and time. Unread
+uses stronger title weight, a quiet tint and a dot with an accessible label; read uses regular
+weight/white. Opening details marks read through NotificationSource. Details contain the full
+message, relevant area/request context and MYT time; no source section or View map action.
+Use existing Home typography, 20px grouped surfaces and shared navigation. Admin remains unchanged.
+Development examples are labelled and isolated; persistent feeds/read receipts remain backend work.
