@@ -14,7 +14,7 @@ const volunteerItems = [
 export function BottomNavigation({ volunteer = false, preview = false }: { volunteer?: boolean; preview?: boolean }) {
   return <nav className="rf-bottom rf-bottom-shared" aria-label={volunteer ? "Volunteer navigation" : "Citizen navigation"}>
     {(volunteer ? volunteerItems : citizenItems).map(({ to, label, icon: Icon }) =>
-      <NavLink className={`rf-bottom-link${label === "SOS" ? " rf-bottom-sos" : ""}`} key={to} to={preview && import.meta.env.DEV && ["/sos", "/track", "/alerts"].includes(to) ? `/dev/preview${to}` : to} end={to === "/" || to.endsWith("/home")}>
+      <NavLink className={`rf-bottom-link${label === "SOS" ? " rf-bottom-sos" : ""}`} key={to} to={preview && import.meta.env.DEV && to === "/volunteer/home" ? "/dev/preview/volunteer-home" : preview && import.meta.env.DEV && ["/sos", "/track", "/alerts"].includes(to) ? `/dev/preview${to}` : to} end={to === "/" || to.endsWith("/home")}>
         <Icon aria-hidden="true" strokeWidth={1.8} /><span>{label}</span>
       </NavLink>)}
   </nav>;

@@ -1,7 +1,7 @@
-import { MapPin, Menu, ShieldCheck, User } from "lucide-react";
+import { Menu, ShieldCheck, User } from "lucide-react";
 import { useEffect,useRef,useState } from "react";
-import { Link,Outlet,useLocation,useSearchParams } from "react-router";
-import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
+import { Link,Outlet,useLocation } from "react-router";
+import { HomeHeader } from "../../components/navigation/HomeHeader";
 import type { Role } from "../../../../dev-mocks/scenario";
 import { Brand,Feedback,PrototypeNotice } from "../../components/ui";
 import { service,useSession } from "../context";
@@ -59,10 +59,10 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const { session, signOut, clear } = useSession();
   const location = useLocation();
   const path = location.pathname;
-  const alarmScreen = path === "/alarm";
-  const notificationScreen = path === "/alerts" || path.startsWith("/alerts/");
-  const homeScreen = path === "/" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
-  const [homeParams, setHomeParams] = useSearchParams();
+  const alarmScreen = path === "/alarm" || path === "/volunteer/alarm";
+  const mapScreen = path.endsWith("/map");
+  const notificationScreen = /^(?:\/volunteer)?\/alerts(?:\/|$)/.test(path);
+  const homeScreen = path === "/" || path === "/volunteer/home" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
   useEffect(() => {
     clear();
     window.scrollTo(0, 0);
@@ -70,12 +70,12 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
   return (
-    <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : path === "/map" ? " rf-citizen-map-screen" : ""}`}>
+    <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {!homeScreen && !notificationScreen && !alarmScreen && path !== "/map" && <PrototypeNotice liveAuth />}
-      {path !== "/map" && !alarmScreen && <header className="rf-user-header">
+      {!homeScreen && !notificationScreen && !alarmScreen && !mapScreen && <PrototypeNotice liveAuth />}
+      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
         <button
           className="rf-icon"
           onClick={() => setDrawer(true)}
@@ -84,21 +84,17 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
           aria-expanded={drawer}
           aria-haspopup="dialog"
         >
-          {homeScreen ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" /></svg> : <Menu />}
+          <Menu />
         </button>
         {!homeScreen && !notificationScreen && <Brand />}
-        {homeScreen ? <label className="home-area-control"><MapPin size={16} aria-hidden="true" /><select aria-label="Selected area" value={resolveHomeArea(homeParams.get("area"))} onChange={event => {
-          const next = new URLSearchParams(homeParams);
-          next.set("area", event.target.value);
-          setHomeParams(next, { replace: true });
-        }}>{Object.keys(homeAreas).map(area => <option key={area}>{area}</option>)}</select></label> : <Link
+        <Link
           className="rf-icon"
           to={volunteer ? "/volunteer/profile" : "/profile"}
           state={navigationOrigin(location)}
           aria-label="Profile"
         >
           <User />
-        </Link>}
+        </Link>
       </header>}
       <main
         id="rf-main"
@@ -110,7 +106,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
       </main>
       <BottomNavigation volunteer={volunteer} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
-      {path !== "/map" && !homeScreen && !alarmScreen && <DevTools />}
+      {!mapScreen && !homeScreen && !alarmScreen && <DevTools />}
     </div>
   );
 }

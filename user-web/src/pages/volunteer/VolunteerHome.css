@@ -1,1 +1,39 @@
-.ios-volunteer-greeting { font-size:15px; color:#636368; margin:-16px 0 24px; }.ios-duty-card { background:white; border-radius:13px; padding:16px; }.ios-duty-card h2 { font-size:22px; letter-spacing:-.4px; margin:10px 0; }.ios-duty-card p { font-size:15px; color:#636368; line-height:1.4; }.ios-duty-card>a { display:flex; justify-content:space-between; align-items:center; min-height:44px; border-top:1px solid #dedee1; margin-top:16px; padding-top:10px; font-size:17px; text-decoration:none; color:#2563eb; }.ios-volunteer-section { margin:26px 0; }.ios-volunteer-section>header { display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:10px; }.ios-volunteer-section h2 { font-size:20px; letter-spacing:-.3px; margin:0; }.ios-volunteer-section>header>a { font-size:15px; color:#2563eb; text-decoration:none; }.ios-volunteer-section .ios-inset-group>p { font-size:15px; padding:16px; margin:0; }
+.volunteer-availability { margin: 0 0 20px; padding: 14px 18px; background: #fff; border: 1px solid #e6ebee; border-radius: 20px; box-shadow: var(--home-box-shadow); }
+.volunteer-availability-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 44px; font-size: 16px; font-weight: 600; }
+.volunteer-availability-switch { flex: 0 0 52px; width: 52px; min-height: 44px; padding: 8px 0; border: 0; background: transparent; position: relative; cursor: pointer; }
+.volunteer-availability-switch::before { content: ""; position: absolute; inset: 8px 0; border-radius: 20px; background: #d1d5d8; transition: background .18s; }
+.volunteer-availability-switch span { display: block; position: relative; margin-left: 3px; width: 22px; height: 22px; background: #fff; border-radius: 50%; box-shadow: 0 1px 3px #0002; transition: transform .18s; }
+.volunteer-availability-switch[aria-checked="true"]::before { background: #408ccf; }
+.volunteer-availability-switch[aria-checked="true"] span { transform: translateX(24px); }
+.volunteer-availability-switch:disabled { opacity: .5; cursor: default; }
+.volunteer-availability p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; }
+.volunteer-availability-error { color: #a5363f; }
+.rf-home-screen button.home-shortcut { width: 100%; text-align: left; font: inherit; cursor: pointer; color: inherit; }
+.rf-home-screen button.home-shortcut:disabled { cursor: default; }
+.volunteer-progress-tab { position: fixed; z-index: 20; right: max(0px, calc((100vw - 640px) / 2)); bottom: 110px; display: flex; gap: 5px; align-items: center; padding: 12px 14px 12px 8px; min-height: 46px; border: 1px solid #e6ebee; border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: #1c1c1e; font: 600 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; box-shadow: -2px 2px 12px #20282d15; }
+.volunteer-mission-panel { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100% - 20px, 420px); max-width: none; height: 100dvh; max-height: 100dvh; box-sizing: border-box; padding: 0; border: 0; border-radius: 20px 0 0 20px; background: #fff; color: #1c1c1e; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-y: auto; overscroll-behavior: contain; animation: volunteer-panel-enter .22s ease-out; }
+.volunteer-mission-panel::backdrop { background: #1b242a55; }
+.volunteer-mission-panel > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; padding: 18px 20px; border-bottom: 1px solid #e8ebee; }
+.volunteer-mission-panel > header h2 { margin: 0; font-size: 20px; font-weight: 650; }
+.volunteer-mission-panel > header button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f4f5f6; color: #1c1c1e; }
+.volunteer-mission-panel-body { padding: 24px 20px max(24px, env(safe-area-inset-bottom)); }
+.volunteer-mission-reference { margin: 0 0 6px; font-size: 13px; color: #41464b; }
+.volunteer-mission-title { margin: 0 0 22px; font-size: 22px; line-height: 1.35; overflow-wrap: anywhere; }
+.volunteer-mission-facts { background: #f5f6f7; border-radius: 20px; margin: 0 0 28px; padding: 8px 18px; }
+.volunteer-mission-facts > div { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid #e4e7e9; }
+.volunteer-mission-facts > div:last-child { border: 0; }
+.volunteer-mission-facts dt { color: #41464b; }
+.volunteer-mission-facts dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+.volunteer-mission-panel .tracking-timeline-box { background: transparent; padding: 0; margin: 0 0 30px; border-radius: 0; }
+.volunteer-mission-panel .tracking-timeline-box h3 { margin: 0 0 20px; font-size: 17px; }
+.volunteer-mission-panel .tracking-timeline-box ol { list-style: none; padding: 0 0 0 9px; margin: 0; }
+.volunteer-mission-panel .tracking-timeline-box li { position: relative; padding: 0 0 24px 25px; border-left: 1px solid #d2d7dc; }
+.volunteer-mission-panel .tracking-timeline-box li:last-child { border-color: transparent; padding-bottom: 0; }
+.volunteer-mission-panel .tracking-timeline-box li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 13px; height: 13px; border: 0; background: #d2d7dc; border-radius: 50%; }
+.volunteer-mission-panel .tracking-timeline-box li.is-confirmed::before { background: #1c1c1e; }
+.volunteer-mission-panel .tracking-timeline-box strong, .volunteer-mission-panel .tracking-timeline-box small { display: block; }
+.volunteer-mission-panel .tracking-timeline-box strong { font-size: 15px; font-weight: 600; }
+.volunteer-mission-panel .tracking-timeline-box small { margin-top: 3px; font-size: 13px; color: #41464b; }
+.volunteer-mission-continue { display: block; padding: 14px 18px; border-radius: 12px; background: #1c1c1e; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
+@keyframes volunteer-panel-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .volunteer-mission-panel { animation: none; } .volunteer-availability-switch::before, .volunteer-availability-switch span { transition: none; } }
