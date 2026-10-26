@@ -1,10 +1,10 @@
 /// <reference types="google.maps" />
 import { useEffect, useRef, useState } from 'react';
-import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
+import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 
-let configured = false;
-export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, mapLabel = "Google map of Selangor" }: {
+import { configureMaps } from "./mapsLoader";
+export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor" }: {
   items: (MapItem & { sample?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
@@ -12,6 +12,8 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
   publicMarkers?: boolean;
   onPickPosition?: (point: google.maps.LatLngLiteral) => void;
   mapLabel?: string;
+  onDragPosition?: (point: google.maps.LatLngLiteral) => void;
+  gestureHandling?: google.maps.MapOptions["gestureHandling"];
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -28,10 +30,7 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
     }, 20000);
     async function load() {
       try {
-        if (!configured) {
-          setOptions({ key, v: 'weekly' });
-          configured = true;
-        }
+        configureMaps();
         const { Map } = await importLibrary('maps');
         await importLibrary('marker');
         if (disposed || !host.current) return;
@@ -39,7 +38,7 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
           center: { lat: 3.05, lng: 101.59 }, zoom: 12,
           mapId: import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID',
           disableDefaultUI: true, clickableIcons: false,
-          gestureHandling: 'cooperative', keyboardShortcuts: true,
+          gestureHandling, keyboardShortcuts: true,
         });
         window.clearTimeout(timeout);
         setReady(true);
@@ -57,7 +56,7 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
       window.clearTimeout(timeout);
       map.current = null;
     };
-  }, [key]);
+  }, [key, gestureHandling]);
   useEffect(() => {
     if (!ready || !map.current || !onPickPosition) return;
     const listener = map.current.addListener("click", (event: google.maps.MapMouseEvent) => {
@@ -65,6 +64,19 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
     });
     return () => listener.remove();
   }, [ready, onPickPosition]);
+  useEffect(() => {
+    if (!ready || !map.current || !onDragPosition) return;
+    const current = map.current;
+    let dragged = false;
+    const start = current.addListener("dragstart", () => { dragged = true; });
+    const end = current.addListener("idle", () => {
+      if (!dragged) return;
+      dragged = false;
+      const center = current.getCenter();
+      if (center) onDragPosition(center.toJSON());
+    });
+    return () => { start.remove(); end.remove(); };
+  }, [ready, onDragPosition]);
   useEffect(() => { if (ready) map.current?.setZoom(zoom); }, [zoom, ready]);
   useEffect(() => { if (ready && center) map.current?.panTo(center); }, [center, ready]);
   useEffect(() => {

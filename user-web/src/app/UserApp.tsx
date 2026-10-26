@@ -10,8 +10,6 @@ import { Alerts } from "../pages/citizen/Alerts";
 import { CitizenHome } from "../pages/citizen/CitizenHome";
 import { Received } from "../pages/citizen/Received";
 import { RequestDetail } from "../pages/citizen/RequestDetail";
-import { SosForm } from "../pages/citizen/SosForm";
-import { Track } from "../pages/citizen/Track";
 import { About } from "../pages/common/About";
 import { Chat } from "../pages/common/Chat";
 import { Contacts } from "../pages/common/Contacts";
@@ -26,6 +24,8 @@ import { Protected } from "./Protected";
 import { GoogleProvider } from "./GoogleProvider";
 import { UserShell } from "./layouts/UserShell";
 
+const SosForm = lazy(() => import("../pages/citizen/SosForm").then(module => ({ default: module.SosForm })));
+const Track = lazy(() => import("../pages/citizen/Track").then(module => ({ default: module.Track })));
 const DevelopmentPreview = import.meta.env.DEV ? lazy(() => import("../dev/DevelopmentPreview")) : null;
 
 const PhoneAuthTest = import.meta.env.DEV
@@ -74,8 +74,8 @@ export default function UserApp() {
           <Route path="about" element={<About />} />
           <Route path="settings" element={<Settings />} />
           <Route element={<Protected />}>
-            <Route path="sos" element={<SosForm />} />
-            <Route path="track" element={<Track />} />
+            <Route path="sos" element={<Suspense fallback={<p role="status">Loading request form…</p>}><SosForm /></Suspense>} />
+            <Route path="track" element={<Suspense fallback={<p role="status">Loading requests…</p>}><Track /></Suspense>} />
             <Route path="requests/:id" element={<RequestDetail />} />
             <Route path="requests/:id/received" element={<Received />} />
             <Route path="chat/:id" element={<Chat />} />
