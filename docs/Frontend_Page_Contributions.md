@@ -48,3 +48,17 @@ Baseline: `ff5646d` records the existing frontend implementation before this red
 Use `git show <commit>` to inspect a step. Shared page variants (phone access for both roles, Missions/Activity, queue/detail variants) are identified in the commit messages. Shared support components are included with the first page that uses them.
 
 The implementation remains connected to replaceable synthetic service interfaces. Firebase authentication, persistent backend security, atomic assignment and external feeds are not established by these design commits. Browser visual checks are desktop phone-size previews, not real-device certification.
+
+### Volunteer Home revision — 26 October 2026
+
+| Commit | Contribution |
+| --- | --- |
+| `ad1876d` | Extract actual Citizen Home content for reuse without changing its visual layout. |
+| `d8830bd` | Volunteer Home, shared Home header and timeline, acknowledged availability control, compact side panel and isolated development preview. |
+| `36c56f3` | Shared awareness page destinations preserve Volunteer context; operational guards remain intact. |
+
+Review entry: `/dev/preview/volunteer-home`; idle example: `?mission=none`. Mission data is
+illustrative and availability changes remain in memory. The operational source reports
+unavailable until trusted backend integration. The application form, remaining mission
+screens and persisted approval flow are separate increments. Full verification notes are
+in the whole-app design migration plan.

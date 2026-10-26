@@ -485,3 +485,47 @@ passed 92 tests/26 files; two workers timed out before loading their files. Reru
 files with --maxWorkers=1 passed the remaining 9 tests, for 101 passing tests across verification
 runs. No test-runner configuration was changed. Whitespace checks passed. Browser evidence is
 navigation-alert-return-fixed.png in the task visualization directory.
+
+## Volunteer Home review increment — 26 October 2026
+
+Owner approved building the revised Volunteer screens incrementally, with actual Citizen
+components and spacing taking precedence over differences in the generated preview boards.
+This increment stops at Home and the compact active-mission side panel for visual review.
+
+- `ad1876d`: extract the existing Citizen rainfall/forecast, river, warning, shortcut, map
+  and nearby content into `FloodHome`. Citizen keeps its content and owned-request section.
+- `d8830bd`: Volunteer Home uses that component and the same Home header, padding and blocks.
+  Replace Request rescue with Active mission; keep Alarm, Shelters and Preparedness. Add the
+  availability switch and In progress side tab. The panel shares Citizen's timeline renderer,
+  has black structural controls, gray facts and no embedded map. Escape, close, backdrop,
+  scroll locking, focus return and reduced motion are supported.
+- `36c56f3`: reuse the existing awareness map, alerts and alarm views with Volunteer route
+  context. Compact mission maps and existing operational access guards are unchanged.
+
+Integration boundary: `VolunteerHomeSource` exposes UID-scoped loading and acknowledged
+availability changes. The default implementation returns unavailable; it does not inherit
+the old synthetic Volunteer profile, approval or assignment. Identity changes discard the
+previous Home state. No Firestore schema, trusted eligibility, persistence, real-time mission
+subscription or transactional acceptance is implemented by this UI increment. Home awareness
+keeps the existing replaceable source and its existing sample/source-status disclosure.
+
+Development-only entry: `/dev/preview/volunteer-home`, with `?mission=none` for the idle state.
+Mission examples and availability changes are in-memory and resettable, isolated from real
+UIDs and production routing. Continue mission and other operational links retain the current
+access guards; the remaining mission screens are a later increment, not completed here.
+
+Verification: 19 affected Home/Map/Tracking tests passed, then 42 tests passed across seven
+files covering the updated Home command acknowledgement, auth restrictions, navigation,
+alerts and alarm. Both frontend production builds and user-web lint passed. An earlier full
+run stalled after a failure and was interrupted; it is not counted as a passing full suite.
+The affected Map tests were rerun successfully after correction. Desktop browser checks at
+390px and 320px covered idle/active Home, availability, the panel, Escape and focus return;
+320px had no horizontal overflow. These are not real-phone certification or backend tests.
+Evidence: volunteer-home-built.png, volunteer-home-actions-built.png and
+volunteer-active-panel-built.png in the task visualization directory.
+
+Next, after Home review: mission list/detail and progress screens, then Activity/Settings and
+the application flow. Application submission must reuse the original access form's blue,
+block radii and spacing. Pending/rejected applicants stay outside the operational workspace;
+persisted application retrieval and approval require real backend work and must not be
+presented as implemented by previews. `/mobile` remains untouched. No deployment or push.
