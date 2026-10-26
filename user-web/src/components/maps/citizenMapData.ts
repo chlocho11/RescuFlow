@@ -26,7 +26,7 @@ export const citizenMapSource: CitizenMapSource = {
     ]);
     if (signal.aborted) return { records: [], status: "unavailable" };
     const records: CitizenMapRecord[] = awareness.filter(item => item.kind !== "volunteer" && item.kind !== "case").map(item => {
-      const record: CitizenMapRecord = { ...item, title: item.title.replace(/^Sample PPS · |^Sample /, "").replace(/^station /, "Station ").replace(/^rainfall station /, "Rainfall station "), kind: item.kind as CitizenMapKind, sample: true, detailPath: `/alerts/${item.id}` };
+      const record: CitizenMapRecord = { ...item, title: item.title.replace(/^Sample PPS · |^Sample /, "").replace(/^station /, "Station ").replace(/^rainfall station /, "Rainfall station "), kind: item.kind as CitizenMapKind, sample: true, detailPath: item.kind === "warning" ? `/alerts/${item.id}` : undefined };
       if (item.kind === "station") record.fields = [
         { label: "Station", value: "SJ-01 · Sungai Damansara basin" }, { label: "Level", value: "4.20 m" },
         { label: "Station status", value: "Alert" }, { label: "Observed", value: "07:30 MYT" },

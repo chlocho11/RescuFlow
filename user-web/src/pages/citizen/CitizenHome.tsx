@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, MapPin, Megaphone, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { isHomeArea, mapDestination } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource, resolveHomeArea } from "./homeData";
@@ -50,7 +51,7 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
       <div className="home-current-rain">
         <CloudRain size={36} aria-hidden="true" />
         <div>
-          {rainfall?.alertId ? <Link className="home-current-reading" to={`/alerts/${encodeURIComponent(rainfall.alertId)}`}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
+          {rainfall?.alertId ? <Link className="home-current-reading" to={mapDestination(area, "rainfall", rainfall.alertId)}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
           {rainfall && <span>{rainfall.detail}</span>}
         </div>
       </div>
@@ -67,7 +68,7 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
       </div>
     </section>
 
-    <Link className="home-river-observation" to={content?.river?.to || "/map"}>
+    <Link className="home-river-observation" to={mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined)}>
       <Waves size={22} />
       <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
       <span className="home-river-reading"><strong>{content?.river?.value || "No data"}</strong>{content?.river && <small>{content.river.timeLabel}</small>}</span>
@@ -82,7 +83,7 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
         <p>{advisory ? advisory.detail : "Check official guidance and local conditions."}</p>
         {advisory ? <>
           <small>{advisory.source} · {advisory.timeLabel || <>Issued <SourceTime value={advisory.observedAt} /></>}</small>
-          <Link className="home-alert-button" to={`/alerts/${encodeURIComponent(advisory.alertId)}`}>View alert <ChevronRight size={15} /></Link>
+          <Link className="home-alert-button" to={`/alerts/${encodeURIComponent(advisory.alertId)}`} state={{ returnTo: `/?${params}`, returnLabel: "Home" }}>View alert <ChevronRight size={15} /></Link>
         </> : result?.status === "error" ? <button type="button" onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button> : null}
       </div>
     </section>
@@ -90,14 +91,14 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
     <nav className="home-shortcuts" aria-label="Quick actions">
       <Link className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>
       <Link className="home-shortcut home-shortcut-alarm" to="/alarm"><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
-      <Link className="home-shortcut" to="/map"><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
-      <Link className="home-shortcut" to="/preparedness"><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut" to={mapDestination(area, "shelter")}><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut" to="/preparedness" state={{ returnTo: `/?${params}`, returnLabel: "Home" }}><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
     </nav>
 
 
 
     <section className="home-map-section" aria-labelledby="home-map-title">
-      <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link to="/map">Open map <ArrowUpRight size={15} /></Link></div>
+      <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link to={mapDestination(area)}>Open map <ArrowUpRight size={15} /></Link></div>
       <div className="home-map-preview" aria-label={`Map preview of ${area}`}>
         <GoogleBasemap items={noMarkers} onSelect={() => {}} zoom={12} center={homeAreas[area]} />
       </div>
@@ -107,7 +108,7 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
     <section className="home-nearby" aria-labelledby="home-nearby-title">
       <div className="home-section-heading"><h2 id="home-nearby-title">Nearby warnings</h2><Link to="/alerts">All alerts <ChevronRight size={15} /></Link></div>
       <div className="home-nearby-group">
-        {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={item.to} key={item.title}>
+        {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={item.to === "/map" ? mapDestination(isHomeArea(item.title) ? item.title : area) : item.to} state={{ returnTo: `/?${params}`, returnLabel: "Home" }} key={item.title}>
           <span className="home-row-icon">{item.to.startsWith("/alerts/") ? <TriangleAlert size={21} /> : <MapPin size={21} />}</span>
           <span className="home-row-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={17} />
         </Link>) : <p className="home-empty-row">Nearby warning information unavailable</p>}
@@ -116,7 +117,7 @@ export function CitizenHome({ dataSource = homeDataSource }: { dataSource?: Home
 
     <section className="home-requests" aria-labelledby="home-requests-title">
       <div className="home-section-heading"><h2 id="home-requests-title">Your rescue request</h2><Link to="/track">Track <ChevronRight size={15} /></Link></div>
-      {request?.status === "ready" ? <Link className="home-request-row" to={`/requests/${encodeURIComponent(request.id)}`}>
+      {request?.status === "ready" ? <Link className="home-request-row" to="/track">
         <span className="home-row-icon"><ClipboardList size={23} /></span><span className="home-row-copy"><strong>{request.reference}</strong><span className="home-request-status">{request.label}</span><small>Submitted <SourceTime value={request.submittedAt} /></small></span><ChevronRight size={18} />
       </Link> : <div className="home-request-row">
         <span className="home-row-icon"><ClipboardList size={23} /></span><div className="home-row-copy">

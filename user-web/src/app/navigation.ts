@@ -1,0 +1,23 @@
+import { homeAreas, resolveHomeArea } from "../pages/citizen/homeData";
+// Navigation context only. These destinations never confer authentication or eligibility.
+export function pageReturn(state: unknown, fallback: string, fallbackLabel: string) {
+  const context = state && typeof state === "object" ? state as { returnTo?: unknown; returnLabel?: unknown } : {};
+  const value = context.returnTo;
+  const path = typeof value === "string" ? value.split("?")[0] : "";
+  const known = /^\/(?:|map|alerts(?:\/[\w-]+)?|sos(?:\/[\w-]+)?|track|profile|preparedness|contacts|settings|about|alarm|requests\/[\w-]+|chat\/[\w-]+|missions(?:\/[\w-]+)?|operations|overview|volunteers(?:\/[\w-]+)?|sources(?:\/[\w-]+)?|volunteer\/(?:home|missions(?:\/[\w-]+)?|activity|map|more|profile|settings|application-status|preparedness|contacts|about|chat\/[\w-]+))$/;
+  if (typeof value !== "string" || value.includes("\\") || [...value].some(character => character.charCodeAt(0) <= 32) || !known.test(path)) return { to: fallback, label: fallbackLabel };
+  return { to: value, label: typeof context.returnLabel === "string" && context.returnLabel.length <= 40 ? context.returnLabel : fallbackLabel };
+}
+export function mapDestination(area: string, category?: string, record?: string) {
+  const params = new URLSearchParams({ area: resolveHomeArea(area) });
+  if (category && ["warning", "station", "rainfall", "shelter", "forecast"].includes(category)) params.set("category", category);
+  if (record && /^[\w-]+$/.test(record)) params.set("record", record);
+  return `/map?${params}`;
+}
+export function isHomeArea(value: string): value is keyof typeof homeAreas { return Object.hasOwn(homeAreas, value); }
+
+export function navigationOrigin(location: { pathname: string; search: string }) {
+  const page = location.pathname.replace(/^\/volunteer/, "");
+  const labels: Record<string, string> = { "/": "Home", "/home": "Home", "/map": "Map", "/alerts": "Alerts", "/track": "Track", "/missions": "Missions", "/activity": "Activity", "/more": "More", "/settings": "Settings", "/preparedness": "Preparedness", "/contacts": "Emergency contacts", "/about": "About", "/operations": "Live Operations", "/sos": "SOS Requests" };
+  return { returnTo: location.pathname + location.search, returnLabel: labels[page] || (page.startsWith("/missions/") ? "Mission" : page.startsWith("/sos/") ? "SOS review" : "Previous page") };
+}

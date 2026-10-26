@@ -29,7 +29,7 @@ describe("Citizen Home integration boundary", () => {
     expect(screen.getByText("10:00")).toBeInTheDocument();
     expect(screen.getByText("13:00")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Preparedness guide/ })).toHaveAttribute("href", "/preparedness");
-    expect(screen.getByRole("link", { name: /Shelters 2 locations/ })).toHaveAttribute("href", "/map");
+    expect(screen.getByRole("link", { name: /Shelters 2 locations/ })).toHaveAttribute("href", expect.stringContaining("category=shelter"));
     expect(screen.queryByRole("heading", { name: "Nearby shelters" })).not.toBeInTheDocument();
     expect(screen.queryByText("Sample data")).not.toBeInTheDocument();
     expect(screen.getByText(/JPS-style sample/)).toBeInTheDocument();
@@ -70,7 +70,7 @@ describe("Citizen Home integration boundary", () => {
     render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>);
     expect(await screen.findByText("Moderate rain")).toBeInTheDocument();
     expect(screen.getByText(/Test source/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /RF-0248/ })).toHaveAttribute("href", "/requests/owned-request");
+    expect(screen.getByRole("link", { name: /RF-0248/ })).toHaveAttribute("href", "/track");
   });
 
   it("discards a previous account's delayed response after an identity change", async () => {

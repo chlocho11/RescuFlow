@@ -134,3 +134,8 @@ describe("Citizen map browsing", () => {
 
 });
 
+
+it("opens the observation requested by a page link", async () => {
+  render(<MemoryRouter initialEntries={["/map?category=station&record=water"]}><CitizenMap dataSource={source} /></MemoryRouter>);
+  expect(await screen.findByRole("heading", { name: "Station SJ-01" })).toBeInTheDocument();
+});
