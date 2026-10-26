@@ -1,99 +1,24 @@
-import {
-TriangleAlert
-} from "lucide-react";
-import { useState } from "react";
+import { Bell, ChevronRight, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
-import { awareness } from "../../../../dev-mocks/awareness";
-import {
-citizenNotifications,
-timeLabel,
-} from "../../../../dev-mocks/scenario";
-import { useScenario,useSession } from "../../app/context";
-import { MobilePage } from "../../app/layouts/MobilePage";
-import {
-Badge,
-Empty,
-Heading
-} from "../../components/ui";
-
-export function Alerts({ admin = false }: { admin?: boolean }) {
-  const s = useScenario();
+import { useSession } from "../../app/context";
+import { AdminAlertsLegacy } from "./AdminAlertsLegacy";
+import { notificationSource, notificationTime } from "./notificationData";
+import type { NotificationSource } from "./notificationData";
+import { useNotifications } from "./useNotifications";
+export function Alerts({ admin = false, dataSource = notificationSource, preview = false }: { admin?: boolean; dataSource?: NotificationSource; preview?: boolean }) {
+  return admin ? <AdminAlertsLegacy admin /> : <CitizenAlerts dataSource={dataSource} preview={preview} />;
+}
+function CitizenAlerts({ dataSource, preview }: { dataSource: NotificationSource; preview: boolean }) {
   const { session } = useSession();
-  const [tab, setTab] = useState("Flood & Weather");
-  const [search, setSearch] = useState("");
-  const updates = (admin ? s.notifications : citizenNotifications(s)).filter(
-    (n) =>
-      `${n.title} ${n.detail}`.toLowerCase().includes(search.toLowerCase()),
-  );
-  return (
-    <MobilePage title="Alerts" large desktop={admin}>
-      <div className={admin?undefined:"ios-alerts"}>
-      {admin && <Heading
-        title="Alerts"
-        subtitle="Warnings, source context and rescue updates."
-      />}
-      <div className="rf-toolbar">
-        <div className="rf-segments">
-          {["Flood & Weather", "Rescue Updates"].map((v) => (
-            <button key={v} aria-pressed={tab === v} onClick={() => setTab(v)}>
-              {v}
-            </button>
-          ))}
-        </div>
-        <input
-          aria-label="Search alerts"
-          placeholder="Search alerts"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
-      {tab === "Flood & Weather" ? (
-        awareness
-          .filter(
-            (a) =>
-              a.kind === "warning" &&
-              a.title.toLowerCase().includes(search.toLowerCase()),
-          )
-          .map((a) => (
-            <Link className="rf-alert-row" to={`/alerts/${a.id}`} key={a.id}>
-              <TriangleAlert />
-              <div>
-                <Badge>Official warning example</Badge>
-                <h2>{a.title}</h2>
-                <p>{a.summary}</p>
-                <small>{a.meta}</small>
-              </div>
-            </Link>
-          ))
-      ) : session?.role === "citizen" || admin ? (
-        updates.length ? (
-          updates.map((n) => (
-            <Link
-              className={`rf-list-row ${n.read ? "" : "unread"}`}
-              key={n.id}
-              to={admin ? `/sos/${n.requestId}` : `/alerts/update-${n.id}`}
-            >
-              <span>
-                <strong>{n.title}</strong>
-                <small>
-                  {n.detail} · {timeLabel(n.time)} MYT
-                </small>
-              </span>
-              <Badge>{n.read ? "Read" : "New"}</Badge>
-            </Link>
-          ))
-        ) : (
-          <Empty title="No rescue updates yet">
-            Updates will appear as requests move through the rescue workflow.
-          </Empty>
-        )
-      ) : (
-        <Empty title="Your personal updates">
-          <Link to="/login?returnTo=/alerts">Sign in</Link> to see rescue
-          updates.
-        </Empty>
-      )}
-      </div>
-    </MobilePage>
-  );
+  const { snapshot, error, retry } = useNotifications(dataSource, preview ? undefined : session?.uid);
+  const records = snapshot?.records || [];
+  return <section className="notification-page"><h1>Alerts</h1>
+    {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>Notifications are unavailable.</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>No notifications yet</h2><p>Warnings and rescue updates will appear here.</p></div> : <ul className="notification-list" aria-label="Notifications">
+      {[...records].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map(item => <li key={item.id}><Link className="notification-row" data-unread={!item.read} to={preview ? `/dev/preview/alerts?id=${encodeURIComponent(item.id)}` : `/alerts/${encodeURIComponent(item.id)}`}>
+        <span className={`notification-icon ${item.kind}`} aria-hidden="true">{item.kind === "warning" ? <TriangleAlert size={23} /> : <Bell size={23} />}</span>
+        <div className="notification-copy"><span className="notification-type">{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span><h2>{item.title}</h2><p>{item.detail}</p><time dateTime={item.at}>{notificationTime(item.at)}</time></div>
+        <span className="notification-indicators">{!item.read && <span className="notification-dot"><span className="notification-sr">Unread</span></span>}<ChevronRight size={17} aria-hidden="true" /></span>
+      </Link></li>)}
+    </ul>}
+  </section>;
 }
