@@ -86,6 +86,9 @@ export default function UserApp() {
           <Route path="citizen/*" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="volunteer" element={<UserShell role="volunteer" />}>
+          <Route path="alarm" element={<EmergencyAlarm />} />
+          <Route path="alerts" element={<Alerts />} />
+          <Route path="alerts/:id" element={<AlertDetail />} />
           <Route path="contacts" element={<Contacts />} />
           <Route path="preparedness" element={<Preparedness />} />
           <Route path="about" element={<About />} />

@@ -1,9 +1,12 @@
+import { pageReturn, parentNavigationState } from "../../app/navigation";
 import { ArrowLeft, Info, Megaphone, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { createAlarmPlayer } from "./alarmPlayer";
 import type { AlarmPlayer } from "./alarmPlayer";
 export function EmergencyAlarm({ player: providedPlayer }: { player?: AlarmPlayer }) {
+  const location = useLocation();
+  const back = pageReturn(location.state, location.pathname.startsWith("/volunteer/") ? "/volunteer/home" : "/", "Home");
   const [localPlayer] = useState(() => createAlarmPlayer());
   const player = providedPlayer || localPlayer;
   const [status, setStatus] = useState<"idle" | "starting" | "playing">("idle");
@@ -28,7 +31,7 @@ export function EmergencyAlarm({ player: providedPlayer }: { player?: AlarmPlaye
     } catch { if (attempt === version.current) { setStatus("idle"); setError("Could not play the alarm. Check your device volume and browser sound settings, then try again."); } }
   }
   const active = status !== "idle";
-  return <section className="emergency-alarm-page"><header><Link to="/" aria-label="Back to Home"><ArrowLeft size={22} /><span>Home</span></Link><button type="button" aria-label="About the emergency alarm" aria-expanded={information} aria-controls="alarm-information" onClick={() => setInformation(value => !value)}><Info size={22} /></button></header>
+  return <section className="emergency-alarm-page"><header><Link to={back.to} state={parentNavigationState(location.state)} aria-label={`Back to ${back.label}`}><ArrowLeft size={22} /><span>Home</span></Link><button type="button" aria-label="About the emergency alarm" aria-expanded={information} aria-controls="alarm-information" onClick={() => setInformation(value => !value)}><Info size={22} /></button></header>
     <h1>Emergency alarm</h1><p className="alarm-intro">Sound an alarm to attract nearby attention.</p>
     <button type="button" className={`alarm-sound-control${active ? " is-playing" : ""}`} aria-label={active ? "Stop alarm" : "Sound alarm"} onClick={() => active ? stop() : void start()}>{active ? <Square size={62} aria-hidden="true" /> : <Megaphone size={84} strokeWidth={1.5} aria-hidden="true" />}<span>{active ? "Stop alarm" : "Tap to sound alarm"}</span></button>
     <p className="alarm-playback-status" role="status">{status === "starting" ? "Starting alarm…" : status === "playing" ? "Alarm is sounding" : "Alarm off"}</p>

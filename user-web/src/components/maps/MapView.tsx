@@ -28,7 +28,7 @@ import { CitizenMap } from "./CitizenMap";
 
 
 export function MapView(props: { role?: Role; compact?: boolean; missionId?: string }) {
-  if ((!props.role || props.role === "citizen") && !props.compact && !props.missionId) return <CitizenMap />;
+  if ((!props.role || props.role === "citizen" || props.role === "volunteer") && !props.compact && !props.missionId) return <CitizenMap />;
   return <OperationalMapView {...props} />;
 }
 function OperationalMapView({

@@ -4,7 +4,7 @@ export function pageReturn(state: unknown, fallback: string, fallbackLabel: stri
   const context = state && typeof state === "object" ? state as { returnTo?: unknown; returnLabel?: unknown } : {};
   const value = context.returnTo;
   const path = typeof value === "string" ? value.split("?")[0] : "";
-  const known = /^\/(?:|map|alerts(?:\/[\w-]+)?|sos(?:\/[\w-]+)?|track|profile|preparedness|contacts|settings|about|alarm|requests\/[\w-]+|chat\/[\w-]+|missions(?:\/[\w-]+)?|operations|overview|volunteers(?:\/[\w-]+)?|sources(?:\/[\w-]+)?|volunteer\/(?:home|missions(?:\/[\w-]+)?|activity|map|more|profile|settings|application-status|preparedness|contacts|about|chat\/[\w-]+))$/;
+  const known = /^\/(?:|map|alerts(?:\/[\w-]+)?|sos(?:\/[\w-]+)?|track|profile|preparedness|contacts|settings|about|alarm|requests\/[\w-]+|chat\/[\w-]+|missions(?:\/[\w-]+)?|operations|overview|volunteers(?:\/[\w-]+)?|sources(?:\/[\w-]+)?|volunteer\/(?:home|missions(?:\/[\w-]+)?|activity|map|more|profile|settings|application-status|alerts(?:\/[\w-]+)?|alarm|preparedness|contacts|about|chat\/[\w-]+))$/;
   if (typeof value !== "string" || value.includes("\\") || [...value].some(character => character.charCodeAt(0) <= 32) || !known.test(path)) return { to: fallback, label: fallbackLabel };
   return { to: value, label: typeof context.returnLabel === "string" && context.returnLabel.length <= 40 ? context.returnLabel : fallbackLabel };
 }

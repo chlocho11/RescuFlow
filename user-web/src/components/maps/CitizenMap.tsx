@@ -2,7 +2,7 @@ import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, Crosshair, 
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { mapDestination } from "../../app/navigation";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 
@@ -49,6 +49,7 @@ export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: Cit
   return <CitizenMapWorkspace key={params.toString()} dataSource={dataSource} params={params} />;
 }
 function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSource; params: URLSearchParams }) {
+  const routePrefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
 
   const requestedCategory = params.get("category");
   const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : "warning";
@@ -313,7 +314,7 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
         <small className="citizen-map-provenance">{selected.meta}</small>
 
-        {selected.kind === "shelter" ? <a className="citizen-map-action" href={`https://www.google.com/maps/dir/?api=1&destination=${selected.position.lat},${selected.position.lng}`} target="_blank" rel="noreferrer">Open Google Maps</a> : selected.detailPath ? <Link className={`citizen-map-action${selected.kind === "warning" ? " is-warning" : ""}`} to={selected.detailPath} state={{ returnTo: mapDestination(resolveHomeArea(params.get("area")), selected.kind, selected.id), returnLabel: "Map" }}>{selected.kind === "warning" ? "View alert" : "View details"}</Link> : null}
+        {selected.kind === "shelter" ? <a className="citizen-map-action" href={`https://www.google.com/maps/dir/?api=1&destination=${selected.position.lat},${selected.position.lng}`} target="_blank" rel="noreferrer">Open Google Maps</a> : selected.detailPath ? <Link className={`citizen-map-action${selected.kind === "warning" ? " is-warning" : ""}`} to={`${routePrefix}${selected.detailPath}`} state={{ returnTo: routePrefix + mapDestination(resolveHomeArea(params.get("area")), selected.kind, selected.id), returnLabel: "Map" }}>{selected.kind === "warning" ? "View alert" : "View details"}</Link> : null}
 
       </div> : <p>This item is no longer available.</p>}
 

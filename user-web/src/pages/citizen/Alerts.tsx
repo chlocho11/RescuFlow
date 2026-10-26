@@ -1,5 +1,5 @@
 import { Bell, ChevronRight, TriangleAlert } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useSession } from "../../app/context";
 import { AdminAlertsLegacy } from "./AdminAlertsLegacy";
 import { notificationSource, notificationTime } from "./notificationData";
@@ -10,11 +10,12 @@ export function Alerts({ admin = false, dataSource = notificationSource, preview
 }
 function CitizenAlerts({ dataSource, preview }: { dataSource: NotificationSource; preview: boolean }) {
   const { session } = useSession();
+  const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
   const { snapshot, error, retry } = useNotifications(dataSource, preview ? undefined : session?.uid);
   const records = snapshot?.records || [];
   return <section className="notification-page"><h1>Alerts</h1>
     {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>Notifications are unavailable.</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>No notifications yet</h2><p>Warnings and rescue updates will appear here.</p></div> : <ul className="notification-list" aria-label="Notifications">
-      {[...records].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map(item => <li key={item.id}><Link className="notification-row" data-unread={!item.read} to={preview ? `/dev/preview/alerts?id=${encodeURIComponent(item.id)}` : `/alerts/${encodeURIComponent(item.id)}`}>
+      {[...records].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map(item => <li key={item.id}><Link className="notification-row" data-unread={!item.read} to={preview ? `/dev/preview/alerts?id=${encodeURIComponent(item.id)}` : `${prefix}/alerts/${encodeURIComponent(item.id)}`}>
         <span className={`notification-icon ${item.kind}`} aria-hidden="true">{item.kind === "warning" ? <TriangleAlert size={23} /> : <Bell size={23} />}</span>
         <div className="notification-copy"><span className="notification-type">{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span><h2>{item.title}</h2><p>{item.detail}</p><time dateTime={item.at}>{notificationTime(item.at)}</time></div>
         <span className="notification-indicators">{!item.read && <span className="notification-dot"><span className="notification-sr">Unread</span></span>}<ChevronRight size={17} aria-hidden="true" /></span>
