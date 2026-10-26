@@ -3,9 +3,10 @@ import { useEffect,useState } from "react";
 import { Link,Outlet,useLocation,useSearchParams } from "react-router";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 import type { Role } from "../../../../dev-mocks/scenario";
-import { Brand,Dialog,Feedback,PrototypeNotice } from "../../components/ui";
+import { Brand,Feedback,PrototypeNotice } from "../../components/ui";
 import { service,useSession } from "../context";
 import { MobilePage } from "./MobilePage";
+import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 
 
@@ -75,6 +76,8 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
           className="rf-icon"
           onClick={() => setDrawer(true)}
           aria-label="Open menu"
+          aria-expanded={drawer}
+          aria-haspopup="dialog"
         >
           {homeScreen ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" /></svg> : <Menu />}
         </button>
@@ -100,43 +103,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         <Outlet />
       </main>
       <BottomNavigation volunteer={volunteer} />
-      {drawer && (
-        <Dialog title="RescuFlow menu" onClose={() => setDrawer(false)}>
-          <div className="rf-drawer-links">
-            {[
-              [volunteer ? "/volunteer/profile" : "/profile", "Profile"],
-              ["/preparedness", "Preparedness"],
-              ["/contacts", "Emergency Contacts"],
-              [volunteer ? "/volunteer/settings" : "/settings", "Settings"],
-              ["/about", "About RescuFlow"],
-            ].map(([to, label]) => (
-              <Link key={to} to={to} onClick={() => setDrawer(false)}>
-                {label}
-              </Link>
-            ))}
-            <Link
-              to={volunteer ? "/" : "/volunteer/login"}
-              onClick={() => setDrawer(false)}
-            >
-              {volunteer ? "Public flood awareness" : "Volunteer access"}
-            </Link>
-            {session ? (
-              <button
-                onClick={() => {
-                  signOut();
-                  setDrawer(false);
-                }}
-              >
-                Sign out
-              </button>
-            ) : (
-              <Link to="/access" onClick={() => setDrawer(false)}>
-                Sign in
-              </Link>
-            )}
-          </div>
-        </Dialog>
-      )}
+      {drawer && <SideNavigation volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
       {path !== "/map" && !homeScreen && <DevTools />}
     </div>
   );
