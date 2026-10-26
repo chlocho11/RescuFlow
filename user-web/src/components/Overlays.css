@@ -1,0 +1,9 @@
+/* Keep dismissal controls in the scrollport rather than among report fields. */
+.rf-dialog { scroll-padding-top:84px; }
+.rf-dialog > header { position:sticky; top:0; z-index:10; background:#fff; padding-top:6px; padding-bottom:12px; }
+.rf-dialog > header .rf-icon { flex-shrink:0; align-self:flex-start; margin-left:auto; }
+.rf-preview-notice { padding-right:58px; }
+.rf-preview-notice .rf-preview-exit { position:absolute; top:50%; right:10px; transform:translateY(-50%); min-width:32px; justify-content:center; }
+
+/* Cover the dialog's top padding while the header remains in its scrollport. */
+.rf-dialog > header::before { content:""; position:absolute; inset:-24px -24px 0; background:#fff; z-index:-1; pointer-events:none; }

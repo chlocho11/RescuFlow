@@ -159,7 +159,7 @@ export function Dialog({
     >
       <header>
         <h2>{title}</h2>
-        <button className="rf-icon" onClick={onClose} aria-label="Close">
+        <button type="button" className="rf-icon" onClick={onClose} aria-label="Close">
           <X />
         </button>
       </header>

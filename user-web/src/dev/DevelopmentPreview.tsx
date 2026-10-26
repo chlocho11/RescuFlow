@@ -41,7 +41,7 @@ export default function DevelopmentPreview() {
     },
   }), [requests]);
   return <div className="rf-preview-root">
-    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setSubmissions([]); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link to="/">Exit</Link></aside>
+    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setSubmissions([]); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link className="rf-preview-exit" to="/">Exit</Link></aside>
     <div key={version}>
     {screen === "profile" ? <Account preview /> : screen === "volunteer-profile" ? <Account preview volunteer /> : (screen === "sos" || screen === "track") ? <div className="rf-app rf-citizen rf-preview-app">{screen === "sos" ? <SosForm preview submissionService={submissionService} /> : <Track preview dataSource={dataSource} />}<BottomNavigation preview /></div> : <section className="access-page">
       <header><h1>Screen previews</h1><p>Browse without signing in. No account is created.</p></header>
