@@ -42,6 +42,8 @@ describe("Firebase Google access", () => {
     expect(await screen.findByText("person@example.test")).toBeInTheDocument();
     expect(firebase.googleSignIn).toHaveBeenCalledOnce();
     await userEvent.click(screen.getAllByRole("button", { name: "Sign out" })[0]);
+    expect(await screen.findByRole("heading", { name: "Choose your role" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(await screen.findByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
     expect(firebase.firebaseSignOut).toHaveBeenCalledOnce();
   });

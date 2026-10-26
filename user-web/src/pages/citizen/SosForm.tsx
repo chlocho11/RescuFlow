@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
-import { Link } from "react-router";
+import { pageReturn, parentNavigationState } from "../../app/navigation";
+import { Link, useLocation } from "react-router";
 import { profileContactSource } from "../common/profileContact";
 import type { ProfileContactSource } from "../common/profileContact";
 import { useSession } from "../../app/context";
@@ -18,6 +19,8 @@ export function SosForm({ preview = false, submissionService = sosSubmissionServ
   return <SosWorkspace key={preview ? "preview" : actorUid || "guest"} preview={preview} submissionService={submissionService} contactSource={contactSource} actorUid={actorUid} />;
 }
 function SosWorkspace({ preview, submissionService, actorUid, contactSource }: { preview: boolean; submissionService: SosSubmissionService; actorUid?: string; contactSource: ProfileContactSource }) {
+  const location = useLocation();
+  const destination = pageReturn(location.state, "/", "Home");
   const [value, setValue] = useState(emptySosInput);
   const [step, setStep] = useState(0), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [receipt, setReceipt] = useState<SosReceipt>();
@@ -50,7 +53,7 @@ function SosWorkspace({ preview, submissionService, actorUid, contactSource }: {
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
   return <section className="sos-page">
-    <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : "/"} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
+    <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : destination.to} state={parentNavigationState(location.state)} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
     <SosProgress step={step} />
     {step === 0 ? <SosDetails value={value} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
       <SosReview value={value} onEdit={edit} busy={busy || !!receipt} onContactChange={receipt ? undefined : contact => update({ ...value, contact })} />

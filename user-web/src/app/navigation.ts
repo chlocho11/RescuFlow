@@ -16,8 +16,10 @@ export function mapDestination(area: string, category?: string, record?: string)
 }
 export function isHomeArea(value: string): value is keyof typeof homeAreas { return Object.hasOwn(homeAreas, value); }
 
-export function navigationOrigin(location: { pathname: string; search: string }) {
+export function navigationOrigin(location: { pathname: string; search: string; state?: unknown }) {
   const page = location.pathname.replace(/^\/volunteer/, "");
   const labels: Record<string, string> = { "/": "Home", "/home": "Home", "/map": "Map", "/alerts": "Alerts", "/track": "Track", "/missions": "Missions", "/activity": "Activity", "/more": "More", "/settings": "Settings", "/preparedness": "Preparedness", "/contacts": "Emergency contacts", "/about": "About", "/operations": "Live Operations", "/sos": "SOS Requests" };
-  return { returnTo: location.pathname + location.search, returnLabel: labels[page] || (page.startsWith("/missions/") ? "Mission" : page.startsWith("/sos/") ? "SOS review" : "Previous page") };
+  return { returnState: location.state, returnTo: location.pathname + location.search, returnLabel: labels[page] || (page.startsWith("/missions/") ? "Mission" : page.startsWith("/sos/") ? "SOS review" : "Previous page") };
 }
+
+export function parentNavigationState(state: unknown): unknown { return state && typeof state === "object" ? (state as { returnState?: unknown }).returnState : undefined; }

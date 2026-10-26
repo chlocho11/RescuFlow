@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
 Link,
-useParams
+useParams, useLocation
 } from "react-router";
 import { timeLabel } from "../../../dev-mocks/scenario";
 import {
@@ -18,10 +18,12 @@ RequestFacts,
 Section,
 Timeline
 } from "../../../user-web/src/components/ui";
+import { navigationOrigin } from "../../../user-web/src/app/navigation";
 import { Escalation } from "../components/Escalation";
 
 export function SosReview({ mission = false }: { mission?: boolean }) {
   const { id } = useParams();
+  const location = useLocation();
   const s = useScenario();
   const { run } = useSession();
   const [note, setNote] = useState("");
@@ -170,7 +172,7 @@ export function SosReview({ mission = false }: { mission?: boolean }) {
                 {s.volunteers.find((v) => v.id === r.volunteerId)?.name}
               </p>
               <LocationStatus requestId={r.id} />
-              <Link className="rf-button secondary" to={`/chat/${r.id}`}>
+              <Link className="rf-button secondary" to={`/chat/${r.id}`} state={navigationOrigin(location)}>
                 Monitor mission chat
               </Link>
             </Section>

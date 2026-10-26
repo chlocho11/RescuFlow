@@ -29,7 +29,7 @@ export function Chat({
     );
   const readOnly = role === "admin" || r.status === "Completed";
   return (
-    <MobilePage title="Messages" back={role==="volunteer"?`/volunteer/missions/${id}`:`/requests/${id}`} backLabel="Rescue" desktop={role==="admin"}>
+    <MobilePage title="Messages" back={role==="volunteer"?`/volunteer/missions/${id}`:"/track"} backLabel="Rescue" desktop={role==="admin"}>
       <div className={role==="admin"?undefined:"ios-conversation"}>
       {role==="admin" && <Heading
         title={`Mission chat · ${r.id}`}
@@ -43,7 +43,7 @@ export function Chat({
             ? `/missions/${id}`
             : role === "volunteer"
               ? `/volunteer/missions/${id}`
-              : `/requests/${id}`
+              : "/track"
         }
       />}
       {role!=="admin" && <div className="ios-conversation-person"><span>{role==="citizen"?s.volunteers.find(v=>v.id===r.volunteerId)?.name.slice(0,1):s.profiles.citizen.name.slice(0,1)}</span><h2>{role==="citizen"?s.volunteers.find(v=>v.id===r.volunteerId)?.name:s.profiles.citizen.name}</h2><p>{r.id} · {readOnly?"Read-only record":"Assigned rescue conversation"}</p></div>}

@@ -456,3 +456,32 @@ browser. Screenshots: side-navigation-built.png, home-alarm-shortcuts-built.png 
 emergency-alarm-built.png in the task visualization folder. /mobile remains untouched. No deployment,
 Firebase writes, billing changes or production security changes.
 Final affected-page verification: 33 tests across 5 files passed; production build, lint and whitespace checks passed. Alarm layout also checked at 320px without horizontal overflow.
+
+## Destination-only navigation repair — 26 October 2026
+
+Owner authorised correcting confusing page-to-page destinations only. First commit 23b74a4
+routes Home rainfall/river links to existing Map observation details, Shelters to its category,
+and area links to their area. The owned-request shortcut now goes to the current Track page.
+Map observation sheets no longer link non-notification records into Alerts. Map query parameters
+select existing categories/records; no external data integration or Maps configuration changed.
+
+The following increment carries validated known return destinations through detail, auth and
+shared-page links, with safe direct-entry fallbacks. Profile authentication retains Profile as its
+intent. Public shared Volunteer information routes keep Volunteer navigation; operations remain
+behind the original guards. Restricted access exits to public Home or the existing application
+form instead of another identically restricted screen. Mission/Chat/Admin review back links
+retain their originating page; nested returns preserve their parent context. No route-state value
+grants a role, profile approval or operational access. External/unknown return targets are rejected.
+
+This increment does not redesign Profile/onboarding, persist queue filters/scroll state, replace
+SOS/Track component state with browser history, remove historical routes, implement chat, complete
+backend profiles, or change quotas/billing. /mobile remains preserved. Existing visual layouts
+and CSS remain unchanged. Browser checked Home rainfall -> Map record, Shelters -> shelter list,
+Home warning -> Back Home, Profile -> role choice -> login with Profile return intent, and Volunteer
+Preparedness -> Contacts -> Back Preparedness with Volunteer navigation.
+
+Verification: both user-web and admin-web production builds and lint passed. Final full test run
+passed 92 tests/26 files; two workers timed out before loading their files. Rerunning those two
+files with --maxWorkers=1 passed the remaining 9 tests, for 101 passing tests across verification
+runs. No test-runner configuration was changed. Whitespace checks passed. Browser evidence is
+navigation-alert-return-fixed.png in the task visualization directory.

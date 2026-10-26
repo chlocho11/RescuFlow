@@ -6,7 +6,8 @@ Plus,
 Radio,
 } from "lucide-react";
 import { useEffect,useState } from "react";
-import { Link } from "react-router";
+import { navigationOrigin } from "../../app/navigation";
+import { Link, useLocation } from "react-router";
 import type { MapItem } from "../../../../dev-mocks/awareness";
 import { awareness } from "../../../../dev-mocks/awareness";
 import type { Role } from "../../../../dev-mocks/scenario";
@@ -40,6 +41,7 @@ function OperationalMapView({
   missionId?: string;
 }) {
   const s = useScenario();
+  const routeLocation = useLocation();
   const [mode, setMode] = useState(
     role === "volunteer" || missionId ? "Cases" : "Flood",
   );
@@ -293,7 +295,7 @@ function OperationalMapView({
           {item.requestId ? (
             role !== "citizen" && (
               <Link
-                className="rf-button primary"
+                className="rf-button primary" state={navigationOrigin(routeLocation)}
                 to={
                   role === "admin"
                     ? `/sos/${item.requestId}`

@@ -14,7 +14,8 @@ X,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect,useRef,useState } from "react";
-import { Link } from "react-router";
+import { pageReturn, parentNavigationState } from "../app/navigation";
+import { Link, useLocation } from "react-router";
 import type { Request } from "../../../dev-mocks/scenario";
 import { approximateArea,timeLabel } from "../../../dev-mocks/scenario";
 import { service,useScenario,useSession } from "../app/context";
@@ -67,10 +68,12 @@ export function Heading({
   back?: string;
   status?: ReactNode;
 }) {
+  const location = useLocation();
+  const destination = pageReturn(location.state, back || "/", "Back");
   return (
     <header className="rf-heading">
       {back && (
-        <Link className="rf-back" to={back}>
+        <Link className="rf-back" to={destination.to} state={parentNavigationState(location.state)}>
           <ArrowLeft size={18} />
           Back
         </Link>

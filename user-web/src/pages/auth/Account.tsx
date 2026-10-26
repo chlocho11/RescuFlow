@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, Navigate, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import { pageReturn } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, safeReturnTo } from "./accessFlow";
@@ -8,6 +9,8 @@ import type { ProfileContact } from "../common/profileContact";
 import { onboardingService } from "./onboardingService";
 import type { OnboardingService } from "./onboardingService";
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
+  const location = useLocation();
+  const destination = pageReturn(location.state, "/", "Home");
   const context = useSession();
   const { authReady, signOut, refreshAuth } = context;
   const session = preview ? null : context.session;
@@ -17,7 +20,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   if (!authReady) return <p role="status">Checking sign-in…</p>;
-  if (!session && !preview) return <Navigate to={volunteer ? "/volunteer/login" : "/login"} replace />;
+  if (!session && !preview) return <Navigate to={`/access${accessQuery(safeReturnTo(params.get("returnTo") || (volunteer ? "/volunteer/profile" : "/profile")))}`} state={location.state} replace />;
   const requiresVerification = session?.requiresVerification;
   async function verify(check: boolean) {
     setBusy(true); setError(""); setNotice("");
@@ -27,7 +30,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
     } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(false); }
   }
   return <section className="access-page onboarding-page">
-    <Link className="access-back" to={preview ? "/dev/preview" : "/"}><ArrowLeft size={19} />{preview ? "Screens" : "Home"}</Link>
+    <Link className="access-back" to={preview ? "/dev/preview" : destination.to}><ArrowLeft size={19} />{preview ? "Screens" : destination.label}</Link>
     <header><h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
     <div className="access-identity">{session?.email || "Profile preview"}</div>
     {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :
@@ -61,6 +64,6 @@ export function Account({ volunteer = false, preview = false, profileService = o
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
     {notice && !requiresVerification && !volunteer && <Link className="access-guest" to={preview ? "/dev/preview/sos" : safeReturnTo(params.get("returnTo"))}>Continue</Link>}
     {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
-    <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`}>Choose a different role</Link>
+    <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`} state={location.state}>Choose a different role</Link>
   </section>;
 }

@@ -2,8 +2,11 @@ import { BookOpen, ChevronRight, FileCheck, Info, LogIn, LogOut, Map, Phone, Set
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router";
+import { navigationOrigin } from "../../app/navigation";
+import { Link, useLocation } from "react-router";
 export function SideNavigation({ volunteer, signedIn, onClose, onSignOut, openerRef }: { openerRef?: RefObject<HTMLElement | null>; volunteer: boolean; signedIn: boolean; onClose(): void; onSignOut(): void | Promise<void> }) {
+  const location = useLocation();
+  const prefix = volunteer ? "/volunteer" : "";
   const dialog = useRef<HTMLDialogElement>(null);
   const navigating = useRef(false);
   const [busy, setBusy] = useState(false), [error, setError] = useState(false);
@@ -23,11 +26,11 @@ export function SideNavigation({ volunteer, signedIn, onClose, onSignOut, opener
       ] : [{ to: "/volunteer/login", label: "Volunteer access", icon: Users }]),
     ] },
     { title: "Emergency", items: [
-      { to: "/contacts", label: "Emergency Contacts", icon: Phone },
-      { to: "/preparedness", label: "Preparedness", icon: BookOpen },
+      { to: `${prefix}/contacts`, label: "Emergency Contacts", icon: Phone },
+      { to: `${prefix}/preparedness`, label: "Preparedness", icon: BookOpen },
     ] },
     { title: "Preferences", items: [{ to: volunteer ? "/volunteer/settings" : "/settings", label: "Settings", icon: Settings }] },
-    { title: "About", items: [{ to: "/about", label: "About RescuFlow", icon: Info }] },
+    { title: "About", items: [{ to: `${prefix}/about`, label: "About RescuFlow", icon: Info }] },
   ];
   function navigate() { navigating.current = true; onClose(); }
   async function signOut() {
@@ -40,7 +43,7 @@ export function SideNavigation({ volunteer, signedIn, onClose, onSignOut, opener
     if (event.clientX < box.left || event.clientX >= box.right || event.clientY < box.top || event.clientY >= box.bottom) onClose();
   }}>
     <header className="side-navigation-header"><div><h2>Menu</h2><p>{volunteer ? "Volunteer" : "Citizen"}</p></div><button type="button" onClick={onClose} aria-label="Close menu"><X size={24} /></button></header>
-    <nav aria-label={volunteer ? "Volunteer menu" : "Citizen menu"}>{groups.map(group => <section key={group.title}><h3>{group.title}</h3><ul>{group.items.map(({ to, label, icon: Icon }) => <li key={to}><Link to={to} onClick={navigate}><Icon size={21} aria-hidden="true" /><span>{label}</span><ChevronRight size={17} aria-hidden="true" /></Link></li>)}</ul></section>)}</nav>
-    <footer>{error && <p role="alert">Could not sign out. Please try again.</p>}{signedIn ? <button type="button" className="side-navigation-signout" disabled={busy} onClick={() => { void signOut(); }}><LogOut size={21} aria-hidden="true" />{busy ? "Signing out…" : "Sign out"}</button> : <Link to="/access" onClick={navigate}><LogIn size={21} aria-hidden="true" /><span>Sign in / Create account</span></Link>}</footer>
+    <nav aria-label={volunteer ? "Volunteer menu" : "Citizen menu"}>{groups.map(group => <section key={group.title}><h3>{group.title}</h3><ul>{group.items.map(({ to, label, icon: Icon }) => <li key={to}><Link to={to} state={navigationOrigin(location)} onClick={navigate}><Icon size={21} aria-hidden="true" /><span>{label}</span><ChevronRight size={17} aria-hidden="true" /></Link></li>)}</ul></section>)}</nav>
+    <footer>{error && <p role="alert">Could not sign out. Please try again.</p>}{signedIn ? <button type="button" className="side-navigation-signout" disabled={busy} onClick={() => { void signOut(); }}><LogOut size={21} aria-hidden="true" />{busy ? "Signing out…" : "Sign out"}</button> : <Link to="/access" state={navigationOrigin(location)} onClick={navigate}><LogIn size={21} aria-hidden="true" /><span>Sign in / Create account</span></Link>}</footer>
   </dialog>, document.body);
 }

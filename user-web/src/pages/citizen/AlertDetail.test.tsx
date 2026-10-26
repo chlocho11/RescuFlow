@@ -25,3 +25,8 @@ it("keeps details visible when saving read state fails", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent("Read status could not be saved");
   expect(screen.getByRole("heading", { name: "Heavy rain warning" })).toBeInTheDocument();
 });
+
+it("returns an alert opened from Home to Home", async () => {
+  render(<MemoryRouter initialEntries={[{ pathname: "/alerts/warning-usj", state: { returnTo: "/?area=Shah+Alam", returnLabel: "Home" } }]}><Routes><Route path="/alerts/:id" element={<AlertDetail dataSource={createNotificationPreview()} />} /></Routes></MemoryRouter>);
+  expect(await screen.findByRole("link", { name: "Back to Home" })).toHaveAttribute("href", "/?area=Shah+Alam");
+});

@@ -6,6 +6,7 @@ import type { Role } from "../../../../dev-mocks/scenario";
 import { Brand,Feedback,PrototypeNotice } from "../../components/ui";
 import { service,useSession } from "../context";
 import { MobilePage } from "./MobilePage";
+import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 
@@ -56,7 +57,8 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const [drawer, setDrawer] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { session, signOut, clear } = useSession();
-  const path = useLocation().pathname;
+  const location = useLocation();
+  const path = location.pathname;
   const alarmScreen = path === "/alarm";
   const notificationScreen = path === "/alerts" || path.startsWith("/alerts/");
   const homeScreen = path === "/" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
@@ -92,6 +94,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         }}>{Object.keys(homeAreas).map(area => <option key={area}>{area}</option>)}</select></label> : <Link
           className="rf-icon"
           to={volunteer ? "/volunteer/profile" : "/profile"}
+          state={navigationOrigin(location)}
           aria-label="Profile"
         >
           <User />
@@ -113,12 +116,12 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
 }
 export function Restricted({ children }: { children: React.ReactNode }) {
   return (
-    <MobilePage title="Volunteer access" back="/volunteer/more" backLabel="More"><div className="rf-restricted ios-restricted">
+    <MobilePage ignoreOrigin title="Volunteer access" back="/" backLabel="Home"><div className="rf-restricted ios-restricted">
       <ShieldCheck />
       <h2>Restricted operational access</h2>
       {children}
-      <Link className="rf-button" to="/volunteer/application-status">
-        View application status
+      <Link className="rf-button" to="/volunteer/account">
+        Review application details
       </Link>
     </div></MobilePage>
   );

@@ -1,6 +1,7 @@
 import { MapPin } from "lucide-react";
 import { useState } from "react";
-import { Link,useParams } from "react-router";
+import { Link,useLocation,useParams } from "react-router";
+import { navigationOrigin } from "../../app/navigation";
 import { nextStatus } from "../../../../dev-mocks/awareness";
 import type { Status } from "../../../../dev-mocks/scenario";
 import { approximateArea } from "../../../../dev-mocks/scenario";
@@ -19,6 +20,7 @@ Timeline,
 
 export function MissionDetail() {
   const { id } = useParams();
+  const location = useLocation();
   const s = useScenario();
   const { run } = useSession();
   const [confirm, setConfirm] = useState<"claim" | "help" | null>(null);
@@ -112,7 +114,7 @@ export function MissionDetail() {
           <div className="rf-actions">
             <Link
               className="rf-button secondary"
-              to={`/volunteer/chat/${r.id}`}
+              to={`/volunteer/chat/${r.id}`} state={navigationOrigin(location)}
             >
               {r.status === "Completed"
                 ? "Read mission chat"

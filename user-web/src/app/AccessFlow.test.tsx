@@ -128,3 +128,18 @@ it("opens the alarm as a guest without asking for sign-in or playing audio", asy
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(api.googleSignIn).not.toHaveBeenCalled();
 });
+
+it("preserves Profile through guest role selection", async () => {
+  open("/profile");
+  expect(await screen.findByRole("heading", { name: "Choose your role" })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(await screen.findByLabelText("Email")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Sign up" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Fprofile"));
+});
+
+it("keeps Volunteer navigation on shared information destinations", async () => {
+  open("/volunteer/preparedness");
+  await userEvent.click(await screen.findByRole("link", { name: "Emergency contacts" }));
+  expect(screen.getByRole("navigation", { name: "Volunteer navigation" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Back to Preparedness" })).toHaveAttribute("href", "/volunteer/preparedness");
+});

@@ -49,7 +49,7 @@ export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: Cit
   return <CitizenMapWorkspace key={params.toString()} dataSource={dataSource} params={params} />;
 }
 function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSource; params: URLSearchParams }) {
-  const location = useLocation();
+
   const requestedCategory = params.get("category");
   const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : "warning";
   const requestedRecord = params.get("record");
@@ -210,7 +210,7 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={items} onSelect={id => { const record = data?.records.find(item => item.id === id); if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={zoom} center={selected?.position || center} publicMarkers /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={items} onSelect={id => { const record = data?.records.find(item => item.id === id); if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={zoom} center={center} publicMarkers /></div>
 
     <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
