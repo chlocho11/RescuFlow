@@ -1,6 +1,7 @@
+import type { ProfileContact } from "../common/profileContact";
 export type RescuePoint = { lat: number; lng: number };
 export type RescueLocation = { point?: RescuePoint; address: string; confirmed: boolean; observedAt?: string; accuracy?: number };
-export type SosInput = { location: RescueLocation; emergency: string; waterLevel: string; reportedUrgency: string; people: number | ""; extraHelp: string[]; description: string; photos: File[] };
+export type SosInput = { location: RescueLocation; emergency: string; waterLevel: string; reportedUrgency: string; people: number | ""; extraHelp: string[]; description: string; photos: File[]; contact?: ProfileContact };
 export const emptySosInput = (): SosInput => ({ location: { address: "", confirmed: false }, emergency: "", waterLevel: "", reportedUrgency: "", people: "", extraHelp: [], description: "", photos: [] });
 export function validPoint(point?: RescuePoint) {
   return !!point && Number.isFinite(point.lat) && Number.isFinite(point.lng) && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180;

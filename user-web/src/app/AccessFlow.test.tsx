@@ -106,3 +106,17 @@ it("offers a development preview without creating a Firebase session", async () 
   expect(await screen.findByLabelText("IC number")).toHaveValue("");
   expect(api.googleSignIn).not.toHaveBeenCalled();
 });
+
+it("uses contact saved in the Citizen profile preview without saving IC or creating an identity", async () => {
+  open("/dev/preview/profile");
+  await userEvent.type(await screen.findByLabelText("Full name"), "Profile Contact Example");
+  await userEvent.type(screen.getByLabelText("Contact phone number"), "+60000000000");
+  await userEvent.type(screen.getByLabelText("IC number"), "PREVIEW-ID-ONLY");
+  await userEvent.click(screen.getByRole("button", { name: "Save and continue" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("this preview only");
+  await userEvent.click(screen.getByRole("link", { name: "Continue" }));
+  expect(await screen.findByText("Profile Contact Example")).toBeInTheDocument();
+  expect(screen.getByText("+60000000000")).toBeInTheDocument();
+  expect(screen.queryByDisplayValue("PREVIEW-ID-ONLY")).not.toBeInTheDocument();
+  expect(api.googleSignIn).not.toHaveBeenCalled();
+});

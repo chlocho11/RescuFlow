@@ -4,14 +4,15 @@ import { ArrowLeft } from "lucide-react";
 import { useSession } from "../../app/context";
 import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, safeReturnTo } from "./accessFlow";
+import type { ProfileContact } from "../common/profileContact";
 import { onboardingService } from "./onboardingService";
 import type { OnboardingService } from "./onboardingService";
-export function Account({ volunteer = false, preview = false, profileService = onboardingService }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService }) {
+export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const context = useSession();
   const { authReady, signOut, refreshAuth } = context;
   const session = preview ? null : context.session;
   const [params] = useSearchParams();
-  const [fullName, setName] = useState(session?.name || ""), [phone, setPhone] = useState(""), [icNumber, setIc] = useState("");
+  const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
@@ -26,12 +27,16 @@ export function Account({ volunteer = false, preview = false, profileService = o
     } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(false); }
   }
   return <section className="access-page onboarding-page">
-    <Link className="access-back" to="/"><ArrowLeft size={19} />Home</Link>
+    <Link className="access-back" to={preview ? "/dev/preview" : "/"}><ArrowLeft size={19} />{preview ? "Screens" : "Home"}</Link>
     <header><h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
     <div className="access-identity">{session?.email || "Profile preview"}</div>
     {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :
     <form className="access-form" onSubmit={async event => {
       event.preventDefault(); setBusy(true); setError(""); setNotice("");
+      if (preview && onPreviewContactSave) {
+        if (!fullName.trim() || !phone.trim()) { setError("Enter a full name and contact phone number."); setBusy(false); return; }
+        onPreviewContactSave({ fullName: fullName.trim(), phone: phone.trim() }); setNotice("Contact details saved for this preview only."); setBusy(false); return;
+      }
       if (!session?.uid || preview) { setError("This preview does not save details. Sign in to use your account."); setBusy(false); return; }
       try {
         await profileService.submit(session.uid, volunteer ? "volunteer" : "citizen", { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate });
@@ -54,7 +59,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
       <button className="access-primary" disabled={busy}>{busy ? "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
     </form>}
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
-    {notice && !requiresVerification && !volunteer && <Link className="access-guest" to={safeReturnTo(params.get("returnTo"))}>Continue</Link>}
+    {notice && !requiresVerification && !volunteer && <Link className="access-guest" to={preview ? "/dev/preview/sos" : safeReturnTo(params.get("returnTo"))}>Continue</Link>}
     {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
     <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`}>Choose a different role</Link>
   </section>;

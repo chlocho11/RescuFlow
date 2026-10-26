@@ -16,6 +16,6 @@ export function ReportImage({ photo, label }: { photo: ReportPhoto; label: strin
   }, [photo.file]);
   return failed || (!photo.file && !photo.url) ? <div className="report-photo-placeholder"><ImageIcon size={24} /><span>Photo unavailable</span></div> : <img ref={image} src={photo.file ? undefined : photo.url} alt={label} loading="lazy" onError={() => { if (source) setFailedSource(source); }} />;
 }
-export function ReportPhotos({ photos = [], emptyText = "No photos attached." }: { photos?: ReportPhoto[]; emptyText?: string }) {
-  return photos.length ? <div className="report-photo-gallery">{photos.map((photo, index) => <figure key={`${photo.name}-${photo.url || photo.file?.lastModified || "pending"}-${index}`}><ReportImage photo={photo} label={`Photo ${index + 1}: ${photo.name}`} /><figcaption>{photo.name}</figcaption></figure>)}</div> : <div className="report-photos-empty"><ImageIcon size={23} /><span>{emptyText}</span></div>;
+export function ReportPhotos({ photos, emptyText = "No photos attached." }: { photos?: ReportPhoto[]; emptyText?: string }) {
+  return photos?.length ? <div className="report-photo-gallery">{photos.map((photo, index) => <figure key={`${photo.name}-${photo.url || photo.file?.lastModified || "pending"}-${index}`}><ReportImage photo={photo} label={`Photo ${index + 1}: ${photo.name}`} /><figcaption>{photo.name}</figcaption></figure>)}</div> : <div className="report-photos-empty"><ImageIcon size={23} /><span>{photos === undefined ? "Photo information is unavailable." : emptyText}</span></div>;
 }

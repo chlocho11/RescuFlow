@@ -255,3 +255,13 @@ Tracking uses compact filtered rows, centred vertical-timeline dialogs before as
 completion and a full detail page with a small reported-position map after assignment. No ratings,
 automatic dispatch, guaranteed ETA or live/background-location claims. Keep the single shared
 Home/Map/SOS/Track/Alerts navigation. Development preview controls are isolated and absent in builds.
+
+### SOS refinement — 26 October 2026
+
+Set manually opens a full-screen map picker with a centred pin, search field, contextual GPS
+control and bottom confirmation sheet. Confirm commits the selected point; cancelling preserves
+the previous value. Manual pin placement is the owner's current choice while Google project
+billing blocks geocoding. Do not change billing. Keep the address lookup adapter replaceable.
+Review and original-submission details retain photo holders and request-specific name/phone.
+Contact edits do not modify the profile. IC remains excluded. Dialog Close stays at top right
+while content scrolls. Real profile persistence and uploads remain integration work.

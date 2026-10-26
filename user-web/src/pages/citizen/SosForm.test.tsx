@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
@@ -39,4 +39,17 @@ it("clears the original SOS draft when the authenticated UID changes", async () 
   expect(screen.getByRole("heading", { name: "Request rescue" })).toBeInTheDocument();
   expect(screen.queryByText("Need help")).not.toBeInTheDocument();
   identity.uid = "test-uid";
+});
+
+it("does not change an acknowledged submission when a late profile read finishes", async () => {
+  let finish: (value: { fullName: string; phone: string }) => void = () => {};
+  const contactSource = { read: () => new Promise<{ fullName: string; phone: string }>(resolve => { finish = resolve; }) };
+  const submit = vi.fn().mockResolvedValue({ reference: "PREVIEW-ACK", receivedAt: "2026-10-26T03:00:00Z" });
+  render(<MemoryRouter><SosForm contactSource={contactSource} submissionService={{ submit }} /></MemoryRouter>);
+  await userEvent.click(screen.getByRole("button", { name: "Review request" }));
+  await userEvent.click(screen.getByRole("button", { name: "Submit SOS" }));
+  expect(await screen.findByText("Your request has been received.")).toBeInTheDocument();
+  await act(async () => finish({ fullName: "Late profile contact", phone: "+60000000000" }));
+  await userEvent.click(screen.getByRole("button", { name: "View submitted details" }));
+  expect(screen.queryByText("Late profile contact")).not.toBeInTheDocument();
 });

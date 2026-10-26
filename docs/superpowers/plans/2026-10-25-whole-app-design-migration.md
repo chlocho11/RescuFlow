@@ -386,3 +386,25 @@ tracking-assigned-built.png under the task visualization directory. No actual Fi
 media upload, message, call, backend deployment or mission assignment was performed.
 A final small hardening commit contains photo URL cleanup, draft/location reconfirmation,
 account-scoped draft/record state, detail scroll/focus handling, preview shortcut and this record.
+
+## SOS owner revision — 26 October 2026
+
+Small completed commits:
+- 3ec7e86: full-page rescue map picker replaces coordinate popup; explicit confirmation and cancellation.
+- ee5faf3: local photo previews in review and original tracking submission, with unavailable holders.
+- 2cc0501: pinned dialog Close and development Exit controls.
+
+Contact refinement reads a UID-scoped ProfileContactSource projection, displays name/phone and
+allows request-only edits. The default source returns unavailable until persistent profiles are
+implemented. Development Profile -> SOS carries only in-memory name/phone, never IC or synthetic
+Firebase identity. Acknowledged details cannot be overwritten by a late profile response.
+
+Google rejected geocoding because project billing is disabled. Owner chose manual placement for
+now. In-browser tapping and confirming an actual Google map point worked; automatic address
+search remains blocked. No billing settings changed. GPS denial is covered in tests; actual
+location permission was not accepted for the owner. Search adapter remains ready for integration.
+
+Verification: 72 tests passed across 21 files; production build, lint and diff whitespace check
+passed. Browser checked profile contact display, request contact editing and manual map confirmation.
+Photos remain local files in development; no Storage upload or production rescue persistence is
+claimed. Screenshot: location-picker-updated.png in the task visualization directory. /mobile untouched.

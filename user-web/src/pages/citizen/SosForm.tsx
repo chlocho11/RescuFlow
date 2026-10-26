@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { Link } from "react-router";
+import { profileContactSource } from "../common/profileContact";
+import type { ProfileContactSource } from "../common/profileContact";
 import { useSession } from "../../app/context";
 import { SosDetails } from "./SosDetails";
 import { SosReview } from "./SosReview";
@@ -9,23 +11,32 @@ import { emptySosInput } from "./sosModel";
 import { sosSubmissionService } from "./sosService";
 import type { SosInput } from "./sosModel";
 import type { SosReceipt, SosSubmissionService } from "./sosService";
-type SosFormProps = { preview?: boolean; submissionService?: SosSubmissionService };
-export function SosForm({ preview = false, submissionService = sosSubmissionService }: SosFormProps) {
+type SosFormProps = { preview?: boolean; submissionService?: SosSubmissionService; contactSource?: ProfileContactSource };
+export function SosForm({ preview = false, submissionService = sosSubmissionService, contactSource = profileContactSource }: SosFormProps) {
   const { session } = useSession();
   const actorUid = preview ? undefined : session?.uid;
-  return <SosWorkspace key={preview ? "preview" : actorUid || "guest"} preview={preview} submissionService={submissionService} actorUid={actorUid} />;
+  return <SosWorkspace key={preview ? "preview" : actorUid || "guest"} preview={preview} submissionService={submissionService} contactSource={contactSource} actorUid={actorUid} />;
 }
-function SosWorkspace({ preview, submissionService, actorUid }: { preview: boolean; submissionService: SosSubmissionService; actorUid?: string }) {
+function SosWorkspace({ preview, submissionService, actorUid, contactSource }: { preview: boolean; submissionService: SosSubmissionService; actorUid?: string; contactSource: ProfileContactSource }) {
   const [value, setValue] = useState(emptySosInput);
   const [step, setStep] = useState(0), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [receipt, setReceipt] = useState<SosReceipt>();
+  const receiptRef = useRef<SosReceipt | undefined>(undefined);
+  const contactEdited = useRef(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (actorUid || preview) void contactSource.read({ actorUid, signal: controller.signal }).then(contact => {
+      if (contact && !controller.signal.aborted && !contactEdited.current && !receiptRef.current) setValue(previous => ({ ...previous, contact: { ...contact } }));
+    }).catch(() => { /* Keep the empty contact editor available on source failure. */ });
+    return () => controller.abort();
+  }, [actorUid, preview, contactSource]);
   const submissionKey = useRef(crypto.randomUUID());
   const pending = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => () => pending.current?.abort(), []);
   useEffect(() => { heading.current?.focus(); window.scrollTo(0, 0); }, [step]);
   function edit() { setStep(0); setError(""); }
-  function update(input: SosInput) { setValue(input); submissionKey.current = crypto.randomUUID(); setError(""); }
+  function update(input: SosInput) { if (input.contact !== value.contact) contactEdited.current = true; setValue(input); submissionKey.current = crypto.randomUUID(); setError(""); }
   async function submit() {
     if (busy) return;
     const controller = new AbortController(); pending.current = controller;
@@ -34,7 +45,7 @@ function SosWorkspace({ preview, submissionService, actorUid }: { preview: boole
       const result = await submissionService.submit(value, { actorUid, submissionKey: submissionKey.current, signal: controller.signal });
       if (controller.signal.aborted) return;
       if (!result.reference || !Number.isFinite(Date.parse(result.receivedAt))) throw new Error("Submission could not be confirmed. Please try again.");
-      setReceipt(result); setStep(2);
+      receiptRef.current = result; setReceipt(result); setStep(2);
     } catch (issue) { if (!controller.signal.aborted) setError(issue instanceof Error ? issue.message : "Submission could not be confirmed. Your details remain here."); }
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
@@ -42,7 +53,7 @@ function SosWorkspace({ preview, submissionService, actorUid }: { preview: boole
     <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : "/"} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
     <SosProgress step={step} />
     {step === 0 ? <SosDetails value={value} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
-      <SosReview value={value} onEdit={edit} busy={busy || !!receipt} />
+      <SosReview value={value} onEdit={edit} busy={busy || !!receipt} onContactChange={receipt ? undefined : contact => update({ ...value, contact })} />
       {error && <p className="sos-error" role="alert">{error}</p>}
       {!receipt && <button type="button" className="sos-submit" disabled={busy} onClick={() => { void submit(); }}>{busy ? "Sending…" : error ? "Try again" : "Submit SOS"}</button>}
       <button type="button" className="sos-secondary" disabled={busy} onClick={() => receipt ? setStep(2) : edit()}>{receipt ? "Back to receipt" : "Back to edit"}</button>

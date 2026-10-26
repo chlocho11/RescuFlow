@@ -123,3 +123,16 @@
 .report-photo-placeholder,.report-photos-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:#f2f5f7; color:#536573; font-size:13px; line-height:1.5; text-align:center; }
 .report-photos-empty { min-height:100px; padding:16px; border:1px dashed #d4dce2; border-radius:14px; }
 .sos-photo-list .report-photo-placeholder { width:48px; min-height:48px; padding:4px; border-radius:8px; font-size:9px; }
+
+.report-contact dl { margin:0; }
+.report-contact dl > div { display:grid; grid-template-columns:1fr 1.6fr; gap:12px; font-size:14px; line-height:1.5; padding:10px 0; border-bottom:1px solid #edf0f2; }
+.report-contact dd { margin:0; overflow-wrap:anywhere; color:#1c1c1e; }
+.report-contact dt { color:#46535d; }
+.report-contact > small { display:block; margin-top:10px; color:#46535d; font-size:12px; line-height:1.5; }
+.report-contact .sos-box-heading button { display:flex; align-items:center; gap:4px; min-height:44px; border:0; background:transparent; color:#9d3f47; font-size:14px; }
+.sos-contact-editor { display:flex; flex-direction:column; gap:18px; }
+.sos-contact-editor label { display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:600; }
+.sos-contact-editor input { width:100%; padding:14px; min-height:52px; border:1px solid #cbd3da; border-radius:16px; font-size:16px; background:white; color:#1c1c1e; }
+.sos-contact-editor p,.sos-contact-editor small { font-size:14px; line-height:1.5; color:#46535d; margin:0; }
+.rf-dialog:has(.sos-contact-editor) { inset:0; margin:auto; width:calc(100% - 32px); max-width:420px; height:fit-content; max-height:88dvh; padding:24px; border-radius:24px; }
+.rf-dialog:has(.sos-contact-editor)::before { display:none; }

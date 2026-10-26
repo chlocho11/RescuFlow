@@ -29,12 +29,12 @@ export function LocationPicker({ initial, lookup, onConfirm, onClose }: { initia
   async function choose(point: RescuePoint) {
     const controller = request(); setSelection({ point, address: "", confirmed: false }); setResults([]);
     try { const place = await lookup.reverse(point, controller.signal); if (!controller.signal.aborted && place) setSelection({ point, address: place.address, confirmed: false }); }
-    catch { if (!controller.signal.aborted) setError("Address lookup is unavailable. You can still confirm the selected pin."); }
+    catch { /* The manually chosen point remains usable without an address lookup. */ }
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
   async function locate() {
     const controller = request(); setResults([]);
-    try { const position = await requestDeviceLocation(); if (controller.signal.aborted) return; setSelection(position); const place = position.point ? await lookup.reverse(position.point, controller.signal) : null; if (!controller.signal.aborted && place) setSelection({ ...position, address: place.address }); }
+    try { const position = await requestDeviceLocation(); if (controller.signal.aborted) return; setSelection(position); const place = position.point ? await lookup.reverse(position.point, controller.signal).catch(() => null) : null; if (!controller.signal.aborted && place) setSelection({ ...position, address: place.address }); }
     catch (issue) { if (!controller.signal.aborted) setError(issue instanceof Error ? issue.message : "Location is unavailable."); }
     finally { if (!controller.signal.aborted) setBusy(false); }
   }

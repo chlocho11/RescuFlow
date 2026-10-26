@@ -1,6 +1,7 @@
 import type { SosInput } from "./sosModel";
 // UI command contract only. The eventual Functions adapter must validate identity,
 // ownership and idempotency, persist original facts, then return a trusted receipt.
+// Contact identifiers must stay private and must not be forwarded to Gemini.
 export type SosReceipt = { reference: string; receivedAt: string };
 export interface SosSubmissionService {
   submit(input: SosInput, command: { actorUid?: string; submissionKey: string; signal: AbortSignal }): Promise<SosReceipt>;

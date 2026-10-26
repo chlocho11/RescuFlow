@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
+import type { ProfileContact, ProfileContactSource } from "../pages/common/profileContact";
 import { Account } from "../pages/auth/Account";
 import { SosForm } from "../pages/citizen/SosForm";
 import type { SosInput } from "../pages/citizen/sosModel";
@@ -16,6 +17,9 @@ export default function DevelopmentPreview() {
   const [submissions, setSubmissions] = useState<PreviewSubmission[]>([]);
   const [requests, setRequests] = useState(previewTrackingRecords);
   const [version, setVersion] = useState(0);
+  const [citizenContact, setCitizenContact] = useState<ProfileContact>();
+  const [volunteerContact, setVolunteerContact] = useState<ProfileContact>();
+  const contactSource = useMemo<ProfileContactSource>(() => ({ async read() { return citizenContact || null; } }), [citizenContact]);
   const receipts = useRef(new Map<string, SosReceipt>());
   const submissionService = useMemo<SosSubmissionService>(() => ({
     async submit(input, command) {
@@ -41,9 +45,9 @@ export default function DevelopmentPreview() {
     },
   }), [requests]);
   return <div className="rf-preview-root">
-    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setSubmissions([]); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link className="rf-preview-exit" to="/">Exit</Link></aside>
+    <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setSubmissions([]); setCitizenContact(undefined); setVolunteerContact(undefined); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link className="rf-preview-exit" to="/">Exit</Link></aside>
     <div key={version}>
-    {screen === "profile" ? <Account preview /> : screen === "volunteer-profile" ? <Account preview volunteer /> : (screen === "sos" || screen === "track") ? <div className="rf-app rf-citizen rf-preview-app">{screen === "sos" ? <SosForm preview submissionService={submissionService} /> : <Track preview dataSource={dataSource} />}<BottomNavigation preview /></div> : <section className="access-page">
+    {screen === "profile" ? <Account preview previewContact={citizenContact} onPreviewContactSave={setCitizenContact} /> : screen === "volunteer-profile" ? <Account preview volunteer previewContact={volunteerContact} onPreviewContactSave={setVolunteerContact} /> : (screen === "sos" || screen === "track") ? <div className="rf-app rf-citizen rf-preview-app">{screen === "sos" ? <SosForm preview submissionService={submissionService} contactSource={contactSource} /> : <Track preview dataSource={dataSource} />}<BottomNavigation preview /></div> : <section className="access-page">
       <header><h1>Screen previews</h1><p>Browse without signing in. No account is created.</p></header>
       <div className="access-form"><Link className="access-google" to="/dev/preview/sos">SOS submission</Link><Link className="access-google" to="/dev/preview/track">Rescue tracking</Link><Link className="access-google" to="/dev/preview/profile">Citizen profile</Link><Link className="access-google" to="/dev/preview/volunteer-profile">Volunteer application</Link></div>
       {!!submissions.length && <p>{submissions.length} request preview(s) in memory. Leaving this preview resets them.</p>}
