@@ -1,5 +1,22 @@
 # RescuFlow CP2 Architecture Handover v3
 
+## Superseding owner-approved backend amendment — 4 November 2026
+
+The owner confirmed Firebase Authentication with Supabase for the application
+database, private files, trusted application commands and realtime updates.
+See [Supabase migration decision and hands-on guide](Supabase_Migration_2026-11-04.md).
+This supersedes conflicting Firestore/Firebase Storage/Node Cloud Functions
+platform choices throughout this historical baseline. Firebase Google and
+email/password authentication remain as amended on 25 October; Firebase UID stays
+the identity key. Supabase PostgreSQL replaces Firestore, not a parallel database.
+Edge Functions/database transactions take over application orchestration, atomic
+locking and deterministic priority ownership; FastAPI remains dedicated to AI
+processing and does not take over general CRUD. No feature is implemented by this
+decision, and no supervisor approval is implied. The existing Firebase registration
+deployment remains current until migration is tested and cut over explicitly.
+All privacy, human validation, eligibility, concurrency and browser constraints
+remain applicable. Read the amendment before interpreting older technology names.
+
 Reviewed: 9 October 2026  
 Approved and updated: 12 October 2026  
 Status: Owner-approved architecture baseline. The owner-approved Google sign-in amendment dated 25 October 2026 at the end of this document supersedes earlier phone-OTP requirements. No supervisor approval is implied.

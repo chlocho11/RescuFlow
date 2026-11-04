@@ -1,5 +1,62 @@
 # AGENTS.md — RescuFlow CP2 Development Guide
 
+## Owner-approved Supabase migration — 4 November 2026
+
+The owner confirmed retaining Firebase Authentication and moving application data,
+uploads, trusted application commands and realtime updates to Supabase. This
+amendment supersedes conflicting Firebase-only backend requirements below and in
+the v3 handover. It is owner approval, not evidence of supervisor approval.
+
+Target: existing Firebase Google/email-password identity and UID; Supabase
+PostgreSQL as the sole application database replacing Firestore; private Supabase
+Storage replacing Firebase Storage; Supabase Edge Functions plus database
+transactions replacing Firebase application Functions; Supabase Realtime for
+authorised live updates. PostgreSQL replaces the database rather than adding a
+second source of truth. React clients and the dedicated Python/FastAPI/Pydantic
+AI boundary remain. Hosting, Maps, AI and scheduled-operation costs are separate.
+
+This turn authorises documentation and owner-led console setup guidance only.
+Migration code, deployment, resource deletion and Firebase billing changes are
+not authorised by this amendment. The previously deployed Firebase registration
+remains the current implementation until a verified migration is completed.
+Preserve existing records/files and Firebase UIDs. Inspect live data before
+choosing a migration method; do not assume it contains only test records.
+
+Preserve server-side eligibility/ownership/transition checks, pending restrictions,
+private documents, idempotent submission, atomic mission acceptance, deterministic
+priority and human review. Use restrictive database Row Level Security (RLS),
+private buckets and trusted commands; never expose service-role/secret keys.
+Firebase UIDs are text identifiers, not Supabase Auth UUIDs: do not assume
+`auth.uid()` or `auth.users` contains Firebase users. Verify Firebase project,
+token signature/audience/issuer/expiry and email verification at trusted boundaries.
+Plan trusted provisioning of Supabase's required `role: authenticated` Firebase
+custom claim; it is an API access role, never Volunteer/Admin authorisation.
+Do not preserve a Firebase Functions dependency solely to provision that claim
+without explaining the conflict with the no-billing goal.
+
+The owner wants hands-on Supabase setup. Guide in manageable batches and explain
+each console setting. Remain on Free within quotas; do not promise unlimited free
+usage or emergency-grade availability. Never unlink billing/downgrade Firebase
+until replacement behaviour and data preservation are verified and separately
+authorised. See `docs/Supabase_Migration_2026-11-04.md` for the agreed direction,
+setup sequence and acceptance gates. Detailed schema and command contracts remain
+to be designed incrementally before implementation.
+
+## Registration persistence increment — 27 October 2026
+
+The owner approved private UID-keyed `citizenProfiles` and `volunteerApplications`,
+one current Volunteer application per UID, and PDF/JPEG/PNG documents up to 5 MiB.
+The registration implementation now includes callable Functions, private Storage
+uploads and saved-record retrieval; this supersedes descriptions below of the
+rejecting onboarding adapter. The owner authorised live connection on 27 October;
+the three Functions and Firestore/Storage rules are deployed to `rescuflow`.
+Live SDK smoke tests passed for both registration paths and private access;
+disposable accounts/data were removed. Browser OAuth/email delivery and real-phone
+acceptance remain unverified. See `functions/README.md` for schema, commands,
+upload cleanup and limitations. No approval/ID/email or rescue workflow is added.
+Keep IC data out of browser disk persistence, public models and logs. No permanent
+public download URLs. Pending applicants remain denied operational access.
+
 ## Latest owner-approved access amendment — 25 October 2026
 
 In the design review the owner explicitly chose **Add email/password and Google**, then
