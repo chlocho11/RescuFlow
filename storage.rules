@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true; }
+    function submitted(uid) { return firestore.exists(/databases/(default)/documents/volunteerApplications/$(uid)); }
+    match /submittedVolunteerDocuments/{uid}/{attemptId}/{kind} {
+      allow read: if owner(uid) && submitted(uid)
+        && firestore.get(/databases/(default)/documents/volunteerApplications/$(uid)).data.attemptId == attemptId;
+      allow write: if false;
+    }
+    match /volunteerDocuments/{uid}/{attemptId}/{kind} {
+      allow read: if owner(uid);
+      allow create: if resource == null && owner(uid) && !submitted(uid)
+        && attemptId.matches('[a-fA-F0-9-]{36}') && kind in ['identity', 'certificate']
+        && request.resource.size > 0 && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType in ['application/pdf', 'image/jpeg', 'image/png'];
+      allow update: if false;
+      allow delete: if owner(uid) && (!submitted(uid)
+        || firestore.get(/databases/(default)/documents/volunteerApplications/$(uid)).data.attemptId != attemptId);
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}
