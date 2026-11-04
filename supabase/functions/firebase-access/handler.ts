@@ -1,7 +1,7 @@
 import { jwtVerify, type JWTVerifyGetKey } from 'jose';
 export class AccessError extends Error { constructor(public status: number, message: string) { super(message); } }
 export type Identity = { uid: string; authTime: number };
-export type FirebaseUser = { localId: string; emailVerified?: boolean; disabled?: boolean; validSince?: string; customAttributes?: string };
+export type FirebaseUser = { localId: string; email?: string; emailVerified?: boolean; disabled?: boolean; validSince?: string; customAttributes?: string };
 type Dependencies = { verify(token: string): Promise<Identity>; lookup(uid: string): Promise<FirebaseUser>; update(uid: string, claims: Record<string, unknown>): Promise<void> };
 export async function verifyFirebaseToken(token: string, keys: JWTVerifyGetKey): Promise<Identity> {
   const { payload } = await jwtVerify(token, keys, { algorithms: ['RS256'], issuer: 'https://securetoken.google.com/rescuflow', audience: 'rescuflow', requiredClaims: ['exp', 'iat', 'sub', 'auth_time'] });

@@ -32,3 +32,18 @@ separate. UI styling and unrelated main.tsx/Flutter/DOCX edits remain untouched.
 The first reviewable deliverable is the working Firebase-Supabase access bridge.
 Later application features (Admin provisioning, approval, missions, SOS and AI)
 remain unimplemented unless separately authorised.
+
+## Execution evidence
+
+Completed: secure credential transfer, project-policy/IAM restoration, live access
+bridge, registration schema/RLS/private buckets, server registration commands,
+frontend adapter and migration verification. Existing one Citizen, one Volunteer
+and two files (63,480 bytes) preserved; source data retained. Seven Deno and 29
+focused frontend tests passed, build/lint passed, SQL/live security checks passed,
+and npm audit reported zero frontend vulnerabilities after compatible patches.
+Review-found uppercase UUID cleanup bug was reproduced and fixed. Related work
+was committed in separate connection, rollback-reference and migration increments.
+
+Remaining: actual browser/phone acceptance (automation connectivity failed), Admin
+and rescue features, Realtime UI subscriptions, and separately authorised old
+resource retirement/billing review. Do not report those as complete.

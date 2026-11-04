@@ -2,6 +2,14 @@
 
 ## Superseding owner-approved backend amendment — 4 November 2026
 
+Implementation update: the owner authorised setup/code/deployment/commits after
+the initial planning decision. Registration now uses deployed Supabase Edge
+Functions, private buckets and PostgreSQL RLS. Existing registration data/files
+were copied and verified, with Firebase originals retained. Live SDK/SQL security
+tests passed; browser/phone acceptance is pending. See `../supabase/README.md` and
+the setup checklist for exact current scope. Later Firebase-current statements in
+this historical baseline are superseded for registration only.
+
 The owner confirmed Firebase Authentication with Supabase for the application
 database, private files, trusted application commands and realtime updates.
 See [Supabase migration decision and hands-on guide](Supabase_Migration_2026-11-04.md).

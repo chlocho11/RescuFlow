@@ -4,7 +4,6 @@ import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
 import { ChooseRole } from "../pages/auth/ChooseRole";
 import { Auth } from "../pages/auth/Auth";
-import { Account } from "../pages/auth/Account";
 import { AlertDetail } from "../pages/citizen/AlertDetail";
 import { Alerts } from "../pages/citizen/Alerts";
 import { CitizenHome } from "../pages/citizen/CitizenHome";
@@ -16,7 +15,6 @@ import { EmergencyAlarm } from "../pages/common/EmergencyAlarm";
 import { Contacts } from "../pages/common/Contacts";
 import { Preparedness } from "../pages/common/Preparedness";
 import { Settings } from "../pages/common/Settings";
-import { ApplicationStatus } from "../pages/volunteer/ApplicationStatus";
 import { MissionDetail } from "../pages/volunteer/MissionDetail";
 import { Missions } from "../pages/volunteer/Missions";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
@@ -26,6 +24,10 @@ import { GoogleProvider } from "./GoogleProvider";
 import { UserShell } from "./layouts/UserShell";
 
 const SosForm = lazy(() => import("../pages/citizen/SosForm").then(module => ({ default: module.SosForm })));
+const AccountPage = lazy(() => import("../pages/auth/Account").then(module => ({ default: module.Account })));
+function Account({ volunteer = false }: { volunteer?: boolean }) {
+  return <Suspense fallback={<p role="status">Loading registration…</p>}><AccountPage volunteer={volunteer} /></Suspense>;
+}
 const Track = lazy(() => import("../pages/citizen/Track").then(module => ({ default: module.Track })));
 const DevelopmentPreview = import.meta.env.DEV ? lazy(() => import("../dev/DevelopmentPreview")) : null;
 
@@ -94,7 +96,7 @@ export default function UserApp() {
           <Route path="about" element={<About />} />
           <Route index element={<Navigate to="home" replace />} />
           <Route element={<Protected volunteer />}>
-            <Route path="application-status" element={<ApplicationStatus />} />
+            <Route path="application-status" element={<Account volunteer />} />
             <Route path="settings" element={<Settings />} />
             <Route path="more" element={<VolunteerMore />} />
             <Route element={<Protected volunteer operational />}>

@@ -4,6 +4,13 @@ Owner confirmed: 4 November 2026. Documentation and hands-on setup guidance only
 no migration implementation, deployment, deletion or billing change authorised.
 This records an owner-approved architecture amendment, not supervisor approval.
 
+Subsequent authorisation: the owner asked the agent to complete setup and commit
+related changes. The Firebase access bridge and registration endpoint are now
+deployed, private schema/buckets created, and the existing records/files migrated
+and verified. See `../supabase/README.md` for evidence and remaining acceptance.
+The original planning-only limitations below are historical; billing changes and
+deletion of original Firebase data/resources remain unauthorised.
+
 ## Decision and current state
 
 Keep existing Firebase Google/email-password authentication, verification/reset
@@ -98,6 +105,7 @@ Do not confuse moving files with removing all Google billing dependencies.
 - https://supabase.com/pricing
 - https://supabase.com/docs/guides/platform/billing-on-supabase
 
-Verification in this increment: documentation consistency and diff checks only.
-No Supabase project, auth integration, database, files or commands have been
-created or tested by this documentation update.
+Initial planning increment verified documentation only. Subsequent owner-authorised
+setup deployed the bridge/registration schema and commands, migrated and verified
+the existing records/files, and passed SQL/live SDK and focused automated checks.
+See `../supabase/README.md` and `Supabase_Setup_Checklist.md` for current evidence.

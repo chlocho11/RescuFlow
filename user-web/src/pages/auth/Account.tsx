@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { pageReturn } from "../../app/navigation";
@@ -7,21 +7,66 @@ import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, safeReturnTo } from "./accessFlow";
 import type { ProfileContact } from "../common/profileContact";
 import { onboardingService } from "./onboardingService";
-import type { OnboardingService } from "./onboardingService";
+import type { OnboardingService, RegistrationRecord } from "./onboardingService";
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const location = useLocation();
   const destination = pageReturn(location.state, "/", "Home");
   const context = useSession();
   const { authReady, signOut, refreshAuth } = context;
   const session = preview ? null : context.session;
+  const activeIdentity = useRef("");
+  useLayoutEffect(() => { activeIdentity.current = `${session?.uid || ""}:${volunteer}`; }, [session?.uid, volunteer]);
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const [params] = useSearchParams();
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
+  const [saved, setSaved] = useState<RegistrationRecord | null>(null);
+  const [loading, setLoading] = useState(true), [loadError, setLoadError] = useState(false);
+  const [loadVersion, setLoadVersion] = useState(0);
+  useEffect(() => {
+    let active = true;
+    // Reset sensitive memory when synchronising a different account or server reload.
+    // oxlint-disable-next-line react/set-state-in-effect
+    setSaved(null); setLoading(true); setLoadError(false);
+    setBusy(false); setError(""); setNotice("");
+    if (!preview) { setName(session?.name || ""); setPhone(""); setIc(""); setEmail(session?.email || ""); setOrganisation(""); setIdentity(undefined); setCertificate(undefined); }
+    if (preview || !session?.uid || session.requiresVerification || !profileService.load) { setLoading(false); return; }
+    profileService.load(session.uid, volunteer ? "volunteer" : "citizen").then(record => {
+      if (!active) return;
+      setSaved(record);
+      if (record) { setName(record.fullName); setPhone(record.phone); setIc(record.icNumber); setEmail(record.contactEmail || session.email || ""); setOrganisation(record.organisation || ""); }
+    }).catch(() => {
+      if (active) { setLoadError(true); setError("Your saved registration could not be loaded. Retry before continuing."); }
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [preview, session?.uid, session?.requiresVerification, session?.email, session?.name, volunteer, profileService, loadVersion]);
   if (!authReady) return <p role="status">Checking sign-in…</p>;
   if (!session && !preview) return <Navigate to={`/access${accessQuery(safeReturnTo(params.get("returnTo") || (volunteer ? "/volunteer/profile" : "/profile")))}`} state={location.state} replace />;
   const requiresVerification = session?.requiresVerification;
+  if (!preview && !requiresVerification && loading) return <section className="access-page"><p role="status">Loading your saved registration…</p></section>;
+  if (!preview && loadError) return <section className="access-page"><p role="alert">{error}</p><button className="access-primary" onClick={() => setLoadVersion(value => value + 1)}>Retry loading</button><button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button></section>;
+  if (!preview && !volunteer && saved && location.pathname === "/account") return <section className="access-page">
+    <header><h1>Registration complete</h1><p>{saved.fullName}</p></header>
+    <p>Your profile has been saved to your account. Your contact phone number remains unverified.</p>
+    <p>Rescue submission and tracking are separate integrations and are not connected yet.</p>
+    <Link className="access-primary" to="/">Continue to Home</Link>
+    <Link className="access-google" to="/profile">Edit profile</Link>
+    <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
+  </section>;
+  if (!preview && volunteer && saved) return <section className="access-page">
+    <header><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
+    <p role="status">Status: {saved.status || "Unavailable"}</p>
+    {saved.status === "pending" && <p>Your application and documents are saved for Admin review. Mission access remains restricted.</p>}
+    {saved.reviewReason && <p>{saved.reviewReason}</p>}
+    {saved.status === "approved" && <p>{saved.volunteerId ? `Volunteer ID: ${saved.volunteerId}. ` : ""}Mission operations are not connected yet.</p>}
+    <p>Additional applications and review-outcome email delivery are not available yet.</p>
+    <Link className="access-primary" to="/">Return to public Home</Link>
+    <button className="access-google" onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>
+    <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
+  </section>;
   async function verify(check: boolean) {
     setBusy(true); setError(""); setNotice("");
     try {
@@ -41,11 +86,16 @@ export function Account({ volunteer = false, preview = false, profileService = o
         onPreviewContactSave({ fullName: fullName.trim(), phone: phone.trim() }); setNotice("Contact details saved for this preview only."); setBusy(false); return;
       }
       if (!session?.uid || preview) { setError("This preview does not save details. Sign in to use your account."); setBusy(false); return; }
+      const submittedIdentity = activeIdentity.current;
+      const stillCurrent = () => mounted.current && activeIdentity.current === submittedIdentity;
       try {
         await profileService.submit(session.uid, volunteer ? "volunteer" : "citizen", { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate });
+        if (!stillCurrent()) return;
+        if (volunteer) { setIdentity(undefined); setCertificate(undefined); setLoadVersion(value => value + 1); }
+        else setSaved({ fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim() });
         setNotice(volunteer ? "Application submitted for review. Mission access requires Admin approval." : "Your profile was saved.");
-      } catch (issue) { setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
-      finally { setBusy(false); }
+      } catch (issue) { if (stillCurrent()) setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
+      finally { if (stillCurrent()) setBusy(false); }
     }}>
       <label>Full name<input required autoComplete="name" value={fullName} onChange={e => setName(e.target.value)} /></label>
       <label>Contact phone number<input required type="tel" autoComplete="tel" placeholder="+60" value={phone} onChange={e => setPhone(e.target.value)} aria-describedby="contact-phone-status" /></label>
@@ -62,7 +112,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
       <button className="access-primary" disabled={busy}>{busy ? "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
     </form>}
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
-    {notice && !requiresVerification && !volunteer && <Link className="access-guest" to={preview ? "/dev/preview/sos" : safeReturnTo(params.get("returnTo"))}>Continue</Link>}
+    {(notice || saved) && !requiresVerification && !volunteer && <><p className="access-notice">Your profile is saved. You can return to public Home. Rescue submission and tracking are separate integrations.</p><Link className="access-guest" to={preview ? "/dev/preview/sos" : "/"}>{preview ? "Continue" : "Continue to Home"}</Link></>}
     {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
     <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`} state={location.state}>Choose a different role</Link>
   </section>;

@@ -24,6 +24,7 @@ export async function sendVerification() {
 export async function refreshIdentity() {
   if (!auth.currentUser) return null;
   await reload(auth.currentUser);
+  await auth.currentUser.getIdToken(true);
   return auth.currentUser;
 }
 

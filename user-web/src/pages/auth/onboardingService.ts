@@ -1,12 +1,75 @@
-// Page contract, not a final Firestore schema. The trusted adapter must enforce UID ownership,
-// private IC access and upload constraints before implementing persistence.
+import { auth } from '../../lib/firebase';
+import { firebaseAccessToken } from '../../lib/firebaseAccess';
+import { supabase } from '../../lib/supabase';
 export type OnboardingInput = {
   fullName: string; phone: string; icNumber: string;
   contactEmail: string; organisation?: string; identityDocument?: File; certificate?: File;
 };
+export type RegistrationRecord = {
+  fullName: string; phone: string; icNumber: string; contactEmail?: string;
+  organisation?: string; status?: string; reviewReason?: string; volunteerId?: string;
+};
 export interface OnboardingService {
-  submit(uid: string, role: "citizen" | "volunteer", input: OnboardingInput): Promise<void>;
+  submit(uid: string, role: 'citizen' | 'volunteer', input: OnboardingInput): Promise<void>;
+  load?(uid: string, role: 'citizen' | 'volunteer'): Promise<RegistrationRecord | null>;
+}
+function requireOwner(uid: string) {
+  if (!auth.currentUser || auth.currentUser.uid !== uid || !auth.currentUser.emailVerified)
+    throw new Error('Sign in and verify your email before saving your details.');
+}
+async function connect(uid: string) { requireOwner(uid); await firebaseAccessToken(); requireOwner(uid); }
+async function command(body: Record<string, unknown>) {
+  const { data, error } = await supabase.functions.invoke('registration', { body });
+  if (error) {
+    if (error.context instanceof Response) {
+      const details = await error.context.json().catch(() => ({}));
+      if ([400, 409, 412, 413].includes(error.context.status) && typeof details.error === 'string') throw new Error(details.error);
+    }
+    throw new Error('Registration could not be confirmed. Reload your status before retrying.');
+  }
+  if (data?.saved !== true && data?.discarded !== true) throw new Error('Registration could not be confirmed. Please reload your status.');
 }
 export const onboardingService: OnboardingService = {
-  async submit() { throw new Error("Saving is currently unavailable. Your details and documents have not been stored. Please try again later."); },
+  async load(uid, role) {
+    await connect(uid);
+    const volunteer = role === 'volunteer';
+    const { data, error } = await supabase.from(volunteer ? 'volunteer_applications' : 'citizen_profiles')
+      .select(volunteer ? 'uid,profile,status' : 'uid,profile').eq('uid', uid).maybeSingle();
+    requireOwner(uid);
+    if (error) throw new Error('Your saved registration could not be loaded. Please retry.');
+    if (!data) return null;
+    const row = data as unknown as { uid: string; profile: Record<string, unknown>; status?: string };
+    const profile = row.profile;
+    if (row.uid !== uid || profile.uid !== uid || profile.schemaVersion !== 1 || typeof profile.fullName !== 'string' || typeof profile.phone !== 'string' || typeof profile.icNumber !== 'string')
+      throw new Error('Your saved registration could not be read. Please contact support.');
+    return { fullName: profile.fullName, phone: profile.phone, icNumber: profile.icNumber,
+      ...(volunteer ? { contactEmail: typeof profile.contactEmail === 'string' ? profile.contactEmail : '', organisation: typeof profile.organisation === 'string' ? profile.organisation : '', status: row.status,
+        reviewReason: typeof profile.reviewReason === 'string' ? profile.reviewReason : undefined, volunteerId: typeof profile.volunteerId === 'string' ? profile.volunteerId : undefined } : {}) };
+  },
+  async submit(uid, role, input) {
+    await connect(uid);
+    const basic = { fullName: input.fullName, phone: input.phone, icNumber: input.icNumber };
+    if (role === 'citizen') { await command({ action: 'citizen', ...basic, expectedUid: uid }); requireOwner(uid); return; }
+    const files = [input.identityDocument, input.certificate];
+    for (const file of files) {
+      if (!file || file.size === 0 || file.size > 5242880 || !['application/pdf', 'image/jpeg', 'image/png'].includes(file.type))
+        throw new Error('Choose a PDF, JPEG or PNG for both documents, up to 5 MB each.');
+    }
+    const attemptId = crypto.randomUUID();
+    const paths = ['identity', 'certificate'].map(kind => `${uid}/${attemptId}/${kind}`);
+    try {
+      const uploaded = await Promise.allSettled(paths.map((path, index) => supabase.storage.from('registration-staging')
+        .upload(path, files[index]!, { contentType: files[index]!.type, upsert: false })));
+      if (uploaded.some(result => result.status === 'rejected' || result.value.error)) throw new Error('Documents could not be uploaded. Please retry both files.');
+      requireOwner(uid);
+      await command({ action: 'volunteer', ...basic, expectedUid: uid, contactEmail: input.contactEmail, organisation: input.organisation || '', attemptId });
+      requireOwner(uid);
+    } catch (error) {
+      if (auth.currentUser?.uid === uid) {
+        await command({ action: 'discard', expectedUid: uid, attemptId }).catch(() => {});
+        await supabase.storage.from('registration-staging').remove(paths).catch(() => {});
+      }
+      throw error;
+    }
+  },
 };

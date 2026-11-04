@@ -3,6 +3,34 @@
 Mobile-first Citizen and Volunteer application using React, Vite and TypeScript.
 The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handover.
 
+## Confirmed migration direction — 4 November 2026
+
+Firebase Authentication stays. The active registration adapter now uses Supabase
+PostgreSQL, private Storage and Edge Functions/database transactions. Existing
+registration data/files were migrated and verified; Firebase originals are retained
+for rollback. `onboardingFirebase.ts` is an unused historical adapter, not an active
+fallback. New Supabase writes require reconciliation before any rollback. See
+`../supabase/README.md` for implementation, tests and remaining scope. Browser
+OAuth/email/mobile acceptance remains pending; live SDK and SQL checks passed.
+Billing and old cloud resource deletion remain unchanged. Realtime subscriptions,
+Admin approval and operational SOS/mission commands are separate increments.
+
+## Historical Firebase registration persistence — 27 October 2026
+
+The current source connects verified Firebase accounts to private Citizen profiles
+and pending Volunteer applications through callable Functions. Volunteer uploads
+are PDF/JPEG/PNG, up to 5 MiB each. Saved records load from Firestore after login;
+IC data is not persisted to browser disk. Google and email/password sign-in remain
+the approved authentication methods. Phone numbers are unverified contact details.
+
+The registration backend and rules are deployed to `rescuflow`. Live SDK checks
+passed for Citizen save/reload and Volunteer uploads/pending status/private access;
+their disposable data was removed. Browser OAuth/email and mobile acceptance
+remain to be checked. See
+`../functions/README.md` for rules, schema, emulator checks and deployment steps.
+Approval, Volunteer IDs and operational SOS/mission actions remain unconnected.
+The older authentication notes below describe the earlier integration stage.
+
 ## Current authentication — 25 October 2026
 
 `/login` and `/volunteer/login` now use real Firebase Google popup sign-in against

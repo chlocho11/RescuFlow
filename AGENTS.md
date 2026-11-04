@@ -1,5 +1,32 @@
 # AGENTS.md — RescuFlow CP2 Development Guide
 
+## Supabase registration implementation — 4 November 2026
+
+The owner subsequently authorised completing setup, deployment and related commits.
+This supersedes the documentation-only restriction in the earlier amendment.
+Firebase Authentication remains identity. The active registration adapter now uses
+Supabase `citizen_profiles`, `volunteer_applications`, private `registration-staging`
+and `registration-submitted` buckets, and the `firebase-access`/`registration` Edge
+Functions. SQL leases/transactions prevent duplicate application finalisation.
+Tables use text Firebase UIDs and verified-project/email owner-read RLS; no client
+application writes or submitted-document writes/deletes are granted.
+
+Live access/registration security checks passed with disposable accounts, including
+concurrent requests, spoofed-file rejection, uppercase UUID canonicalisation and
+private access. Existing one Citizen profile, one Volunteer application and two
+files (63,480 bytes) were copied and checked; Firebase originals remain intact.
+The key-creation restriction was restored and temporary IAM removed after secure
+credential transfer. Never print or commit cloud secrets. See `supabase/README.md`.
+
+The legacy Firebase backend and `onboardingFirebase.ts` are rollback references,
+not the active registration data path. Do not blindly restore/re-run migration
+after new Supabase writes: rollback needs data reconciliation. Billing, old cloud
+resource deletion and disabling shared services remain separately authorised work.
+Actual browser OAuth/email delivery and real-phone acceptance remain unverified;
+browser automation timed out despite the local HTTP route responding successfully.
+Admin provisioning/approval/IDs, SOS, mission operations, Realtime UI subscriptions
+and AI orchestration remain separate increments; this setup does not implement them.
+
 ## Owner-approved Supabase migration — 4 November 2026
 
 The owner confirmed retaining Firebase Authentication and moving application data,

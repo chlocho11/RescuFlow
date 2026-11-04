@@ -29,9 +29,10 @@ export function Protected({
     </Dialog>
   </>;
   if (session.requiresVerification) return <Navigate to={`${volunteer ? "/volunteer" : ""}/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
+  if (session.uid && volunteer && location.pathname === "/volunteer/application-status") return <Outlet />;
   if (session.uid && !volunteer) return <Navigate to={`/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
   if (session.uid) return <Restricted><p>{volunteer
-    ? "Volunteer profile storage and approval are not connected yet. Mission access remains restricted."
+    ? "Volunteer approval and mission operations are not connected yet. Mission access remains restricted."
     : "Profile storage and rescue workflows are not connected yet. Your account is signed in, but private records are not available."}</p></Restricted>;
   if (
     operational &&

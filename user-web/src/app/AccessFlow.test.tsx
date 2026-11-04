@@ -101,11 +101,12 @@ it("collects Volunteer IC and actual document selections without granting missio
 it("offers a development preview without creating a Firebase session", async () => {
   open("/access");
   await userEvent.click(screen.getByRole("link", { name: "Skip login · development preview" }));
-  expect(await screen.findByRole("heading", { name: "Screen previews" })).toBeInTheDocument();
+  // This route loads the preview module lazily; allow cold compilation on Windows.
+  expect(await screen.findByRole("heading", { name: "Screen previews" }, { timeout: 10000 })).toBeInTheDocument();
   await userEvent.click(screen.getByRole("link", { name: "Citizen profile" }));
   expect(await screen.findByLabelText("IC number")).toHaveValue("");
   expect(api.googleSignIn).not.toHaveBeenCalled();
-});
+}, 20000);
 
 it("uses contact saved in the Citizen profile preview without saving IC or creating an identity", async () => {
   open("/dev/preview/profile");
