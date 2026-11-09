@@ -37,6 +37,27 @@
 .rf-home-screen .home-forecast-strip svg { color:#52758e; }
 .rf-home-screen .home-forecast-strip strong { font-size:14px; font-weight:500; line-height:1.4; }
 .rf-home-screen .home-forecast-empty { font-size:14px; color:#3f454a; }
+.rf-home-screen .home-live-forecast h2 { margin-bottom:4px; }
+.home-live-forecast > p { margin:0 0 14px; color:#36536a; font-size:14px; }
+.home-hourly-scroll { overflow-x:auto; overscroll-behavior-inline:contain; padding-bottom:6px; }
+.home-hourly-track { width:max-content; }
+.home-hourly-tiles,.home-rain-chart ol { display:grid; grid-auto-flow:column; grid-auto-columns:var(--forecast-column); list-style:none; margin:0; padding:0; }
+.home-hourly-tiles li { display:grid; justify-items:center; gap:8px; margin:0 4px; padding:9px 3px; border:1px solid #cddde9; border-radius:12px; background:#f8fbfd; font-size:13px; }
+.home-hourly-tiles svg,.home-rain-chart svg { color:#176eae; }
+.home-hourly-tiles strong { font-size:17px; }
+.home-rain-chart { margin-top:10px; padding:8px 0; border-radius:12px; background:#fff; }
+.home-rain-chart h3 { position:sticky; left:12px; width:max-content; margin:0 12px; font-size:14px; }
+.home-rain-chart > svg { display:block; }
+.home-rain-chart li { display:flex; align-items:center; justify-content:center; gap:4px; color:#36536a; font-size:13px; }
+.home-daily-forecast > summary { list-style:none; cursor:pointer; }
+.home-daily-forecast > summary::-webkit-details-marker { display:none; }
+.home-daily-forecast > summary svg:last-child { margin-left:auto; }
+.home-daily-forecast[open] > summary svg:last-child { transform:rotate(90deg); }
+.home-daily-forecast ul { margin:-10px 0 16px; padding:0 12px; border-radius:12px; background:#fff; list-style:none; }
+.home-daily-forecast li { display:grid; grid-template-columns:1fr 1fr auto; align-items:center; gap:8px; padding:10px 0; font-size:13px; }
+.home-daily-forecast li + li { border-top:1px solid #d9e3eb; }
+.home-daily-forecast li span:nth-child(2) { display:flex; align-items:center; gap:5px; }
+.home-daily-forecast li svg { flex-shrink:0; color:#176eae; }
 .rf-home-screen .home-weather-source { margin-top:12px; display:flex; flex-direction:column; gap:4px; }
 .rf-home-screen .home-weather-source small { color:#3f454a; font-size:12px; line-height:1.5; }
 .rf-home-screen .home-current-reading { display:inline-flex; gap:12px; min-height:44px; align-items:center; color:#1c1c1e; text-decoration:none; }

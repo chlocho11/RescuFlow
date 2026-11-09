@@ -7,6 +7,7 @@ import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource, resolveHomeArea } from "../citizen/homeData";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
+import { LocationForecast } from "../citizen/LocationForecast";
 
 const noMarkers: [] = [];
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
@@ -19,7 +20,7 @@ function SourceTime({ value }: { value: string | null }) {
 }
 type LoadState = { key: string; status: "ready"; data: HomeSnapshot } | { key: string; status: "error" };
 
-export function FloodHome({ dataSource = homeDataSource, variant = "citizen", controls, primaryShortcut }: { dataSource?: HomeDataSource; variant?: "citizen" | "volunteer"; controls?: ReactNode; primaryShortcut?: ReactNode }) {
+export function FloodHome({ dataSource = homeDataSource, variant = "citizen", controls, primaryShortcut, showLocationForecast = false }: { dataSource?: HomeDataSource; variant?: "citizen" | "volunteer"; controls?: ReactNode; primaryShortcut?: ReactNode; showLocationForecast?: boolean }) {
   const location = useLocation();
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
@@ -51,7 +52,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     <h1 className="home-page-title">Home</h1>
     {controls}
 
-    <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
+    {showLocationForecast ? <LocationForecast key={area} area={area} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
       <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
       <div className="home-current-rain">
         <CloudRain size={36} aria-hidden="true" />
@@ -71,7 +72,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         {content?.forecast && <small>{content.forecast.source} · {content.forecast.timeLabel}</small>}
         {!rainfall && <small>{!result ? "Checking local observations" : "No current rainfall measurements"}</small>}
       </div>
-    </section>
+    </section>}
 
     <Link className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
       <Waves size={22} />

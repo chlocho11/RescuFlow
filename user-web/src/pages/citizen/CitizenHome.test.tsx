@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CitizenHome } from "./CitizenHome";
 import type { HomeDataSource } from "./homeData";
 
@@ -11,6 +11,7 @@ vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <di
 vi.mock("../../components/maps/MapView", () => ({ MapView: () => <div>Legacy map</div> }));
 
 describe("Citizen Home integration boundary", () => {
+  afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => { identity.uid = "firebase-user"; vi.stubEnv("DEV", false); });
   it("keeps the original content in the requested order without the slogan", async () => {
     vi.stubEnv("DEV", true);
@@ -39,9 +40,10 @@ describe("Citizen Home integration boundary", () => {
     expect(screen.queryByText(/Stay aware\.|Stay prepared\.|A little preparation/)).not.toBeInTheDocument();
   });
   it("does not present sample weather or someone else's request as real data", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
     render(<MemoryRouter><CitizenHome /></MemoryRouter>);
     expect(await screen.findByText("Current conditions are unavailable")).toBeInTheDocument();
-    expect(screen.getByText("Rainfall unavailable")).toBeInTheDocument();
+    expect(await screen.findByText("Forecast unavailable for this location.")).toBeInTheDocument();
     expect(screen.getByText("Request information unavailable.")).toBeInTheDocument();
     expect(screen.queryByText(/4.20 m|32 mm|Warning example/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Request rescue/ })).toHaveAttribute("href", "/sos");
