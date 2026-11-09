@@ -12,7 +12,12 @@ export type CitizenMapRecord = {
   fields?: { label: string; value: string }[];
   detailPath?: string;
 };
-export type CitizenMapSnapshot = { records: CitizenMapRecord[]; status: "ready" | "unavailable" };
+export type CitizenMapSnapshot = {
+  records: CitizenMapRecord[];
+  status: "ready" | "unavailable";
+  snapshotLabel?: string;
+  officialWarningCheck?: { description: string; url: string };
+};
 export interface CitizenMapSource {
   // Real sources must return public-safe records and enforce publication on the
   // trusted boundary. Never send private requests to the browser to filter here.

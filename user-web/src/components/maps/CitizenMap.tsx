@@ -60,13 +60,15 @@ function listSummary(record: CitizenMapRecord) {
 
 export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: CitizenMapSource }) {
   const [params] = useSearchParams();
-  return <CitizenMapWorkspace key={params.toString()} dataSource={dataSource} params={params} />;
+  const path = useLocation().pathname;
+  const jpsPilot = import.meta.env.DEV && path === "/map" && params.get("jps") === "klang";
+  return <CitizenMapWorkspace key={params.toString()} dataSource={dataSource} params={params} jpsPilot={jpsPilot} />;
 }
-function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSource; params: URLSearchParams }) {
+function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: CitizenMapSource; params: URLSearchParams; jpsPilot: boolean }) {
   const routePrefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
 
   const requestedCategory = params.get("category");
-  const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : "warning";
+  const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : jpsPilot ? "station" : "warning";
   const requestedRecord = params.get("record");
 
   const [data, setData] = useState<CitizenMapSnapshot | null>(null);
@@ -97,9 +99,9 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const [zoom, setZoom] = useState(12);
+  const [zoom, setZoom] = useState(jpsPilot ? 10 : 12);
 
-  const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => homeAreas[resolveHomeArea(params.get("area"))]);
+  const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => homeAreas[jpsPilot ? "Klang" : resolveHomeArea(params.get("area"))]);
   const [radarEnabled, setRadarEnabled] = useState(false);
   const [radarCenter, setRadarCenter] = useState<google.maps.LatLngLiteral | null>(null);
   const radarAvailable = !routePrefix && mode === "Flood";
@@ -124,7 +126,10 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
     const controller = new AbortController();
 
-    void dataSource.load({ signal: controller.signal }).then(snapshot => {
+    const loading = import.meta.env.DEV && jpsPilot
+      ? import("./klangSnapshot").then(module => module.loadKlangSnapshot(controller.signal))
+      : dataSource.load({ signal: controller.signal });
+    void loading.then(snapshot => {
 
       if (!controller.signal.aborted) { setData(snapshot); setError(false); }
 
@@ -132,7 +137,7 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
     return () => controller.abort();
 
-  }, [dataSource, retry]);
+  }, [dataSource, retry, jpsPilot]);
 
   const items = useMemo(() => (data?.records || []).filter(item => mode === "Cases"
 
@@ -308,9 +313,9 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
       <a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">Weather data by RainViewer</a>
     </section>}
 
-    {(error || data?.status === "unavailable" || locationMessage || locating) && <div className="citizen-map-notice" role="status">
+    {(error || data?.status === "unavailable" || locationMessage || locating || data?.snapshotLabel) && <div className="citizen-map-notice" role="status">
 
-      <span>{locating ? "Finding your location…" : locationMessage || (error ? "Map information could not load." : "Flood information unavailable.")}</span>
+      <span>{locating ? "Finding your location…" : locationMessage || (error ? "Map information could not load." : data?.snapshotLabel || "Flood information unavailable.")}</span>
 
       {error && <button type="button" onClick={() => { setError(false); setRetry(value => value + 1); }}>Retry</button>}
 
@@ -345,7 +350,9 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
       </div>
 
       {sheet.type === "list" ? <>
-        {!listItems.length && <p>{error ? "Map information could not load." : data ? "No information available in this category." : "Loading map information…"}</p>}
+        {category === "warning" && data?.officialWarningCheck
+          ? <div><p>{data.officialWarningCheck.description}</p><a href={data.officialWarningCheck.url} target="_blank" rel="noreferrer">Open official JPS Flood Alert</a></div>
+          : !listItems.length && <p>{error ? "Map information could not load." : data ? "No information available in this category." : "Loading map information…"}</p>}
         {mode === "Cases" ? <div className="citizen-map-case-carousel" role="region" aria-label="Browse approved cases" tabIndex={0}>
           {listItems.map(record => <article className="citizen-map-case-card" key={record.id}>
             <div className="citizen-map-case-labels"><strong className={`citizen-map-urgency is-${record.status.toLowerCase()}`}><span aria-hidden="true" />{record.status === "Unassessed" ? "Urgency unassessed" : `${record.status} urgency`}</strong><span className="citizen-map-case-status">{record.fields?.find(field => field.label === "Status")?.value || "Status unavailable"}</span></div>

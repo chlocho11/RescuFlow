@@ -15,6 +15,26 @@ OAuth/email/mobile acceptance remains pending; live SDK and SQL checks passed.
 Billing and old cloud resource deletion remain unchanged. Realtime subscriptions,
 Admin approval and operational SOS/mission commands are separate increments.
 
+## Local Klang river snapshot
+
+With Docker running, start local Supabase from the repository root and import
+the verified 9 November snapshot once:
+
+```powershell
+npx.cmd supabase start
+npx.cmd supabase db query --file supabase/local/klang-river-snapshot.sql
+```
+
+The import contains four rows for three gauges. Kg. Lombong's 21:45 MYT
+observation is missing, and its 21:30 MYT value of 1.02 m is a separate row.
+The primary key keeps repeated imports from duplicating observations.
+
+Add the local stack's **publishable** key as `VITE_LOCAL_JPS_PUBLISHABLE_KEY`
+in `user-web/.env.local`, then start the user web dev server and open
+`http://127.0.0.1:5173/map?area=Klang&jps=klang`. The preview reads Supabase on
+`127.0.0.1:54321`. The Flood warnings tab links separately to the official
+JPS page, and the import contains river observations only.
+
 ## Historical Firebase registration persistence — 27 October 2026
 
 The current source connects verified Firebase accounts to private Citizen profiles
