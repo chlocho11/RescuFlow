@@ -17,7 +17,7 @@ export function ChooseRole() {
         <span><strong>{title}</strong><small>{description}</small></span><input type="radio" name="role" value={value} checked={role === value} onChange={() => setRole(value)} /><ChevronRight size={18} aria-hidden="true" />
       </label>)}
     </fieldset>
-    <button className="access-primary role-continue" onClick={() => navigate(`${role === "volunteer" ? "/volunteer" : ""}/${params.get("intent") === "signup" ? "signup" : "login"}${accessQuery(safeReturnTo(params.get("returnTo")))}`, { state: location.state })}>Continue</button>
+    <button className="access-primary role-continue" onClick={() => navigate(`${role === "volunteer" ? "/volunteer" : ""}/${params.get("intent") === "signup" ? "signup" : "login"}${accessQuery(safeReturnTo(params.get("returnTo") ?? "/"))}`, { state: location.state })}>Continue</button>
     <Link className="access-guest" to="/">Continue as guest</Link>
     {import.meta.env.DEV && <Link className="access-guest" to="/dev/preview">Skip login · development preview</Link>}
   </section>;

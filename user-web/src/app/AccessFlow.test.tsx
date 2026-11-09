@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, expect, it, vi } from "vitest";
 import UserApp from "./UserApp";
+import { onboardingService } from "../pages/auth/onboardingService";
 const api = vi.hoisted(() => ({ observeIdentity: vi.fn(), googleSignIn: vi.fn(), emailSignIn: vi.fn(), emailSignUp: vi.fn(), resetPassword: vi.fn(), sendVerification: vi.fn(), refreshIdentity: vi.fn(), firebaseSignOut: vi.fn() }));
 vi.mock("../lib/googleAuth", async () => ({ ...await vi.importActual("../lib/googleAuth"), ...api }));
 function open(path: string) { render(<MemoryRouter initialEntries={[path]}><UserApp /></MemoryRouter>); }
@@ -83,11 +84,24 @@ it("refreshes verified Firebase identity before showing the IC form", async () =
   await userEvent.click(await screen.findByRole("button", { name: "I have verified my email" }));
   expect(await screen.findByLabelText("IC number")).toBeInTheDocument();
 });
-it("keeps authenticated Citizen SOS intent in onboarding while storage is unavailable", async () => {
-  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", emailVerified: true, providerData: [] }); return () => {}; });
-  open("/sos");
-  expect(await screen.findByRole("heading", { name: "Complete your profile" })).toBeInTheDocument();
+it.each([["/sos", "Request rescue"], ["/track", "Track"]])("opens %s for a signed-in Citizen without phone verification", async (path, heading) => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", displayName: "", emailVerified: true, providerData: [] }); return () => {}; });
+  open(path);
+  expect(await screen.findByRole("heading", { name: heading })).toBeInTheDocument();
   expect(screen.queryByText("Request received")).not.toBeInTheDocument();
+});
+it("continues from the saved Citizen profile to the requested screen", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", displayName: "", emailVerified: true, providerData: [] }); return () => {}; });
+  const load = vi.spyOn(onboardingService, "load").mockResolvedValue({ fullName: "Citizen Example", phone: "+60000000000", icNumber: "EXAMPLE" });
+  try {
+    open("/account?returnTo=%2Fsos");
+    expect(await screen.findByRole("heading", { name: "Registration complete" })).toBeInTheDocument();
+    expect(screen.queryByText(/phone number remains unverified/i)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("link", { name: "Continue to SOS" }));
+    expect(await screen.findByRole("heading", { name: "Request rescue" })).toBeInTheDocument();
+  } finally {
+    load.mockRestore();
+  }
 });
 it("collects Volunteer IC and actual document selections without granting mission access", async () => {
   api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", emailVerified: true, providerData: [] }); return () => {}; });

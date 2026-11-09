@@ -19,6 +19,9 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const [params] = useSearchParams();
+  const requestedScreen = params.get("returnTo");
+  const nextScreen = requestedScreen === "/sos" || requestedScreen === "/track" ? requestedScreen : "/";
+  const nextLabel = nextScreen === "/sos" ? "SOS" : nextScreen === "/track" ? "Track" : "Home";
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
@@ -50,9 +53,8 @@ export function Account({ volunteer = false, preview = false, profileService = o
   if (!preview && loadError) return <section className="access-page"><p role="alert">{error}</p><button className="access-primary" onClick={() => setLoadVersion(value => value + 1)}>Retry loading</button><button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button></section>;
   if (!preview && !volunteer && saved && location.pathname === "/account") return <section className="access-page">
     <header><h1>Registration complete</h1><p>{saved.fullName}</p></header>
-    <p>Your profile has been saved to your account. Your contact phone number remains unverified.</p>
-    <p>Rescue submission and tracking are separate integrations and are not connected yet.</p>
-    <Link className="access-primary" to="/">Continue to Home</Link>
+    <p>Your profile has been saved to your account.</p>
+    <Link className="access-primary" to={nextScreen} state={location.state}>Continue to {nextLabel}</Link>
     <Link className="access-google" to="/profile">Edit profile</Link>
     <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
   </section>;
@@ -112,7 +114,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
       <button className="access-primary" disabled={busy}>{busy ? "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
     </form>}
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
-    {(notice || saved) && !requiresVerification && !volunteer && <><p className="access-notice">Your profile is saved. You can return to public Home. Rescue submission and tracking are separate integrations.</p><Link className="access-guest" to={preview ? "/dev/preview/sos" : "/"}>{preview ? "Continue" : "Continue to Home"}</Link></>}
+    {(notice || saved) && !requiresVerification && !volunteer && <Link className="access-guest" to={preview ? "/dev/preview/sos" : nextScreen} state={location.state}>{preview ? "Continue" : `Continue to ${nextLabel}`}</Link>}
     {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
     <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`} state={location.state}>Choose a different role</Link>
   </section>;

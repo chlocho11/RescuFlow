@@ -10,7 +10,7 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
   const path = location.pathname;
   const signup = path.endsWith("signup"), reset = path.endsWith("reset-password");
   const [params] = useSearchParams();
-  const query = accessQuery(safeReturnTo(params.get("returnTo")));
+  const query = accessQuery(safeReturnTo(params.get("returnTo") ?? "/"));
   const prefix = volunteer ? "/volunteer" : "";
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [email, setEmail] = useState(""), [password, setPassword] = useState(""), [confirm, setConfirm] = useState(""), [show, setShow] = useState(false);
