@@ -63,7 +63,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
     <p role="status">Status: {saved.status || "Unavailable"}</p>
     {saved.status === "pending" && <p>Your application and documents are saved for Admin review. Mission access remains restricted.</p>}
     {saved.reviewReason && <p>{saved.reviewReason}</p>}
-    {saved.status === "approved" && <p>{saved.volunteerId ? `Volunteer ID: ${saved.volunteerId}. ` : ""}Mission operations are not connected yet.</p>}
+    {saved.status === "approved" && <>{saved.volunteerId && <p>Volunteer ID: {saved.volunteerId}</p>}<Link className="access-primary" to="/volunteer/missions">View missions</Link></>}
     <p>Additional applications and review-outcome email delivery are not available yet.</p>
     <Link className="access-primary" to="/">Return to public Home</Link>
     <button className="access-google" onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>

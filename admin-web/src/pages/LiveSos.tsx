@@ -7,11 +7,11 @@ import { ReportPhotos } from "../../../user-web/src/pages/citizen/ReportPhotos";
 import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
 
 type Row = {
-  reference: string; received_at: string; status: "under_review" | "approved" | "rejected";
+  reference: string; received_at: string; status: "under_review" | "approved" | "rejected" | "assigned";
   review_note: string | null; original: Omit<SosInput, "photos">;
   citizen_sos_photos: { ordinal: number; name: string }[];
 };
-const labels = { under_review: "Under review", approved: "Approved", rejected: "Rejected" };
+const labels = { under_review: "Under review", approved: "Approved", rejected: "Rejected", assigned: "Assigned" };
 const time = (value: string) => new Date(value).toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur" });
 
 export function LiveSos() {

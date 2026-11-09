@@ -15,8 +15,7 @@ import { EmergencyAlarm } from "../pages/common/EmergencyAlarm";
 import { Contacts } from "../pages/common/Contacts";
 import { Preparedness } from "../pages/common/Preparedness";
 import { Settings } from "../pages/common/Settings";
-import { MissionDetail } from "../pages/volunteer/MissionDetail";
-import { Missions } from "../pages/volunteer/Missions";
+import { LiveMissions } from "../pages/volunteer/LiveMissions";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
 import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
 import { Protected } from "./Protected";
@@ -101,10 +100,10 @@ export default function UserApp() {
             <Route path="more" element={<VolunteerMore />} />
             <Route element={<Protected volunteer operational />}>
               <Route path="home" element={<VolunteerHome />} />
-              <Route path="missions" element={<Missions />} />
-              <Route path="missions/:id" element={<MissionDetail />} />
+              <Route path="missions" element={<LiveMissions />} />
+              <Route path="missions/:id" element={<LiveMissions />} />
               <Route path="map" element={<MapView role="volunteer" />} />
-              <Route path="activity" element={<Missions activity />} />
+              <Route path="activity" element={<LiveMissions activity />} />
               <Route path="chat/:id" element={<Chat role="volunteer" />} />
             </Route>
           </Route>

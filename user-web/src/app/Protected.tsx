@@ -30,11 +30,11 @@ export function Protected({
   </>;
   if (session.requiresVerification) return <Navigate to={`${volunteer ? "/volunteer" : ""}/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
   if (session.uid && volunteer && location.pathname === "/volunteer/application-status") return <Outlet />;
+  if (session.uid && volunteer && /^\/volunteer\/(missions(?:\/[^/]+)?|activity)$/.test(location.pathname)) return <Outlet />;
   if (session.uid && !volunteer && (location.pathname === "/sos" || location.pathname === "/track")) return <Outlet />;
   if (session.uid && !volunteer) return <Navigate to={`/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
-  if (session.uid) return <Restricted><p>{volunteer
-    ? "Volunteer approval and mission operations are not connected yet. Mission access remains restricted."
-    : "Profile storage and rescue workflows are not connected yet. Your account is signed in, but private records are not available."}</p></Restricted>;
+  if (session.uid) return <Restricted><p>This Volunteer page is not available for signed-in accounts yet.</p>
+    <Link to="/volunteer/missions">Open Missions</Link></Restricted>;
   if (
     operational &&
     s.volunteers.find((v) => v.id === "V-018")?.status !== "Approved"
