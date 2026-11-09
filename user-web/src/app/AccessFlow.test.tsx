@@ -112,6 +112,49 @@ it("collects Volunteer IC and actual document selections without granting missio
   expect(screen.getByText("Approval is required before accessing missions.")).toBeInTheDocument();
 });
 
+it("shows Volunteer application progress from pending to approved on refresh", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-volunteer", email: "volunteer@example.test", emailVerified: true, providerData: [] }); return () => {}; });
+  const application = { fullName: "Volunteer Example", phone: "+60000000000", icNumber: "EXAMPLE" };
+  const load = vi.spyOn(onboardingService, "load")
+    .mockResolvedValueOnce({ ...application, status: "pending" })
+    .mockResolvedValue({ ...application, status: "approved", volunteerId: "V-EXAMPLE", volunteerCode: "1024" });
+  try {
+    open("/volunteer/application-status");
+    const progress = await screen.findByRole("region", { name: "Application progress" }, { timeout: 10000 });
+    expect(within(progress).getByText("Awaiting Admin review")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "View missions" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Refresh status" }));
+    expect(await screen.findByRole("heading", { name: "Application approved" })).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Application progress" })).getByText("Approved for missions")).toBeInTheDocument();
+    expect(screen.getByText("Volunteer ID: 1024")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Confirm your Volunteer ID" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "View missions" })).not.toBeInTheDocument();
+  } finally {
+    load.mockRestore();
+  }
+});
+
+it("returns a signed-in Volunteer to the requested mission after confirming their ID", async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: "uid-volunteer", email: "volunteer@example.test", displayName: "", emailVerified: true, providerData: [] }); return () => {}; });
+  const load = vi.spyOn(onboardingService, "load").mockResolvedValue({
+    fullName: "Volunteer Example", phone: "+60000000000", icNumber: "EXAMPLE", status: "approved", volunteerCode: "1024",
+  });
+  try {
+    open("/volunteer/missions/mission-example");
+    expect(await screen.findByRole("heading", { name: "Confirm your Volunteer ID" }, { timeout: 10000 })).toBeInTheDocument();
+    const input = screen.getByRole("textbox", { name: "Four-digit Volunteer ID" });
+    await userEvent.type(input, "1025");
+    await userEvent.click(screen.getByRole("button", { name: "Confirm ID" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("That ID does not match your approved application.");
+    await userEvent.clear(input);
+    await userEvent.type(input, "1024");
+    await userEvent.click(screen.getByRole("button", { name: "Confirm ID" }));
+    expect(await screen.findByRole("heading", { name: "Mission details" })).toBeInTheDocument();
+  } finally {
+    load.mockRestore();
+  }
+}, 15000);
+
 it("offers a development preview without creating a Firebase session", async () => {
   open("/access");
   await userEvent.click(screen.getByRole("link", { name: "Skip login · development preview" }));

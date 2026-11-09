@@ -7,7 +7,7 @@ export type OnboardingInput = {
 };
 export type RegistrationRecord = {
   fullName: string; phone: string; icNumber: string; contactEmail?: string;
-  organisation?: string; status?: string; reviewReason?: string; volunteerId?: string;
+  organisation?: string; status?: string; reviewReason?: string; volunteerId?: string; volunteerCode?: string;
 };
 export interface OnboardingService {
   submit(uid: string, role: 'citizen' | 'volunteer', input: OnboardingInput): Promise<void>;
@@ -44,7 +44,8 @@ export const onboardingService: OnboardingService = {
       throw new Error('Your saved registration could not be read. Please contact support.');
     return { fullName: profile.fullName, phone: profile.phone, icNumber: profile.icNumber,
       ...(volunteer ? { contactEmail: typeof profile.contactEmail === 'string' ? profile.contactEmail : '', organisation: typeof profile.organisation === 'string' ? profile.organisation : '', status: row.status,
-        reviewReason: typeof profile.reviewReason === 'string' ? profile.reviewReason : undefined, volunteerId: typeof profile.volunteerId === 'string' ? profile.volunteerId : undefined } : {}) };
+        reviewReason: typeof profile.reviewReason === 'string' ? profile.reviewReason : undefined, volunteerId: typeof profile.volunteerId === 'string' ? profile.volunteerId : undefined,
+        volunteerCode: typeof profile.volunteerCode === 'string' && /^\d{4}$/.test(profile.volunteerCode) ? profile.volunteerCode : undefined } : {}) };
   },
   async submit(uid, role, input) {
     await connect(uid);

@@ -1,18 +1,19 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, useLocation, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { pageReturn } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
-import { accessQuery, safeReturnTo } from "./accessFlow";
+import { accessQuery, isVolunteerMissionPath, safeReturnTo } from "./accessFlow";
 import type { ProfileContact } from "../common/profileContact";
 import { onboardingService } from "./onboardingService";
 import type { OnboardingService, RegistrationRecord } from "./onboardingService";
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const destination = pageReturn(location.state, "/", "Home");
   const context = useSession();
-  const { authReady, signOut, refreshAuth } = context;
+  const { authReady, signOut, refreshAuth, volunteerIdConfirmed, confirmVolunteerId } = context;
   const session = preview ? null : context.session;
   const activeIdentity = useRef("");
   useLayoutEffect(() => { activeIdentity.current = `${session?.uid || ""}:${volunteer}`; }, [session?.uid, volunteer]);
@@ -20,6 +21,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const [params] = useSearchParams();
   const requestedScreen = params.get("returnTo");
+  const missionDestination = isVolunteerMissionPath(requestedScreen) ? requestedScreen : "/volunteer/missions";
   const nextScreen = requestedScreen === "/sos" || requestedScreen === "/track" ? requestedScreen : "/";
   const nextLabel = nextScreen === "/sos" ? "SOS" : nextScreen === "/track" ? "Track" : "Home";
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
@@ -60,11 +62,33 @@ export function Account({ volunteer = false, preview = false, profileService = o
   </section>;
   if (!preview && volunteer && saved) return <section className="access-page">
     <header><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
-    <p role="status">Status: {saved.status || "Unavailable"}</p>
-    {saved.status === "pending" && <p>Your application and documents are saved for Admin review. Mission access remains restricted.</p>}
+    <section className="tracking-timeline-box" aria-label="Application progress">
+      <h2>Application progress</h2>
+      <ol>
+        <li className="is-confirmed"><strong>Application submitted</strong><small>Your application and documents were received.</small></li>
+        <li className={saved.status === "approved" || saved.status === "rejected" ? "is-confirmed" : "is-pending"}
+          aria-current={saved.status === "pending" ? "step" : undefined}>
+          <strong>Admin review</strong>
+          <small>{saved.status === "pending" ? "Awaiting Admin review" : saved.status === "approved" || saved.status === "rejected" ? "Review complete" : "Status unavailable"}</small>
+        </li>
+        <li className={saved.status === "approved" ? "is-confirmed" : "is-pending"}
+          aria-current={saved.status === "approved" || saved.status === "rejected" ? "step" : undefined}>
+          <strong>Mission access</strong>
+          <small>{saved.status === "approved" ? "Approved for missions" : saved.status === "rejected" ? "Application not approved" : "Requires approval"}</small>
+        </li>
+      </ol>
+    </section>
     {saved.reviewReason && <p>{saved.reviewReason}</p>}
-    {saved.status === "approved" && <>{saved.volunteerId && <p>Volunteer ID: {saved.volunteerId}</p>}<Link className="access-primary" to="/volunteer/missions">View missions</Link></>}
-    <p>Additional applications and review-outcome email delivery are not available yet.</p>
+    {saved.status === "approved" && session?.uid && <>
+      {(saved.volunteerCode || saved.volunteerId) && <p>Volunteer ID: {saved.volunteerCode || saved.volunteerId}</p>}
+      {saved.volunteerCode && !volunteerIdConfirmed
+        ? <ConfirmVolunteerId key={session.uid + ":" + saved.volunteerCode} expected={saved.volunteerCode} onConfirmed={() => {
+          confirmVolunteerId?.(session.uid!);
+          navigate(missionDestination, { state: location.state, replace: true });
+        }} />
+        : <Link className="access-primary" to={missionDestination} state={location.state}
+          onClick={() => confirmVolunteerId?.(session.uid!)}>View missions</Link>}
+    </>}
     <Link className="access-primary" to="/">Return to public Home</Link>
     <button className="access-google" onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>
     <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
@@ -118,4 +142,23 @@ export function Account({ volunteer = false, preview = false, profileService = o
     {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
     <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`} state={location.state}>Choose a different role</Link>
   </section>;
+}
+
+function ConfirmVolunteerId({ expected, onConfirmed }: { expected: string; onConfirmed(): void }) {
+  const [value, setValue] = useState("");
+  const [error, setError] = useState("");
+  return <form className="access-form" aria-labelledby="confirm-volunteer-heading" onSubmit={event => {
+    event.preventDefault();
+    if (value !== expected) { setError("That ID does not match your approved application."); return; }
+    onConfirmed();
+  }}>
+    <h2 id="confirm-volunteer-heading">Confirm your Volunteer ID</h2>
+    <label>Four-digit Volunteer ID
+      <input inputMode="numeric" autoComplete="off" maxLength={4} pattern="[0-9]{4}" required value={value}
+        aria-invalid={!!error} aria-describedby={error ? "volunteer-id-error" : undefined}
+        onChange={event => { setValue(event.target.value); setError(""); }} />
+    </label>
+    {error && <p id="volunteer-id-error" className="access-error" role="alert">{error}</p>}
+    <button className="access-primary">Confirm ID</button>
+  </form>;
 }

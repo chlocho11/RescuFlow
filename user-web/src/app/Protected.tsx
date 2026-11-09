@@ -4,6 +4,7 @@ import { CitizenHome } from "../pages/citizen/CitizenHome";
 import { Dialog } from "../components/ui";
 import { Link } from "react-router";
 import { Restricted } from "./layouts/UserShell";
+import { accessQuery, isVolunteerMissionPath } from "../pages/auth/accessFlow";
 
 export function Protected({
   volunteer = false,
@@ -12,7 +13,7 @@ export function Protected({
   volunteer?: boolean;
   operational?: boolean;
 }) {
-  const { session, authReady } = useSession();
+  const { session, authReady, volunteerIdConfirmed } = useSession();
   const s = useScenario();
   const location = useLocation();
   const navigate = useNavigate();
@@ -30,7 +31,9 @@ export function Protected({
   </>;
   if (session.requiresVerification) return <Navigate to={`${volunteer ? "/volunteer" : ""}/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
   if (session.uid && volunteer && location.pathname === "/volunteer/application-status") return <Outlet />;
-  if (session.uid && volunteer && /^\/volunteer\/(missions(?:\/[^/]+)?|activity)$/.test(location.pathname)) return <Outlet />;
+  if (session.uid && volunteer && isVolunteerMissionPath(location.pathname)) return volunteerIdConfirmed
+    ? <Outlet />
+    : <Navigate to={`/volunteer/application-status${accessQuery(location.pathname)}`} state={location.state} replace />;
   if (session.uid && !volunteer && (location.pathname === "/sos" || location.pathname === "/track")) return <Outlet />;
   if (session.uid && !volunteer) return <Navigate to={`/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
   if (session.uid) return <Restricted><p>This Volunteer page is not available for signed-in accounts yet.</p>

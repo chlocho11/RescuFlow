@@ -4,3 +4,6 @@ export function safeReturnTo(value: string | null) {
   return value && /^\/(sos|track|profile|requests\/[\w-]+(?:\/received)?|chat\/[\w-]+|volunteer\/(?:apply|profile|missions(?:\/[\w-]+)?|home|activity|map|more|settings|application-status|chat\/[\w-]+))$/.test(value) ? value : "/sos";
 }
 export function accessQuery(returnTo: string) { return `?returnTo=${encodeURIComponent(returnTo)}`; }
+export function isVolunteerMissionPath(value: string | null): value is string {
+  return !!value && /^\/volunteer\/(missions(?:\/[\w-]+)?|activity)$/.test(value);
+}
