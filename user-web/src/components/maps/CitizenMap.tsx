@@ -1,6 +1,6 @@
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, Crosshair, House, Layers, Minus, Plus, TriangleAlert, Waves, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, Crosshair, House, Layers, Minus, Pause, Play, Plus, TriangleAlert, Waves, X } from "lucide-react";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { Link, useLocation, useSearchParams } from "react-router";
 import { mapDestination } from "../../app/navigation";
@@ -11,20 +11,34 @@ import { GoogleBasemap } from "./GoogleBasemap";
 import { citizenMapSource } from "./citizenMapData";
 
 import type { CitizenMapKind, CitizenMapRecord, CitizenMapSnapshot, CitizenMapSource } from "./citizenMapData";
+import { radarZoom } from "./rainViewer";
+import { useRainRadar } from "./useRainRadar";
 
+const radarTimeFormat = new Intl.DateTimeFormat("en-MY", {
+  timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true,
+});
+const radarClockFormat = new Intl.DateTimeFormat("en-MY", {
+  timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit", hour12: true,
+});
+
+function radarDuration(seconds: number) {
+  const minutes = Math.max(0, Math.floor(seconds / 60));
+  const hours = Math.floor(minutes / 60);
+  return hours ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
+}
 
 
 const layerOptions = [
 
-  { kind: "warning", label: "Flood warnings", icon: TriangleAlert },
+  { kind: "warning", label: "Flood warnings", buttonLabel: "Warnings", icon: TriangleAlert },
 
-  { kind: "station", label: "Water level", icon: Waves },
+  { kind: "station", label: "Water level", buttonLabel: "Water level", icon: Waves },
 
-  { kind: "rainfall", label: "Rainfall", icon: CloudRain },
+  { kind: "rainfall", label: "Rainfall", buttonLabel: "Rainfall", icon: CloudRain },
 
-  { kind: "shelter", label: "Shelters / PPS", icon: House },
+  { kind: "shelter", label: "Shelters / PPS", buttonLabel: "Shelters", icon: House },
 
-  { kind: "forecast", label: "Forecast", icon: CloudRain },
+  { kind: "forecast", label: "Forecast", buttonLabel: "Forecast", icon: CloudRain },
 
 ] as const;
 
@@ -86,6 +100,11 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
   const [zoom, setZoom] = useState(12);
 
   const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => homeAreas[resolveHomeArea(params.get("area"))]);
+  const [radarEnabled, setRadarEnabled] = useState(false);
+  const [radarCenter, setRadarCenter] = useState<google.maps.LatLngLiteral | null>(null);
+  const radarAvailable = !routePrefix && mode === "Flood";
+  const radarActive = radarAvailable && radarEnabled;
+  const radar = useRainRadar(radarActive, radarCenter ?? center);
 
   const [locating, setLocating] = useState(false);
 
@@ -207,11 +226,11 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
   }
 
-  return <div className={`citizen-map${expanded ? " has-expanded-sheet" : ""}${mode === "Cases" && sheet.type === "list" ? " has-case-cards" : ""}`}>
+  return <div className={`citizen-map${expanded && !radarActive ? " has-expanded-sheet" : ""}${mode === "Cases" && sheet.type === "list" ? " has-case-cards" : ""}${radarActive ? " has-radar" : ""}`}>
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={items} onSelect={id => { const record = data?.records.find(item => item.id === id); if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={zoom} center={center} publicMarkers /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={items} onSelect={id => { if (radarActive) return; const record = data?.records.find(item => item.id === id); if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={radarActive ? radarZoom : zoom} center={center} publicMarkers radarMode={radarActive} radarFrame={radar.frame} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
 
     <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
@@ -221,39 +240,73 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
 
 
-    <aside className="citizen-map-filters">
+    {mode === "Flood" ? <div className="citizen-map-flood-layers" role="group" aria-label="Flood map layers">
+      {radarAvailable && <button className="citizen-map-tool citizen-map-layer-button" type="button"
+        aria-label="Rain radar" aria-pressed={radarActive} onClick={() => {
+          setRadarCenter(null);
+          setRadarEnabled(value => !value);
+        }}><CloudRain size={20} aria-hidden="true" /><span>Radar</span></button>}
+      {layerOptions.map(({ kind, label, buttonLabel, icon: Icon }) => <button key={kind} type="button"
+        className="citizen-map-tool citizen-map-layer-button" aria-label={label} aria-pressed={layers.has(kind)}
+        onClick={() => toggleLayer(kind)}>
+        <Icon size={20} aria-hidden="true" /><span>{buttonLabel}</span>
+      </button>)}
+      {data?.records.some(record => record.sample && layers.has(record.kind)) &&
+        <small>Sample layers</small>}
+    </div> : <aside className="citizen-map-filters">
 
       <button className="citizen-map-tool citizen-map-layer-toggle" type="button" aria-label="Layers" aria-expanded={filtersOpen} aria-controls="citizen-map-layer-panel" onClick={() => setFiltersOpen(value => !value)}><Layers size={21} />{filtersOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</button>
 
       {filtersOpen && <div className="citizen-map-layer-panel" id="citizen-map-layer-panel">
 
-        <h2>{mode === "Flood" ? "Layers" : "Case priority"}</h2>
+        <h2>Case priority</h2>
 
-        {mode === "Flood" ? layerOptions.map(({ kind, label, icon: Icon }) => <label key={kind}><input type="checkbox" checked={layers.has(kind)} onChange={() => toggleLayer(kind)} /><Icon size={19} aria-hidden="true" /><span>{label}</span></label>) :
-
-          ["All", "High", "Medium", "Low", "Unassessed"].map(value => <label key={value}><input type="radio" name="case-priority" checked={priority === value} onChange={() => { setPriority(value); }} /><span>{value}</span></label>)}
-
-        <div className="citizen-map-layer-actions">
-
-          {mode === "Flood" && <button type="button" onClick={() => { setLayers(new Set()); }}>Clear</button>}
-
-        </div>
+        {["All", "High", "Medium", "Low", "Unassessed"].map(value => <label key={value}><input type="radio" name="case-priority" checked={priority === value} onChange={() => { setPriority(value); }} /><span>{value}</span></label>)}
 
         {data?.records.some(record => record.sample) && <small>Source examples · Not live</small>}
 
       </div>}
 
-    </aside>
+    </aside>}
 
 
 
     <div className="citizen-map-controls" aria-label="Map controls">
 
-      <div className="citizen-map-zoom"><button className="citizen-map-tool" type="button" aria-label="Zoom in" onClick={() => setZoom(value => Math.min(20, value + 1))}><Plus /></button><button className="citizen-map-tool" type="button" aria-label="Zoom out" onClick={() => setZoom(value => Math.max(3, value - 1))}><Minus /></button></div>
+      <div className="citizen-map-zoom"><button className="citizen-map-tool" type="button" aria-label="Zoom in" disabled={radarActive} onClick={() => setZoom(value => Math.min(20, value + 1))}><Plus /></button><button className="citizen-map-tool" type="button" aria-label="Zoom out" disabled={radarActive} onClick={() => setZoom(value => Math.max(3, value - 1))}><Minus /></button></div>
 
       <button className="citizen-map-tool" type="button" aria-label="Use my location" disabled={locating} onClick={locate}><Crosshair /></button>
 
     </div>
+
+    {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
+      {radar.status && <p role="status">{radar.status}</p>}
+      {radar.frame && Array.isArray(radar.frames) && <>
+        <div className="citizen-map-radar-stamp">
+          <span>{radarDuration(Date.now() / 1000 - radar.frame.time)} ago</span>
+          <time dateTime={new Date(radar.frame.time * 1000).toISOString()} title={radarTimeFormat.format(radar.frame.time * 1000)}>
+            {radarClockFormat.format(radar.frame.time * 1000)} MYT
+          </time>
+        </div>
+        <div className="citizen-map-radar-playback">
+          <button type="button" disabled={radar.frames.length < 2} onClick={radar.togglePlayback}
+            aria-label={radar.playing ? "Pause radar" : "Play radar"}>
+            {radar.playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+          </button>
+          <div className="citizen-map-radar-timeline">
+            <div className="citizen-map-radar-endpoints" aria-hidden="true">
+              <span>{radar.frames.length > 1 ? `−${radarDuration(radar.frames[radar.frames.length - 1].time - radar.frames[0].time)}` : "One frame"}</span>
+              <span>Latest</span>
+            </div>
+            <input type="range" min={0} max={radar.frames.length - 1} value={radar.index}
+              disabled={radar.frames.length < 2} aria-label="Radar frame" aria-valuetext={`${radarTimeFormat.format(radar.frame.time * 1000)} MYT`}
+              style={{ "--radar-progress": `${100 * radar.index / Math.max(1, radar.frames.length - 1)}%` } as CSSProperties}
+              onChange={event => radar.seek(Number(event.target.value))} />
+          </div>
+        </div>
+      </>}
+      <a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">Weather data by RainViewer</a>
+    </section>}
 
     {(error || data?.status === "unavailable" || locationMessage || locating) && <div className="citizen-map-notice" role="status">
 
@@ -267,7 +320,7 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
 
 
-    <section className={`citizen-map-sheet${expanded ? " is-expanded" : ""}`} aria-label="Map information">
+    {!radarActive && <section className={`citizen-map-sheet${expanded ? " is-expanded" : ""}`} aria-label="Map information">
 
       <button ref={toggleRef} className="citizen-map-sheet-toggle" type="button" aria-label={expanded ? "Collapse map information" : "Expand map information"} aria-expanded={expanded} aria-controls="citizen-map-sheet-content" onClick={() => setExpanded(value => !value)}>
 
@@ -320,7 +373,7 @@ function CitizenMapWorkspace({ dataSource, params }: { dataSource: CitizenMapSou
 
       </div>
 
-    </section>
+    </section>}
 
   </div>;
 

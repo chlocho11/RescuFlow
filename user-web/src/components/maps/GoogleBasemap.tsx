@@ -4,7 +4,8 @@ import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 
 import { configureMaps } from "./mapsLoader";
-export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor" }: {
+import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
+export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter }: {
   items: (MapItem & { sample?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
@@ -14,6 +15,9 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
   mapLabel?: string;
   onDragPosition?: (point: google.maps.LatLngLiteral) => void;
   gestureHandling?: google.maps.MapOptions["gestureHandling"];
+  radarMode?: boolean;
+  radarFrame?: RadarFrame;
+  onViewportCenter?: (point: google.maps.LatLngLiteral) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -77,8 +81,41 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
     });
     return () => { start.remove(); end.remove(); };
   }, [ready, onDragPosition]);
-  useEffect(() => { if (ready) map.current?.setZoom(zoom); }, [zoom, ready]);
+  useEffect(() => {
+    if (!ready || !map.current) return;
+    if (radarMode !== undefined) {
+      const limit = radarMode ? radarZoom : null;
+      map.current.setOptions({ minZoom: limit, maxZoom: limit });
+    }
+    map.current.setZoom(zoom);
+  }, [zoom, ready, radarMode]);
   useEffect(() => { if (ready && center) map.current?.panTo(center); }, [center, ready]);
+  useEffect(() => {
+    if (!ready || !map.current || !onViewportCenter) return;
+    const current = map.current;
+    const report = () => {
+      const point = current.getCenter();
+      if (point) onViewportCenter(point.toJSON());
+    };
+    const listener = current.addListener("idle", report);
+    report();
+    return () => listener.remove();
+  }, [ready, onViewportCenter]);
+  useEffect(() => {
+    if (!ready || !map.current || !radarFrame) return;
+    const layers = map.current.overlayMapTypes;
+    const overlay = new google.maps.ImageMapType({
+      name: "RainViewer radar",
+      tileSize: new google.maps.Size(256, 256),
+      opacity: 0.72,
+      getTileUrl: (point, level) => radarTileUrl(radarFrame, point, level),
+    });
+    layers.push(overlay);
+    return () => {
+      const index = layers.getArray().indexOf(overlay);
+      if (index >= 0) layers.removeAt(index);
+    };
+  }, [ready, radarFrame]);
   useEffect(() => {
     if (!ready || !map.current) return;
     const markers = items.map(item => {
@@ -98,16 +135,16 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
       const marker = new google.maps.marker.AdvancedMarkerElement({
         map: map.current, position: item.position,
         title: `${item.sample === false ? '' : 'Sample: '}${item.title}`,
-        ...(content ? { content, gmpClickable: true } : {}),
+        ...(content ? { content, gmpClickable: !radarMode } : {}),
       });
-      const listener = marker.addListener('click', () => select.current(item.id));
+      const listener = radarMode ? undefined : marker.addListener('click', () => select.current(item.id));
       return { marker, listener };
     });
     return () => markers.forEach(({ marker, listener }) => {
-      listener.remove();
+      listener?.remove();
       marker.map = null;
     });
-  }, [items, ready, publicMarkers]);
+  }, [items, ready, publicMarkers, radarMode]);
   return <>
     <div ref={host} className="rf-google-map" aria-label={mapLabel} />
     {status && <div className="rf-google-map-status" role="status">{status}</div>}

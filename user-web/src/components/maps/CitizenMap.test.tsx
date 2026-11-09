@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
@@ -9,12 +9,18 @@ import { describe, expect, it, vi } from "vitest";
 import { CitizenMap } from "./CitizenMap";
 
 import type { CitizenMapSource, CitizenMapRecord } from "./citizenMapData";
+import { loadRadarFrames, readRadarCoverage } from "./rainViewer";
+
+vi.mock("./rainViewer", async importOriginal => ({
+  ...await importOriginal<typeof import("./rainViewer")>(),
+  loadRadarFrames: vi.fn(),
+  readRadarCoverage: vi.fn(),
+}));
 
 
+vi.mock("./GoogleBasemap", () => ({ GoogleBasemap: ({ items, onSelect, zoom, radarFrame }: { items: CitizenMapRecord[]; onSelect(id: string): void; zoom: number; radarFrame?: { time: number } }) =>
 
-vi.mock("./GoogleBasemap", () => ({ GoogleBasemap: ({ items, onSelect }: { items: CitizenMapRecord[]; onSelect(id: string): void }) =>
-
-  <div aria-label="Test map">{items.map(item => <button key={item.id} onClick={() => onSelect(item.id)}>Pin {item.title}</button>)}</div> }));
+  <div aria-label="Test map" data-zoom={zoom} data-radar-time={radarFrame?.time}>{items.map(item => <button key={item.id} onClick={() => onSelect(item.id)}>Pin {item.title}</button>)}</div> }));
 
 const records: CitizenMapRecord[] = [
 
@@ -36,6 +42,46 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it("opens regional radar, plays timestamped frames and restores the previous zoom", async () => {
+    const frames = [
+      { time: 1794207000, path: "/v2/radar/frame1" },
+      { time: 1794207600, path: "/v2/radar/frame2" },
+    ];
+    vi.mocked(loadRadarFrames).mockResolvedValue(frames);
+    vi.mocked(readRadarCoverage).mockResolvedValue(true);
+    await open();
+    const toggle = within(screen.getByRole("group", { name: "Flood map layers" })).getByRole("button", { name: "Rain radar" });
+    await userEvent.click(toggle);
+    expect(screen.queryByRole("region", { name: "Map information" })).not.toBeInTheDocument();
+    const map = screen.getByLabelText("Test map");
+    expect(map).toHaveAttribute("data-zoom", "7");
+    expect(await screen.findByRole("link", { name: "Weather data by RainViewer" })).toHaveAttribute("href", "https://www.rainviewer.com/");
+    expect(map).toHaveAttribute("data-radar-time", String(frames[1].time));
+    expect(screen.getByText(/3:00 pm MYT/i)).toBeVisible();
+    const dock = screen.getByRole("region", { name: "Radar playback" });
+    expect(within(dock).getByText("−10m")).toBeVisible();
+    expect(within(dock).getByText("Latest")).toBeVisible();
+    const timeline = within(dock).getByRole("slider", { name: "Radar frame" });
+    fireEvent.change(timeline, { target: { value: "0" } });
+    expect(map).toHaveAttribute("data-radar-time", String(frames[0].time));
+    fireEvent.change(timeline, { target: { value: "1" } });
+    await userEvent.click(screen.getByRole("button", { name: "Play radar" }));
+    expect(map).toHaveAttribute("data-radar-time", String(frames[0].time));
+    await userEvent.click(screen.getByRole("button", { name: "Pause radar" }));
+    await userEvent.click(toggle);
+    expect(screen.getByRole("region", { name: "Map information" })).toBeInTheDocument();
+    expect(map).toHaveAttribute("data-zoom", "12");
+    expect(map).not.toHaveAttribute("data-radar-time");
+  });
+
+  it("shows no coverage without displaying radar tiles", async () => {
+    vi.mocked(loadRadarFrames).mockResolvedValue([{ time: 1794207600, path: "/v2/radar/frame2" }]);
+    vi.mocked(readRadarCoverage).mockResolvedValue(false);
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "Rain radar" }));
+    expect(await screen.findByText("No radar coverage at the map centre.")).toBeVisible();
+    expect(screen.getByLabelText("Test map")).not.toHaveAttribute("data-radar-time");
+  });
 
   it("keeps its sheet collapsed while multiple map layers change", async () => {
 
@@ -43,12 +89,12 @@ describe("Citizen map browsing", () => {
 
     expect(screen.getByRole("region", { name: "Map information" })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "Layers" }));
-
-    expect(screen.getByRole("checkbox", { name: "Water level" })).toBeChecked();
+    const layers = screen.getByRole("group", { name: "Flood map layers" });
+    expect(within(layers).getByRole("button", { name: "Water level" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: "Layers" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "View list" })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("checkbox", { name: "Flood warnings" }));
+    await userEvent.click(within(layers).getByRole("button", { name: "Flood warnings" }));
 
     expect(screen.queryByRole("button", { name: "Pin Heavy rain warning" })).not.toBeInTheDocument();
 
@@ -90,9 +136,7 @@ describe("Citizen map browsing", () => {
 
     expect(screen.getByRole("region", { name: "Map information" })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "Layers" }));
-
-    await userEvent.click(screen.getByRole("checkbox", { name: "Water level" }));
+    await userEvent.click(within(screen.getByRole("group", { name: "Flood map layers" })).getByRole("button", { name: "Water level" }));
 
     expect(screen.getByRole("region", { name: "Map information" })).toBeInTheDocument();
 
@@ -102,9 +146,8 @@ describe("Citizen map browsing", () => {
 
     await open();
 
-    await userEvent.click(screen.getByRole("button", { name: "Layers" }));
-
-    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    const layers = screen.getByRole("group", { name: "Flood map layers" });
+    for (const layer of within(layers).getAllByRole("button", { pressed: true })) await userEvent.click(layer);
 
     expect(screen.queryByRole("button", { name: /Pin / })).not.toBeInTheDocument();
 
