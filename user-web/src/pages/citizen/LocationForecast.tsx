@@ -46,7 +46,7 @@ export function LocationForecast({ area }: { area: HomeArea }) {
   return <>
     <section className="home-rainfall-panel home-live-forecast" aria-labelledby="home-rainfall-title" aria-busy={forecast === null}>
       <h2 id="home-rainfall-title">Rainfall forecast</h2>
-      <p>Next 24 hours · {area}</p>
+      <p>Next {data?.hours.length ?? 24} hours · {area}</p>
       {data ? <>
         <div className="home-hourly-scroll" role="region" aria-label="Scrollable hourly weather and rain forecast" tabIndex={0}>
           <div className="home-hourly-track" style={{ "--forecast-column": `${columnWidth}px` } as CSSProperties}>
@@ -77,6 +77,7 @@ export function LocationForecast({ area }: { area: HomeArea }) {
           </div>
         </div>
         <div className="home-weather-source">
+          {data.stale && <small>Showing the last available forecast. It may be out of date.</small>}
           <small><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Temperatures rounded</small>
           <small>Fetched <time dateTime={new Date(data.fetchedAt).toISOString()}>{fetchFormat.format(data.fetchedAt)} MYT</time></small>
         </div>
@@ -91,7 +92,7 @@ export function LocationForecast({ area }: { area: HomeArea }) {
     {data && <details className="home-daily-forecast">
       <summary className="home-river-observation">
         <CalendarDays size={22} aria-hidden="true" />
-        <span><strong>7-day forecast</strong><small>Daily outlook and temperatures</small></span>
+        <span><strong>7-day forecast</strong><small>{data.days.length === 7 ? "Daily outlook and temperatures" : `${data.days.length} days available`}</small></span>
         <ChevronRight size={16} aria-hidden="true" />
       </summary>
       <ul aria-label="Daily forecast">

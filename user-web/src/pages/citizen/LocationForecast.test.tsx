@@ -4,7 +4,6 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { HomeHeader } from "../../components/navigation/HomeHeader";
 import { CitizenHome } from "./CitizenHome";
-import { homeAreas } from "./homeAreas";
 
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: null }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => null }));
@@ -18,21 +17,23 @@ afterEach(() => {
 it("shows 24 hours, rain chances and seven days for each location selected on Citizen Home", async () => {
   vi.setSystemTime(new Date("2026-11-09T06:30:00Z"));
   vi.stubEnv("DEV", false);
-  vi.stubEnv("VITE_SUPABASE_URL", "");
+  vi.stubEnv("VITE_SUPABASE_URL", "https://forecast.example.test");
   vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "");
   const hours = Array.from({ length: 25 }, (_, i) =>
     new Date(Date.UTC(2026, 10, 9, 14 + i)).toISOString().slice(0, 16));
   const days = Array.from({ length: 7 }, (_, i) => `2026-11-${9 + i < 10 ? "0" : ""}${9 + i}`);
   const forecast = vi.fn(async (url: string) => {
-    const params = new URL(url).searchParams;
-    expect(params.get("timezone")).toBe("Asia/Kuala_Lumpur");
-    expect(params.get("forecast_hours")).toBe("25");
-    const kl = params.get("latitude") === String(homeAreas["Kuala Lumpur"].lat);
-    const fill = (value: number) => hours.map(() => value);
+    const request = new URL(url);
+    if (request.pathname.startsWith("/rest/")) return Response.json([]);
+    expect(request.origin).toBe("https://forecast.example.test");
+    expect(request.pathname).toBe("/functions/v1/location-forecast");
+    const area = request.searchParams.get("area");
+    expect(area === "Subang Jaya" || area === "Kuala Lumpur").toBe(true);
+    const kl = area === "Kuala Lumpur";
     return Response.json({
-      timezone: "Asia/Kuala_Lumpur", utc_offset_seconds: 28800,
-      hourly: { time: hours, temperature_2m: fill(kl ? 26 : 29), weather_code: fill(61), precipitation_probability: fill(kl ? 72 : 45), rain: fill(1), showers: fill(0.5) },
-      daily: { time: days, temperature_2m_min: days.map(() => 24), temperature_2m_max: days.map(() => 31), weather_code: days.map(() => 80) },
+      area, stale: false, fetchedAt: Date.now(),
+      hours: hours.slice(1).map(at => ({ at: `${at}+08:00`, temperature: kl ? 26 : 29, code: 61, probability: kl ? 72 : 45, rain: 1, showers: 0.5 })),
+      days: days.map(date => ({ date, low: 24, high: 31, code: 80 })),
     });
   });
   vi.stubGlobal("fetch", forecast);
