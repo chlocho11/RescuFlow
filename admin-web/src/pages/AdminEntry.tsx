@@ -1,5 +1,5 @@
 import {
-Navigate
+Link, Navigate
 } from "react-router";
 import {
 useSession
@@ -18,6 +18,7 @@ export function AdminEntry() {
         title="Operations access"
         subtitle="RescuFlow administrative workspace"
       />
+      <Link className="rf-button primary" to="/sos">Sign in for SOS review</Link>
       <p>
         Development access only. No secure Admin authentication or authorization
         is connected.

@@ -15,6 +15,7 @@ import { AdminAlerts } from "../pages/AdminAlerts";
 import { AdminEntry } from "../pages/AdminEntry";
 import { AdminSettings } from "../pages/AdminSettings";
 import { LiveOperations } from "../pages/LiveOperations";
+import { LiveSos } from "../pages/LiveSos";
 import { Overview } from "../pages/Overview";
 import { Requests } from "../pages/Requests";
 import { SosReview } from "../pages/SosReview";
@@ -29,12 +30,12 @@ export default function AdminApp() {
     <Provider>
       <Routes>
         <Route path="login" element={<AdminEntry />} />
+        <Route path="sos" element={<LiveSos />} />
+        <Route path="sos/:id" element={<LiveSos />} />
         <Route element={<AdminShell />}>
           <Route index element={<Navigate to="operations" replace />} />
           <Route path="overview" element={<Overview />} />
           <Route path="operations" element={<LiveOperations />} />
-          <Route path="sos" element={<Requests />} />
-          <Route path="sos/:id" element={<SosReview />} />
           <Route path="missions" element={<Requests missions />} />
           <Route path="missions/:id" element={<SosReview mission />} />
           <Route path="volunteers" element={<Volunteers />} />

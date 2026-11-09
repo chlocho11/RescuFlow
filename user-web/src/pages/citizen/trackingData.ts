@@ -22,6 +22,7 @@ export interface TrackingSource {
   cancel?(reference: string, context: TrackingContext): Promise<TrackingRecord>;
   subscribe?(context: TrackingContext, next: (value: TrackingSnapshot) => void): () => void;
 }
+const reviewStatus = { under_review: "Under review", approved: "Approved", rejected: "Rejected" } as const;
 async function loadPhoto(reference: string, ordinal: number, actorUid: string, signal: AbortSignal) {
   const { data, error } = await supabase.from("citizen_sos_photos").select("mime,base64")
     .eq("reference", reference).eq("ordinal", ordinal).abortSignal(signal).single();
@@ -33,17 +34,23 @@ async function loadPhoto(reference: string, ordinal: number, actorUid: string, s
 export const trackingSource: TrackingSource = {
   async load({ actorUid, signal }) {
     if (!actorUid || auth.currentUser?.uid !== actorUid) return { status: "unavailable", records: [] };
-    const { data, error } = await supabase.from("citizen_sos_requests").select("reference,received_at,original,citizen_sos_photos(ordinal,name)")
+    const baseFields = "reference,received_at,original,citizen_sos_photos(ordinal,name)";
+    const read = (fields: string) => supabase.from("citizen_sos_requests").select(fields)
       .eq("uid", actorUid).order("received_at", { ascending: false }).abortSignal(signal);
+    const latest = await read(`${baseFields},status,reviewed_at,review_note`);
+    const { data, error } = latest.error?.code === "42703" ? await read(baseFields) : latest;
     if (error || auth.currentUser?.uid !== actorUid) return { status: "unavailable", records: [] };
-    const records: TrackingRecord[] = (data ?? []).map((row: { reference: string; received_at: string; original: Omit<SosInput, "photos" | "people"> & { people: number }; citizen_sos_photos: { ordinal: number; name: string }[] }) => {
+    type Row = { reference: string; received_at: string; original: Omit<SosInput, "photos" | "people"> & { people: number }; status?: keyof typeof reviewStatus; reviewed_at?: string | null; review_note?: string | null; citizen_sos_photos: { ordinal: number; name: string }[] };
+    const records: TrackingRecord[] = ((data ?? []) as unknown as Row[]).map(row => {
       const facts = row.original;
+      const status = row.status ? reviewStatus[row.status] : "Under review";
       return {
         reference: row.reference, title: facts.emergency, area: facts.location.address || "Pinned rescue location",
-        submittedAt: row.received_at, status: "Under review",
+        submittedAt: row.received_at, status,
         original: { people: facts.people, emergency: facts.emergency, waterLevel: facts.waterLevel,
           extraHelp: facts.extraHelp, description: facts.description, point: facts.location.point, reportedUrgency: facts.reportedUrgency },
-        contact: facts.contact, history: [{ label: "Received", at: row.received_at }],
+        contact: facts.contact, reviewNote: row.review_note ?? undefined,
+        history: [{ label: "Received", at: row.received_at }, ...(row.reviewed_at ? [{ label: status, at: row.reviewed_at }] : [])],
         photos: row.citizen_sos_photos.sort((a, b) => a.ordinal - b.ordinal).map(photo => ({
           name: photo.name, loadUrl: signal => loadPhoto(row.reference, photo.ordinal, actorUid, signal),
         })),

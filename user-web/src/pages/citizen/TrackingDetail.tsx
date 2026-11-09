@@ -24,7 +24,7 @@ export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; o
     <small className="track-reference">Reference: {record.reference}</small><span className={`track-status is-${record.status.toLowerCase().replaceAll(" ", "-")}`}>{record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : record.status}</span>
     <h2>{title}</h2>
     {record.status === "Under review" && <p>Your request was received. An Admin will review it.</p>}
-    {record.status === "Approved" && <p>Your request is approved and available to eligible Volunteers.</p>}
+    {record.status === "Approved" && <p>An Admin approved your request. A Volunteer has not been assigned yet.</p>}
     {record.reviewNote && <section className="tracking-white-box"><h3>Review note</h3><p>{record.reviewNote}</p></section>}
     {assigned && !finished && <section className="tracking-white-box">
       {lastPosition ? <><div className="sos-location-map tracking-map"><GoogleBasemap items={mapItems} onSelect={() => {}} zoom={14} center={record.original.point || lastPosition.point} mapLabel="Rescue and last reported Volunteer position" publicMarkers /></div><small className="track-position-freshness">Last position reported {requestTime(lastPosition.observedAt)}{lastPosition.accuracy !== undefined ? ` · Accuracy ±${Math.round(lastPosition.accuracy)} m` : ""}</small></> : <p>No Volunteer position report is available.</p>}
