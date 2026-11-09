@@ -1,8 +1,50 @@
-import { MapPin } from "lucide-react";
-import type { RefObject } from "react";
+import { Check, ChevronDown, MapPin, Menu } from "lucide-react";
+import { useRef, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router";
-import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
-export function HomeHeader({ onMenu, expanded, menuRef }: { onMenu(): void; expanded: boolean; menuRef: RefObject<HTMLButtonElement | null> }) {
+import { homeAreas, resolveHomeArea, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
+import { Dialog } from "../ui";
+
+export function HomeHeader({ onMenu, expanded, menuRef }: {
+  onMenu(): void; expanded: boolean; menuRef: RefObject<HTMLButtonElement | null>;
+}) {
   const [params, setParams] = useSearchParams();
-  return <header className="rf-user-header"><button className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" /></svg></button><label className="home-area-control"><MapPin size={16} aria-hidden="true" /><select aria-label="Selected area" value={resolveHomeArea(params.get("area"))} onChange={event => { const next = new URLSearchParams(params); next.set("area", event.target.value); setParams(next, { replace: true }); }}>{Object.keys(homeAreas).map(area => <option key={area}>{area}</option>)}</select></label></header>;
+  const [query, setQuery] = useState<string | null>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const selected = resolveHomeArea(params.get("area"));
+  const places = query === null ? [] : searchHomeAreas(query);
+
+  function selectArea(area: HomeArea) {
+    const next = new URLSearchParams(params);
+    next.set("area", area);
+    setParams(next, { replace: true });
+    setQuery(null);
+  }
+
+  return <header className="rf-user-header">
+    <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog">
+      <Menu size={24} aria-hidden="true" />
+    </button>
+    <button type="button" className="home-area-control" onClick={() => setQuery("")}
+      aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
+      <MapPin size={16} aria-hidden="true" />
+      <span>{selected}</span>
+      <ChevronDown size={16} aria-hidden="true" />
+    </button>
+    {query !== null && <Dialog title="Select location" onClose={() => setQuery(null)} initialFocus={searchInput}>
+      <div className="home-location-picker">
+        <label htmlFor="home-location-search">Search locations</label>
+        <input ref={searchInput} id="home-location-search" type="search" placeholder="City, town or district"
+          value={query} onChange={event => setQuery(event.target.value)} />
+        <p role="status">{places.length === 0 ? "No matching locations." : `${places.length} locations · A–Z`}</p>
+        <ul className="home-location-results" aria-label="Locations">
+          {places.map(area => <li key={area}>
+            <button type="button" onClick={() => selectArea(area)} aria-current={area === selected ? "true" : undefined}>
+              <span><strong>{area}</strong>{" "}<small>{homeAreas[area].district}</small></span>
+              {area === selected && <Check size={18} aria-hidden="true" />}
+            </button>
+          </li>)}
+        </ul>
+      </div>
+    </Dialog>}
+  </header>;
 }

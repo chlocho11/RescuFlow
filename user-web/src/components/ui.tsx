@@ -12,7 +12,7 @@ Users,
 Waves,
 X,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { useEffect,useRef,useState } from "react";
 import { pageReturn, parentNavigationState } from "../app/navigation";
 import { Link, useLocation } from "react-router";
@@ -140,19 +140,24 @@ export function Dialog({
   title,
   children,
   onClose,
+  initialFocus,
 }: {
   title: string;
   children: ReactNode;
   onClose(): void;
+  initialFocus?: RefObject<HTMLElement | null>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    const dialog = ref.current;
     const opener = document.activeElement as HTMLElement;
-    ref.current?.showModal();
+    dialog?.showModal();
+    initialFocus?.current?.focus();
     return () => {
+      if (dialog?.open) dialog.close();
       opener?.focus();
     };
-  }, []);
+  }, [initialFocus]);
   return (
     <dialog
       ref={ref}

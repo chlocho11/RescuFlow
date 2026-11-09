@@ -1,15 +1,8 @@
-// Page-facing contract, not a Firestore schema. Replace the adapter when the
-// awareness and owned-request services are authorised and connected.
-export const homeAreas = {
-  "Subang Jaya": { lat: 3.052, lng: 101.586 },
-  "Shah Alam": { lat: 3.074, lng: 101.518 },
-  Klang: { lat: 3.044, lng: 101.449 },
-  "Petaling Jaya": { lat: 3.107, lng: 101.606 },
-};
-export type HomeArea = keyof typeof homeAreas;
-export function resolveHomeArea(value: string | null): HomeArea {
-  return value && Object.hasOwn(homeAreas, value) ? value as HomeArea : "Subang Jaya";
-}
+import type { HomeArea } from "./homeAreas";
+export { homeAreas, resolveHomeArea } from "./homeAreas";
+export type { HomeArea } from "./homeAreas";
+
+// Page-facing contract for awareness and owned requests.
 type Provenance = { source: string; observedAt: string | null; fetchedAt: string | null; timeLabel?: string };
 export type HomeAwareness =
   | { status: "unavailable" }
