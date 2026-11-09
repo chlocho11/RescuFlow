@@ -42,6 +42,22 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it("shows cached Klang stations on the normal Water level layer", async () => {
+    vi.stubEnv("VITE_LOCAL_JPS_PUBLISHABLE_KEY", "local-test-key");
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json([
+      { gauge_id: "3015402", observed_at: "2026-11-09T13:45:00Z", level_m: 2.51 },
+    ])));
+    try {
+      render(<MemoryRouter initialEntries={["/map?area=Klang&category=station"]}><CitizenMap /></MemoryRouter>);
+      expect(await screen.findByRole("button", { name: "Pin Taman Desa Kemuning" })).toBeVisible();
+      await userEvent.click(screen.getByRole("button", { name: "Pin Taman Desa Kemuning" }));
+      expect(screen.getByText(/2\.51 m at 9:45 PM MYT/)).toBeVisible();
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("opens regional radar, plays timestamped frames and restores the previous zoom", async () => {
     const frames = [
       { time: 1794207000, path: "/v2/radar/frame1" },

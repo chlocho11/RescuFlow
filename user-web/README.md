@@ -31,9 +31,16 @@ The primary key keeps repeated imports from duplicating observations.
 
 Add the local stack's **publishable** key as `VITE_LOCAL_JPS_PUBLISHABLE_KEY`
 in `user-web/.env.local`, then start the user web dev server and open
-`http://127.0.0.1:5173/map?area=Klang&jps=klang`. The preview reads Supabase on
-`127.0.0.1:54321`. The Flood warnings tab links separately to the official
-JPS page, and the import contains river observations only.
+`http://127.0.0.1:5173/map?area=Klang&category=station`. The normal **Water
+level** layer reads the saved stations from Supabase on `127.0.0.1:54321`
+and replaces the sample water-level pins when the local key is configured.
+The Flood warnings tab links separately to the official JPS page, and the
+import contains river observations only.
+
+Open **Water level** and select a station to see the observation time and
+level. The map labels a measured value **stale** if the JPS observation is
+at least 30 minutes old when the map loads. A missing observation is shown
+separately from the last available value.
 
 ## Historical Firebase registration persistence — 27 October 2026
 

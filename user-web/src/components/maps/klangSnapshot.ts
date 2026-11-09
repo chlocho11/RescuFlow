@@ -10,12 +10,15 @@ const clock = new Intl.DateTimeFormat("en-MY", {
   timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit", hour12: true,
 });
 const snapshotLabel = "Historical JPS river snapshot · 9 Nov 2026";
+const staleAfterMs = 30 * 60 * 1000;
 type Observation = { gauge_id: string; observed_at: string; level_m: number | null };
 
-function formatObservation(observation: Observation) {
-  const time = clock.format(new Date(observation.observed_at)).toUpperCase();
-  const reading = observation.level_m === null ? "Missing" : `${observation.level_m.toFixed(2)} m`;
-  return `${reading} at ${time} MYT`;
+function formatObservation(observation: Observation, now: number) {
+  const observedAt = new Date(observation.observed_at);
+  const time = clock.format(observedAt).toUpperCase();
+  if (observation.level_m === null) return `Missing at ${time} MYT`;
+  const freshness = now - observedAt.getTime() >= staleAfterMs ? " (stale)" : "";
+  return `${observation.level_m.toFixed(2)} m at ${time} MYT${freshness}`;
 }
 
 export async function loadKlangSnapshot(signal: AbortSignal): Promise<CitizenMapSnapshot> {
@@ -34,6 +37,7 @@ export async function loadKlangSnapshot(signal: AbortSignal): Promise<CitizenMap
     throw new Error("Local JPS snapshot is empty or invalid");
   }
 
+  const now = Date.now();
   return {
     status: "ready",
     snapshotLabel,
@@ -55,8 +59,8 @@ export async function loadKlangSnapshot(signal: AbortSignal): Promise<CitizenMap
         status: "Historical snapshot",
         sample: false,
         fields: [
-          { label: "Level", value: latest ? formatObservation(latest) : "No observation in snapshot" },
-          ...(lastAvailable ? [{ label: "Last available level", value: formatObservation(lastAvailable) }] : []),
+          { label: "Level", value: latest ? formatObservation(latest, now) : "No observation in snapshot" },
+          ...(lastAvailable ? [{ label: "Last available level", value: formatObservation(lastAvailable, now) }] : []),
           { label: "River gauge ID", value: station.gaugeId },
           { label: "Source", value: "JPS Public Infobanjir" },
         ],

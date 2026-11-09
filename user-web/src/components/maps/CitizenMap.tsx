@@ -65,7 +65,9 @@ export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: Cit
   return <CitizenMapWorkspace key={params.toString()} dataSource={dataSource} params={params} jpsPilot={jpsPilot} />;
 }
 function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: CitizenMapSource; params: URLSearchParams; jpsPilot: boolean }) {
-  const routePrefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
+  const path = useLocation().pathname;
+  const routePrefix = path.startsWith("/volunteer/") ? "/volunteer" : "";
+  const includeLocalRiver = path === "/map";
 
   const requestedCategory = params.get("category");
   const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : jpsPilot ? "station" : "warning";
@@ -99,7 +101,8 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const [zoom, setZoom] = useState(jpsPilot ? 10 : 12);
+  const [zoom, setZoom] = useState(jpsPilot || (includeLocalRiver && import.meta.env.DEV &&
+    !!import.meta.env.VITE_LOCAL_JPS_PUBLISHABLE_KEY?.trim() && resolveHomeArea(params.get("area")) === "Klang") ? 10 : 12);
 
   const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => homeAreas[jpsPilot ? "Klang" : resolveHomeArea(params.get("area"))]);
   const [radarEnabled, setRadarEnabled] = useState(false);
@@ -126,10 +129,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
     const controller = new AbortController();
 
-    const loading = import.meta.env.DEV && jpsPilot
-      ? import("./klangSnapshot").then(module => module.loadKlangSnapshot(controller.signal))
-      : dataSource.load({ signal: controller.signal });
-    void loading.then(snapshot => {
+    void dataSource.load({ signal: controller.signal, includeLocalRiver }).then(snapshot => {
 
       if (!controller.signal.aborted) { setData(snapshot); setError(false); }
 
@@ -137,7 +137,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
     return () => controller.abort();
 
-  }, [dataSource, retry, jpsPilot]);
+  }, [dataSource, retry, includeLocalRiver]);
 
   const items = useMemo(() => (data?.records || []).filter(item => mode === "Cases"
 
@@ -352,7 +352,9 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
       {sheet.type === "list" ? <>
         {category === "warning" && data?.officialWarningCheck
           ? <div><p>{data.officialWarningCheck.description}</p><a href={data.officialWarningCheck.url} target="_blank" rel="noreferrer">Open official JPS Flood Alert</a></div>
-          : !listItems.length && <p>{error ? "Map information could not load." : data ? "No information available in this category." : "Loading map information…"}</p>}
+          : category === "station" && data?.riverUnavailable
+            ? <p>Saved Klang water levels could not load from local Supabase.</p>
+            : !listItems.length && <p>{error ? "Map information could not load." : data ? "No information available in this category." : "Loading map information…"}</p>}
         {mode === "Cases" ? <div className="citizen-map-case-carousel" role="region" aria-label="Browse approved cases" tabIndex={0}>
           {listItems.map(record => <article className="citizen-map-case-card" key={record.id}>
             <div className="citizen-map-case-labels"><strong className={`citizen-map-urgency is-${record.status.toLowerCase()}`}><span aria-hidden="true" />{record.status === "Unassessed" ? "Urgency unassessed" : `${record.status} urgency`}</strong><span className="citizen-map-case-status">{record.fields?.find(field => field.label === "Status")?.value || "Status unavailable"}</span></div>

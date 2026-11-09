@@ -16,21 +16,28 @@ export type CitizenMapSnapshot = {
   records: CitizenMapRecord[];
   status: "ready" | "unavailable";
   snapshotLabel?: string;
+  riverUnavailable?: boolean;
   officialWarningCheck?: { description: string; url: string };
 };
 export interface CitizenMapSource {
   // Real sources must return public-safe records and enforce publication on the
   // trusted boundary. Never send private requests to the browser to filter here.
-  load(input: { signal: AbortSignal }): Promise<CitizenMapSnapshot>;
+  load(input: { signal: AbortSignal; includeLocalRiver?: boolean }): Promise<CitizenMapSnapshot>;
 }
 export const citizenMapSource: CitizenMapSource = {
-  async load({ signal }) {
+  async load({ signal, includeLocalRiver }) {
     if (!import.meta.env.DEV || signal.aborted) return { records: [], status: "unavailable" };
+    const useLocalRiver = includeLocalRiver && !!import.meta.env.VITE_LOCAL_JPS_PUBLISHABLE_KEY?.trim();
+    const localRiver = useLocalRiver
+      ? import("./klangSnapshot").then(module => module.loadKlangSnapshot(signal)).catch(() => null)
+      : null;
     const [{ awareness }, { publicCases, seed }] = await Promise.all([
       import("../../../../dev-mocks/awareness"), import("../../../../dev-mocks/scenario"),
     ]);
     if (signal.aborted) return { records: [], status: "unavailable" };
-    const records: CitizenMapRecord[] = awareness.filter(item => item.kind !== "volunteer" && item.kind !== "case").map(item => {
+    const records: CitizenMapRecord[] = awareness.filter(item =>
+      item.kind !== "volunteer" && item.kind !== "case" && !(useLocalRiver && item.kind === "station")
+    ).map(item => {
       const record: CitizenMapRecord = { ...item, title: item.title.replace(/^Sample PPS · |^Sample /, "").replace(/^station /, "Station ").replace(/^rainfall station /, "Rainfall station "), kind: item.kind as CitizenMapKind, sample: true, detailPath: item.kind === "warning" ? `/alerts/${item.id}` : undefined };
       if (item.kind === "station") record.fields = [
         { label: "Station", value: "SJ-01 · Sungai Damansara basin" }, { label: "Level", value: "4.20 m" },
@@ -65,6 +72,11 @@ export const citizenMapSource: CitizenMapSource = {
         fields: [{ label: "Area", value: item.area }, { label: "People reported", value: String(item.people) },
           { label: "Situation", value: item.emergency }, { label: "Status", value: item.status }],
       });
+    }
+    if (useLocalRiver) {
+      const river = await localRiver;
+      if (!river) return { records, status: "ready", riverUnavailable: true };
+      return { ...river, records: [...records, ...river.records] };
     }
     return { records, status: "ready" };
   },
