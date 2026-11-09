@@ -197,7 +197,7 @@ export function Feedback() {
 export function PrototypeNotice({ liveAuth = false }: { liveAuth?: boolean }) {
   return (
     <div className="rf-prototype">
-      {liveAuth ? "Flood and mission data are samples. Rescue submission is not available yet." : "Design validation · Synthetic data · No real rescue requests or authentication"}
+      {liveAuth ? "Development environment · Sample map and mission layers may be visible." : "Design validation · Synthetic data · No real rescue requests or authentication"}
     </div>
   );
 }

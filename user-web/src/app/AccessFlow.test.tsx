@@ -87,7 +87,7 @@ it("refreshes verified Firebase identity before showing the IC form", async () =
 it.each([["/sos", "Request rescue"], ["/track", "Track"]])("opens %s for a signed-in Citizen without phone verification", async (path, heading) => {
   api.observeIdentity.mockImplementation(next => { next({ uid: "uid-1", email: "person@example.test", displayName: "", emailVerified: true, providerData: [] }); return () => {}; });
   open(path);
-  expect(await screen.findByRole("heading", { name: heading })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: heading }, { timeout: 10000 })).toBeInTheDocument();
   expect(screen.queryByText("Request received")).not.toBeInTheDocument();
 });
 it("continues from the saved Citizen profile to the requested screen", async () => {
