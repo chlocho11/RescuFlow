@@ -55,7 +55,7 @@ function SosWorkspace({ preview, submissionService, actorUid, contactSource }: {
   return <section className="sos-page">
     <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : destination.to} state={parentNavigationState(location.state)} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
     <SosProgress step={step} />
-    {step === 0 ? <SosDetails allowPhotos={submissionService !== sosSubmissionService} value={value} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
+    {step === 0 ? <SosDetails value={value} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
       <SosReview value={value} onEdit={edit} busy={busy || !!receipt} onContactChange={receipt ? undefined : contact => update({ ...value, contact })} />
       {error && <p className="sos-error" role="alert">{error}</p>}
       {!receipt && <button type="button" className="sos-submit" disabled={busy} onClick={() => { void submit(); }}>{busy ? "Sending…" : error ? "Try again" : "Submit SOS"}</button>}

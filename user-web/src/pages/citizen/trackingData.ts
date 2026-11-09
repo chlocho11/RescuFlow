@@ -22,13 +22,21 @@ export interface TrackingSource {
   cancel?(reference: string, context: TrackingContext): Promise<TrackingRecord>;
   subscribe?(context: TrackingContext, next: (value: TrackingSnapshot) => void): () => void;
 }
+async function loadPhoto(reference: string, ordinal: number, actorUid: string, signal: AbortSignal) {
+  const { data, error } = await supabase.from("citizen_sos_photos").select("mime,base64")
+    .eq("reference", reference).eq("ordinal", ordinal).abortSignal(signal).single();
+  if (error || auth.currentUser?.uid !== actorUid || !data || !["image/jpeg", "image/png"].includes(data.mime)) {
+    throw new Error("Photo unavailable.");
+  }
+  return `data:${data.mime};base64,${data.base64}`;
+}
 export const trackingSource: TrackingSource = {
   async load({ actorUid, signal }) {
     if (!actorUid || auth.currentUser?.uid !== actorUid) return { status: "unavailable", records: [] };
-    const { data, error } = await supabase.from("citizen_sos_requests").select("reference,received_at,original")
+    const { data, error } = await supabase.from("citizen_sos_requests").select("reference,received_at,original,citizen_sos_photos(ordinal,name)")
       .eq("uid", actorUid).order("received_at", { ascending: false }).abortSignal(signal);
     if (error || auth.currentUser?.uid !== actorUid) return { status: "unavailable", records: [] };
-    const records: TrackingRecord[] = (data ?? []).map((row: { reference: string; received_at: string; original: Omit<SosInput, "photos" | "people"> & { people: number } }) => {
+    const records: TrackingRecord[] = (data ?? []).map((row: { reference: string; received_at: string; original: Omit<SosInput, "photos" | "people"> & { people: number }; citizen_sos_photos: { ordinal: number; name: string }[] }) => {
       const facts = row.original;
       return {
         reference: row.reference, title: facts.emergency, area: facts.location.address || "Pinned rescue location",
@@ -36,6 +44,9 @@ export const trackingSource: TrackingSource = {
         original: { people: facts.people, emergency: facts.emergency, waterLevel: facts.waterLevel,
           extraHelp: facts.extraHelp, description: facts.description, point: facts.location.point, reportedUrgency: facts.reportedUrgency },
         contact: facts.contact, history: [{ label: "Received", at: row.received_at }],
+        photos: row.citizen_sos_photos.sort((a, b) => a.ordinal - b.ordinal).map(photo => ({
+          name: photo.name, loadUrl: signal => loadPhoto(row.reference, photo.ordinal, actorUid, signal),
+        })),
       };
     });
     return { status: "ready", records };

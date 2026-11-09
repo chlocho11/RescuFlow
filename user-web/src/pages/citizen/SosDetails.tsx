@@ -8,7 +8,7 @@ import type { SosInput } from "./sosModel";
 const emergencies = ["Trapped by floodwater", "Medical help", "Evacuation help", "Other flood emergency"];
 const levels = ["Ankle deep", "Knee to waist", "Above waist", "Not sure"];
 const extraOptions = ["Child", "Older adult", "Person with disability", "Medical needs"];
-export function SosDetails({ value, onChange, onReview, allowPhotos = true }: { allowPhotos?: boolean; value: SosInput; onChange(value: SosInput): void; onReview(value: SosInput): void }) {
+export function SosDetails({ value, onChange, onReview }: { value: SosInput; onChange(value: SosInput): void; onReview(value: SosInput): void }) {
   const [error, setError] = useState("");
   const errorRef = useRef<HTMLParagraphElement>(null);
   function update<K extends keyof SosInput>(key: K, next: SosInput[K]) { onChange({ ...value, [key]: next }); setError(""); }
@@ -27,8 +27,8 @@ export function SosDetails({ value, onChange, onReview, allowPhotos = true }: { 
     {choices("Your assessment (optional)", ["Low", "Moderate", "High"], "reportedUrgency")}
     <small className="sos-field-hint">Reported urgency; the final priority is assessed separately.</small>
     <fieldset className="sos-extra-help"><legend>People who need extra help</legend>{extraOptions.map(option => <label className="sos-check" key={option}><input type="checkbox" checked={value.extraHelp.includes(option)} onChange={() => update("extraHelp", value.extraHelp.includes(option) ? value.extraHelp.filter(item => item !== option) : [...value.extraHelp, option])} />{option}</label>)}</fieldset>
-    {allowPhotos && <section className="sos-form-section"><label className="sos-upload">Photos (optional)<span><ImagePlus size={24} />Add photos</span><input type="file" aria-label="Photos (optional)" accept="image/*" multiple onChange={event => update("photos", [...value.photos, ...Array.from(event.target.files || [])])} /></label>
-    {!!value.photos.length && <div className="sos-photo-list">{value.photos.map((file, index) => <div key={`${file.name}-${index}`}><ReportImage photo={{ name: file.name, file }} label={`Selected photo ${index + 1}`} /><span>{file.name}</span><button type="button" aria-label={`Remove photo ${index + 1}`} onClick={() => update("photos", value.photos.filter((_, current) => current !== index))}><X size={16} /></button></div>)}</div>}</section>}
+    <section className="sos-form-section"><label className="sos-upload">Photos (optional)<span><ImagePlus size={24} />Add photos</span><input type="file" aria-label="Photos (optional)" accept="image/jpeg,image/png" multiple onChange={event => update("photos", [...value.photos, ...Array.from(event.target.files || [])])} /></label>
+    {!!value.photos.length && <div className="sos-photo-list">{value.photos.map((file, index) => <div key={`${file.name}-${index}`}><ReportImage photo={{ name: file.name, file }} label={`Selected photo ${index + 1}`} /><span>{file.name}</span><button type="button" aria-label={`Remove photo ${index + 1}`} onClick={() => update("photos", value.photos.filter((_, current) => current !== index))}><X size={16} /></button></div>)}</div>}<small>Up to two JPEG or PNG photos, 1 MB each.</small></section>
     <label className="sos-description">Describe the situation<textarea required rows={5} value={value.description} onChange={event => update("description", event.target.value)} placeholder="Tell us what is happening and what help is needed." /></label>
     <section className="sos-contact-group"><ReportContact value={value.contact} onChange={contact => update("contact", contact)} /></section>
     {error && <p className="sos-error" role="alert" ref={errorRef} tabIndex={-1}>{error}</p>}
