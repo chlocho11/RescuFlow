@@ -42,25 +42,40 @@ small {
   font-size: 13px;
 }
 .rf-app {
+  --rf-page-gutter: 20px;
+  --rf-page-title-size: 28px;
   background: var(--rf-bg);
   padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
 .rf-main {
-  padding: 24px 20px 36px;
+  padding: 24px var(--rf-page-gutter) 36px;
+}
+@media (min-width: 600px) {
+  .rf-app { --rf-page-gutter: 32px; }
 }
 .rf-user-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #fff;
-  padding: 6px 12px;
-  border-bottom-color: var(--rf-line);
+  min-height: 68px;
+  padding: 10px var(--rf-page-gutter, 20px);
+  gap: 24px;
+  background: #f8f9fa;
+  border: 0;
+  box-shadow: 0 3px 12px #263d5012;
 }
 .rf-user-header .rf-icon {
   width: 44px;
   height: 44px;
-  color: var(--rf-accent);
+  min-width: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #304d63;
 }
+.rf-user-header .rf-icon:first-child { margin-inline-start: -10px; }
+.rf-user-header a.rf-icon:last-child { margin-inline-end: -10px; }
 .rf-brand {
   font-size: 21px;
   letter-spacing: -0.25px;

@@ -3,8 +3,8 @@ import { useEffect,useRef,useState } from "react";
 import { Link,Outlet,useLocation } from "react-router";
 import { HomeHeader } from "../../components/navigation/HomeHeader";
 import type { Role } from "../../../../dev-mocks/scenario";
-import { Brand,Feedback,PrototypeNotice } from "../../components/ui";
-import { service,useSession } from "../context";
+import { Feedback } from "../../components/ui";
+import { useSession } from "../context";
 import { MobilePage } from "./MobilePage";
 import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
@@ -19,40 +19,6 @@ import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 
 
 
-export function DevTools() {
-  const { signOut } = useSession();
-  const [open, setOpen] = useState(false);
-  if (!import.meta.env.DEV) return null;
-  return (
-    <div className="rf-dev">
-      <button onClick={() => setOpen(!open)} aria-expanded={open}>
-        Development scenario
-      </button>
-      {open && (
-        <div>
-          <p>
-            Synthetic state only. No secure access or transactional locking.
-          </p>
-          <Link to="/login">
-            Citizen sign-in
-          </Link>
-          <Link to="/volunteer/login">
-            Volunteer sign-in
-          </Link>
-          <a href="/admin/">Admin application</a>
-          <button
-            onClick={() => {
-              service.reset();
-              signOut();
-            }}
-          >
-            Reset synthetic scenario
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
 export function UserShell({ role = "citizen" }: { role?: Role }) {
   const [drawer, setDrawer] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -61,7 +27,6 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const path = location.pathname;
   const alarmScreen = path === "/alarm" || path === "/volunteer/alarm";
   const mapScreen = path.endsWith("/map");
-  const notificationScreen = /^(?:\/volunteer)?\/alerts(?:\/|$)/.test(path);
   const homeScreen = path === "/" || path === "/volunteer/home" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
   useEffect(() => {
     clear();
@@ -74,9 +39,9 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {!homeScreen && !notificationScreen && !alarmScreen && !mapScreen && <PrototypeNotice liveAuth />}
       {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
         <button
+          type="button"
           className="rf-icon"
           onClick={() => setDrawer(true)}
           ref={menuButton}
@@ -86,7 +51,6 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         >
           <Menu />
         </button>
-        {!homeScreen && !notificationScreen && <Brand />}
         <Link
           className="rf-icon"
           to={volunteer ? "/volunteer/profile" : "/profile"}
@@ -106,7 +70,6 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
       </main>
       <BottomNavigation volunteer={volunteer} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
-      {!mapScreen && !homeScreen && !alarmScreen && <DevTools />}
     </div>
   );
 }
