@@ -253,3 +253,64 @@ Architecture and authentication are approved; documentation is updated. **Do not
 The recommended next step after approval is Node/package environment inspection and a minimal user-web foundation with routing, role selection and approved visual tokens. Resolve relevant browser/permission details before production integration. Do not automatically scaffold admin-web, FastAPI, Firebase resources or a complete schema.
 
 Keep commits small and meaningful. Preserve unrelated/pre-existing edits. Never commit secrets. Do not commit or deploy unless authorised. Report changed files, behaviour, verification and remaining decisions at completion.
+
+## Multi-agent development
+
+The owner authorises the lead agent to delegate to subagents when doing so
+will improve task completion. Use one agent for small or tightly coupled
+changes. Use up to four agents total, including the lead, when the
+environment supports it.
+
+### Roles
+
+- Lead — understand the request, inspect current implementation, define
+  shared contracts, assign work, integrate changes, and verify the complete
+  user flow.
+- Frontend — implement assigned Citizen, Volunteer, or Admin interface work.
+- Backend — implement assigned Supabase schemas, functions, storage access,
+  and server-side validation.
+- Reviewer — review correctness, security, regressions, and relevant tests.
+  Default to read-only review. Report findings to the lead.
+
+Choose roles to fit the task. Do not create unnecessary assignments merely
+to use every agent slot.
+
+### Planning and file ownership
+
+Before parallel work begins, the lead must briefly state each agent's task,
+owned files or directories, dependencies, and expected result.
+
+- Give each edited file one owner at a time.
+- Agree on shared types, API responses, and database contracts before
+  dependent implementation begins.
+- Assign shared routing, configuration, styling, and migration files
+  explicitly. The lead owns integration changes unless delegated.
+- If another agent needs an owned file changed, coordinate with its owner
+  before editing it.
+- Preserve pre-existing edits and other agents' work. Inspect the current
+  file before modifying it. Never revert unfamiliar changes.
+- Coordinate database migration names and order through the lead.
+
+Agents may work in the shared workspace with separate file ownership.
+Use isolated worktrees when overlapping changes require isolation.
+The lead coordinates integration.
+
+### Verification and reporting
+
+Each implementing agent reports its changes, checks performed, results,
+and unresolved issues. Run focused checks appropriate to the assignment.
+
+The lead reviews the combined changes and verifies the feature through its
+normal entry points. Individual agent success does not establish that the
+integrated user flow works.
+
+Keep user updates concise. At completion, explain what changed, what was
+verified, any remaining limitations, and where the owner can view it.
+
+### Existing boundaries
+
+Delegation follows all existing project requirements and owner approvals.
+It does not expand task scope or grant additional permission to commit,
+deploy, change hosted data, expose private information, or send messages.
+
+The lead remains responsible for the final result and any required approval.
