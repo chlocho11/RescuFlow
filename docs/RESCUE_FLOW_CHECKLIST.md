@@ -1,0 +1,95 @@
+# RescuFlow status and verification checklist
+
+Updated 19 November 2026 during the owner-approved documentation cleanup.
+
+## How to use this checklist
+
+Read [AGENTS.md](../AGENTS.md) for current instructions and the
+[instruction history](AGENTS_History.md) for past decisions. This checklist
+records implementation and evidence separately. An unchecked acceptance item
+can accompany an implemented feature when integrated verification is pending.
+
+This update inspected repository files and the project conversation. It did
+not query hosted Supabase, run application tests, or repeat browser checks.
+Prior test results below are historical evidence, not a fresh environment audit.
+Several README sections still describe earlier implementation stages.
+Reconcile them with current code and this checklist before relying on them.
+
+## Current baseline
+
+Firebase Authentication supplies identity. Citizen/Volunteer and Admin React
+applications use Supabase application data, private uploads, trusted commands,
+and authorised live reads. The repository includes SOS, review, mission,
+approval acknowledgement, weather, and notification implementations.
+
+The latest inspected commit is `1f31207`, adding multi-agent guidance.
+The working tree also contains substantial modified and untracked application
+files and migrations. The running local app may include changes beyond that
+commit. Existing hosted migrations must be inspected before any deployment.
+
+## Feature status
+
+| Feature | Implementation and deployment position | Evidence and remaining checks | Where to check |
+| --- | --- | --- | --- |
+| Identity and registration | Firebase Google/email-password and Supabase registration implemented. Registration setup was deployed in the earlier migration. | Prior SDK/security checks passed. Complete a current browser check for both methods, verification/reset emails, and real-phone registration. | Citizen/Volunteer sign-in and profile routes |
+| Volunteer approval | Admin review and persisted approval acknowledgement implemented. Four-digit sign-in confirmation removed. Hosted application was requested and subsequently used in live Volunteer sessions. | Verify first acknowledgement, later direct Home login, rejection, and revoked/pending denial against the current deployment. Approval-email sending remains unconfigured/unverified. | Admin Volunteer review and Volunteer sign-in |
+| Citizen SOS/photos | Trusted persistence, private photo uploads, and Track implemented. Hosted SOS submission worked in the live test. | Live TEST ONLY submission returned a reference. Repeat idempotent retry, photo retrieval/privacy, second-Citizen denial, and real-phone upload checks. | Citizen → SOS → Track |
+| Admin SOS review | Reviewer-protected approve/reject commands and UI implemented. Hosted approval worked in the live test. | Test record approval observed. Recheck rejection, regular-user denial, audit attribution, and Citizen status propagation. | Admin → SOS Queue or Operations |
+| Volunteer acceptance | Atomic acceptance and mission queue implemented. Hosted acceptance worked in Chrome. | Same test reference became Assigned to you. Concurrent two-Volunteer claim and pending denial need a documented integrated run. | Volunteer → Map → Cases |
+| Mission sheet and directions | Bottom sheet, progress actions, shared frame, scrollbar fix, and Google Maps handoff implemented locally. | Live test opened the saved coordinates in Google Maps. Same assigned case reopened without horizontal scrollbar. Real-phone layout/navigation remains pending. | Volunteer → Track → Other flood emergency |
+| Mission progress/Citizen Track | En route, Assistance in progress, Completed, and automatic Track updates implemented. Hosted migration was previously requested. | Full same-request browser run through all stages to completion remains unverified in the retained evidence. | Volunteer Track alongside submitting Citizen Track |
+| Open-Meteo forecast | 92-location selector and forecast cache implemented. Four towns have the scheduled refresh path. | Prior live reads returned 24 hourly and 7 daily entries for checked towns. Recheck current schedule logs, outages, freshness, and town switching. Other towns fetch on demand. | Citizen/Volunteer Home |
+| Official weather warnings | District-aware Home display and Selangor warning cache code exist. | Prior hosted schema read found the statewide column. Current sender deployment, freshness, district matching, and Kuala Lumpur coverage need an audit. | Home weather warning area and weather cache |
+| RainViewer | Radar toggle, supported zoom, playback, attribution, and coverage state implemented. | Prior browser verification recorded. Recheck current coverage and phone controls. | Citizen Map → Radar |
+| JPS water levels | Three-station Klang manual snapshot/local Supabase pilot and Water level layer implemented. | Saved readings are historical and must display stale when old. Verify local stack, timestamps, and missing readings. 67-station import, recurring ingestion, and measured rainfall remain pending reuse clearance and implementation. | Citizen Map → Klang → Water level |
+| 80% rain advisories | Local forecast-handler/advisory code and Citizen Alerts UI implemented. | Controlled threshold, time-window, stale-data, selected-town, and duplicate tests passed previously. Deployment and qualifying live scheduled-event verification remain pending. | Citizen Home town picker → Alerts |
+| SOS in-app notifications | Alerts derives SOS events from tracking history with subscription code. | Verify Admin approval and each progress event arrive while Alerts is open and Track is closed. | Citizen → Alerts |
+| Closed-tab push | Migration, sender, service worker, credentials/schedule setup work exist. Browser opt-in was confirmed. | Current hosted configuration requires inspection. Actual receipt with the Citizen tab closed remains unverified. | Citizen Settings → SOS status notifications |
+| AI assistance and priority | FastAPI/Pydantic/Gemini architecture approved. Connected SOS enrichment has no verified implementation evidence in this review. | Approve concrete contracts and deterministic priority policy, implement enrichment, verify failures, and evaluate multilingual messages. | Future Admin SOS enrichment view |
+| Live flood forecasts/shelters | FloodHub integration files and shelter-layer UI exist. | Current provider deployment, data validity, reuse, and live shelter status are unverified. Sample layers must retain their labels. | Citizen Map → Forecast or Shelters |
+| Reproducible release | Earlier core commits exist alongside local changes. | Review diffs, verify migration/deployment state, reconcile documentation, and commit authorised changes as a known baseline. | Git history, Supabase migrations/functions, current checklist |
+
+## Retained live test evidence
+
+The project conversation records a labelled TEST ONLY SOS near Sunway Lagoon.
+
+- Reference `6ce20028-c03e-469f-a358-42517b37ec44`.
+- Citizen submission was acknowledged by the live backend.
+- Admin approved that exact reference, and Volunteer accepted it.
+- The mission sheet remained open and displayed Assigned to you.
+- Navigate opened Google Maps with saved destination coordinates
+  `3.07514819281614,101.60476287841796`. Google Maps resolved the public pin
+  to 480, Jalan PJS 10/22, Bandar Sunway.
+- After the scrollbar fix, the same assignment reopened in Chrome with the
+  sheet and dimmed backdrop inside the shared app frame and no horizontal scrollbar.
+- The record was left assigned at the end of the recorded check. Its current
+  hosted state has not been re-read during this documentation update.
+
+Local viewing routes, while the development servers are running:
+
+- [Citizen Track](http://127.0.0.1:5173/track), signed in as the submitting Citizen.
+- [Volunteer Track](http://127.0.0.1:5173/volunteer/activity), signed in as the assigned Volunteer.
+- [Admin test case](http://127.0.0.1:5174/admin/operations/6ce20028-c03e-469f-a358-42517b37ec44), signed in as a reviewer.
+
+## Next ordered acceptance checks
+
+These checks are the next recommended verification sequence. This document
+does not authorise new implementation, deployment, or commits.
+
+- [x] Retained live evidence covers test SOS submission, Admin approval,
+  Volunteer acceptance, and correct external navigation.
+- [x] Retained Chrome evidence covers the same mission sheet after its frame
+  and horizontal-overflow fixes.
+- [ ] Inspect current hosted migration/function versions and the test case state.
+- [ ] Use the same request to advance En route → Assistance in progress →
+  Completed while Citizen Track stays open. Record automatic updates and times.
+- [ ] Reload both views and verify the completed state and ownership persist.
+- [ ] Document pending/revoked denial, second-Citizen privacy, and two approved
+  Volunteers racing to claim a separate labelled test case.
+- [ ] Verify SOS events in open Citizen Alerts, then test closed-tab push separately.
+- [ ] Run focused current checks, review local diffs, and capture the authorised
+  code/deployment baseline. Update stale README sections.
+- [ ] Deploy and verify rain advisories when authorised.
+- [ ] Complete real-phone permission, upload, layout, resume, and navigation checks.
+- [ ] Progress JPS data integration after reuse/recurring-access clearance.
+- [ ] Implement and evaluate AI-assisted review after its contracts and policy are approved.
