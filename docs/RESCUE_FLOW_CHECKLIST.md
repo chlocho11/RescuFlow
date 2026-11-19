@@ -81,7 +81,7 @@ does not authorise new implementation, deployment, or commits.
 - [x] Retained Chrome evidence covers the same mission sheet after its frame
   and horizontal-overflow fixes.
 - [ ] Inspect current hosted migration/function versions and the test case state.
-- [ ] Use the same request to advance En route → Assistance in progress →
+- [x] Use the same request to advance En route → Assistance in progress →
   Completed while Citizen Track stays open. Record automatic updates and times.
 - [ ] Reload both views and verify the completed state and ownership persist.
 - [ ] Document pending/revoked denial, second-Citizen privacy, and two approved
@@ -93,3 +93,23 @@ does not authorise new implementation, deployment, or commits.
 - [ ] Complete real-phone permission, upload, layout, resume, and navigation checks.
 - [ ] Progress JPS data integration after reuse/recurring-access clearance.
 - [ ] Implement and evaluate AI-assisted review after its contracts and policy are approved.
+
+## Live progress verification — 19 November 2026
+
+After documentation commit `fca87d8`, the same TEST ONLY request
+`6ce20028-c03e-469f-a358-42517b37ec44` was verified through the local React
+application against its live backend in Chrome.
+
+- Volunteer Track initially showed Assigned to you.
+- Mark en route changed the already-open Citizen Track row to En route.
+- Begin assistance changed it to Assistance in progress.
+- Complete mission changed it to Completed.
+- No Citizen refresh or navigation was used between these three transitions.
+- After these automatic-update checks, Citizen Track was reloaded. Completed
+  persisted. Opening Rescue details showed all three dated progress events at
+  19 November, 7:15 pm MYT, alongside the original receipt, approval, and assignment.
+- The labelled test record is now Completed and remains in history.
+
+These observations verify the integrated progress sequence and Citizen list
+updates for this request. Concurrent claims, unrelated-account privacy, and
+real-phone behaviour remain separate pending checks.
