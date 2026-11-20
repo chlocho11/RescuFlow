@@ -1,7 +1,8 @@
 import { Check, ChevronDown, MapPin, Menu } from "lucide-react";
 import { useRef, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router";
-import { homeAreas, resolveHomeArea, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
+import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
+import { saveForecastArea, selectedForecastArea } from "../../pages/citizen/selectedForecastArea";
 import { Dialog } from "../ui";
 
 export function HomeHeader({ onMenu, expanded, menuRef }: {
@@ -10,10 +11,11 @@ export function HomeHeader({ onMenu, expanded, menuRef }: {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState<string | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  const selected = resolveHomeArea(params.get("area"));
+  const selected = selectedForecastArea(params.get("area"));
   const places = query === null ? [] : searchHomeAreas(query);
 
   function selectArea(area: HomeArea) {
+    saveForecastArea(area);
     const next = new URLSearchParams(params);
     next.set("area", area);
     setParams(next, { replace: true });

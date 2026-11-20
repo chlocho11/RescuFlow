@@ -447,3 +447,8 @@ entrypoint = "./functions/location-forecast/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/citizen-push/index.ts"
+
+[functions.weather-refresh]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/weather-refresh/index.ts"

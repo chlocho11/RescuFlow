@@ -12,7 +12,12 @@ vi.mock("../../components/maps/MapView", () => ({ MapView: () => <div>Legacy map
 
 describe("Citizen Home integration boundary", () => {
   afterEach(() => vi.unstubAllGlobals());
-  beforeEach(() => { identity.uid = "firebase-user"; vi.stubEnv("DEV", false); });
+  beforeEach(() => {
+    identity.uid = "firebase-user";
+    vi.stubEnv("DEV", false);
+    vi.stubEnv("VITE_SUPABASE_URL", "");
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "");
+  });
   it("keeps the original content in the requested order without the slogan", async () => {
     vi.stubEnv("DEV", true);
     render(<MemoryRouter><CitizenHome /></MemoryRouter>);
@@ -42,8 +47,8 @@ describe("Citizen Home integration boundary", () => {
   it("does not present sample weather or someone else's request as real data", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
     render(<MemoryRouter><CitizenHome /></MemoryRouter>);
-    expect(await screen.findByText("Current conditions are unavailable")).toBeInTheDocument();
     expect(await screen.findByText("Forecast unavailable for this location.")).toBeInTheDocument();
+    expect(screen.getByText("No current observation")).toBeInTheDocument();
     expect(screen.getByText("Request information unavailable.")).toBeInTheDocument();
     expect(screen.queryByText(/4.20 m|32 mm|Warning example/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Request rescue/ })).toHaveAttribute("href", "/sos");

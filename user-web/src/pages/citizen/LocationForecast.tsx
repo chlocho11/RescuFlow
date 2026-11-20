@@ -9,6 +9,7 @@ const dayFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, weekday: "s
 const fetchFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const columnWidth = 78;
 const celsius = (value: number) => `${Math.round(value)}°C`;
+const rainAmount = new Intl.NumberFormat("en-MY", { maximumFractionDigits: 2 });
 
 function weather(code: number) {
   if (code === 0) return { label: "Clear", Icon: Sun };
@@ -57,6 +58,9 @@ export function LocationForecast({ area }: { area: HomeArea }) {
                   <time dateTime={hour.at} title={dayFormat.format(new Date(hour.at))}>{hourFormat.format(new Date(hour.at))}</time>
                   <Icon size={24} role="img" aria-label={label} />
                   <strong>{celsius(hour.temperature)}</strong>
+                  <small aria-label={`${rainAmount.format(hour.rain + hour.showers)} millimetres of forecast rain`}>
+                    {rainAmount.format(hour.rain + hour.showers)} mm
+                  </small>
                 </li>;
               })}
             </ol>

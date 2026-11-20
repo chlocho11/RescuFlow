@@ -5,7 +5,8 @@ import { Link, useLocation, useSearchParams } from "react-router";
 import { isHomeArea, mapDestination } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
-import { homeAreas, homeDataSource, resolveHomeArea } from "../citizen/homeData";
+import { homeAreas, homeDataSource } from "../citizen/homeData";
+import { selectedForecastArea } from "../citizen/selectedForecastArea";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { LocationForecast } from "../citizen/LocationForecast";
 
@@ -26,7 +27,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
   const [params] = useSearchParams();
-  const area = resolveHomeArea(params.get("area"));
+  const area = selectedForecastArea(params.get("area"));
   const uid = volunteer ? null : session?.uid || null;
   const key = JSON.stringify([area, uid]);
   const [attempt, setAttempt] = useState(0);
@@ -47,6 +48,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const rainfall = awareness && awareness.status !== "unavailable" ? awareness.rainfall : null;
   const request = uid && result?.status === "ready" ? result.data.request : null;
   const content = result?.status === "ready" ? result.data.content : undefined;
+  const warnings = content?.weatherWarnings;
 
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
@@ -57,7 +59,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       <div className="home-current-rain">
         <CloudRain size={36} aria-hidden="true" />
         <div>
-          {rainfall?.alertId ? <Link className="home-current-reading" to={awarenessPath(mapDestination(area, "rainfall", rainfall.alertId))}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
+          {rainfall?.alertId ? <Link className="home-current-reading" to={awarenessPath(mapDestination(area, "rainfall", rainfall.alertId))}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loadingâ€¦" : "Rainfall unavailable"}</strong>}
           {rainfall && <span>{rainfall.detail}</span>}
         </div>
       </div>
@@ -65,11 +67,12 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         {content.forecast.entries.map(entry => <div key={entry.time}>
           <span>{entry.time}</span><CloudRain size={25} aria-hidden="true" /><strong>{entry.condition}</strong>
         </div>)}
-      </div> : <p className="home-forecast-empty">{!result ? "Loading forecast…" : "Forecast unavailable"}</p>}
+      </div> : <p className="home-forecast-empty">{!result ? "Loading forecastâ€¦" : "Forecast unavailable"}</p>}
       <div className="home-weather-source">
-        {rainfall && <small>{rainfall.source} · {rainfall.timeLabel || <>Observed <SourceTime value={rainfall.observedAt} /></>}</small>}
+        {rainfall && <small>{rainfall.source} Â· {rainfall.timeLabel || <>Observed <SourceTime value={rainfall.observedAt} /></>}</small>}
         {rainfall?.fetchedAt && <small>Fetched <SourceTime value={rainfall.fetchedAt} /></small>}
-        {content?.forecast && <small>{content.forecast.source} · {content.forecast.timeLabel}</small>}
+        {content?.forecast && <small>{content.forecast.source} Â· {content.forecast.timeLabel}</small>}
+        {content?.forecast?.fetchedAt && <small>Forecast fetched <SourceTime value={content.forecast.fetchedAt} /></small>}
         {!rainfall && <small>{!result ? "Checking local observations" : "No current rainfall measurements"}</small>}
       </div>
     </section>}
@@ -77,22 +80,38 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     <Link className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
       <Waves size={22} />
       <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
-      <span className="home-river-reading"><strong>{content?.river?.value || "No data"}</strong>{content?.river && <small>{content.river.timeLabel}</small>}</span>
+      <span className="home-river-reading">{content?.river && <><strong>{content.river.value}</strong><small>{content.river.timeLabel}</small></>}</span>
       <ChevronRight size={16} />
     </Link>
     {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
 
+    {warnings ? warnings.status !== "unavailable" && warnings.entries.length > 0 ?
+      <section className="home-advisory has-warning" aria-labelledby="home-advisory-title">
+      <span className="home-advisory-icon"><TriangleAlert size={21} aria-hidden="true" /></span>
+      <div>
+        <h2 id="home-advisory-title">Weather warnings for {homeAreas[area].district}</h2>
+          {warnings.status === "stale" && <p>Warning data is stale. Check MET Malaysia for current warnings.</p>}
+          {warnings.entries.map((warning, index) => <div key={index}>
+            <h3>{warning.title}</h3>
+            <p>{warning.detail}</p>
+            <p>Issued <SourceTime value={warning.issuedAt} /> Â· Valid until <SourceTime value={warning.validTo} /></p>
+          </div>)}
+          <small>MET Malaysia via data.gov.my Â· Fetched <SourceTime value={warnings.fetchedAt} /></small>
+      </div>
+    </section> : warnings.status !== "ready" &&
+      <p className="home-observation-note">{warnings.status === "stale" ? "Weather warning feed is out of date." : "Weather warnings are unavailable for this location."}</p>
+    : (!showLocationForecast || advisory || result?.status === "error") &&
     <section className={`home-advisory${advisory ? " has-warning" : ""}`} aria-labelledby="home-advisory-title" aria-busy={!result}>
       <span className="home-advisory-icon">{advisory ? <TriangleAlert size={21} /> : <Info size={21} />}</span>
       <div>
-        <h2 id="home-advisory-title">{!result ? "Checking alerts…" : result.status === "error" ? "Alerts could not load" : advisory ? advisory.title : awareness?.status === "unavailable" ? "Current conditions are unavailable" : "No advisory in the latest update"}</h2>
+        <h2 id="home-advisory-title">{!result ? "Checking alertsâ€¦" : result.status === "error" ? "Alerts could not load" : advisory ? advisory.title : awareness?.status === "unavailable" ? "Current conditions are unavailable" : "No advisory in the latest update"}</h2>
         <p>{advisory ? advisory.detail : "Check official guidance and local conditions."}</p>
         {advisory ? <>
-          <small>{advisory.source} · {advisory.timeLabel || <>Issued <SourceTime value={advisory.observedAt} /></>}</small>
+          <small>{advisory.source} Â· {advisory.timeLabel || <>Issued <SourceTime value={advisory.observedAt} /></>}</small>
           <Link className="home-alert-button" to={awarenessPath(`/alerts/${encodeURIComponent(advisory.alertId)}`)} state={{ returnTo: `${location.pathname}?${params}`, returnLabel: "Home" }}>View alert <ChevronRight size={15} /></Link>
         </> : result?.status === "error" ? <button type="button" onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button> : null}
       </div>
-    </section>
+    </section>}
 
     <nav className="home-shortcuts" aria-label="Quick actions">
       {primaryShortcut || <Link className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>}
@@ -128,7 +147,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </Link> : <div className="home-request-row">
         <span className="home-row-icon"><ClipboardList size={23} /></span><div className="home-row-copy">
           <strong>{!uid ? "Your request updates" : request?.status === "empty" ? "No active rescue request" : "Your request updates"}</strong>
-          <p>{!uid ? "Sign in to view your request." : !result ? "Loading…" : result.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
+          <p>{!uid ? "Sign in to view your request." : !result ? "Loadingâ€¦" : result.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
           {!uid && <Link to="/access">Sign in <ChevronRight size={14} /></Link>}
         </div>
       </div>}
