@@ -113,3 +113,24 @@ application against its live backend in Chrome.
 These observations verify the integrated progress sequence and Citizen list
 updates for this request. Concurrent claims, unrelated-account privacy, and
 real-phone behaviour remain separate pending checks.
+
+## Live Citizen Alerts verification — 19 November 2026
+
+The earlier progress evidence was committed as `c7ca0bd` before this check.
+A new labelled TEST ONLY request was necessary because the previous test SOS
+had already reached Completed.
+
+- New reference `d7627c6d-5fbf-4ecc-a1b2-8341f9bcbd29`.
+- Address label TEST ONLY — live Citizen Alerts check, using a public map pin.
+- Citizen Alerts remained mounted throughout. Citizen Track was never opened
+  during the check, and the final browser inventory contained zero Citizen Track tabs.
+- Admin approval appeared automatically as Your SOS was approved at 7:43 pm MYT.
+- Volunteer acceptance appeared as A Volunteer accepted your SOS at 7:44 pm MYT.
+- En route and Assistance in progress each appeared automatically at 7:44 pm MYT.
+- Completed appeared automatically at 7:45 pm MYT.
+- Every notification link was checked against the same new request reference.
+  Alerts was neither refreshed nor navigated away from between the transitions.
+- The new labelled test record remains Completed in the live backend.
+
+This verifies open-app Alerts delivery for approval, acceptance, and all mission
+progress stages. Closed-tab browser push remains unverified.
