@@ -1,18 +1,91 @@
-import { render, screen } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { importLibrary } from '@googlemaps/js-api-loader';
 import { GoogleBasemap } from './GoogleBasemap';
 
-vi.mock('@googlemaps/js-api-loader', () => ({ setOptions: vi.fn(), importLibrary: vi.fn().mockRejectedValue(new Error('offline')) }));
-afterEach(() => vi.unstubAllEnvs());
+vi.mock('@googlemaps/js-api-loader', () => ({ setOptions: vi.fn(), importLibrary: vi.fn() }));
+const load = vi.mocked(importLibrary);
+const setZoom = vi.fn();
+const setOptions = vi.fn();
+const layers: unknown[] = [];
+let tilesLoaded: () => void;
+const mapConstructor = vi.fn(function () {
+  return {
+    setZoom, setOptions, panTo: vi.fn(),
+    overlayMapTypes: { push: (layer: unknown) => layers.push(layer), getArray: () => layers, removeAt: (index: number) => layers.splice(index, 1) },
+  };
+});
+const props = { items: [], onSelect: vi.fn(), zoom: 9 };
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  layers.length = 0;
+  vi.stubGlobal('google', { maps: {
+    event: { addListenerOnce: (_map: unknown, _event: string, callback: () => void) => {
+      tilesLoaded = callback;
+      return { remove: vi.fn() };
+    } },
+    Size: class {},
+    ImageMapType: class {},
+  } });
+  load.mockReset().mockImplementation(async library => library === 'maps' ? { Map: mapConstructor } as never : {} as never);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 it('explains missing configuration without requesting a map', () => {
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', '');
-  render(<GoogleBasemap items={[]} onSelect={() => {}} zoom={12} />);
+  render(<GoogleBasemap {...props} />);
   expect(screen.getByRole('status')).toHaveTextContent('Google Maps is not configured');
+  expect(load).not.toHaveBeenCalled();
 });
 
-it('keeps an actionable message when the map cannot load', async () => {
+it('keeps the map host visible when the initial tiles are late and clears the message on arrival', async () => {
+  vi.useFakeTimers();
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
-  render(<GoogleBasemap items={[]} onSelect={() => {}} zoom={12} />);
-  expect(await screen.findByText(/Google Maps could not load/)).toBeInTheDocument();
+  render(<GoogleBasemap {...props} />);
+  await act(async () => { await vi.advanceTimersByTimeAsync(20_001); });
+  expect(screen.getByLabelText('Google map of Selangor')).toBeVisible();
+  act(() => tilesLoaded());
+  expect(screen.queryByRole('status')).toBeNull();
+});
+
+it('automatically retries a failed SDK request and loads the map', async () => {
+  vi.useFakeTimers();
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  load.mockRejectedValueOnce(new Error('offline'));
+  render(<GoogleBasemap {...props} />);
+  await act(async () => { await vi.advanceTimersByTimeAsync(5_000); });
+  expect(mapConstructor).toHaveBeenCalledTimes(1);
+  act(() => tilesLoaded());
+  expect(screen.queryByRole('status')).toBeNull();
+});
+
+it('keeps an in-page retry when both SDK attempts fail', async () => {
+  vi.useFakeTimers();
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  load.mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('still offline'));
+  render(<GoogleBasemap {...props} />);
+  await act(async () => { await vi.advanceTimersByTimeAsync(5_000); });
+  expect(screen.getByRole('button', { name: 'Retry map' })).toBeVisible();
+  await act(async () => screen.getByRole('button', { name: 'Retry map' }).click());
+  expect(mapConstructor).toHaveBeenCalledTimes(1);
+});
+
+it('adds and removes radar without rebuilding the basemap', async () => {
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  const { rerender } = render(<GoogleBasemap {...props} radarMode={false} />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalledTimes(1));
+  act(() => tilesLoaded());
+  const frame = { time: 1_800_000_000, path: '/v2/radar/test' };
+  rerender(<GoogleBasemap {...props} zoom={7} radarMode radarFrame={frame} />);
+  expect(layers).toHaveLength(1);
+  expect(setZoom).toHaveBeenLastCalledWith(7);
+  rerender(<GoogleBasemap {...props} radarMode={false} />);
+  expect(layers).toHaveLength(0);
+  expect(setZoom).toHaveBeenLastCalledWith(9);
+  expect(mapConstructor).toHaveBeenCalledTimes(1);
 });

@@ -1,11 +1,36 @@
 /// <reference types="google.maps" />
-import { useEffect, useRef, useState } from 'react';
+import { Component, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 
 import { configureMaps } from "./mapsLoader";
 import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
-export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter }: {
+const unavailable = "Google Maps could not load. Map layers and available records can still be opened from the list.";
+
+class BasemapBoundary extends Component<{ children: ReactNode; onRetry: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    return this.state.failed
+      ? <MapStatus message={unavailable} onRetry={this.props.onRetry} />
+      : this.props.children;
+  }
+}
+
+function MapStatus({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  return <div className="rf-google-map-status">
+    <span role="status">{message}</span>
+    {onRetry && <button type="button" onClick={onRetry}>Retry map</button>}
+  </div>;
+}
+
+export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCanvas>, "onRetry">) {
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt(value => value + 1);
+  return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
+}
+
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry }: {
   items: (MapItem & { sample?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
@@ -18,39 +43,57 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
   radarMode?: boolean;
   radarFrame?: RadarFrame;
   onViewportCenter?: (point: google.maps.LatLngLiteral) => void;
+  onRetry: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
   const select = useRef(onSelect);
+  const viewport = useRef({ center, zoom });
+  const markersOnMap = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
+  const radarActive = useRef(radarMode);
   const [ready, setReady] = useState(false);
   const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
-  const [status, setStatus] = useState(key ? 'Loading Google Maps…' : 'Google Maps is not configured. The map item list is still available.');
+  const [status, setStatus] = useState(key ? 'Loading Google Mapsâ€¦' : 'Google Maps is not configured. The map item list is still available.');
   useEffect(() => { select.current = onSelect; }, [onSelect]);
+  useEffect(() => { viewport.current = { center, zoom }; }, [center, zoom]);
+  useEffect(() => {
+    radarActive.current = radarMode;
+    for (const marker of markersOnMap.current) marker.gmpClickable = !radarMode;
+  }, [radarMode]);
   useEffect(() => {
     if (!key) return;
     let disposed = false;
+    let firstTiles: google.maps.MapsEventListener | undefined;
+    let retryTimer: number | undefined;
     const timeout = window.setTimeout(() => {
-      if (!disposed) setStatus('Google Maps could not load. Check connectivity, API key restrictions and billing. Use the map item list below.');
+      if (!disposed) setStatus(unavailable);
     }, 20000);
-    async function load() {
+    async function load(retried = false) {
       try {
         configureMaps();
         const { Map } = await importLibrary('maps');
         await importLibrary('marker');
         if (disposed || !host.current) return;
         map.current = new Map(host.current, {
-          center: { lat: 3.05, lng: 101.59 }, zoom: 12,
+          center: viewport.current.center ?? { lat: 3.05, lng: 101.59 }, zoom: viewport.current.zoom,
           mapId: import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID',
           disableDefaultUI: true, clickableIcons: false,
           gestureHandling, keyboardShortcuts: true,
         });
-        window.clearTimeout(timeout);
-        setReady(true);
-        setStatus('');
-      } catch {
-        if (!disposed) {
+        // The SDK may construct a Map even when the tile service has rejected the request.
+        firstTiles = google.maps.event.addListenerOnce(map.current, 'tilesloaded', () => {
+          if (disposed) return;
           window.clearTimeout(timeout);
-          setStatus('Google Maps could not load. Check connectivity, API key restrictions and billing. Use the map item list below.');
+          setReady(true);
+          setStatus('');
+        });
+      } catch {
+        if (disposed) return;
+        if (!retried && !map.current) {
+          retryTimer = window.setTimeout(() => { void load(true); }, 1000);
+        } else {
+          window.clearTimeout(timeout);
+          setStatus(unavailable);
         }
       }
     }
@@ -58,6 +101,8 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
     return () => {
       disposed = true;
       window.clearTimeout(timeout);
+      window.clearTimeout(retryTimer);
+      firstTiles?.remove();
       map.current = null;
     };
   }, [key, gestureHandling]);
@@ -131,22 +176,32 @@ export function GoogleBasemap({ items, onSelect, zoom, center, publicMarkers = f
           case: '<path d="M12 4v16M4 12h16"/>',
         };
         content.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[item.kind] || shapes.case}</svg>`;
+
       }
       const marker = new google.maps.marker.AdvancedMarkerElement({
         map: map.current, position: item.position,
         title: `${item.sample === false ? '' : 'Sample: '}${item.title}`,
-        ...(content ? { content, gmpClickable: !radarMode } : {}),
+        content,
+        gmpClickable: !radarActive.current,
       });
-      const listener = radarMode ? undefined : marker.addListener('click', () => select.current(item.id));
-      return { marker, listener };
+      const handleClick = () => {
+        if (!radarActive.current) select.current(item.id);
+      };
+      marker.addEventListener('gmp-click', handleClick);
+      return { marker, handleClick };
     });
-    return () => markers.forEach(({ marker, listener }) => {
-      listener?.remove();
-      marker.map = null;
-    });
-  }, [items, ready, publicMarkers, radarMode]);
+    markersOnMap.current = markers.map(({ marker }) => marker);
+    return () => {
+      markersOnMap.current = [];
+      for (const { marker, handleClick } of markers) {
+        marker.removeEventListener('gmp-click', handleClick);
+        // Google can detach the map internals before React disposes the marker.
+        try { marker.map = null; } catch { marker.remove(); }
+      }
+    };
+  }, [items, ready, publicMarkers]);
   return <>
     <div ref={host} className="rf-google-map" aria-label={mapLabel} />
-    {status && <div className="rf-google-map-status" role="status">{status}</div>}
+    {status && <MapStatus message={status} onRetry={status === unavailable ? onRetry : undefined} />}
   </>;
 }
