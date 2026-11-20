@@ -1,9 +1,12 @@
 import { homeAreas, type HomeArea } from "../_shared/homeAreas.ts";
 import { fetchLocationForecast, type LocationForecastResponse, type StoredForecast } from "./provider.ts";
+import { rainForecastFreshMs, updateRainAdvisories, type RainAdvisory } from "./rainAdvisories.ts";
+
+type CachedForecast = StoredForecast & { rainAdvisories?: RainAdvisory[] };
 
 const scheduledAreas = ["Petaling Jaya", "Subang Jaya", "Klang", "Kuala Lumpur"] satisfies HomeArea[];
 const malaysiaDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kuala_Lumpur" });
-const freshMs = 15 * 60_000;
+const freshMs = rainForecastFreshMs;
 const publicHeaders = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
 
 async function database<T>(route: string, init: RequestInit = {}): Promise<T> {
@@ -24,7 +27,7 @@ function areaQuery(area: HomeArea) {
 async function readCache(area: HomeArea) {
   const query = areaQuery(area);
   query.set("select", "forecast,refresh_token");
-  const [row] = await database<{ forecast: StoredForecast | null; refresh_token: string | null }[]>(`location_forecast_cache?${query}`);
+  const [row] = await database<{ forecast: CachedForecast | null; refresh_token: string | null }[]>(`location_forecast_cache?${query}`);
   return row;
 }
 
@@ -36,13 +39,15 @@ async function refreshForecast(area: HomeArea) {
   const query = areaQuery(area);
   query.set("refresh_token", `eq.${token}`);
   query.set("select", "area");
-  const complete = (forecast?: StoredForecast) => database<{ area: HomeArea }[]>(`location_forecast_cache?${query}`, {
+  const complete = (forecast?: CachedForecast) => database<{ area: HomeArea }[]>(`location_forecast_cache?${query}`, {
     method: "PATCH", headers: { Prefer: "return=representation" },
     body: JSON.stringify({ refresh_token: null, ...(forecast && { forecast }) }),
   });
   try {
+    const previous = (await readCache(area))?.forecast?.rainAdvisories ?? [];
     const forecast = await fetchLocationForecast(area);
-    if ((await complete(forecast)).length !== 1) throw new Error("Forecast refresh lease expired");
+    const rainAdvisories = updateRainAdvisories(forecast, previous, Date.now());
+    if ((await complete({ ...forecast, rainAdvisories })).length !== 1) throw new Error("Forecast refresh lease expired");
     return forecast;
   } catch (error) {
     // Keep the quarter-hour cooldown and last successful forecast after a failure.
@@ -56,7 +61,7 @@ function availableForecast(forecast: StoredForecast | null, now = Date.now()): L
   const hours = forecast.hours.filter(hour => Date.parse(hour.at) > now).slice(0, 24);
   const days = forecast.days.filter(day => day.date >= malaysiaDate.format(now));
   if (!hours.length || !days.length) return null;
-  return { ...forecast, hours, days, stale: now - forecast.fetchedAt >= freshMs || hours.length < 24 || days.length < 7 };
+  return { area: forecast.area, fetchedAt: forecast.fetchedAt, hours, days, stale: now - forecast.fetchedAt >= freshMs || hours.length < 24 || days.length < 7 };
 }
 
 async function getForecast(area: HomeArea) {
@@ -100,6 +105,14 @@ Deno.serve(async (request) => {
     return Response.json({ error: "Unknown forecast location" }, { status: 400, headers: publicHeaders });
   }
   try {
+    if (new URL(request.url).searchParams.get("view") === "rain-advisories") {
+      const cached = (await readCache(area as HomeArea))?.forecast;
+      const now = Date.now();
+      const advisories = cached && now - cached.fetchedAt < freshMs
+        ? cached.rainAdvisories?.filter(item => item.active && item.end > now) ?? []
+        : [];
+      return Response.json({ advisories }, { headers: publicHeaders });
+    }
     const forecast = await getForecast(area as HomeArea);
     if (forecast) return Response.json(forecast, { headers: publicHeaders });
   } catch {
