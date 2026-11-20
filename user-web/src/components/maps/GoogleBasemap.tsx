@@ -32,7 +32,7 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
 }
 
 function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry }: {
-  items: (MapItem & { sample?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"] })[];
+  items: (MapItem & { sample?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
   onSelect: (id: string) => void;
   zoom: number;
   center?: google.maps.LatLngLiteral;
@@ -178,6 +178,14 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
           case: '<path d="M12 4v16M4 12h16"/>',
         };
         content.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[item.kind] || shapes.case}</svg>`;
+        if (item.shelter) {
+          content.classList.add('citizen-reading-pin', 'citizen-shelter-pin');
+          content.classList.toggle('is-selected', activeStationId === item.id);
+          const label = document.createElement('span');
+          label.className = 'citizen-water-pin-label';
+          label.textContent = item.title;
+          content.append(label);
+        }
         if (item.waterLevel || item.rainfall) {
           content.classList.add('citizen-reading-pin', item.waterLevel ? 'citizen-water-pin' : 'citizen-rain-pin');
           if (item.waterLevel) content.classList.add(`is-${item.waterLevel.condition}`);

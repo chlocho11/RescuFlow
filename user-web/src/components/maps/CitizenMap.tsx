@@ -7,6 +7,7 @@ import { mapDestination } from "../../app/navigation";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 
 import { GoogleBasemap } from "./GoogleBasemap";
+import { JkmShelterCard } from "./JkmShelterCard";
 
 import { citizenMapSource } from "./citizenMapData";
 
@@ -95,6 +96,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   const [category, setCategory] = useState<CitizenMapKind>(initialCategory);
   const [activeStationId, setActiveStationId] = useState<string | null>(null);
   const [rainDistrict, setRainDistrict] = useState("all");
+  const [shelterArea, setShelterArea] = useState("all");
 
   const lifetime = useRef({ mounted: true, locationVersion: 0 });
 
@@ -136,7 +138,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
       if (!controller.signal.aborted) {
         setData(snapshot); setError(false);
-        const requestedStation = snapshot.records.find(record => record.id === requestedRecord && (record.waterLevel || record.rainfall));
+        const requestedStation = snapshot.records.find(record => record.id === requestedRecord && (record.waterLevel || record.rainfall || record.shelter));
         if (requestedStation) pickRecord(requestedStation);
       }
 
@@ -158,15 +160,22 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   }), [data, displayTime]);
 
   const items = useMemo(() => records.filter(item => mode === "Cases"
+
     ? item.kind === "case" && (priority === "All" || item.status === priority)
-    : item.kind !== "case" && layers.has(item.kind) && (!item.rainfall || rainDistrict === "all" || `${item.rainfall.state}:${item.rainfall.district}` === rainDistrict)), [records, mode, layers, priority, rainDistrict]);
+
+    : item.kind !== "case" && layers.has(item.kind) && (!item.rainfall || rainDistrict === "all" || `${item.rainfall.state}:${item.rainfall.district}` === rainDistrict) &&
+      (!item.shelter || shelterArea === "all" || item.shelter.state === shelterArea)), [records, mode, layers, priority, rainDistrict, shelterArea]);
+
   const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id) : undefined;
+
   const rainDistricts = [...new Map(records.filter(item => item.rainfall).map(item => {
     const rain = item.rainfall!;
     return [`${rain.state}:${rain.district}`, `${rain.state === "SEL" ? "Selangor" : "KL listing"} · ${rain.district}`];
   })).entries()].sort((a, b) => a[1].localeCompare(b[1]));
-  const listItems = records.filter(item => item.kind === category && (category !== "case" || priority === "All" || item.status === priority) && (!item.rainfall || rainDistrict === "all" || `${item.rainfall.state}:${item.rainfall.district}` === rainDistrict));
-  if (category === "rainfall") {
+  const listItems = records.filter(item => item.kind === category && (category !== "case" || priority === "All" || item.status === priority) &&
+    (!item.rainfall || rainDistrict === "all" || `${item.rainfall.state}:${item.rainfall.district}` === rainDistrict) &&
+    (!item.shelter || shelterArea === "all" || item.shelter.state === shelterArea));
+  if (category === "rainfall" || category === "shelter") {
     const distance = (record: CitizenMapRecord) => (record.position.lat - center.lat) ** 2 +
       ((record.position.lng - center.lng) * Math.cos(center.lat * Math.PI / 180)) ** 2;
     listItems.sort((a, b) => distance(a) - distance(b) || a.title.localeCompare(b.title));
@@ -249,7 +258,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   function pickRecord(record: CitizenMapRecord) {
 
     listScroll.current = sheetRef.current?.scrollTop || 0;
-    if (record.waterLevel || record.rainfall) {
+    if (record.waterLevel || record.rainfall || record.shelter) {
       setActiveStationId(record.id);
       setCenter(record.position);
       setZoom(15);
@@ -270,7 +279,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={items} activeStationId={radarActive ? null : activeStationId} onSelect={id => { if (radarActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall) { pickRecord(record); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={radarActive ? radarZoom : zoom} center={center} publicMarkers radarMode={radarActive} radarFrame={radar.frame} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={items} activeStationId={radarActive ? null : activeStationId} onSelect={id => { if (radarActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={radarActive ? radarZoom : zoom} center={center} publicMarkers radarMode={radarActive} radarFrame={radar.frame} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
 
     {!routePrefix && <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
@@ -381,6 +390,11 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label="Back to list" onClick={() => openSheet({ type: "list" })}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
+        {category === "shelter" && sheet.type === "list" && <label className="citizen-shelter-area">
+          <span className="citizen-map-sr">Shelter area</span><select value={shelterArea} onChange={event => setShelterArea(event.target.value)}>
+            <option value="all">All areas</option><option value="SEL">Selangor</option><option value="WLH">Kuala Lumpur</option>
+          </select>
+        </label>}
 
       </div>
 
@@ -398,6 +412,8 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
             ? <p>Water level readings are unavailable. Station locations are shown below.</p>
             : category === "rainfall" && data?.rainfallUnavailable
               ? <p>Rainfall readings are unavailable. Station locations are shown below.</p>
+              : category === "shelter" && data?.sheltersUnavailable
+                ? <p>Shelter information could not be verified. <a href="https://infobencanajkmv2.jkm.gov.my/landing/index.php" target="_blank" rel="noreferrer">Check JKM</a></p>
                 : !listItems.length && <p>{error ? "Map information could not load." : data ? category === "shelter" ? "No active shelters reported in this area." : "No information available in this category." : "Loading map information…"}</p>}
         {mode === "Cases" ? <div className="citizen-map-case-carousel" role="region" aria-label="Browse approved cases" tabIndex={0}>
           {listItems.map(record => <article className="citizen-map-case-card" key={record.id}>
@@ -408,7 +424,9 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
             <button type="button" aria-label={`View case in ${record.title}`} onClick={() => pickRecord(record)}>View <ChevronRight size={15} /></button>
           </article>)}
         </div> : <div className="citizen-map-list-group">
-          {listItems.map(record => record.waterLevel
+          {listItems.map(record => record.shelter
+            ? <JkmShelterCard key={record.id} record={record} onViewMap={() => pickRecord(record)} />
+            : record.waterLevel
             ? <button className="citizen-map-list-row citizen-water-row" key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <Waves className={`citizen-water-icon is-${record.waterLevel.condition}`} size={25} aria-hidden="true" />
                 <span><strong>{record.title}</strong><small>{record.waterLevel.district} · {record.meta}</small></span>

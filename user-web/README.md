@@ -6,6 +6,26 @@ The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handov
 
 
 
+## Active flood shelters — 20 November 2026
+
+Citizen and Volunteer Map → Shelters / PPS now read active flood PPS from JKM.
+The compact cards show name, district/mukim, people/families housed, occupancy
+percentage, opening label, and JKM update time. Disaster type is filtered before
+display and has no UI field. The area selector covers Selangor and Kuala Lumpur;
+cards are ordered nearest to the selected location. View on map focuses a pin
+inside the shared app frame. Navigate opens Google Maps from the user's location
+to the exact public JKM coordinates.
+
+Run `node scripts/jkm-shelters-manual.mjs` from the repository root, then reload
+the map. It reads each region's flood dashboard and its public active table/map,
+matches PPS identities, validates counts/coordinates, and atomically replaces
+`public/data/jkm-shelters.json`. Any regional failure preserves the complete last
+successful file. JKM's source update time remains separate from retrieval time.
+The browser loads the saved file; no JKM credentials, Supabase writes, background
+schedule, or hosted deployment are added. Occupancy percentages are not a count
+of available beds. See [manual shelter guide](../docs/JKM_SHELTER_MANUAL_UPDATES.md).
+
+
 ## Manual JPS rainfall — 20 November 2026
 
 Citizen and Volunteer Map → Rainfall use all 306 JPS-listed entries (243 Selangor,

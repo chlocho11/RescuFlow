@@ -156,6 +156,22 @@
 .citizen-rain-filter label { display:block; font-size:13px; font-weight:600; color:#365f7d; }
 .citizen-rain-filter select { display:block; width:100%; min-width:0; max-width:100%; margin:6px 0; padding:9px; min-height:44px; border:1px solid #dce5eb; border-radius:10px; background:#f6f8fa; color:#243441; font:inherit; }
 .citizen-rain-filter > small { display:block; font-size:12px; color:#536571; line-height:1.5; }
+.citizen-shelter-card { min-width:0; padding:16px; margin:0 0 12px; border:1px solid #e1e8ed; border-radius:15px; background:#f8fafb; }
+.citizen-shelter-area { max-width:46%; margin-left:auto; }
+.citizen-shelter-area select { display:block; width:100%; min-width:0; max-width:100%; min-height:40px; padding:6px 8px; border:1px solid #dce5eb; border-radius:9px; background:#f6f8fa; color:#365f7d; font-size:12px; }
+.citizen-shelter-heading { display:flex; align-items:flex-start; gap:9px; }
+.citizen-shelter-heading > svg { flex:none; margin-top:2px; color:#426b53; }
+.citizen-shelter-heading h3 { flex:1; min-width:0; margin:0; font-size:15px; font-weight:650; line-height:1.45; overflow-wrap:anywhere; }
+.citizen-shelter-heading > span { flex:none; padding:4px 7px; border-radius:6px; background:#e6f1e9; color:#2d6543; font-size:11px; font-weight:600; }
+.citizen-map-sheet .citizen-shelter-location { margin:8px 0 12px; font-size:13px; color:#536571; }
+.citizen-shelter-counts { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:14px; color:#243441; }
+.citizen-map-sheet .citizen-shelter-occupancy { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:9px 0; font-size:12px; color:#536571; }
+.citizen-shelter-occupancy > span { margin-left:auto; }
+.citizen-shelter-source { display:block; font-size:11px; color:#536571; line-height:1.5; overflow-wrap:anywhere; }
+.citizen-shelter-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.citizen-shelter-actions > :is(button,a) { flex:1 1 110px; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:44px; padding:8px; border:1px solid #cddce5; border-radius:9px; background:#fff; color:#365f7d; font-size:13px; font-weight:600; text-decoration:none; }
+.citizen-shelter-actions > a { background:#365f7d; color:#fff; border-color:#365f7d; }
+.citizen-shelter-pin .citizen-water-pin-label { width:max-content; max-width:240px; white-space:normal; text-align:center; overflow-wrap:anywhere; }
 .citizen-map .citizen-water-pin.is-normal { background:#28734b; }
 .citizen-map .citizen-water-pin.is-alert { background:#91650d; }
 .citizen-map .citizen-water-pin.is-warning { background:#ba5918; }

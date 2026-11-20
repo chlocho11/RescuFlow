@@ -2,6 +2,33 @@
 
 Updated 19 November 2026 during the owner-approved documentation cleanup.
 
+## Active flood PPS verification — 20 November 2026
+
+- JKM flood-only manual importer and shared Citizen/Volunteer shelter cards are
+  implemented locally. Collection at 23:33 MYT found 13 Selangor flood PPS and
+  explicitly verified zero in Kuala Lumpur; Selangor source updated 23:28 MYT.
+- Disaster type is not displayed. Cards show district/mukim, aggregate people
+  and families, occupancy percentage, opening label and actual JKM update time.
+  The source's over-100 percentages remain intact; no available-bed estimate.
+- At 375 × 812, browser verification found 13 cards, no card/page horizontal
+  overflow, and no disaster-type field. The KL selector showed a verified empty
+  state. Invalid source records are distinguished from a genuine zero result.
+- View on map collapsed the list, preserved keyboard focus on the visible
+  expand control, and focused the correct shelter pin inside the app frame.
+- Navigate opened Google Maps with title Your location to SK SG Binjai and
+  destination 3.137499,101.438484, matching the source facility coordinates.
+- Initial 36-test map regression run passed; final focused 27-test run after
+  error-handling and compact-filter changes passed. Six collector tests passed.
+  Production build passed. Lint exited successfully with three existing warnings;
+  the existing large-bundle build warning remains.
+- Signed-in Volunteer live-browser and real-phone checks remain separate from
+  the verified shared-component tests and Citizen browser checks.
+- Updates are explicit manual commands only. Source time and retrieval time are
+  separate; any collection failure preserves the last successful complete file.
+  No Supabase import, schedule, deployment or commit was performed.
+- [Data workflow and manual command](JKM_SHELTER_MANUAL_UPDATES.md).
+
+
 ## Manual JPS rainfall implementation — 20 November 2026
 
 - Shared Citizen/Volunteer rainfall layer now reads a manually replaced public

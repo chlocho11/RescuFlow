@@ -42,6 +42,27 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it("shows compact shelter facts and point-to-point navigation without displaying disaster type", async () => {
+    const shelterSource: CitizenMapSource = { load: async () => ({ status: "ready", records: [{
+      ...records[0], id: "jkm-7902", kind: "shelter", title: "SK Sungai Binjai", sample: false,
+      meta: "JKM · Updated 20 Nov 2026, 10:00 pm MYT", position: { lat: 3.137499, lng: 101.438484 },
+      shelter: { state: "SEL", district: "Klang", mukim: "Meru", people: 83, families: 22, occupancyPercent: 10.38,
+        openedLabel: "18 Nov", sourceUpdatedAt: "2026-11-20T14:00:00Z", sourceUrl: "https://infobencanajkmv2.jkm.gov.my/landing/index.php?a=10" },
+    }] }) };
+    render(<MemoryRouter initialEntries={["/map?category=shelter"]}><CitizenMap dataSource={shelterSource} /></MemoryRouter>);
+    const card = await screen.findByRole("article", { name: "SK Sungai Binjai" });
+    expect(card).toHaveTextContent("83 people");
+    expect(card).toHaveTextContent("22 families");
+    expect(card).toHaveTextContent("10.38%");
+    expect(card).not.toHaveTextContent(/Disaster type|Banjir|beds available/i);
+    const destination = new URL(within(card).getByRole("link", { name: /Navigate/ }).getAttribute("href")!);
+    expect(destination.searchParams.get("destination")).toBe("3.137499,101.438484");
+    expect(destination.searchParams.get("dir_action")).toBe("navigate");
+    await userEvent.click(within(card).getByRole("button", { name: "View on map" }));
+    expect(screen.getByLabelText("Test map")).toHaveAttribute("data-zoom", "15");
+    expect(screen.getByRole("button", { name: "Expand map information" })).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Back to list" })).toBeNull();
+  });
   it("shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet", async () => {
     const rainSource: CitizenMapSource = { load: async () => ({ status: "ready", records: [
       { ...records[0], id: "rain-near", kind: "rainfall", title: "Nearby rain gauge", position: { lat: 3.05, lng: 101.59 }, sample: false,
