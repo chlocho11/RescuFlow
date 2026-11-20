@@ -1,0 +1,2455 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": "2026-11-20T13:59:43.633Z",
+  "stations": [
+    {
+      "state": "SEL",
+      "historyKey": "BTP",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BT10GOMBAK",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28323",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BATUARANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27907",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3216067_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27918",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3117080_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28341",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3315038_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28334",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "JLN27",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28335",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26557",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28340",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KMSB",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGSETIA",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3117081_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27454",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "RAWANGTIN",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28329",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28330",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28328",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3216066_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28331",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BRAWANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TMNDESAKUNDANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28327",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TGARINGU",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28326",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3315042_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27851",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BANDARRINCHING",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3017082_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28028",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3118104_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28372",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28371",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28373",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28032",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "unavailable",
+      "observedAt": null,
+      "oneHourMm": null,
+      "reason": "Station identity or observation timestamp unavailable"
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3119104_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27440",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2918080_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "JPSHLGT",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27445",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGBARUBALAKONG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27572",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3117482_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28378",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27446",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3018103_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28029",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28364",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26556",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28375",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3118103_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27443",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27568",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2817180_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27570",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2917112_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27563",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2918106_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SGKANTANKAJANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27569",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27448",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TMNTTDIGROVEKAJANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TMNWESTCOUNTRYKAJANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3218101_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28026",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27575",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3516025_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3416027_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3717101_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27926",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28387",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "FELDAGEDANGSA",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "25551",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27808",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3813001_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28006",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3516026_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3517022_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28386",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27861",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3714080_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3315040_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3415001_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28024",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KOMPLEKSPEGHULUULUBERNAM",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28389",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3516022_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28385",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3316029_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3615003_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27920",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3416001_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3014080_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27928",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "JLNBENTENGKAPAR",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGDELEK",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27946",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27233",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26558",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGRANTAUPANJANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27234",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PANDAMARAN",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28397",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PEKANMERU",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SELATMUARA",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28043",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27948",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2414401_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SMKRAJALUMU",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "DESAKEMUNING",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26038",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015084_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TELOKGONG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T13:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015089_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27453",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2813401_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2816138_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27916",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T20:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28407",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2815180_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27914",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2615180_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28409",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27452",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "LDGWEST",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGTELUKPULAI",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PEKANBANTING",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27444",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T04:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KELANANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "25939",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27917",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28410",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SGKELAMBU",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "IBUBKLSGTENGI",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28417",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T18:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28418",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGASAHAN",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27904",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27236",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27235",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28419",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "LDGBRAUNSTON",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:00:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "LDGELMINA",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "LDGSGBULOH",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PATGKARANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PASGYU1",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PRT1SB",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28412",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3313070_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28041",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28415",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28414",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28038",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3414032_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "RPJS",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28416",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "STORJPSTGKARANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27903",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3312046_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2915118_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27400",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015087_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28044",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28425",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28428",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27859",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3114087_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015440_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3016077_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27901",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27879",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27399",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27397",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26039",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3016080_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27900",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3115084_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28427",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KOTADAMANSARA",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3115080_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015001_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27880",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3017107_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27865",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28426",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27395",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27232",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SURAUALSYAKIRIN",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27401",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TAMANBOTANI",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27874",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3115083_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27896",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28431",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015083_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "USJ1",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27877",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BGNNKOMAR",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "FDCSEKINCHAN",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "ILDASSGAIRTAWAR",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28017",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KGBELIA2SGPANJANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28022",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PASGNIPAH",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28433",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PARIT1SGBESAR",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:15:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PEKANSABAKBERNAM",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T19:45:00+08:00",
+      "oneHourMm": 17
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28020",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28012",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "25943",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28014",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3808001_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28432",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SGBURUNGSGBESAR",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TALIAIR9",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28015",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BLALANG",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2816041_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27778",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28463",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "JENDERAMHILIR",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "25945",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28031",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2816113_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2717134_",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28467",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "KTSGMERAB",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27441",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28468",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "LDGBUTE",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28461",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PASGPELEK",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28462",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TGRHU",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PULAUMERANTI",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PUNCAKNIAGA",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27777",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28464",
+      "retrievedAt": "2026-11-20T13:59:33.721Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3317004_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3217002_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "27370",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "27371",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117180_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3216001_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3217117_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117003_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26416",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26413",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26507",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26511",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26521",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26524",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26526",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26350",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26410",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26532",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3016002_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26519",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26523",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26528",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117403_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117070_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26531",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3116004_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26502",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117005_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "BTU10_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26497",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26529",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26506",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26403",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26509",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26414",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117006_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26424",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3116006_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26512",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3116074_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26508",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26415",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26514",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3114005_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26517",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26353",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26522",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26382",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26393",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26396",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26425",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26371",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26385",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26513",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26352",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26516",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26405",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26525",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3216007_",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26527",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26388",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26421",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26384",
+      "retrievedAt": "2026-11-20T13:59:43.563Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-11-20T21:45:00+08:00",
+      "oneHourMm": 0
+    }
+  ]
+}

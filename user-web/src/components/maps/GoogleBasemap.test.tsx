@@ -17,6 +17,24 @@ const mapConstructor = vi.fn(function () {
 });
 const props = { items: [], onSelect: vi.fn(), zoom: 9 };
 
+it.each([0, null])('renders rainfall %s with millimetres and last-hour context rather than forecast probability', async (oneHourMm) => {
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  const nodes: HTMLElement[] = [];
+  Object.assign(google.maps, { marker: { AdvancedMarkerElement: class {
+    constructor(options: {content: HTMLElement}) { nodes.push(options.content); }
+    addEventListener() {}
+    removeEventListener() {}
+  } } });
+  const station = { id: 'rain', title: 'Rain gauge', kind: 'rainfall' as const, position: { lat: 3, lng: 101 },
+    summary: '', meta: '', status: '', sample: false,
+    rainfall: { state: 'SEL', district: 'Klang', oneHourMm, observedAt: null, retrievedAt: null } };
+  render(<GoogleBasemap {...props} items={[station]} publicMarkers activeStationId="rain" />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+  act(() => tilesLoaded());
+  expect(nodes[0]).toHaveClass('citizen-rain-pin', 'is-selected');
+  expect(nodes[0].textContent).toBe(oneHourMm === null ? 'Unavailable' : '0.0 mm · Last hour');
+});
+
 it('keeps the water reading on an initially hidden label and reveals the selected station', async () => {
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
   const nodes: HTMLElement[] = [];

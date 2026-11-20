@@ -6,6 +6,23 @@ The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handov
 
 
 
+## Manual JPS rainfall — 20 November 2026
+
+Citizen and Volunteer Map → Rainfall use all 306 JPS-listed entries (243 Selangor,
+63 in the Kuala Lumpur listing). Rows show JPS-reported last-hour millimetres,
+district, and the actual MYT observation date/time. Zero is retained; missing
+readings show Unavailable. The list is nearest to the selected location first
+and has a district filter. Tap a station to enlarge the map inside the app frame
+and reveal its reading beside the pin; other numeric labels stay hidden until
+hover or selection. F2 entries remain separate source identities.
+
+From the repository root, run `node scripts/jps-rainfall-manual.mjs`, then reload
+the map. See [manual rainfall guide](../docs/JPS_RAINFALL_MANUAL_UPDATES.md) for
+source validation and known table/history differences. The command replaces
+`public/data/jps-rainfall.json` once. No Supabase import, schedule, or deployment
+is added. Measured rainfall remains separate from forecast probability and warnings.
+
+
 ## Manual Selangor water levels — 20 November 2026
 
 Citizen and Volunteer Map → Water level now display the 67 verified JPS stations.

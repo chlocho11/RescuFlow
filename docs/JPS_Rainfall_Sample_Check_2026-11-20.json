@@ -1,0 +1,168 @@
+{
+  "recordedAt": "2026-11-20T13:55:05.960Z",
+  "source": "https://publicinfobanjir.water.gov.my/wp-content/themes/enlighten/query/getrainfalllast3dayslead.php?extra=&station=",
+  "window": "(table observation minus one hour, table observation] in MYT",
+  "purpose": "Read-only comparison only; collector retains JPS-labelled table totals and does not calculate replacements",
+  "samples": [
+    {
+      "historyKey": "PEKANMERU",
+      "tableObservedAt": "2026-11-20T16:00:00+08:00",
+      "tableOneHourMm": 26,
+      "graphName": "Sg. Binjai di Pekan Meru",
+      "graphLatestObservedAt": "20/11/2026 16:00",
+      "extractedGraphRows": [
+        {
+          "dt": "20/11/2026 15:15",
+          "clean": 17
+        },
+        {
+          "dt": "20/11/2026 15:30",
+          "clean": 8
+        },
+        {
+          "dt": "20/11/2026 15:45",
+          "clean": 0.5
+        },
+        {
+          "dt": "20/11/2026 16:00",
+          "clean": 0.5
+        }
+      ],
+      "cleanIntervalSum": 26
+    },
+    {
+      "historyKey": "27399",
+      "tableObservedAt": "2026-11-20T16:00:00+08:00",
+      "tableOneHourMm": 0,
+      "graphName": "Jave Setia (F2)",
+      "graphLatestObservedAt": "20/11/2026 16:00",
+      "extractedGraphRows": [
+        {
+          "dt": "20/11/2026 15:05",
+          "clean": 0.5
+        },
+        {
+          "dt": "20/11/2026 15:10",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:15",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:20",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:25",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:30",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:35",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:40",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:45",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:50",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:55",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 16:00",
+          "clean": 0
+        }
+      ],
+      "cleanIntervalSum": 0.5
+    },
+    {
+      "historyKey": "27440",
+      "tableObservedAt": "2026-11-20T16:00:00+08:00",
+      "tableOneHourMm": 0,
+      "graphName": "Genting Peres (F2)",
+      "graphLatestObservedAt": "20/11/2026 16:00",
+      "extractedGraphRows": [
+        {
+          "dt": "20/11/2026 15:05",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:10",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:15",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:20",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:25",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:30",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:35",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:40",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:45",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:50",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 15:55",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 16:00",
+          "clean": 0
+        }
+      ],
+      "cleanIntervalSum": 0
+    },
+    {
+      "historyKey": "27444",
+      "tableObservedAt": "2026-11-20T04:30:00+08:00",
+      "tableOneHourMm": 0,
+      "graphName": "Pekan Banting (F2)",
+      "graphLatestObservedAt": "20/11/2026 04:30",
+      "extractedGraphRows": [
+        {
+          "dt": "20/11/2026 04:00",
+          "clean": 0
+        },
+        {
+          "dt": "20/11/2026 04:30",
+          "clean": 0
+        }
+      ],
+      "cleanIntervalSum": 0
+    }
+  ]
+}

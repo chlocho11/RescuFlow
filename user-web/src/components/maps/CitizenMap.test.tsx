@@ -42,6 +42,23 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it("shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet", async () => {
+    const rainSource: CitizenMapSource = { load: async () => ({ status: "ready", records: [
+      { ...records[0], id: "rain-near", kind: "rainfall", title: "Nearby rain gauge", position: { lat: 3.05, lng: 101.59 }, sample: false,
+        meta: "JPS · Last observed 20 Nov 2026, 10:00 am MYT", rainfall: { state: "SEL", district: "Petaling", oneHourMm: 0, observedAt: "2026-11-20T02:00:00Z", retrievedAt: null } },
+      { ...records[0], id: "rain-far", kind: "rainfall", title: "KL rain gauge", position: { lat: 3.2, lng: 101.7 }, sample: false,
+        meta: "JPS · Last observed 20 Nov 2026, 10:00 am MYT", rainfall: { state: "WLH", district: "Kuala Lumpur", oneHourMm: null, observedAt: null, retrievedAt: null } },
+    ] }) };
+    render(<MemoryRouter initialEntries={["/map?category=rainfall"]}><CitizenMap dataSource={rainSource} /></MemoryRouter>);
+    const row = await screen.findByRole("button", { name: /Nearby rain gauge.*Last hour: 0.0 mm/ });
+    expect(row).toHaveTextContent("Last observed");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Rainfall district" }), "SEL:Petaling");
+    expect(screen.queryByRole("button", { name: /KL rain gauge.*Unavailable/ })).toBeNull();
+    await userEvent.click(row);
+    expect(screen.getByRole("button", { name: "Expand map information" })).toHaveFocus();
+    expect(screen.getByLabelText("Test map")).toHaveAttribute("data-zoom", "15");
+    expect(screen.queryByRole("button", { name: "Back to list" })).toBeNull();
+  });
   it("shows a water reading in the list and focuses the larger map without opening details", async () => {
     const riverSource: CitizenMapSource = { load: async () => ({ status: "ready", records: [{
       ...records[0], id: "jps-test", title: "Sg. Rasau", sample: false,

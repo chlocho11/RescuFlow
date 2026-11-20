@@ -2,6 +2,29 @@
 
 Updated 19 November 2026 during the owner-approved documentation cleanup.
 
+## Manual JPS rainfall implementation — 20 November 2026
+
+- Shared Citizen/Volunteer rainfall layer now reads a manually replaced public
+  file for 306 region-qualified history identities: 243 Selangor / 63 WLH.
+- Latest manual collection at 21:59 MYT returned 305 numeric JPS-reported
+  one-hour totals and one Unavailable entry (Empangan Semenyih U/S (F2)).
+  Old timestamps, F2 names and blank gauge IDs remain preserved.
+- In-app-browser verification at 375 × 812 rendered all 306 rainfall list rows,
+  confirmed district filtering (22 Klang entries), missing values, default-hidden
+  numeric pin labels, and no horizontal overflow. Tapping a station enlarged the
+  map inside the frame and moved keyboard focus to the visible expand control.
+- Positive values were checked in the browser: earlier Pekan Meru 26.0 mm at
+  16:00 MYT; final fresh file Genting Peres (F2) 1.0 mm at 21:45 MYT.
+- 32 focused app tests, five collector tests, and the production build passed.
+  Real-phone and signed-in Volunteer live-browser checks remain pending;
+  Volunteer map component tests passed and use the same map implementation.
+- The Jave Setia (F2) table/history comparison differs for one sampled window.
+  Display retains the explicitly labelled official table value with JPS-reported
+  context; no calculated substitute or blanket accuracy guarantee is provided.
+- Manual command and limitations: [rainfall guide](JPS_RAINFALL_MANUAL_UPDATES.md).
+  No hosted data changes, deployment, commit, or scheduled retrieval performed.
+
+
 ## Manual JPS layer verification — 20 November 2026
 
 Correction later on 20 November: the initial 4/63 count below was caused by

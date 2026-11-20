@@ -18,12 +18,20 @@ export type CitizenMapRecord = {
     district: string;
     condition: "normal" | "alert" | "warning" | "danger" | "unknown";
   };
+  rainfall?: {
+    state: string;
+    district: string;
+    oneHourMm: number | null;
+    observedAt: string | null;
+    retrievedAt: string | null;
+  };
 };
 export type CitizenMapSnapshot = {
   records: CitizenMapRecord[];
   status: "ready" | "unavailable";
   snapshotLabel?: string;
   riverUnavailable?: boolean;
+  rainfallUnavailable?: boolean;
   officialWarningCheck?: { description: string; url: string };
 };
 export interface CitizenMapSource {
@@ -34,16 +42,21 @@ export interface CitizenMapSource {
 export const citizenMapSource: CitizenMapSource = {
   async load({ signal, includeLocalRiver }) {
     if (signal.aborted) return { records: [], status: "unavailable" };
-    const observations = includeLocalRiver
-      ? await import("./selangorWaterLevels").then(module => module.loadSelangorWaterLevels(signal))
-      : null;
+    const measured = includeLocalRiver ? await Promise.all([
+      import("./selangorWaterLevels").then(module => module.loadSelangorWaterLevels(signal)),
+      import("./jpsRainfall").then(module => module.loadJpsRainfall(signal)),
+    ]) : null;
+    const observations: CitizenMapSnapshot | null = measured ? {
+      ...measured[0], rainfallUnavailable: measured[1].rainfallUnavailable,
+      records: [...measured[0].records, ...measured[1].records],
+    } : null;
     if (!import.meta.env.DEV) return observations ?? { records: [], status: "unavailable" };
     const [{ awareness }, { publicCases, seed }] = await Promise.all([
       import("../../../../dev-mocks/awareness"), import("../../../../dev-mocks/scenario"),
     ]);
     if (signal.aborted) return { records: [], status: "unavailable" };
     const records: CitizenMapRecord[] = awareness.filter(item =>
-      item.kind !== "volunteer" && item.kind !== "case" && !(includeLocalRiver && (item.kind === "station"))
+      item.kind !== "volunteer" && item.kind !== "case" && !(includeLocalRiver && (item.kind === "station" || item.kind === "rainfall"))
     ).map(item => {
       const record: CitizenMapRecord = { ...item, title: item.title.replace(/^Sample PPS · |^Sample /, "").replace(/^station /, "Station ").replace(/^rainfall station /, "Rainfall station "), kind: item.kind as CitizenMapKind, sample: true, detailPath: item.kind === "warning" ? `/alerts/${item.id}` : undefined };
       if (item.kind === "station") record.fields = [
