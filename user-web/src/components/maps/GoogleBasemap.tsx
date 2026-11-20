@@ -2,6 +2,7 @@
 import { Component, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
+import type { CitizenMapRecord } from './citizenMapData';
 
 import { configureMaps } from "./mapsLoader";
 import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
@@ -30,12 +31,13 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
   return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
 }
 
-function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry }: {
-  items: (MapItem & { sample?: boolean })[];
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry }: {
+  items: (MapItem & { sample?: boolean; waterLevel?: CitizenMapRecord["waterLevel"] })[];
   onSelect: (id: string) => void;
   zoom: number;
   center?: google.maps.LatLngLiteral;
   publicMarkers?: boolean;
+  activeStationId?: string | null;
   onPickPosition?: (point: google.maps.LatLngLiteral) => void;
   mapLabel?: string;
   onDragPosition?: (point: google.maps.LatLngLiteral) => void;
@@ -53,7 +55,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   const radarActive = useRef(radarMode);
   const [ready, setReady] = useState(false);
   const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
-  const [status, setStatus] = useState(key ? 'Loading Google Mapsâ€¦' : 'Google Maps is not configured. The map item list is still available.');
+  const [status, setStatus] = useState(key ? 'Loading Google Maps…' : 'Google Maps is not configured. The map item list is still available.');
   useEffect(() => { select.current = onSelect; }, [onSelect]);
   useEffect(() => { viewport.current = { center, zoom }; }, [center, zoom]);
   useEffect(() => {
@@ -176,12 +178,23 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
           case: '<path d="M12 4v16M4 12h16"/>',
         };
         content.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[item.kind] || shapes.case}</svg>`;
-
+        if (item.waterLevel) {
+          content.classList.add('citizen-reading-pin', 'citizen-water-pin');
+          if (item.waterLevel) content.classList.add(`is-${item.waterLevel.condition}`);
+          content.classList.toggle('is-selected', activeStationId === item.id);
+          const label = document.createElement('span');
+          label.className = 'citizen-water-pin-label';
+          label.textContent = item.waterLevel.levelM === null ? 'Unavailable' : `${item.waterLevel.levelM.toFixed(2)} m`;
+          const condition = item.waterLevel?.condition;
+          if (condition && condition !== 'unknown') label.append(document.createTextNode(` · ${condition.charAt(0).toUpperCase()}${condition.slice(1)}`));
+          content.append(label);
+        }
       }
       const marker = new google.maps.marker.AdvancedMarkerElement({
         map: map.current, position: item.position,
         title: `${item.sample === false ? '' : 'Sample: '}${item.title}`,
         content,
+        zIndex: activeStationId === item.id ? 1000 : undefined,
         gmpClickable: !radarActive.current,
       });
       const handleClick = () => {
@@ -199,7 +212,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         try { marker.map = null; } catch { marker.remove(); }
       }
     };
-  }, [items, ready, publicMarkers]);
+  }, [items, ready, publicMarkers, activeStationId]);
   return <>
     <div ref={host} className="rf-google-map" aria-label={mapLabel} />
     {status && <MapStatus message={status} onRetry={status === unavailable ? onRetry : undefined} />}

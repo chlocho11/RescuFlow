@@ -11,6 +11,13 @@ export type CitizenMapRecord = {
   sample: boolean;
   fields?: { label: string; value: string }[];
   detailPath?: string;
+  waterLevel?: {
+    levelM: number | null;
+    observedAt: string | null;
+    retrievedAt: string | null;
+    district: string;
+    condition: "normal" | "alert" | "warning" | "danger" | "unknown";
+  };
 };
 export type CitizenMapSnapshot = {
   records: CitizenMapRecord[];
@@ -26,17 +33,17 @@ export interface CitizenMapSource {
 }
 export const citizenMapSource: CitizenMapSource = {
   async load({ signal, includeLocalRiver }) {
-    if (!import.meta.env.DEV || signal.aborted) return { records: [], status: "unavailable" };
-    const useLocalRiver = includeLocalRiver && !!import.meta.env.VITE_LOCAL_JPS_PUBLISHABLE_KEY?.trim();
-    const localRiver = useLocalRiver
-      ? import("./klangSnapshot").then(module => module.loadKlangSnapshot(signal)).catch(() => null)
+    if (signal.aborted) return { records: [], status: "unavailable" };
+    const observations = includeLocalRiver
+      ? await import("./selangorWaterLevels").then(module => module.loadSelangorWaterLevels(signal))
       : null;
+    if (!import.meta.env.DEV) return observations ?? { records: [], status: "unavailable" };
     const [{ awareness }, { publicCases, seed }] = await Promise.all([
       import("../../../../dev-mocks/awareness"), import("../../../../dev-mocks/scenario"),
     ]);
     if (signal.aborted) return { records: [], status: "unavailable" };
     const records: CitizenMapRecord[] = awareness.filter(item =>
-      item.kind !== "volunteer" && item.kind !== "case" && !(useLocalRiver && item.kind === "station")
+      item.kind !== "volunteer" && item.kind !== "case" && !(includeLocalRiver && (item.kind === "station"))
     ).map(item => {
       const record: CitizenMapRecord = { ...item, title: item.title.replace(/^Sample PPS · |^Sample /, "").replace(/^station /, "Station ").replace(/^rainfall station /, "Rainfall station "), kind: item.kind as CitizenMapKind, sample: true, detailPath: item.kind === "warning" ? `/alerts/${item.id}` : undefined };
       if (item.kind === "station") record.fields = [
@@ -73,10 +80,8 @@ export const citizenMapSource: CitizenMapSource = {
           { label: "Situation", value: item.emergency }, { label: "Status", value: item.status }],
       });
     }
-    if (useLocalRiver) {
-      const river = await localRiver;
-      if (!river) return { records, status: "ready", riverUnavailable: true };
-      return { ...river, records: [...records, ...river.records] };
+    if (observations) {
+      return { ...observations, records: [...records, ...observations.records] };
     }
     return { records, status: "ready" };
   },

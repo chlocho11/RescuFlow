@@ -17,6 +17,27 @@ const mapConstructor = vi.fn(function () {
 });
 const props = { items: [], onSelect: vi.fn(), zoom: 9 };
 
+it('keeps the water reading on an initially hidden label and reveals the selected station', async () => {
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  const nodes: HTMLElement[] = [];
+  const marker = class {
+    constructor(options: {content: HTMLElement}) { nodes.push(options.content); }
+    addEventListener() {}
+    removeEventListener() {}
+  };
+  Object.assign(google.maps, { marker: { AdvancedMarkerElement: marker } });
+  const station = { id: 'river', title: 'Sg. Rasau', kind: 'station' as const, position: { lat: 3, lng: 101 },
+    summary: '', meta: '', status: '', sample: false,
+    waterLevel: { levelM: 2.51, observedAt: null, retrievedAt: null, district: 'Klang', condition: 'unknown' as const } };
+  const { rerender } = render(<GoogleBasemap {...props} items={[station]} publicMarkers />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+  act(() => tilesLoaded());
+  expect(nodes[0].querySelector('.citizen-water-pin-label')).toHaveTextContent('2.51 m');
+  expect(nodes[0]).not.toHaveClass('is-selected');
+  rerender(<GoogleBasemap {...props} items={[station]} publicMarkers activeStationId="river" />);
+  expect(nodes.at(-1)).toHaveClass('is-selected');
+});
+
 beforeEach(() => {
   vi.clearAllMocks();
   layers.length = 0;

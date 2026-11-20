@@ -6,6 +6,21 @@ The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handov
 
 
 
+## Manual Selangor water levels — 20 November 2026
+
+Citizen and Volunteer Map → Water level now display the 67 verified JPS stations.
+Each row shows the measured level or Unavailable, district, and actual MYT
+observation date/time. Selecting a station enlarges the map and reveals its
+reading beside the pin. Other numeric pin labels appear on hover; no station
+details sheet or screenshot is required. Station-specific JPS thresholds control
+colours only while observations are sufficiently recent; otherwise icons are neutral.
+
+Run `node scripts/jps-selangor-manual.mjs` from the repository root to retrieve
+once, then reload the map. See [manual update guide](../docs/JPS_MANUAL_UPDATES.md).
+This uses `public/data/jps-water-levels.json`; no Docker, database write, JPS
+schedule, or hosted deployment is added. Rainfall and official warnings stay separate.
+
+
 ## Confirmed migration direction â€” 4 November 2026
 
 Firebase Authentication stays. The active registration adapter now uses Supabase

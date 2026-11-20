@@ -42,16 +42,35 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
-  it("shows cached Klang stations on the normal Water level layer", async () => {
+  it("shows a water reading in the list and focuses the larger map without opening details", async () => {
+    const riverSource: CitizenMapSource = { load: async () => ({ status: "ready", records: [{
+      ...records[0], id: "jps-test", title: "Sg. Rasau", sample: false,
+      meta: "JPS · Last observed 20 Nov 2026, 9:45 am MYT",
+      waterLevel: { levelM: 2.51, observedAt: "2026-11-20T01:45:00Z", retrievedAt: "2026-11-20T02:00:00Z", district: "Klang", condition: "unknown" },
+      fields: [{ label: "Level", value: "2.51 m" }],
+    }] }) };
+    render(<MemoryRouter initialEntries={["/map?category=station"]}><CitizenMap dataSource={riverSource} /></MemoryRouter>);
+    const row = await screen.findByRole("button", { name: /Sg. Rasau.*2.51 m/ });
+    expect(row).toHaveTextContent("Last observed");
+    await userEvent.click(row);
+    expect(screen.getByRole("button", { name: "Expand map information" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "Expand map information" })).toHaveFocus();
+    expect(screen.getByLabelText("Test map")).toHaveAttribute("data-zoom", "15");
+    expect(screen.queryByRole("button", { name: "Back to list" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Expand map information" }));
+    expect(screen.getByRole("button", { name: /Sg. Rasau.*2.51 m/ })).toBeVisible();
+  });
+  it("shows manually saved Selangor stations on the normal Water level layer", async () => {
     vi.stubEnv("VITE_LOCAL_JPS_PUBLISHABLE_KEY", "local-test-key");
-    vi.stubGlobal("fetch", vi.fn(async () => Response.json([
-      { gauge_id: "3015402", observed_at: "2026-11-09T13:45:00Z", level_m: 2.51 },
-    ])));
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ schemaVersion: 1, stations: [
+      { historyKey: "DESAKEMUNING", sourceStatus: "read", observedAt: "2026-11-09T13:45:00Z", levelM: 2.51 },
+    ] })));
     try {
       render(<MemoryRouter initialEntries={["/map?area=Klang&category=station"]}><CitizenMap /></MemoryRouter>);
-      expect(await screen.findByRole("button", { name: "Pin Taman Desa Kemuning" })).toBeVisible();
-      await userEvent.click(screen.getByRole("button", { name: "Pin Taman Desa Kemuning" }));
-      expect(screen.getByText(/2\.51 m at 9:45 PM MYT/)).toBeVisible();
+      expect(await screen.findByText("Pin Sg. Rasau di Taman Desa Kemuning")).toBeVisible();
+      expect(screen.getByText("2.51 m")).toBeVisible();
+      await userEvent.click(screen.getByText("Pin Sg. Rasau di Taman Desa Kemuning"));
+      expect(screen.getByLabelText("Test map")).toHaveAttribute("data-zoom", "15");
     } finally {
       vi.unstubAllEnvs();
       vi.unstubAllGlobals();

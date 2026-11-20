@@ -2,6 +2,33 @@
 
 Updated 19 November 2026 during the owner-approved documentation cleanup.
 
+## Manual JPS layer verification — 20 November 2026
+
+Correction later on 20 November: the initial 4/63 count below was caused by
+choosing missing timestamp placeholders. Selecting each station's latest valid
+cleaned measurement now returns 67 readings / zero Unavailable, with actual
+observation times 15:15–15:45 MYT. Chrome verified 67 numeric list rows. The six
+collector tests pass, including trailing placeholders and preserved older dates.
+The original run below is retained as superseded evidence.
+
+- One explicit collection read all 67 verified station histories. The newest
+  selected quarter-hour was 20 November, 15:30 MYT: four numeric readings and
+  63 missing readings, preserved as Unavailable. No older values substituted.
+- Citizen and Volunteer maps both rendered all 67 list rows in Chrome.
+- Selecting Taman Desa Kemuning enlarged the map inside the app frame and
+  revealed 1.98 m beside its pin. Other pin numbers remained hidden by default.
+- The selected row did not open a details sheet. Keyboard focus moved to the
+  visible expand control. No page horizontal overflow was measured.
+- 28 focused application tests, five collector tests, and the production build
+  passed. Lint exited successfully with existing warnings; the build retains
+  its existing large-bundle warning. Actual pointer-hover and real-phone
+  testing remain separate from the verified click/default-hidden behaviour.
+- Data is a manually replaced local public file; no hosted Supabase changes,
+  deployment, or scheduled retrieval were performed. See [manual update guide](JPS_MANUAL_UPDATES.md).
+
+Updated 19 November 2026 during the owner-approved documentation cleanup.
+
+
 ## How to use this checklist
 
 Read [AGENTS.md](../AGENTS.md) for current instructions and the

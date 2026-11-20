@@ -67,13 +67,14 @@ export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: Cit
 function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: CitizenMapSource; params: URLSearchParams; jpsPilot: boolean }) {
   const path = useLocation().pathname;
   const routePrefix = path.startsWith("/volunteer/") ? "/volunteer" : "";
-  const includeLocalRiver = path === "/map";
+  const includeLocalRiver = path === "/map" || path === "/volunteer/map";
 
   const requestedCategory = params.get("category");
   const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : jpsPilot ? "station" : "warning";
   const requestedRecord = params.get("record");
 
   const [data, setData] = useState<CitizenMapSnapshot | null>(null);
+  const [displayTime, setDisplayTime] = useState(Date.now);
 
   const [error, setError] = useState(false);
 
@@ -92,6 +93,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   const [expanded, setExpanded] = useState(!!requestedRecord || !!requestedCategory);
 
   const [category, setCategory] = useState<CitizenMapKind>(initialCategory);
+  const [activeStationId, setActiveStationId] = useState<string | null>(null);
 
   const lifetime = useRef({ mounted: true, locationVersion: 0 });
 
@@ -131,23 +133,34 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
     void dataSource.load({ signal: controller.signal, includeLocalRiver }).then(snapshot => {
 
-      if (!controller.signal.aborted) { setData(snapshot); setError(false); }
+      if (!controller.signal.aborted) {
+        setData(snapshot); setError(false);
+        const requestedStation = snapshot.records.find(record => record.id === requestedRecord && (record.waterLevel));
+        if (requestedStation) pickRecord(requestedStation);
+      }
 
     }).catch(() => { if (!controller.signal.aborted) setError(true); });
 
     return () => controller.abort();
 
-  }, [dataSource, retry, includeLocalRiver]);
+  }, [dataSource, retry, includeLocalRiver, requestedRecord]);
 
-  const items = useMemo(() => (data?.records || []).filter(item => mode === "Cases"
+  // Age only the visual condition; this does not retrieve JPS or schedule ingestion.
+  useEffect(() => {
+    const timer = window.setInterval(() => setDisplayTime(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const records = useMemo(() => (data?.records ?? []).map(record => {
+    const reading = record.waterLevel;
+    if (!reading || reading.condition === "unknown" || (reading.observedAt && displayTime - Date.parse(reading.observedAt) < 30 * 60_000)) return record;
+    return { ...record, waterLevel: { ...reading, condition: "unknown" as const } };
+  }), [data, displayTime]);
 
+  const items = useMemo(() => records.filter(item => mode === "Cases"
     ? item.kind === "case" && (priority === "All" || item.status === priority)
-
-    : item.kind !== "case" && layers.has(item.kind)), [data, mode, layers, priority]);
-
-  const selected = sheet.type === "details" ? data?.records.find(item => item.id === sheet.id) : undefined;
-
-  const listItems = (data?.records || []).filter(item => item.kind === category && (category !== "case" || priority === "All" || item.status === priority));
+    : item.kind !== "case" && layers.has(item.kind)), [records, mode, layers, priority]);
+  const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id) : undefined;
+  const listItems = records.filter(item => item.kind === category && (category !== "case" || priority === "All" || item.status === priority));
 
   function openSheet(next: Sheet) {
 
@@ -226,6 +239,18 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   function pickRecord(record: CitizenMapRecord) {
 
     listScroll.current = sheetRef.current?.scrollTop || 0;
+    if (record.waterLevel) {
+      setActiveStationId(record.id);
+      setCenter(record.position);
+      setZoom(15);
+      setCategory(record.kind);
+      setLayers(previous => new Set([...previous, record.kind]));
+      setSheet({ type: "list" });
+      setExpanded(false);
+      setFiltersOpen(false);
+      toggleRef.current?.focus({ preventScroll: true });
+      return;
+    }
 
     openSheet({ type: "details", id: record.id, fromList: true });
 
@@ -235,13 +260,13 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={items} onSelect={id => { if (radarActive) return; const record = data?.records.find(item => item.id === id); if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={radarActive ? radarZoom : zoom} center={center} publicMarkers radarMode={radarActive} radarFrame={radar.frame} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={items} activeStationId={radarActive ? null : activeStationId} onSelect={id => { if (radarActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel) { pickRecord(record); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={radarActive ? radarZoom : zoom} center={center} publicMarkers radarMode={radarActive} radarFrame={radar.frame} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
 
-    <div className="citizen-map-modes" role="group" aria-label="Map mode">
+    {!routePrefix && <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
       {(["Flood", "Cases"] as const).map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => { setMode(value); setCategory(value === "Cases" ? "case" : "warning"); setSheet({ type: "list" }); setExpanded(value === "Cases"); listScroll.current = 0; }}>{value}</button>)}
 
-    </div>
+    </div>}
 
 
 
@@ -353,8 +378,8 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
         {category === "warning" && data?.officialWarningCheck
           ? <div><p>{data.officialWarningCheck.description}</p><a href={data.officialWarningCheck.url} target="_blank" rel="noreferrer">Open official JPS Flood Alert</a></div>
           : category === "station" && data?.riverUnavailable
-            ? <p>Saved Klang water levels could not load from local Supabase.</p>
-            : !listItems.length && <p>{error ? "Map information could not load." : data ? "No information available in this category." : "Loading map information…"}</p>}
+            ? <p>Water level readings are unavailable. Station locations are shown below.</p>
+                : !listItems.length && <p>{error ? "Map information could not load." : data ? category === "shelter" ? "No active shelters reported in this area." : "No information available in this category." : "Loading map information…"}</p>}
         {mode === "Cases" ? <div className="citizen-map-case-carousel" role="region" aria-label="Browse approved cases" tabIndex={0}>
           {listItems.map(record => <article className="citizen-map-case-card" key={record.id}>
             <div className="citizen-map-case-labels"><strong className={`citizen-map-urgency is-${record.status.toLowerCase()}`}><span aria-hidden="true" />{record.status === "Unassessed" ? "Urgency unassessed" : `${record.status} urgency`}</strong><span className="citizen-map-case-status">{record.fields?.find(field => field.label === "Status")?.value || "Status unavailable"}</span></div>
@@ -364,7 +389,13 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
             <button type="button" aria-label={`View case in ${record.title}`} onClick={() => pickRecord(record)}>View <ChevronRight size={15} /></button>
           </article>)}
         </div> : <div className="citizen-map-list-group">
-          {listItems.map(record => <button className="citizen-map-list-row" key={record.id} type="button" onClick={() => pickRecord(record)}><span><strong>{record.title}</strong><small>{listSummary(record)}</small></span><ChevronRight size={18} /></button>)}
+          {listItems.map(record => record.waterLevel
+            ? <button className="citizen-map-list-row citizen-water-row" key={record.id} type="button" onClick={() => pickRecord(record)}>
+                <Waves className={`citizen-water-icon is-${record.waterLevel.condition}`} size={25} aria-hidden="true" />
+                <span><strong>{record.title}</strong><small>{record.waterLevel.district} · {record.meta}</small></span>
+                <b className="citizen-water-number">{record.waterLevel.levelM === null ? "Unavailable" : `${record.waterLevel.levelM.toFixed(2)} m`}</b>
+              </button>
+            : <button className="citizen-map-list-row" key={record.id} type="button" onClick={() => pickRecord(record)}><span><strong>{record.title}</strong><small>{listSummary(record)}</small></span><ChevronRight size={18} /></button>)}
         </div>}
       </> : selected ? <div className="citizen-map-details">
 
