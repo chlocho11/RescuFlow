@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { User } from "firebase/auth";
 import { useLocation } from "react-router";
 import { firebaseSignOut, googleSignIn, observeIdentity, refreshIdentity } from "../lib/googleAuth";
+import { disableCitizenPush } from "../lib/citizenPush";
 import { SessionContext } from "./context";
 import type { SosDraft } from "./context";
 
@@ -29,6 +30,7 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
     refreshAuth: async () => { const identity = await refreshIdentity(); setUser(identity); refresh(value => value + 1); return !!identity?.emailVerified; },
     signOut: async () => {
       try {
+        if (user) await disableCitizenPush(user.uid).catch(() => {});
         await firebaseSignOut();
         setUser(null); saveDraft(null); setError("");
       }

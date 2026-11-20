@@ -108,3 +108,46 @@ frontend install/audit reported zero vulnerabilities without downgrading Firebas
 
 No claim is made that Admin approval, rescue operations, Realtime UI, AI hosting,
 or no-billing retirement has been completed by this registration migration.
+## Citizen SOS push notifications
+
+Migration `202611100010_citizen_sos_push.sql` queues a notification per opted-in
+device on SOS approval, assignment and mission progress. A failed delivery can
+retry up to five times within 30 minutes. Browser push requires a secure origin
+such as HTTPS or localhost, a supported browser and the user's permission.
+
+1. Apply the migration to the target Supabase project and deploy the
+   `citizen-push` Edge Function.
+2. Generate a VAPID key pair with `npx web-push generate-vapid-keys`. Set
+   `CITIZEN_PUSH_VAPID_PUBLIC_KEY`, `CITIZEN_PUSH_VAPID_PRIVATE_KEY` and
+   `CITIZEN_PUSH_VAPID_SUBJECT` (a `mailto:` contact) in Edge Function secrets.
+   Create a random `CITIZEN_PUSH_WORKER_SECRET` and store the same value in
+   Supabase Vault as `citizen_push_worker_secret`. Set only the VAPID public key
+   in the web app as `VITE_CITIZEN_PUSH_VAPID_PUBLIC_KEY`.
+3. Enable `pg_cron` and `pg_net` in Supabase and run the following once. Set
+   `PROJECT_REF` to the target project reference.
+
+```sql
+select cron.schedule('citizen-push', '* * * * *', $job$
+  select net.http_post(
+    url := 'https://PROJECT_REF.supabase.co/functions/v1/citizen-push',
+    headers := jsonb_build_object(
+      'Authorization', 'Bearer ' || (
+        select decrypted_secret from vault.decrypted_secrets
+        where name = 'citizen_push_worker_secret'
+      )
+    ),
+    body := '{}'::jsonb
+  );
+$job$);
+```
+
+4. Sign in as a Citizen, open **Menu → Settings → SOS status notifications**,
+   select **Turn on**, and allow the browser prompt. Submit a test SOS and close
+   the Citizen tab while leaving the browser running. Use separate Admin and
+   Volunteer sessions to approve the SOS, accept the mission and advance it.
+   After each action, allow up to a minute for the sender to pick it up. Click
+   the browser notification and check that **Track** opens.
+5. Check **Supabase → Edge Functions → citizen-push → Logs** and **Cron → Jobs**
+   for sender invocations. On the Citizen device, **Settings → Turn off**
+   unsubscribes that browser. Signing out also turns off notifications on that browser.
+

@@ -442,3 +442,8 @@ entrypoint = "./functions/registration/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/location-forecast/index.ts"
+
+[functions.citizen-push]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/citizen-push/index.ts"
