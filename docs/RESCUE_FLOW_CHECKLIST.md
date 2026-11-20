@@ -2,6 +2,22 @@
 
 Updated 19 November 2026 during the owner-approved documentation cleanup.
 
+## Malaysia spatial rain preview — 21 November 2026
+
+- Isolated `/rain-spatial-preview.html` uses the existing Google Maps loader and
+  real Open-Meteo ECMWF spatial files. No application navigation integration,
+  new provider key, package installation, database write, deployment or schedule.
+- Smooth raster tiles, 12 upcoming hourly frames in MYT, region zoom controls
+  and point rainfall inspection implemented. Sabah and Sarawak point values and
+  automatic playback verified in Chrome. Real-phone performance remains untested.
+- First nationwide frame: 11 spatial HTTP requests / 0.57 MiB response bodies.
+  Playback session: 114 requests / 6.13 MiB, no recorded request/tile failures.
+- Spatial service numerical quotas and production guarantee remain unconfirmed;
+  normal Forecast API limits do not establish a spatial transfer allowance.
+  Experimental GPL-2.0 renderer distribution obligations need checking before integration.
+- [Preview, data flow, source references and limitations](OPEN_METEO_SPATIAL_PREVIEW.md).
+
+
 ## Active flood PPS verification — 20 November 2026
 
 - JKM flood-only manual importer and shared Citizen/Volunteer shelter cards are
