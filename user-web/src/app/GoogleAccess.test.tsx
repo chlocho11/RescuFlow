@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import UserApp from "./UserApp";
+import * as registration from "../pages/auth/onboardingService";
 
 const firebase = vi.hoisted(() => ({
   observer: null as null | ((user: unknown) => void),
@@ -69,9 +70,18 @@ describe("Firebase Google access", () => {
   });
   it("does not grant Volunteer operations to a Google-authenticated user", async () => {
     firebase.restored = identity;
-    open("/volunteer/missions");
-    expect(await screen.findByText(/approval.*not connected/i)).toBeInTheDocument();
-    expect(screen.queryByText("Accept mission")).not.toBeInTheDocument();
+    const access = vi.spyOn(registration, "hasVolunteerWorkspaceAccess").mockResolvedValue(false);
+    const load = vi.spyOn(registration.onboardingService, "load").mockResolvedValue({
+      fullName: "Test Volunteer", phone: "+60000000000", icNumber: "TEST", status: "pending",
+    });
+    try {
+      open("/volunteer/missions");
+      expect(await screen.findByText("Awaiting Admin review")).toBeInTheDocument();
+      expect(screen.queryByText("Accept mission")).not.toBeInTheDocument();
+    } finally {
+      access.mockRestore();
+      load.mockRestore();
+    }
   });
   it("does not present scenario profiles as the signed-in person's records", async () => {
     firebase.restored = identity;

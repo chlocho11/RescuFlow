@@ -4,8 +4,10 @@ import { cleanup } from '@testing-library/react'
 
 afterEach(cleanup)
 
-// UI tests must not contact the live Firestore database or registration commands.
+// UI tests must not contact the live registration backend.
 vi.mock('../pages/auth/onboardingService', () => ({
+  hasVolunteerWorkspaceAccess: vi.fn(async () => false),
+  acknowledgeVolunteerApproval: vi.fn(async () => { throw new Error('Approval acknowledgement unavailable.'); }),
   onboardingService: {
     load: vi.fn(async () => null),
     submit: vi.fn(async () => { throw new Error('Saving is currently unavailable. Your details and documents have not been stored.'); }),

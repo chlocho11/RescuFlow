@@ -7,3 +7,6 @@ export function accessQuery(returnTo: string) { return `?returnTo=${encodeURICom
 export function isVolunteerMissionPath(value: string | null): value is string {
   return !!value && /^\/volunteer\/(missions(?:\/[\w-]+)?|activity)$/.test(value);
 }
+export function isVolunteerWorkspacePath(value: string): boolean {
+  return isVolunteerMissionPath(value) || /^\/volunteer\/(home|map|more|settings)$/.test(value);
+}

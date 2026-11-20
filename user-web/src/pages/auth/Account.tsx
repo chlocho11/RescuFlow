@@ -6,14 +6,14 @@ import { useSession } from "../../app/context";
 import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, isVolunteerMissionPath, safeReturnTo } from "./accessFlow";
 import type { ProfileContact } from "../common/profileContact";
-import { onboardingService } from "./onboardingService";
+import { acknowledgeVolunteerApproval, onboardingService } from "./onboardingService";
 import type { OnboardingService, RegistrationRecord } from "./onboardingService";
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const location = useLocation();
   const navigate = useNavigate();
   const destination = pageReturn(location.state, "/", "Home");
   const context = useSession();
-  const { authReady, signOut, refreshAuth, volunteerIdConfirmed, confirmVolunteerId } = context;
+  const { authReady, signOut, refreshAuth } = context;
   const session = preview ? null : context.session;
   const activeIdentity = useRef("");
   useLayoutEffect(() => { activeIdentity.current = `${session?.uid || ""}:${volunteer}`; }, [session?.uid, volunteer]);
@@ -21,27 +21,29 @@ export function Account({ volunteer = false, preview = false, profileService = o
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const [params] = useSearchParams();
   const requestedScreen = params.get("returnTo");
-  const missionDestination = isVolunteerMissionPath(requestedScreen) ? requestedScreen : "/volunteer/missions";
+  const volunteerDestination = isVolunteerMissionPath(requestedScreen) ? requestedScreen : "/volunteer/home";
+  const openingWorkspace = location.pathname === "/volunteer/account" || (location.pathname === "/volunteer/application-status" && !!requestedScreen);
   const nextScreen = requestedScreen === "/sos" || requestedScreen === "/track" ? requestedScreen : "/";
   const nextLabel = nextScreen === "/sos" ? "SOS" : nextScreen === "/track" ? "Track" : "Home";
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
-  const [saved, setSaved] = useState<RegistrationRecord | null>(null);
+  const [loaded, setLoaded] = useState<{ uid: string; record: RegistrationRecord } | null>(null);
+  const saved = loaded && loaded.uid === session?.uid ? loaded.record : null;
   const [loading, setLoading] = useState(true), [loadError, setLoadError] = useState(false);
   const [loadVersion, setLoadVersion] = useState(0);
   useEffect(() => {
     let active = true;
     // Reset sensitive memory when synchronising a different account or server reload.
     // oxlint-disable-next-line react/set-state-in-effect
-    setSaved(null); setLoading(true); setLoadError(false);
+    setLoaded(null); setLoading(true); setLoadError(false);
     setBusy(false); setError(""); setNotice("");
     if (!preview) { setName(session?.name || ""); setPhone(""); setIc(""); setEmail(session?.email || ""); setOrganisation(""); setIdentity(undefined); setCertificate(undefined); }
     if (preview || !session?.uid || session.requiresVerification || !profileService.load) { setLoading(false); return; }
     profileService.load(session.uid, volunteer ? "volunteer" : "citizen").then(record => {
       if (!active) return;
-      setSaved(record);
+      if (record) setLoaded({ uid: session.uid!, record });
       if (record) { setName(record.fullName); setPhone(record.phone); setIc(record.icNumber); setEmail(record.contactEmail || session.email || ""); setOrganisation(record.organisation || ""); }
     }).catch(() => {
       if (active) { setLoadError(true); setError("Your saved registration could not be loaded. Retry before continuing."); }
@@ -60,6 +62,9 @@ export function Account({ volunteer = false, preview = false, profileService = o
     <Link className="access-google" to="/profile">Edit profile</Link>
     <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
   </section>;
+  if (!preview && volunteer && saved?.status === "approved" && saved.approvalAcknowledged && openingWorkspace) {
+    return <Navigate to={volunteerDestination} state={location.state} replace />;
+  }
   if (!preview && volunteer && saved) return <section className="access-page">
     <header><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
     <section className="tracking-timeline-box" aria-label="Application progress">
@@ -81,16 +86,25 @@ export function Account({ volunteer = false, preview = false, profileService = o
     {saved.reviewReason && <p>{saved.reviewReason}</p>}
     {saved.status === "approved" && session?.uid && <>
       {(saved.volunteerCode || saved.volunteerId) && <p>Volunteer ID: {saved.volunteerCode || saved.volunteerId}</p>}
-      {saved.volunteerCode && !volunteerIdConfirmed
-        ? <ConfirmVolunteerId key={session.uid + ":" + saved.volunteerCode} expected={saved.volunteerCode} onConfirmed={() => {
-          confirmVolunteerId?.(session.uid!);
-          navigate(missionDestination, { state: location.state, replace: true });
-        }} />
-        : <Link className="access-primary" to={missionDestination} state={location.state}
-          onClick={() => confirmVolunteerId?.(session.uid!)}>View missions</Link>}
+      {saved.approvalAcknowledged
+        ? <Link className="access-primary" to="/volunteer/home">Open Volunteer Home</Link>
+        : <button className="access-primary" disabled={busy} onClick={async () => {
+          const uid = session.uid!;
+          const identity = activeIdentity.current;
+          setBusy(true); setError("");
+          try {
+            await acknowledgeVolunteerApproval(uid);
+            if (mounted.current && activeIdentity.current === identity) navigate(volunteerDestination, { state: location.state, replace: true });
+          } catch {
+            if (mounted.current && activeIdentity.current === identity) setError("Could not save your approval acknowledgement. Please try again.");
+          } finally {
+            if (mounted.current && activeIdentity.current === identity) setBusy(false);
+          }
+        }}>{busy ? "Saving…" : volunteerDestination === "/volunteer/home" ? "Continue to Volunteer Home" : "Continue to missions"}</button>}
     </>}
+    {error && <p role="alert" className="access-error">{error}</p>}
     <Link className="access-primary" to="/">Return to public Home</Link>
-    <button className="access-google" onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>
+    <button className="access-google" disabled={busy} onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>
     <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
   </section>;
   async function verify(check: boolean) {
@@ -118,7 +132,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
         await profileService.submit(session.uid, volunteer ? "volunteer" : "citizen", { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate });
         if (!stillCurrent()) return;
         if (volunteer) { setIdentity(undefined); setCertificate(undefined); setLoadVersion(value => value + 1); }
-        else setSaved({ fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim() });
+        else setLoaded({ uid: session.uid, record: { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim() } });
         setNotice(volunteer ? "Application submitted for review. Mission access requires Admin approval." : "Your profile was saved.");
       } catch (issue) { if (stillCurrent()) setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
       finally { if (stillCurrent()) setBusy(false); }
@@ -142,23 +156,4 @@ export function Account({ volunteer = false, preview = false, profileService = o
     {!preview && <button type="button" className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
     <Link className="access-guest" to={`/access${accessQuery(safeReturnTo(params.get("returnTo")))}`} state={location.state}>Choose a different role</Link>
   </section>;
-}
-
-function ConfirmVolunteerId({ expected, onConfirmed }: { expected: string; onConfirmed(): void }) {
-  const [value, setValue] = useState("");
-  const [error, setError] = useState("");
-  return <form className="access-form" aria-labelledby="confirm-volunteer-heading" onSubmit={event => {
-    event.preventDefault();
-    if (value !== expected) { setError("That ID does not match your approved application."); return; }
-    onConfirmed();
-  }}>
-    <h2 id="confirm-volunteer-heading">Confirm your Volunteer ID</h2>
-    <label>Four-digit Volunteer ID
-      <input inputMode="numeric" autoComplete="off" maxLength={4} pattern="[0-9]{4}" required value={value}
-        aria-invalid={!!error} aria-describedby={error ? "volunteer-id-error" : undefined}
-        onChange={event => { setValue(event.target.value); setError(""); }} />
-    </label>
-    {error && <p id="volunteer-id-error" className="access-error" role="alert">{error}</p>}
-    <button className="access-primary">Confirm ID</button>
-  </form>;
 }

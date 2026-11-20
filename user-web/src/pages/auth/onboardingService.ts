@@ -8,6 +8,7 @@ export type OnboardingInput = {
 export type RegistrationRecord = {
   fullName: string; phone: string; icNumber: string; contactEmail?: string;
   organisation?: string; status?: string; reviewReason?: string; volunteerId?: string; volunteerCode?: string;
+  approvalAcknowledged?: boolean;
 };
 export interface OnboardingService {
   submit(uid: string, role: 'citizen' | 'volunteer', input: OnboardingInput): Promise<void>;
@@ -34,17 +35,17 @@ export const onboardingService: OnboardingService = {
     await connect(uid);
     const volunteer = role === 'volunteer';
     const { data, error } = await supabase.from(volunteer ? 'volunteer_applications' : 'citizen_profiles')
-      .select(volunteer ? 'uid,profile,status' : 'uid,profile').eq('uid', uid).maybeSingle();
+      .select(volunteer ? 'uid,profile,status,approval_acknowledged_at' : 'uid,profile').eq('uid', uid).maybeSingle();
     requireOwner(uid);
     if (error) throw new Error('Your saved registration could not be loaded. Please retry.');
     if (!data) return null;
-    const row = data as unknown as { uid: string; profile: Record<string, unknown>; status?: string };
+    const row = data as unknown as { uid: string; profile: Record<string, unknown>; status?: string; approval_acknowledged_at?: string | null };
     const profile = row.profile;
     if (row.uid !== uid || profile.uid !== uid || profile.schemaVersion !== 1 || typeof profile.fullName !== 'string' || typeof profile.phone !== 'string' || typeof profile.icNumber !== 'string')
       throw new Error('Your saved registration could not be read. Please contact support.');
     return { fullName: profile.fullName, phone: profile.phone, icNumber: profile.icNumber,
       ...(volunteer ? { contactEmail: typeof profile.contactEmail === 'string' ? profile.contactEmail : '', organisation: typeof profile.organisation === 'string' ? profile.organisation : '', status: row.status,
-        reviewReason: typeof profile.reviewReason === 'string' ? profile.reviewReason : undefined, volunteerId: typeof profile.volunteerId === 'string' ? profile.volunteerId : undefined,
+        approvalAcknowledged: !!row.approval_acknowledged_at, reviewReason: typeof profile.reviewReason === 'string' ? profile.reviewReason : undefined, volunteerId: typeof profile.volunteerId === 'string' ? profile.volunteerId : undefined,
         volunteerCode: typeof profile.volunteerCode === 'string' && /^\d{4}$/.test(profile.volunteerCode) ? profile.volunteerCode : undefined } : {}) };
   },
   async submit(uid, role, input) {
@@ -74,3 +75,19 @@ export const onboardingService: OnboardingService = {
     }
   },
 };
+
+export async function hasVolunteerWorkspaceAccess(uid: string, signal: AbortSignal) {
+  await connect(uid);
+  const { data, error } = await supabase.from('volunteer_applications')
+    .select('status,approval_acknowledged_at').eq('uid', uid).abortSignal(signal).maybeSingle();
+  requireOwner(uid);
+  if (error) throw error;
+  return data?.status === 'approved' && !!data.approval_acknowledged_at;
+}
+
+export async function acknowledgeVolunteerApproval(uid: string) {
+  await connect(uid);
+  const { error } = await supabase.rpc('acknowledge_volunteer_approval', { p_expected_uid: uid });
+  requireOwner(uid);
+  if (error) throw error;
+}

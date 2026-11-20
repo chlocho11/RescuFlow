@@ -22,8 +22,6 @@ export type SessionValue = {
   authReady?: boolean;
   signIn(role: Role, name?: string): void | Promise<void>;
   refreshAuth?(): Promise<boolean>;
-  volunteerIdConfirmed?: boolean;
-  confirmVolunteerId?(uid: string): void;
   signOut(): void | Promise<void>;
   run(command: Command): Promise<boolean>;
   error: string;

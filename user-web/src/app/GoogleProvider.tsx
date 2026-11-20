@@ -8,7 +8,6 @@ import type { SosDraft } from "./context";
 
 export function GoogleProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [confirmedVolunteer, setConfirmedVolunteer] = useState<User | null>(null);
   const [authReady, setReady] = useState(false);
   const [, refresh] = useState(0);
   const [error, setError] = useState("");
@@ -17,22 +16,22 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
   const role = useLocation().pathname.startsWith("/volunteer") ? "volunteer" : "citizen";
   useEffect(() => observeIdentity((identity) => {
     setUser(identity); setReady(true);
-    setConfirmedVolunteer(previous => previous === identity ? previous : null);
     if (!identity) saveDraft(null);
   }, () => {
-    setUser(null); setConfirmedVolunteer(null); setReady(true);
+    setUser(null); setReady(true);
     setError("Unable to restore your sign-in. Please sign in again.");
   }), []);
   return <SessionContext.Provider value={{
     session: user ? { uid: user.uid, name: user.displayName || "", email: user.email || "", requiresVerification: !user.emailVerified && !!user.providerData?.some(provider => provider.providerId === "password"), role } : null,
     authReady, error, notice: "", draft, saveDraft,
-    volunteerIdConfirmed: !!user && confirmedVolunteer === user,
-    confirmVolunteerId: uid => { if (user?.uid === uid) setConfirmedVolunteer(user); },
     clear: () => setError(""),
     signIn: async () => { await googleSignIn(); },
     refreshAuth: async () => { const identity = await refreshIdentity(); setUser(identity); refresh(value => value + 1); return !!identity?.emailVerified; },
     signOut: async () => {
-      try { await firebaseSignOut(); setUser(null); setConfirmedVolunteer(null); saveDraft(null); setError(""); }
+      try {
+        await firebaseSignOut();
+        setUser(null); saveDraft(null); setError("");
+      }
       catch { setError("Sign-out failed. Check your connection and try again."); }
     },
     run: async () => {
