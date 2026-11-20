@@ -1,4 +1,4 @@
-import { Activity, Bell, ClipboardList, Home, Map, Menu, TriangleAlert } from "lucide-react";
+import { Bell, ClipboardList, Clock3, Home, Map, Menu, TriangleAlert } from "lucide-react";
 import { NavLink } from "react-router";
 
 const citizenItems = [
@@ -7,8 +7,8 @@ const citizenItems = [
   { to: "/alerts", label: "Alerts", icon: Bell },
 ];
 const volunteerItems = [
-  { to: "/volunteer/home", label: "Home", icon: Home }, { to: "/volunteer/missions", label: "Missions", icon: ClipboardList },
-  { to: "/volunteer/map", label: "Map", icon: Map }, { to: "/volunteer/activity", label: "Activity", icon: Activity },
+  { to: "/volunteer/home", label: "Home", icon: Home },
+  { to: "/volunteer/map", label: "Map", icon: Map }, { to: "/volunteer/activity", label: "Track", icon: Clock3 },
   { to: "/volunteer/more", label: "More", icon: Menu },
 ];
 export function BottomNavigation({ volunteer = false, preview = false }: { volunteer?: boolean; preview?: boolean }) {

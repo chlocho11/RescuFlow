@@ -1,6 +1,8 @@
-import { ChevronLeft, ChevronRight, ClipboardList } from "lucide-react";
+import { missionStatusLabel } from "../../components/missionStatusLabel";
+import { ArrowRight, ChevronRight, CircleAlert, Map } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
+import { Link, useSearchParams } from "react-router";
 import { FloodHome } from "../common/FloodHome";
 import type { HomeDataSource } from "../citizen/homeData";
 import { VolunteerMissionPanel } from "./VolunteerMissionPanel";
@@ -14,6 +16,9 @@ export function VolunteerHome({ dataSource = volunteerHomeSource, awarenessSourc
   return <VolunteerHomeContent key={actorUid || "guest"} actorUid={actorUid} dataSource={dataSource} awarenessSource={awarenessSource} />;
 }
 function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actorUid?: string; dataSource: VolunteerHomeSource; awarenessSource?: HomeDataSource }) {
+  const [params] = useSearchParams();
+  const area = params.get("area");
+  const mapSearch = area ? `?${new URLSearchParams({ area })}` : "";
   const [loaded, setLoaded] = useState<{ source: VolunteerHomeSource; value: VolunteerHomeSnapshot } | null>(null);
   const snapshot = loaded?.source === dataSource ? loaded.value : null;
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
@@ -30,7 +35,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
   const ready = snapshot?.status === "ready" ? snapshot : null;
   async function changeAvailability() {
     const controller = lifetime.current;
-    if (!ready || busy || !controller || controller.signal.aborted) return;
+    if (!ready || ready.available === null || busy || !controller || controller.signal.aborted) return;
     setBusy(true); setError("");
     try {
       const saved = await dataSource.setAvailability(!ready.available, { actorUid, signal: controller.signal });
@@ -39,13 +44,46 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     } catch (issue) { if (!controller.signal.aborted) setError(issue instanceof Error ? issue.message : "Availability could not be saved. Please try again."); }
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
-  const controls = <section className="volunteer-availability" aria-label="Mission availability">
+  const availability = ready?.available !== null && <section className="volunteer-availability" aria-label="Mission availability">
     <div className="volunteer-availability-row"><span id="volunteer-availability-label">Available for missions</span><button type="button" className="volunteer-availability-switch" role="switch" aria-labelledby="volunteer-availability-label" aria-checked={ready?.available || false} disabled={!ready || busy} aria-busy={busy} onClick={() => { void changeAvailability(); }}><span /></button></div>
-    {!snapshot && <p role="status">Loading mission informationâ€¦</p>}{snapshot?.status === "unavailable" && <p role="status">Mission information unavailable.</p>}{error && <p className="volunteer-availability-error" role="alert">{error}</p>}
+    {!snapshot && <p role="status">Loading mission information…</p>}{snapshot?.status === "unavailable" && <p role="status">Mission information unavailable.</p>}{error && <p className="volunteer-availability-error" role="alert">{error}</p>}
+  </section>;
+  const summary = ready?.dashboard;
+  const dashboard = <section className="volunteer-dashboard" aria-label="Volunteer dashboard">
+    <h2 className="ios-visually-hidden">Volunteer Home</h2>
+    <div className="volunteer-dashboard-summary">
+      <dl className="volunteer-dashboard-totals">
+        <div><dt>Registered volunteers</dt><dd aria-label="Unavailable">—</dd></div>
+        <div><dt>My rescues completed</dt><dd>{summary?.completed ?? "—"}</dd></div>
+      </dl>
+      <dl className="volunteer-dashboard-counts">
+        <div><dt>Waiting</dt><dd>{summary?.waiting ?? "—"}</dd></div>
+        <div><dt>Ongoing</dt><dd>{summary?.ongoing ?? "—"}</dd></div>
+        <div><dt>Completed</dt><dd>{summary?.completed ?? "—"}</dd></div>
+      </dl>
+      <Link className="volunteer-dashboard-map" to={`/volunteer/map${mapSearch}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
+    </div>
+    <section>
+      <h2>Quick Actions</h2>
+      <div className="volunteer-dashboard-actions">
+        <Link to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
+        <Link to="/volunteer/activity"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
+      </div>
+      {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
+    </section>
+    <section>
+      <div className="volunteer-dashboard-heading"><h2>Available Cases</h2><Link to="/volunteer/missions">View All Cases <ChevronRight size={16} aria-hidden="true" /></Link></div>
+      <div className="volunteer-dashboard-cases">
+        {summary?.cases.length ? summary.cases.map(item => <Link key={item.reference} to={`/volunteer/missions/${encodeURIComponent(item.reference)}`}>
+          <CircleAlert size={18} aria-hidden="true" />
+          <span><strong>{item.emergency}</strong><small>{item.people} {item.people === 1 ? "person" : "people"} reported</small></span>
+        </Link>) : <p>{!snapshot ? "Loading cases…" : !summary ? "Case information unavailable." : "No approved cases are waiting."}</p>}
+      </div>
+    </section>
+    {availability}
   </section>;
   return <>
-    <FloodHome variant="volunteer" dataSource={awarenessSource} controls={controls} primaryShortcut={<button type="button" className="home-shortcut" disabled={!ready} aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}><span className="home-shortcut-icon"><ClipboardList size={25} aria-hidden="true" /></span><span className="home-shortcut-copy"><strong>Active mission</strong><small>{ready ? ready.activeMission?.status || "No active mission" : "Unavailable"}</small></span><ChevronRight size={19} aria-hidden="true" /></button>} />
-    {ready?.activeMission && <button type="button" className="volunteer-progress-tab" aria-haspopup="dialog" onClick={event => { opener.current = event.currentTarget; setPanel(true); }}><ChevronLeft size={16} aria-hidden="true" /><span>In progress</span></button>}
+    <FloodHome variant="volunteer" dataSource={awarenessSource} afterForecast={dashboard} showLocationForecast />
     {panel && ready && <VolunteerMissionPanel mission={ready.activeMission} openerRef={opener} onClose={() => setPanel(false)} />}
   </>;
 }

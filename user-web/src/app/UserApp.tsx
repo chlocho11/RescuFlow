@@ -17,6 +17,7 @@ import { Preparedness } from "../pages/common/Preparedness";
 import { Settings } from "../pages/common/Settings";
 import { LiveMissions } from "../pages/volunteer/LiveMissions";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
+import { VolunteerMap } from "../pages/volunteer/VolunteerMap";
 import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
 import { Protected } from "./Protected";
 import { GoogleProvider } from "./GoogleProvider";
@@ -25,7 +26,7 @@ import { UserShell } from "./layouts/UserShell";
 const SosForm = lazy(() => import("../pages/citizen/SosForm").then(module => ({ default: module.SosForm })));
 const AccountPage = lazy(() => import("../pages/auth/Account").then(module => ({ default: module.Account })));
 function Account({ volunteer = false }: { volunteer?: boolean }) {
-  return <Suspense fallback={<p role="status">Loading registrationâ€¦</p>}><AccountPage volunteer={volunteer} /></Suspense>;
+  return <Suspense fallback={<p role="status">Loading registration…</p>}><AccountPage volunteer={volunteer} /></Suspense>;
 }
 const Track = lazy(() => import("../pages/citizen/Track").then(module => ({ default: module.Track })));
 const DevelopmentPreview = import.meta.env.DEV ? lazy(() => import("../dev/DevelopmentPreview")) : null;
@@ -50,9 +51,9 @@ export default function UserApp() {
   return (
     <GoogleProvider>
       <Routes>
-        {DevelopmentPreview && <Route path="/dev/preview/:screen?" element={<Suspense fallback={<p role="status">Loading previewâ€¦</p>}><DevelopmentPreview /></Suspense>} />}
+        {DevelopmentPreview && <Route path="/dev/preview/:screen?" element={<Suspense fallback={<p role="status">Loading preview…</p>}><DevelopmentPreview /></Suspense>} />}
         {PhoneAuthTest && <Route path="/dev/phone-auth" element={
-          <Suspense fallback={<p role="status">Loading authentication testâ€¦</p>}><PhoneAuthTest /></Suspense>
+          <Suspense fallback={<p role="status">Loading authentication test…</p>}><PhoneAuthTest /></Suspense>
         } />}
         <Route path="access" element={<ChooseRole />} />
         <Route path="login" element={<Auth />} />
@@ -77,8 +78,8 @@ export default function UserApp() {
           <Route path="about" element={<About />} />
           <Route path="settings" element={<Settings />} />
           <Route element={<Protected />}>
-            <Route path="sos" element={<Suspense fallback={<p role="status">Loading request formâ€¦</p>}><SosForm /></Suspense>} />
-            <Route path="track" element={<Suspense fallback={<p role="status">Loading requestsâ€¦</p>}><Track /></Suspense>} />
+            <Route path="sos" element={<Suspense fallback={<p role="status">Loading request form…</p>}><SosForm /></Suspense>} />
+            <Route path="track" element={<Suspense fallback={<p role="status">Loading requests…</p>}><Track /></Suspense>} />
             <Route path="requests/:id" element={<RequestDetail />} />
             <Route path="requests/:id/received" element={<Received />} />
             <Route path="chat/:id" element={<Chat />} />
@@ -101,7 +102,7 @@ export default function UserApp() {
             <Route path="home" element={<VolunteerHome />} />
             <Route path="missions" element={<LiveMissions />} />
             <Route path="missions/:id" element={<LiveMissions />} />
-            <Route path="map" element={<MapView role="volunteer" />} />
+            <Route path="map" element={<VolunteerMap />} />
             <Route path="activity" element={<LiveMissions activity />} />
             <Route path="chat/:id" element={<Chat role="volunteer" />} />
           </Route>
