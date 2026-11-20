@@ -6,4 +6,71 @@
 .rf-preview-notice .rf-preview-exit { position:absolute; top:50%; right:10px; transform:translateY(-50%); min-width:32px; justify-content:center; }
 
 /* Cover the dialog's top padding while the header remains in its scrollport. */
-.rf-dialog > header::before { content:""; position:absolute; inset:-24px -24px 0; background:#fff; z-index:-1; pointer-events:none; }
+.rf-dialog > header::before { content:""; position:absolute; inset:-24px 0 0; background:#fff; z-index:-1; pointer-events:none; }
+
+/* Modal top-layer elements use the viewport, so align them with the app frame. */
+:root {
+  --rf-frame-inset: max(0px, calc((100% - var(--rf-app-frame-width)) / 2));
+}
+
+.rf-dialog::backdrop,
+.side-navigation::backdrop,
+.volunteer-mission-panel::backdrop,
+.sos-map-page::backdrop {
+  inset-inline: var(--rf-frame-inset);
+}
+
+.side-navigation[open] {
+  left: var(--rf-frame-inset);
+  width: min(86vw, 360px, var(--rf-app-frame-width));
+  animation-name: frame-menu-enter;
+}
+
+.volunteer-mission-panel[open] {
+  right: var(--rf-frame-inset);
+  width: min(calc(100% - 20px), 420px, var(--rf-app-frame-width));
+  animation-name: frame-mission-enter;
+}
+
+.rf-dialog {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.rf-dialog > header {
+  min-width: 0;
+}
+
+.rf-dialog > header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rf-app:has(.ios-page) .rf-feedback {
+  max-width: min(calc(100% - 32px), calc(var(--rf-app-frame-width) - 32px));
+  overflow-wrap: anywhere;
+}
+
+.ios-page .ios-conversation .rf-chat-compose {
+  max-width: calc(var(--rf-app-frame-width) - 32px);
+}
+
+.rf-app .rf-skip {
+  left: calc(var(--rf-frame-inset) + 12px);
+}
+
+@keyframes frame-menu-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes frame-mission-enter {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-navigation[open],
+  .volunteer-mission-panel[open] { animation: none; }
+}

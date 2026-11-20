@@ -1,3 +1,4 @@
+import { missionStatusLabel } from "../../components/missionStatusLabel";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
@@ -24,8 +25,8 @@ export function VolunteerMissionPanel({ mission, onClose, openerRef }: { mission
     <header><h2>Active mission</h2><button type="button" aria-label="Close active mission" onClick={onClose}><X size={24} /></button></header>
     <div className="volunteer-mission-panel-body">{mission ? <>
       <p className="volunteer-mission-reference">{mission.reference}</p><h3 className="volunteer-mission-title">{mission.title}</h3>
-      <dl className="volunteer-mission-facts"><div><dt>Area</dt><dd>{mission.area}</dd></div><div><dt>People reported</dt><dd>{mission.people}</dd></div><div><dt>Status</dt><dd>{mission.status}</dd></div></dl>
-      <StatusTimeline events={mission.history} formatTime={formatTime} />
+      <dl className="volunteer-mission-facts"><div><dt>Area</dt><dd>{mission.area}</dd></div><div><dt>People reported</dt><dd>{mission.people}</dd></div><div><dt>Status</dt><dd>{missionStatusLabel(mission.status)}</dd></div></dl>
+      {!!mission.history.length && <StatusTimeline events={mission.history} formatTime={formatTime} />}
       <Link className="volunteer-mission-continue" to={`/volunteer/missions/${encodeURIComponent(mission.reference)}`} state={navigationOrigin(location)} onClick={() => { navigating.current = true; onClose(); }}>Continue mission</Link>
     </> : <><h3>No active mission</h3><p>Your accepted mission will appear here.</p><Link className="volunteer-mission-continue" to="/volunteer/missions" state={navigationOrigin(location)} onClick={() => { navigating.current = true; onClose(); }}>Browse missions</Link></>}</div>
   </dialog>, document.body);
