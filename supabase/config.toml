@@ -438,17 +438,22 @@ entrypoint = "./functions/registration/index.ts"
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/firebase-access/*.html" ]
 
+[functions.weather-refresh]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/weather-refresh/index.ts"
+
 [functions.location-forecast]
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/location-forecast/index.ts"
 
+[functions.flood-hub]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/flood-hub/index.ts"
+
 [functions.citizen-push]
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/citizen-push/index.ts"
-
-[functions.weather-refresh]
-enabled = true
-verify_jwt = false
-entrypoint = "./functions/weather-refresh/index.ts"

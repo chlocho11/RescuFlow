@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { Link, useLocation, useSearchParams } from "react-router";
 import { mapDestination } from "../../app/navigation";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
+import { FloodHubForecasts } from "./FloodHubForecasts";
 
 import { GoogleBasemap } from "./GoogleBasemap";
 import { JkmShelterCard } from "./JkmShelterCard";
@@ -406,6 +407,8 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
           </select></label>
           <small>JPS-reported last-hour totals · Nearest to selected location first</small>
         </div>}
+        {path === "/map" && category === "warning" && expanded &&
+          <FloodHubForecasts area={resolveHomeArea(params.get("area"))} />}
         {category === "warning" && data?.officialWarningCheck
           ? <div><p>{data.officialWarningCheck.description}</p><a href={data.officialWarningCheck.url} target="_blank" rel="noreferrer">Open official JPS Flood Alert</a></div>
           : category === "station" && data?.riverUnavailable
