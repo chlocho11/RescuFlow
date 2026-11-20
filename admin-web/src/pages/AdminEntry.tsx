@@ -1,39 +1,49 @@
-import {
-Link, Navigate
-} from "react-router";
-import {
-useSession
-} from "../../../user-web/src/app/context";
-import {
-Brand,
-Heading
-} from "../../../user-web/src/components/ui";
+import { useState } from "react";
+import { authErrorMessage, emailSignIn, firebaseSignOut, googleSignIn } from "../../../user-web/src/lib/googleAuth";
 
-export function AdminEntry() {
-  const { session, signIn } = useSession();
-  if (session?.role === "admin") return <Navigate to="/operations" replace />;
-  return (
-    <div className="admin-entry-page"><aside><Brand/><div><h2>Operations workspace</h2><p>Review requests. Coordinate missions. Monitor source health.</p></div><small>RescuFlow · Selangor</small></aside><div className="admin-entry-content"><div className="rf-admin-entry">
-      <Heading
-        title="Operations access"
-        subtitle="RescuFlow administrative workspace"
-      />
-      <Link className="rf-button primary" to="/sos">Sign in for SOS review</Link>
-      <p>
-        Development access only. No secure Admin authentication or authorization
-        is connected.
-      </p>
-      {import.meta.env.DEV ? (
-        <button className="rf-button primary" onClick={() => signIn("admin")}>
-          Enter development workspace
-        </button>
-      ) : (
-        <p className="rf-note">
-          Admin entry is disabled in production builds until real authentication
-          is configured.
-        </p>
+export function AdminEntry({ pending, issue, signedIn, retry }: {
+  pending?: boolean;
+  issue?: string;
+  signedIn?: boolean;
+  retry?: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function authenticate(action: () => Promise<unknown>) {
+    setBusy(true);
+    setError("");
+    try {
+      await action();
+    } catch (problem) {
+      setError(authErrorMessage(problem));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <main className="admin-login">
+    <div className="admin-login-card">
+      <span className="admin-wordmark">RescuFlow</span>
+      <h1>Admin sign-in</h1>
+      {pending && <p role="status">Checking access…</p>}
+      {(error || issue) && <p role="alert">{error || issue}</p>}
+      {!pending && (signedIn ?
+        <div className="admin-actions">
+          {retry && <button type="button" onClick={retry}>Try again</button>}
+          <button type="button" onClick={() => void authenticate(firebaseSignOut)} disabled={busy}>Sign out</button>
+        </div> :
+        <form onSubmit={event => {
+          event.preventDefault();
+          const fields = new FormData(event.currentTarget);
+          void authenticate(() => emailSignIn(String(fields.get("email")).trim(), String(fields.get("password"))));
+        }}>
+          <label>Email<input name="email" type="email" autoComplete="username" required /></label>
+          <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+          <button className="admin-primary" disabled={busy}>Sign in</button>
+          <button type="button" disabled={busy} onClick={() => void authenticate(googleSignIn)}>Continue with Google</button>
+        </form>
       )}
-      <a href="/">Open public application</a>
-    </div></div></div>
-  );
+    </div>
+  </main>;
 }

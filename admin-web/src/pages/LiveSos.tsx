@@ -1,78 +1,145 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
-import { authErrorMessage, emailSignIn, firebaseSignOut, googleSignIn, observeIdentity } from "../../../user-web/src/lib/googleAuth";
+import { formatAdminDateTime } from "./adminDateTime";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { radarZoom } from "../../../user-web/src/components/maps/rainViewer";
+import { useRainRadar } from "../../../user-web/src/components/maps/useRainRadar";
+import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
 import { supabase } from "../../../user-web/src/lib/supabase";
-import { Heading, Section } from "../../../user-web/src/components/ui";
+import { Section } from "../../../user-web/src/components/ui";
 import { ReportPhotos } from "../../../user-web/src/pages/citizen/ReportPhotos";
 import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
 
 type Row = {
-  reference: string; received_at: string; status: "under_review" | "approved" | "rejected" | "assigned";
-  review_note: string | null; original: Omit<SosInput, "photos">;
+  reference: string; received_at: string; status: keyof typeof labels;
+  assigned_at: string | null; review_note: string | null; original: Omit<SosInput, "photos">;
   citizen_sos_photos: { ordinal: number; name: string }[];
 };
-const labels = { under_review: "Under review", approved: "Approved", rejected: "Rejected", assigned: "Assigned" };
-const time = (value: string) => new Date(value).toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur" });
+const labels = {
+  under_review: "Under review", approved: "Approved", rejected: "Rejected", assigned: "Assigned",
+  en_route: "En route", assistance_in_progress: "Assistance in progress", completed: "Completed",
+};
 
-export function LiveSos() {
+type Mode = "queue" | "operations" | "missions" | "dashboard";
+type Filter = "All" | "Pending" | "Approved" | "Rejected" | "Ongoing" | "Completed";
+const missionStatuses = ["assigned", "en_route", "assistance_in_progress", "completed"];
+const titles = { queue: "SOS Approval Queue", operations: "Live Ops", missions: "Mission Monitoring", dashboard: "Dashboard" };
+const center = { lat: 3.12, lng: 101.55 };
+const liveOpsTopic = "admin:live-ops";
+const liveOpsRefreshMs = 15_000;
+
+export function LiveSos({ mode }: { mode: Mode }) {
   const { id } = useParams();
-  const [uid, setUid] = useState<string | null | undefined>(undefined);
-  const [authIssue, setAuthIssue] = useState("");
-  const [busy, setBusy] = useState(false);
-  useEffect(() => observeIdentity(user => setUid(user?.uid ?? null), () => {
-    setUid(null); setAuthIssue("Sign-in could not be restored.");
-  }), []);
-
-  async function authenticate(action: () => Promise<unknown>) {
-    setBusy(true); setAuthIssue("");
-    try { await action(); }
-    catch (error) { setAuthIssue(authErrorMessage(error)); }
-    finally { setBusy(false); }
-  }
-
-  return <main className="admin-request-queue" style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem" }}>
-    <Heading title="SOS Requests" subtitle="Review submitted Citizen requests" />
-    <p><Link to="/login">Admin workspace</Link>{uid && <> · <button type="button" disabled={busy} onClick={() => void authenticate(firebaseSignOut)}>Sign out</button></>}</p>
-    {authIssue && <p role="alert">{authIssue}</p>}
-    {uid === undefined ? <p role="status">Checking sign-in…</p> : uid ? <ReviewWorkspace key={uid + ":" + (id ?? "")} id={id} /> :
-      <form className="rf-toolbar" onSubmit={event => {
-        event.preventDefault();
-        const fields = new FormData(event.currentTarget);
-        void authenticate(() => emailSignIn(String(fields.get("email")).trim(), String(fields.get("password"))));
-      }}>
-        <label>Email <input name="email" type="email" autoComplete="username" required /></label>
-        <label>Password <input name="password" type="password" autoComplete="current-password" required /></label>
-        <button className="rf-button primary" disabled={busy}>Sign in</button>
-        <button className="rf-button" type="button" disabled={busy} onClick={() => void authenticate(googleSignIn)}>Continue with Google</button>
-      </form>}
-  </main>;
+  return <ReviewWorkspace key={mode + ":" + (mode === "operations" ? "" : id ?? "")}
+    mode={mode} id={mode === "operations" ? undefined : id} selected={mode === "operations" ? id : undefined} />;
 }
 
-function ReviewWorkspace({ id }: { id?: string }) {
+function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveRevision = 0 }: {
+  id?: string; selected?: string; mode: Mode; drawer?: boolean; onDecision?: () => void; liveRevision?: number;
+}) {
+  const navigate = useNavigate();
+  const [casesOpen, setCasesOpen] = useState(true);
+  const [radarEnabled, setRadarEnabled] = useState(false);
+  const [radarCenter, setRadarCenter] = useState(center);
+  const radar = useRainRadar(radarEnabled, radarCenter);
+  const [filter, setFilter] = useState<Filter>(mode === "missions" ? "Ongoing" : "All");
   const [rows, setRows] = useState<Row[]>();
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
+  const [broadcastRevision, setBroadcastRevision] = useState(0);
+  const automatic = mode === "operations" || drawer;
+  useEffect(() => {
+    if (mode !== "operations") return;
+    let disposed = false;
+    let channel: ReturnType<typeof supabase.channel> | undefined;
+    let pending: number | undefined;
+    function refreshFromBroadcast() {
+      if (disposed || document.visibilityState === "hidden" || pending !== undefined) return;
+      pending = window.setTimeout(() => {
+        pending = undefined;
+        setBroadcastRevision(value => value + 1);
+      }, 200);
+    }
+    void supabase.realtime.setAuth().then(() => {
+      if (disposed) return;
+      channel = supabase.channel(liveOpsTopic, { config: { private: true } })
+        .on("broadcast", { event: "cases-changed" }, refreshFromBroadcast)
+        .subscribe(status => { if (status === "SUBSCRIBED") refreshFromBroadcast(); });
+    }).catch(() => {
+      // Periodic authorized reads still work when Realtime is unavailable.
+    });
+    return () => {
+      disposed = true;
+      window.clearTimeout(pending);
+      if (channel) void supabase.removeChannel(channel);
+    };
+  }, [mode]);
+
   useEffect(() => {
     const controller = new AbortController();
+    let timer: number | undefined;
+    let loading = false;
     async function load() {
-      const permission = await supabase.rpc("can_review_citizen_sos").abortSignal(controller.signal);
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]);
+      const permission = await supabase.rpc("can_review_citizen_sos").abortSignal(signal);
       if (permission.error) throw new Error("SOS reviewer access could not be checked.");
       if (permission.data !== true) throw new Error("This account does not have SOS reviewer access.");
       const request = supabase.from("citizen_sos_requests")
-        .select("reference,received_at,status,review_note,original,citizen_sos_photos(ordinal,name)");
-      const result = await (id ? request.eq("reference", id) : request.order("received_at", { ascending: false }).limit(100)).abortSignal(controller.signal);
+        .select("reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name)");
+      if (id) request.eq("reference", id);
+      else {
+        if (mode === "operations") request.not("status", "in", "(completed,rejected)");
+        if (mode === "missions") {
+          request.in("status", filter === "Completed" ? ["completed"] : missionStatuses.filter(status => status !== "completed"));
+        }
+        if (mode === "queue") {
+          if (filter === "Pending") request.eq("status", "under_review");
+          if (filter === "Approved") request.in("status", ["approved", ...missionStatuses]);
+          if (filter === "Rejected") request.eq("status", "rejected");
+        }
+        request.order("received_at", { ascending: false }).limit(100);
+      }
+      const result = await request.abortSignal(signal);
       if (result.error) throw new Error("Requests could not be loaded.");
-      if (!controller.signal.aborted) setRows(result.data as Row[]);
+      if (!controller.signal.aborted) {
+        const next = result.data as Row[];
+        setRows(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+      }
     }
-    void load().catch((issue: unknown) => {
-      if (!controller.signal.aborted) { setRows(undefined); setError(issue instanceof Error ? issue.message : "Requests could not be loaded."); }
-    });
-    return () => controller.abort();
-  }, [id, revision]);
+    function refreshCases() {
+      if (loading || controller.signal.aborted) return;
+      window.clearTimeout(timer);
+      loading = true;
+      void load().then(() => {
+        if (!controller.signal.aborted) setError("");
+      }).catch((issue: unknown) => {
+        if (!controller.signal.aborted) {
+          setRows(undefined);
+          setError(issue instanceof Error ? issue.message : "Requests could not be loaded.");
+        }
+      }).finally(() => {
+        loading = false;
+        if (automatic && !controller.signal.aborted && document.visibilityState !== "hidden") {
+          timer = window.setTimeout(refreshCases, liveOpsRefreshMs);
+        }
+      });
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") window.clearTimeout(timer);
+      else refreshCases();
+    }
+    refreshCases();
+    if (automatic) document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [id, mode, revision, filter, automatic, broadcastRevision, liveRevision]);
 
   async function review(reference: string, decision: "approved" | "rejected") {
+    if (busy) return;
     if (decision === "rejected" && !note.trim()) { setError("Enter a reason the Citizen can see."); return; }
     setBusy(true); setError("");
     try {
@@ -80,36 +147,127 @@ function ReviewWorkspace({ id }: { id?: string }) {
       if (issue) throw new Error(issue.code === "40001" ? "This request was already reviewed. Refresh to see the decision." : "The review could not be confirmed. Refresh before trying again.");
       setRows(undefined);
       setRevision(value => value + 1);
+      onDecision?.();
     } catch (issue) { setError(issue instanceof Error ? issue.message : "Review could not be confirmed."); }
     finally { setBusy(false); }
   }
 
   const row = rows?.[0];
   const facts = row?.original;
-  return <section className="admin-queue-surface">
-    <div className="rf-toolbar">{id && <Link to="/sos">Back to SOS Requests</Link>}<button className="rf-button" disabled={busy} onClick={() => { setRows(undefined); setError(""); setRevision(value => value + 1); }}>Refresh</button></div>
+  const refresh = () => { setRows(undefined); setError(""); setRevision(value => value + 1); };
+  const tabs: Filter[] = mode === "missions" ? ["Ongoing", "Completed"] : ["All", "Pending", "Approved", "Rejected"];
+  const markers = useMemo(() => mode === "operations" ? (rows ?? []).flatMap(item => {
+      const position = item.original.location.point;
+      return position ? [{ id: item.reference, title: item.original.emergency, kind: "case" as const, sample: false,
+        position, summary: item.original.location.address, meta: "", status: labels[item.status] }] : [];
+  }) : [], [mode, rows]);
+  if (mode === "operations") {
+    return <section className="admin-live-ops" aria-label="Live Ops">
+      <div className="admin-map-tools" role="group" aria-label="Map controls">
+        <div className="admin-radar">
+          <button type="button" aria-pressed={radarEnabled} onClick={() => setRadarEnabled(value => !value)}>Rain radar</button>
+          {radarEnabled && <>
+            {radar.status && <small role="status">{radar.status}</small>}
+            {radar.frame && Array.isArray(radar.frames) && <>
+              <small>Radar frame <time dateTime={new Date(radar.frame.time * 1000).toISOString()}>
+                {formatAdminDateTime(new Date(radar.frame.time * 1000).toISOString())} MYT
+              </time></small>
+              {radar.frames.length > 1 && <div className="admin-radar-playback">
+                <button type="button" onClick={radar.togglePlayback}>{radar.playing ? "Pause" : "Play"}</button>
+                <input type="range" aria-label="Radar frame" min={0} max={radar.frames.length - 1}
+                  value={radar.index} onChange={event => radar.seek(Number(event.target.value))}
+                  aria-valuetext={formatAdminDateTime(new Date(radar.frame.time * 1000).toISOString()) + " MYT"} />
+              </div>}
+            </>}
+            <small><a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">Radar by RainViewer</a></small>
+          </>}
+        </div>
+        <button type="button" aria-expanded={casesOpen} aria-controls="admin-active-cases"
+          onClick={() => setCasesOpen(value => !value)}>
+          {casesOpen ? "Hide active cases" : "Show active cases"}
+        </button>
+      </div>
+      <div className="admin-map-workspace">
+      <div className="admin-basemap" data-radar={radarEnabled}><GoogleBasemap items={markers} center={center} zoom={radarEnabled ? radarZoom : 9}
+        radarMode={radarEnabled} radarFrame={radar.frame} onViewportCenter={radarEnabled ? setRadarCenter : undefined}
+        onSelect={reference => navigate(`/operations/${reference}`)} /></div>
+      {selected && <aside className="admin-case-detail" aria-label="Case details">
+        <ReviewWorkspace key={selected} mode="queue" id={selected} drawer onDecision={refresh} liveRevision={broadcastRevision} />
+      </aside>}
+      <aside id="admin-active-cases" className="admin-active-cases" aria-label="Active cases" hidden={!casesOpen}>
+        <header><h1>Active cases</h1><button type="button" onClick={refresh}>Refresh</button></header>
+        {error && <p role="alert">{error}</p>}
+        {!rows && !error && <p role="status">Loading cases…</p>}
+        {rows?.length === 0 && <p>No active cases.</p>}
+        {rows?.map(item => <Link className="admin-case-card" aria-current={selected === item.reference ? "true" : undefined}
+          key={item.reference} to={`/operations/${item.reference}`}>
+          <strong>{item.original.emergency}</strong>
+          <small>{item.original.location.address}</small>
+          <div className="admin-case-meta">
+            <span className="admin-status" data-status={item.status}>{labels[item.status]}</span>
+            <small>{item.original.people} {item.original.people === 1 ? "person" : "people"}</small>
+          </div>
+        </Link>)}
+      </aside>
+      </div>
+    </section>;
+  }
+
+  const back = drawer ? "/operations" : mode === "missions" ? "/missions" : "/sos";
+  return <section className="admin-page">
+    <header className="admin-page-heading">
+      <h1>{id && facts ? facts.emergency : titles[mode]}</h1>
+      {id ? <Link to={back}>{drawer ? "Close" : "Back"}</Link> : <button onClick={refresh}>Refresh</button>}
+    </header>
+    <div className={id ? "admin-content admin-record" : "admin-content"}>
+    {!id && mode !== "dashboard" && <div className="admin-filters" aria-label="Filter by status">
+      {tabs.map(tab => <button key={tab} type="button" aria-pressed={filter === tab} onClick={() => {
+        if (filter !== tab) { setError(""); setRows(undefined); setFilter(tab); }
+      }}>{tab}</button>)}
+    </div>}
     {error && <p role="alert">{error}</p>}
-    {!rows && !error && <p role="status">Loading SOS requests…</p>}
-    {rows?.length === 0 && <p>{id ? "Request not found." : "No submitted requests."}</p>}
-    {!id && !!rows?.length && <div className="rf-table-wrap"><table className="rf-table">
-      <thead><tr><th>Reference</th><th>Situation</th><th>People</th><th>Status</th><th>Received (MYT)</th><th>Action</th></tr></thead>
+    {!rows && !error && <p role="status">Loading requests…</p>}
+    {mode === "dashboard" && rows && <div className="admin-metrics admin-summary">
+      <Link to="/sos" data-tone="pending"><span>Awaiting review</span><strong>{rows.filter(item => item.status === "under_review").length}</strong></Link>
+      <Link to="/missions" data-tone="active"><span>Ongoing missions</span><strong>{rows.filter(item => item.status !== "completed" && missionStatuses.includes(item.status)).length}</strong></Link>
+      <Link to="/missions" data-tone="complete"><span>Completed missions</span><strong>{rows.filter(item => item.status === "completed").length}</strong></Link>
+      <p>Counts cover the latest {rows.length} SOS requests.</p>
+    </div>}
+    {id && rows?.length === 0 && <p>Request not found.</p>}
+    {!id && mode !== "dashboard" && rows && <div className="admin-table-wrap"><table className="admin-table">
+      <thead><tr><th>{mode === "missions" ? "Mission" : "Request"}</th><th>Location</th><th>{mode === "missions" ? "Started (MYT)" : "Submitted (MYT)"}</th><th>Status</th><th><span className="admin-visually-hidden">Action</span></th></tr></thead>
       <tbody>{rows.map(item => <tr key={item.reference}>
-        <td>{item.reference}</td><td>{item.original.emergency}<small>{item.original.location.address}</small></td><td>{item.original.people}</td><td>{labels[item.status]}</td><td>{time(item.received_at)}</td><td><Link to={`/sos/${item.reference}`}>Review</Link></td>
-      </tr>)}</tbody>
+        <td><strong>{item.original.emergency}</strong><small>{item.original.people} {item.original.people === 1 ? "person" : "people"}</small></td>
+        <td>{item.original.location.address}</td>
+        <td className="admin-date-cell">{mode === "missions" ? (item.assigned_at ? formatAdminDateTime(item.assigned_at) : "—") : formatAdminDateTime(item.received_at)}</td>
+        <td><span className="admin-status" data-status={item.status}>{item.status === "under_review" ? "Pending" : labels[item.status]}</span></td>
+        <td><Link to={`${back}/${item.reference}`}>{item.status === "under_review" ? "Review" : "View"} ›</Link></td>
+      </tr>)}
+      {!rows.length && <tr><td colSpan={5}>{mode === "missions" ? "No missions in this view." : "No requests in this view."}</td></tr>}
+      </tbody>
     </table></div>}
     {id && row && facts && <>
-      <Section title="Original Citizen submission">
-        <p>{row.reference} · {labels[row.status]} · {time(row.received_at)} MYT</p>
-        <p>{facts.description}</p>
+      <Section title="Citizen report">
+        <div className="admin-record-meta">
+          <span className="admin-status" data-status={row.status}>{labels[row.status]}</span>
+          <time dateTime={row.received_at}>{formatAdminDateTime(row.received_at)} MYT</time>
+          <span className="admin-record-reference">{row.reference}</span>
+        </div>
+        {facts.description && <p className="admin-report-text">{facts.description}</p>}
+      </Section>
+      <Section title="Case details">
         <dl className="rf-facts">
-          <div><dt>Emergency</dt><dd>{facts.emergency}</dd></div>
           <div><dt>Water level</dt><dd>{facts.waterLevel}</dd></div>
           <div><dt>People</dt><dd>{facts.people}</dd></div>
           <div><dt>Extra help</dt><dd>{facts.extraHelp.join(", ") || "None reported"}</dd></div>
           <div><dt>Reported urgency</dt><dd>{facts.reportedUrgency || "Not specified"}</dd></div>
-          <div><dt>Location</dt><dd>{facts.location.address} {facts.location.point?.lat}, {facts.location.point?.lng}</dd></div>
-          {facts.contact && <div><dt>Contact</dt><dd>{facts.contact.fullName} · {facts.contact.phone}</dd></div>}
+          <div className="admin-fact-wide"><dt>Location</dt><dd>{facts.location.address}
+            {facts.location.point && <small>{facts.location.point.lat}, {facts.location.point.lng}</small>}
+          </dd></div>
+          {facts.contact && <div className="admin-fact-wide"><dt>Contact</dt><dd>{facts.contact.fullName}<small>{facts.contact.phone}</small></dd></div>}
         </dl>
+      </Section>
+      <Section title="Photos">
         <ReportPhotos photos={row.citizen_sos_photos.map(photo => ({
           name: photo.name,
           async loadUrl(signal) {
@@ -121,10 +279,14 @@ function ReviewWorkspace({ id }: { id?: string }) {
       </Section>
       <Section title="Review decision">
         {row.status === "under_review" ? <>
-          <label>Note visible to Citizen (required for rejection)<textarea value={note} maxLength={1000} disabled={busy} onChange={event => setNote(event.target.value)} /></label>
-          <div className="rf-toolbar"><button className="rf-button primary" disabled={busy} onClick={() => void review(row.reference, "approved")}>Approve</button><button className="rf-button" disabled={busy} onClick={() => void review(row.reference, "rejected")}>Reject</button></div>
-        </> : <p>{labels[row.status]}{row.review_note && ` · ${row.review_note}`}</p>}
+          <label className="admin-field">Decision note<small>Visible to the citizen. Required when rejecting.</small><textarea value={note} maxLength={1000} disabled={busy} onChange={event => setNote(event.target.value)} /></label>
+          <div className="rf-toolbar"><button disabled={busy} onClick={() => void review(row.reference, "rejected")}>Reject</button><button className="admin-primary" disabled={busy} onClick={() => void review(row.reference, "approved")}>Approve request</button></div>
+        </> : <>
+          <span className="admin-status" data-status={row.status}>{labels[row.status]}</span>
+          {row.review_note && <p className="admin-report-text">{row.review_note}</p>}
+        </>}
       </Section>
     </>}
+    </div>
   </section>;
 }
