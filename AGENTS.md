@@ -162,6 +162,9 @@ without repeatedly requesting the same permission.
 - Keep commits small and meaningful. Commit or deploy only within owner
   authorisation. New work requires an authorised increment. Do not infer
   authorisation from an old checklist or historical task-specific amendment.
+- Owner instruction, 21 November 2026: make a separate local commit after each
+  completed and verified feature/function. Keep unrelated features in separate
+  commits. This standing commit permission does not authorise pushing or deployment.
 - Keep the status checklist current and preserve historical evidence with its date.
   A rendered screen or a passing isolated test alone does not establish completion.
 

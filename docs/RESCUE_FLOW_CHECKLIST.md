@@ -1,7 +1,5 @@
 # RescuFlow status and verification checklist
 
-Updated 19 November 2026 during the owner-approved documentation cleanup.
-
 ## Malaysia spatial rain preview — 21 November 2026
 
 - Isolated `/rain-spatial-preview.html` uses the existing Google Maps loader and
@@ -16,7 +14,6 @@ Updated 19 November 2026 during the owner-approved documentation cleanup.
   normal Forecast API limits do not establish a spatial transfer allowance.
   Experimental GPL-2.0 renderer distribution obligations need checking before integration.
 - [Preview, data flow, source references and limitations](OPEN_METEO_SPATIAL_PREVIEW.md).
-
 
 ## Active flood PPS verification — 20 November 2026
 
@@ -44,7 +41,6 @@ Updated 19 November 2026 during the owner-approved documentation cleanup.
   No Supabase import, schedule, deployment or commit was performed.
 - [Data workflow and manual command](JKM_SHELTER_MANUAL_UPDATES.md).
 
-
 ## Manual JPS rainfall implementation — 20 November 2026
 
 - Shared Citizen/Volunteer rainfall layer now reads a manually replaced public
@@ -66,7 +62,6 @@ Updated 19 November 2026 during the owner-approved documentation cleanup.
   context; no calculated substitute or blanket accuracy guarantee is provided.
 - Manual command and limitations: [rainfall guide](JPS_RAINFALL_MANUAL_UPDATES.md).
   No hosted data changes, deployment, commit, or scheduled retrieval performed.
-
 
 ## Manual JPS layer verification — 20 November 2026
 
@@ -93,7 +88,6 @@ The original run below is retained as superseded evidence.
   deployment, or scheduled retrieval were performed. See [manual update guide](JPS_MANUAL_UPDATES.md).
 
 Updated 19 November 2026 during the owner-approved documentation cleanup.
-
 
 ## How to use this checklist
 
@@ -134,12 +128,13 @@ commit. Existing hosted migrations must be inspected before any deployment.
 | Open-Meteo forecast | 92-location selector and forecast cache implemented. Four towns have the scheduled refresh path. | Prior live reads returned 24 hourly and 7 daily entries for checked towns. Recheck current schedule logs, outages, freshness, and town switching. Other towns fetch on demand. | Citizen/Volunteer Home |
 | Official weather warnings | District-aware Home display and Selangor warning cache code exist. | Prior hosted schema read found the statewide column. Current sender deployment, freshness, district matching, and Kuala Lumpur coverage need an audit. | Home weather warning area and weather cache |
 | RainViewer | Radar toggle, supported zoom, playback, attribution, and coverage state implemented. | Prior browser verification recorded. Recheck current coverage and phone controls. | Citizen Map → Radar |
-| JPS water levels | Three-station Klang manual snapshot/local Supabase pilot and Water level layer implemented. | Saved readings are historical and must display stale when old. Verify local stack, timestamps, and missing readings. 67-station import, recurring ingestion, and measured rainfall remain pending reuse clearance and implementation. | Citizen Map → Klang → Water level |
+| JPS water levels | 67-station Selangor manual file and shared Citizen/Volunteer Water level layer implemented locally on 20 November. Earlier three-station local Supabase pilot retained. | Corrected manual selection on 20 Nov returns 67/67 latest valid cleaned readings (15:15–15:45 MYT); trailing JPS missing placeholders no longer erase real observations. Actual observation dates remain visible; old/missing/unclassified readings have neutral icons. No recurring retrieval or hosted deployment. See [manual update guide](JPS_MANUAL_UPDATES.md). | Citizen/Volunteer Map → Water level |
 | 80% rain advisories | Local forecast-handler/advisory code and Citizen Alerts UI implemented. | Controlled threshold, time-window, stale-data, selected-town, and duplicate tests passed previously. Deployment and qualifying live scheduled-event verification remain pending. | Citizen Home town picker → Alerts |
 | SOS in-app notifications | Alerts derives SOS events from tracking history with subscription code. | Verify Admin approval and each progress event arrive while Alerts is open and Track is closed. | Citizen → Alerts |
 | Closed-tab push | Migration, sender, service worker, credentials/schedule setup work exist. Browser opt-in was confirmed. | Current hosted configuration requires inspection. Actual receipt with the Citizen tab closed remains unverified. | Citizen Settings → SOS status notifications |
 | AI assistance and priority | FastAPI/Pydantic/Gemini architecture approved. Connected SOS enrichment has no verified implementation evidence in this review. | Approve concrete contracts and deterministic priority policy, implement enrichment, verify failures, and evaluate multilingual messages. | Future Admin SOS enrichment view |
-| Live flood forecasts/shelters | FloodHub integration files and shelter-layer UI exist. | Current provider deployment, data validity, reuse, and live shelter status are unverified. Sample layers must retain their labels. | Citizen Map → Forecast or Shelters |
+| Live flood forecasts | FloodHub integration files exist. | Current provider deployment, data validity and reuse remain unverified. Sample layers must retain their labels. | Citizen Map → Forecast |
+| Active flood shelters | JKM flood-only manual file and shared Citizen/Volunteer cards and pins implemented locally. | 13 SEL / 0 KL verified on 20 Nov; compact phone layout, empty state, map focus and Google Maps destination checked. Manual data is current only as of its displayed source update time. Hosted deployment and real-phone checks remain pending. | Citizen/Volunteer Map → Shelters / PPS |
 | Reproducible release | Earlier core commits exist alongside local changes. | Review diffs, verify migration/deployment state, reconcile documentation, and commit authorised changes as a known baseline. | Git history, Supabase migrations/functions, current checklist |
 
 ## Retained live test evidence

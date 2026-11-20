@@ -3,9 +3,6 @@
 Mobile-first Citizen and Volunteer application using React, Vite and TypeScript.
 The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handover.
 
-
-
-
 ## Active flood shelters — 20 November 2026
 
 Citizen and Volunteer Map → Shelters / PPS now read active flood PPS from JKM.
@@ -25,7 +22,6 @@ The browser loads the saved file; no JKM credentials, Supabase writes, backgroun
 schedule, or hosted deployment are added. Occupancy percentages are not a count
 of available beds. See [manual shelter guide](../docs/JKM_SHELTER_MANUAL_UPDATES.md).
 
-
 ## Manual JPS rainfall — 20 November 2026
 
 Citizen and Volunteer Map → Rainfall use all 306 JPS-listed entries (243 Selangor,
@@ -42,7 +38,6 @@ source validation and known table/history differences. The command replaces
 `public/data/jps-rainfall.json` once. No Supabase import, schedule, or deployment
 is added. Measured rainfall remains separate from forecast probability and warnings.
 
-
 ## Manual Selangor water levels — 20 November 2026
 
 Citizen and Volunteer Map → Water level now display the 67 verified JPS stations.
@@ -57,8 +52,7 @@ once, then reload the map. See [manual update guide](../docs/JPS_MANUAL_UPDATES.
 This uses `public/data/jps-water-levels.json`; no Docker, database write, JPS
 schedule, or hosted deployment is added. Rainfall and official warnings stay separate.
 
-
-## Confirmed migration direction â€” 4 November 2026
+## Confirmed migration direction — 4 November 2026
 
 Firebase Authentication stays. The active registration adapter now uses Supabase
 PostgreSQL, private Storage and Edge Functions/database transactions. Existing
@@ -70,7 +64,7 @@ OAuth/email/mobile acceptance remains pending; live SDK and SQL checks passed.
 Billing and old cloud resource deletion remain unchanged. Realtime subscriptions,
 Admin approval and operational SOS/mission commands are separate increments.
 
-## Live weather and flood data implementation plan â€” 9 November 2026
+## Live weather and flood data implementation plan — 9 November 2026
 
 ### Planned implementation order
 
@@ -80,11 +74,11 @@ Admin approval and operational SOS/mission commands are separate increments.
    locations on 9 November 2026. Request 25 hourly rows, discard
    the current hour and confirm 24 future rows in Malaysia time with temperature,
    weather code, precipitation probability, rain and showers. Confirm seven
-   daily forecasts with weather codes and lowâ€“high temperatures. Credit
+   daily forecasts with weather codes and low–high temperatures. Credit
    Open-Meteo under CC BY 4.0 and record any data transformations.
-   [Forecast API](https://open-meteo.com/en/docs) Â· [Usage limits](https://open-meteo.com/en/pricing)
+   [Forecast API](https://open-meteo.com/en/docs) · [Usage limits](https://open-meteo.com/en/pricing)
 2. [x] **Update Citizen Home and Select Location.** Start the selector with the
-   complete approved Aâ€“Z list. Filter by place name, alias or district as the
+   complete approved A–Z list. Filter by place name, alias or district as the
    user types, and show the district or territory alongside each result.
    Use Open-Meteo for both forecast views. Keep the
    existing blue Home panel and add a 24-hour horizontal scroller with rounded
@@ -92,7 +86,7 @@ Admin approval and operational SOS/mission commands are separate increments.
    rounded box beneath the tiles. Scroll the chart and tiles together so each
    point stays aligned with its hour. Below the panel, add a collapsed
    **7-day forecast** row styled like **River level**. Opening it shows the
-   daily outlook and lowâ€“high temperatures. Keep official MET Malaysia warnings
+   daily outlook and low–high temperatures. Keep official MET Malaysia warnings
    in their own card. Update the forecast when the selected area changes.
    The local production build was verified in Edge with live responses for
    Subang Jaya and Kuala Lumpur before the Supabase cache was added.
@@ -142,7 +136,7 @@ warning clearly identifies it. Otherwise, show the official text and validity
 period in a panel. Keep recent radar, measured station readings and forecast
 rain distinct. SOS and mission integration is a separate increment.
 
-### Approved Aâ€“Z forecast locations
+### Approved A–Z forecast locations
 
 The catalogue covers cities and towns in Selangor and includes Kuala Lumpur
 as one federal-territory entry. It starts with the Selangor gazetteer's
@@ -159,10 +153,10 @@ returned 24 future hourly rows from 9 November at 15:00 to 10 November at
 weather codes, precipitation probability, rain, showers and daily lows and
 highs were present for every location.
 
-[Selangor MyGeoName gazetteer](https://mygeoname.mygeoportal.gov.my/exportpdffasa3.jsp?kodnegeri=10) Â·
-[Selangor local authorities](https://jkrdaerah.selangor.gov.my/portal/public/pages/98) Â·
-[Selangor districts and towns](https://www.visitselangor.com/information/districts-map/) Â·
-[Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) Â·
+[Selangor MyGeoName gazetteer](https://mygeoname.mygeoportal.gov.my/exportpdffasa3.jsp?kodnegeri=10) ·
+[Selangor local authorities](https://jkrdaerah.selangor.gov.my/portal/public/pages/98) ·
+[Selangor districts and towns](https://www.visitselangor.com/information/districts-map/) ·
+[Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) ·
 [Petaling district office](https://petaling.selangor.gov.my/index.php/pages/view/13?mid=89)
 
 | Location | District or territory | Latitude | Longitude | Coordinate source |
@@ -306,7 +300,7 @@ timestamp, and the page distinguishes no matching active warnings from stale
 or unavailable data. A live check at 01:56 MYT on 9 November 2026 returned no
 matching records and verified that state on Citizen Home in Edge.
 
-## Historical Firebase registration persistence â€” 27 October 2026
+## Historical Firebase registration persistence — 27 October 2026
 
 The current source connects verified Firebase accounts to private Citizen profiles
 and pending Volunteer applications through callable Functions. Volunteer uploads
@@ -322,7 +316,7 @@ remain to be checked. See
 Approval, Volunteer IDs and operational SOS/mission actions remain unconnected.
 The older authentication notes below describe the earlier integration stage.
 
-## Current authentication â€” 25 October 2026
+## Current authentication — 25 October 2026
 
 `/login` and `/volunteer/login` now use real Firebase Google popup sign-in against
 the `rescuflow` project. `/account` and `/volunteer/account` display the name and
