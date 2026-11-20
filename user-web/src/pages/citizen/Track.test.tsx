@@ -44,7 +44,7 @@ it("shows new requests and each stored mission stage automatically", async () =>
   await advance();
   expect(screen.getByText("Assigned")).toBeInTheDocument();
   const stages = [
-    ["en_route", "En route"],
+    ["en_route", "On the way"],
     ["assistance_in_progress", "Assistance in progress"],
     ["completed", "Completed"],
   ];
@@ -57,7 +57,7 @@ it("shows new requests and each stored mission stage automatically", async () =>
   fireEvent.click(screen.getByRole("button", { name: "Completed" }));
   fireEvent.click(screen.getByRole("button", { name: /Medical help.*Completed/ }));
   const detail = within(screen.getByRole("dialog"));
-  expect(detail.getByText("En route")).toBeInTheDocument();
+  expect(detail.getByText("On the way")).toBeInTheDocument();
   expect(detail.getByText("Assistance in progress")).toBeInTheDocument();
   view.unmount();
   const reads = readRequests.mock.calls.length;

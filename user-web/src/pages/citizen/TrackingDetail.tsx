@@ -1,3 +1,4 @@
+import { missionStatusLabel } from "../../components/missionStatusLabel";
 import { StatusTimeline } from "../../components/StatusTimeline";
 import { useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
@@ -21,7 +22,7 @@ export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; o
   const nextStages = record.status === "Under review" ? ["Admin review", "Assigned"] : record.status === "Approved" ? ["Assigned"] : [];
   const events = [...record.history, ...nextStages.filter(label => !record.history.some(event => event.label === label)).map(label => ({ label, at: undefined }))];
   return <article className="tracking-detail">
-    <small className="track-reference">Reference: {record.reference}</small><span className={`track-status is-${record.status.toLowerCase().replaceAll(" ", "-")}`}>{record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : record.status}</span>
+    <small className="track-reference">Reference: {record.reference}</small><span className={`track-status is-${record.status.toLowerCase().replaceAll(" ", "-")}`}>{record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : missionStatusLabel(record.status)}</span>
     <h2>{title}</h2>
     {record.status === "Under review" && <p>Your request was received. An Admin will review it.</p>}
     {record.status === "Approved" && <p>An Admin approved your request. A Volunteer has not been assigned yet.</p>}
