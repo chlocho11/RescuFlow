@@ -11,7 +11,7 @@ export function Alerts({ admin = false, dataSource = notificationSource, preview
 function CitizenAlerts({ dataSource, preview }: { dataSource: NotificationSource; preview: boolean }) {
   const { session } = useSession();
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
-  const { snapshot, error, retry } = useNotifications(dataSource, preview ? undefined : session?.uid);
+  const { snapshot, error, retry } = useNotifications(dataSource, preview || prefix ? undefined : session?.uid);
   const records = snapshot?.records || [];
   return <section className="notification-page"><h1>Alerts</h1>
     {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>Notifications are unavailable.</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>No notifications yet</h2><p>Warnings and rescue updates will appear here.</p></div> : <ul className="notification-list" aria-label="Notifications">
