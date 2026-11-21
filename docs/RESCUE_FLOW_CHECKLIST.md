@@ -9,8 +9,9 @@
 - 28 focused tests and production build passed. Chrome verified a real active
   warning for Subang Jaya and KL, one card after reload, existing SOS cards and
   no horizontal overflow at 375 px. Real-phone verification remains pending.
-- Local only; no new schedule, migration or push. Updated ingestion parser is
-  not deployed; future KL-only ingestion still requires that deployment.
+- Hosted parser deployed with owner approval; one-off refresh verified at
+  16:03 MYT. Klang live Alerts showed one valid warning. Existing 15-minute
+  job active; no new schedule, migration, frontend hosting deployment or push.
 - [Test cases, data flow and viewing guide](OFFICIAL_WEATHER_ALERTS_TEST_CASES.md).
 ## Shared Forecast layer integration — 21 November 2026
 

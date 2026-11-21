@@ -58,11 +58,15 @@ Selangor and W.P. Kuala Lumpur. Existing SOS notifications remained visible.
 
 ## Deployment limits
 
-Local app implementation only. The updated weather-refresh parser is committed
-but not deployed. Alerts re-evaluates original text already present in the cache,
-which fixed the verified statewide/KL warning. The old hosted parser may omit
-future KL-only warnings; deploying the parser is required for complete KL-only
-ingestion. No weather push delivery or real-phone verification is claimed.
-
+Hosted weather-refresh parser deployed on 21 November 2026 with owner
+approval. Ran the existing authenticated refresh once; no schedule changes.
+The resulting cache timestamp was 2026-11-21T08:03:19.024Z (16:03 MYT).
+Stored area assignments included all nine Selangor districts and Kuala Lumpur.
+Chrome verified /alerts?area=Klang showed exactly one THUNDERSTORMS WARNING,
+issued 14:30 MYT, valid until 18:00 MYT, checked 16:03 MYT. Expanded original
+provider text explicitly named Selangor and W.P. Kuala Lumpur. Existing SOS
+notifications remained visible. The existing */15 refresh job was active.
+The frontend was verified on the real local app at localhost:5173; no frontend
+hosting deployment was performed. No weather push or real-phone test claimed.
 Sources: [data.gov.my weather API](https://developer.data.gov.my/realtime-api/weather),
 [MET Malaysia](https://www.met.gov.my/).
