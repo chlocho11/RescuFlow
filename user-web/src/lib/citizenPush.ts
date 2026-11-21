@@ -10,6 +10,15 @@ let preferenceSequence = 0;
 let preferenceWrite: Promise<unknown> = Promise.resolve();
 let workerUpgrade: Promise<ServiceWorkerRegistration> | undefined;
 
+async function boundedWeatherPreflight<T>(operation: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([operation, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Weather notification setup timed out. Please retry.')), 8_000);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+
 export function supportsCitizenPush() {
   return window.isSecureContext && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 }
@@ -69,13 +78,16 @@ export function syncCitizenWeatherArea(uid: string, area: HomeArea): Promise<boo
 }
 
 async function saveWeatherArea(uid: string, area: HomeArea, sequence: number) {
-  if (auth.currentUser?.uid !== uid || !await citizenPushEnabled(uid)) return false;
-  // Check the worker script once per page load so existing permitted devices
-  // upgrade from the earlier SOS-only handler without closing every app tab.
-  workerUpgrade ??= navigator.serviceWorker.register(workerPath).catch(error => { workerUpgrade = undefined; throw error; });
-  await workerUpgrade;
-  const registration = await navigator.serviceWorker.getRegistration(workerPath);
-  const subscription = await registration?.pushManager.getSubscription();
+  const subscription = await boundedWeatherPreflight((async () => {
+    if (auth.currentUser?.uid !== uid || !await citizenPushEnabled(uid) || sequence !== preferenceSequence) return null;
+    // Bound browser setup separately from the issued RPC. A timed-out preflight
+    // can finish later but cannot write a stale town or hold the command queue.
+    workerUpgrade ??= boundedWeatherPreflight(navigator.serviceWorker.register(workerPath))
+      .catch(error => { workerUpgrade = undefined; throw error; });
+    await workerUpgrade;
+    const registration = await navigator.serviceWorker.getRegistration(workerPath);
+    return await registration?.pushManager.getSubscription();
+  })());
   if (!subscription || auth.currentUser?.uid !== uid || sequence !== preferenceSequence) return false;
   const { data, error } = await supabase.rpc('set_citizen_weather_area', {
     p_uid: uid, p_endpoint: subscription.endpoint, p_area: area,

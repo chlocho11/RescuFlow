@@ -39,3 +39,18 @@ it('reports failed persistence and permits a later retry', async () => {
   await expect(syncCitizenWeatherArea('TEST-ONLY-citizen', 'Klang')).rejects.toThrow(/could not be saved/);
   expect(await syncCitizenWeatherArea('TEST-ONLY-citizen', 'Klang')).toBe(true);
 });
+it('releases the serialized queue after a hung device preflight and ignores its late result', async () => {
+  vi.useFakeTimers();
+  let finish!: (value: unknown) => void;
+  const registration = { pushManager: { getSubscription: async () => ({ endpoint: 'https://fcm.googleapis.com/TEST-ONLY' }) } };
+  const getRegistration = vi.fn().mockImplementationOnce(() => new Promise(resolve => { finish = resolve; })).mockResolvedValue(registration);
+  vi.stubGlobal('navigator', { serviceWorker: { getRegistration, register: async () => registration } });
+  const old = syncCitizenWeatherArea('TEST-ONLY-citizen', 'Klang');
+  const failure = expect(old).rejects.toThrow(/timed out/i);
+  await vi.advanceTimersByTimeAsync(8_000); await failure;
+  expect(await syncCitizenWeatherArea('TEST-ONLY-citizen', 'Kajang')).toBe(true);
+  finish(registration); await Promise.resolve(); await Promise.resolve();
+  expect(rpc).toHaveBeenCalledTimes(1);
+  expect(rpc).toHaveBeenLastCalledWith('set_citizen_weather_area', expect.objectContaining({ p_area: 'Kajang' }));
+  vi.useRealTimers();
+});

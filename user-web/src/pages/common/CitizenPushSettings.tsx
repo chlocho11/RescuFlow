@@ -1,12 +1,16 @@
 import { Bell } from "lucide-react";
 import { useEffect, useState } from "react";
 import { citizenPushConfigured, citizenPushEnabled, disableCitizenPush, enableCitizenPush, supportsCitizenPush } from "../../lib/citizenPush";
+import { retryWeatherPreferenceSync, useWeatherSyncState } from "../../lib/weatherPreferenceSyncState";
+import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
 
 export function CitizenPushSettings({ uid }: { uid?: string }) {
   const [enabled, setEnabled] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const supported = supportsCitizenPush();
+  const area = useSelectedForecastArea();
+  const weatherSync = useWeatherSyncState(uid, area);
   useEffect(() => {
     if (!uid) return;
     let active = true;
@@ -22,6 +26,8 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
       if (enabled) await disableCitizenPush(uid);
       else await enableCitizenPush(uid);
       setEnabled(!enabled);
+      if (enabled) window.dispatchEvent(new CustomEvent('rescuflow:push-disabled', { detail: { uid } }));
+      else retryWeatherPreferenceSync();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Notification settings could not be saved.");
     } finally {
@@ -43,5 +49,16 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
         enabled ? "Notifications are on for this browser." : !citizenPushConfigured ? "Notifications are unavailable right now." :
         "Get SOS updates and official weather warnings for your selected town, even when the tab is closed. Delivery depends on browser and device support.")}
     </p>
+    {uid && <div className="ios-footer-copy">
+      <p>Selected town: {area}.</p>
+      <p role="status">{weatherSync?.status === "saving" ? `Saving notification town: ${area}…` :
+        weatherSync?.status === "saved" ? `Notification town confirmed: ${area}.` :
+        weatherSync?.status === "failed" ? "Notification town could not be saved. Your local selection is unchanged." :
+        weatherSync?.status === "disabled" ? "Weather notifications are off for this browser." :
+        "Notification town has not been confirmed for this browser."}
+        {weatherSync?.confirmedArea && weatherSync.status !== "saved" ? ` Last confirmed town: ${weatherSync.confirmedArea}.` : ""}
+      </p>
+      {weatherSync?.status === "failed" && <button type="button" className="rf-button" onClick={retryWeatherPreferenceSync}>Retry notification town</button>}
+    </div>}
   </>;
 }

@@ -12,6 +12,7 @@ import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 import { WeatherWarningNotice } from '../../pages/citizen/WeatherWarningNotice';
 import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
 import { WeatherPushPreferenceSync } from '../../lib/WeatherPushPreferenceSync';
+import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weatherPreferenceSyncState';
 
 
 
@@ -39,6 +40,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const volunteer = role === "volunteer";
   // Reading another town's warning must not change the notification subscription.
   const selectedTown = useSelectedForecastArea();
+  const weatherSync = useWeatherSyncState(session?.uid, selectedTown);
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
       {!volunteer && <WeatherPushPreferenceSync uid={session?.uid} area={selectedTown} />}
@@ -72,6 +74,11 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         className={path.endsWith("/map") ? "rf-main map-page" : "rf-main"}
       >
         <Feedback />
+        {!volunteer && (weatherSync?.status === 'saving' || weatherSync?.status === 'failed') && <div className="ios-footer-copy" role="status">
+          <p>{weatherSync.status === 'saving' ? `Saving weather notification town: ${selectedTown}…` :
+            `Weather notification town could not be saved. Your selected town remains ${selectedTown}.${weatherSync.confirmedArea ? ` Last confirmed notification town: ${weatherSync.confirmedArea}.` : ''}`}</p>
+          {weatherSync.status === 'failed' && <button type="button" className="rf-button" onClick={retryWeatherPreferenceSync}>Retry notification town</button>}
+        </div>}
         {!volunteer && <WeatherWarningNotice uid={session?.uid} area={selectedTown} />}
         <Outlet />
       </main>
