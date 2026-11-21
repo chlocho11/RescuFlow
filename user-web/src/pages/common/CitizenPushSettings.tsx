@@ -33,7 +33,7 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
     <div className="ios-inset-group">
       <div className="ios-settings-row">
         <span className="ios-settings-icon red"><Bell size={20} aria-hidden="true" /></span>
-        <span>SOS status notifications</span>
+        <span>SOS &amp; weather notifications</span>
         <button type="button" className="rf-button" disabled={!uid || !supported || (!citizenPushConfigured && !enabled) || busy}
           onClick={() => void toggle()}>{busy ? "Saving…" : enabled ? "Turn off" : "Turn on"}</button>
       </div>
@@ -41,7 +41,7 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
     <p className="ios-footer-copy" role="status">
       {message || (!uid ? "Sign in as a Citizen to enable notifications." : !supported ? "This browser does not support notifications for this app." :
         enabled ? "Notifications are on for this browser." : !citizenPushConfigured ? "Notifications are unavailable right now." :
-        "Get notified when your SOS is approved or your mission status changes, even when Track is closed.")}
+        "Get SOS updates and official weather warnings for your selected town, even when the tab is closed. Delivery depends on browser and device support.")}
     </p>
   </>;
 }

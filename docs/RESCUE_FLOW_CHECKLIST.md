@@ -1,5 +1,22 @@
 # RescuFlow status and verification checklist
 
+## Local warning display, nearby readings and weather notifications — 21 November 2026
+
+- Shared Home and Citizen Alerts use short structured town warning cards, with
+  original national bulletin collapsed. Nearby uses actual 10 km from selected
+  town centre, fresh elevated water and positive measured rainfall, source times.
+- Real Klang card and fresh-reading empty state verified in Chrome; populated
+  nearby list covered by controlled tests, not claimed live. 23 display/nearby
+  tests passed; lazy data chunks preserved.
+- Citizen in-app notice and selected-town browser push implemented. 12 focused
+  notification tests and hosted rollback SQL tests passed; build/type/lint passed.
+- Hosted migration 202611210001 and citizen-push sender deployed; existing
+  one-minute job unchanged. Chrome permission enabled; real Klang warning accepted
+  by push provider once. Second sender run kept receipt/attempt counts at one.
+  Owner confirmed physical Windows receipt; closed-tab weather test pending.
+  Real-phone delivery and Home Screen installation compatibility remain unverified.
+- [Local display tests](LOCAL_WEATHER_UPDATES_TEST_CASES.md) and
+  [Weather notification tests and viewing guide](WEATHER_NOTIFICATION_TEST_CASES.md).
 ## Official weather warnings in Citizen Alerts — 21 November 2026
 
 - Selected-town/district matching, explicit statewide Selangor and Kuala Lumpur,

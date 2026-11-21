@@ -9,6 +9,9 @@ import { MobilePage } from "./MobilePage";
 import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
+import { WeatherWarningNotice } from '../../pages/citizen/WeatherWarningNotice';
+import { selectedForecastArea } from '../../pages/citizen/selectedForecastArea';
+import { WeatherPushPreferenceSync } from '../../lib/WeatherPushPreferenceSync';
 
 
 
@@ -34,8 +37,10 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
     document.getElementById("rf-main")?.focus({ preventScroll: true });
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
+  const selectedTown = selectedForecastArea(new URLSearchParams(location.search).get('area'));
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
+      {!volunteer && <WeatherPushPreferenceSync uid={session?.uid} area={selectedTown} />}
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
@@ -66,6 +71,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
         className={path.endsWith("/map") ? "rf-main map-page" : "rf-main"}
       >
         <Feedback />
+        {!volunteer && <WeatherWarningNotice uid={session?.uid} area={selectedTown} />}
         <Outlet />
       </main>
       <BottomNavigation volunteer={volunteer} />

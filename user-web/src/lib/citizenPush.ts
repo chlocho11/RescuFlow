@@ -1,9 +1,14 @@
 import { supabase } from "./supabase";
 import { auth } from "./firebase";
+import { selectedForecastArea } from '../pages/citizen/selectedForecastArea';
+import type { HomeArea } from '../pages/citizen/homeAreas';
 
 const workerPath = `${import.meta.env.BASE_URL}citizen-push-worker.js`;
 const publicKey = import.meta.env.VITE_CITIZEN_PUSH_VAPID_PUBLIC_KEY?.trim();
 const deviceOwnerKey = "rescuflow:citizen-push-owner";
+let preferenceSequence = 0;
+let preferenceWrite: Promise<unknown> = Promise.resolve();
+let workerUpgrade: Promise<ServiceWorkerRegistration> | undefined;
 
 export function supportsCitizenPush() {
   return window.isSecureContext && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
@@ -48,6 +53,35 @@ export async function enableCitizenPush(uid: string) {
     throw error;
   }
   localStorage.setItem(deviceOwnerKey, uid);
+  await syncCitizenWeatherArea(uid, selectedForecastArea(new URLSearchParams(window.location.search).get('area')));
+  window.dispatchEvent(new Event('rescuflow:push-enabled'));
+}
+
+export function syncCitizenWeatherArea(uid: string, area: HomeArea): Promise<boolean> {
+  const sequence = ++preferenceSequence;
+  // Serialize writes; an older RPC cannot finish after a newer town preference.
+  const task = preferenceWrite.catch(() => {}).then(async () => {
+    if (sequence !== preferenceSequence) return false;
+    return await saveWeatherArea(uid, area, sequence);
+  });
+  preferenceWrite = task;
+  return task;
+}
+
+async function saveWeatherArea(uid: string, area: HomeArea, sequence: number) {
+  if (auth.currentUser?.uid !== uid || !await citizenPushEnabled(uid)) return false;
+  // Check the worker script once per page load so existing permitted devices
+  // upgrade from the earlier SOS-only handler without closing every app tab.
+  workerUpgrade ??= navigator.serviceWorker.register(workerPath).catch(error => { workerUpgrade = undefined; throw error; });
+  await workerUpgrade;
+  const registration = await navigator.serviceWorker.getRegistration(workerPath);
+  const subscription = await registration?.pushManager.getSubscription();
+  if (!subscription || auth.currentUser?.uid !== uid || sequence !== preferenceSequence) return false;
+  const { data, error } = await supabase.rpc('set_citizen_weather_area', {
+    p_uid: uid, p_endpoint: subscription.endpoint, p_area: area,
+  }).abortSignal(AbortSignal.timeout(5000));
+  if (error || data !== true) throw new Error('Weather notification town could not be saved. Try enabling notifications again.');
+  return true;
 }
 
 export async function disableCitizenPush(uid: string) {
