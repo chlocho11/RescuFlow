@@ -2,6 +2,13 @@
 
 ## Nearby updates expanded to 30 km — 21 November 2026
 
+- Live recheck after 17:15 MYT: current MET feed no longer names Petaling/PJ.
+  Four nearby groups means no View all button. Opened actual Sepang warning at
+  375×812 and reloaded PJ Alerts directly; hosted push town stayed Klang both
+  times, Home stayed Klang, no overflow. PJ correctly showed no current match.
+  Six controlled scope/expansion tests reran and passed. Current live PJ click
+  and expanded-list check blocked by current feed contents, not reported as passed.
+
 - Home combines official MET warning district groups and fresh elevated river or
   measured rainfall observations, sorted within 30 km of the selected town centre.
 - Warning distances refer to the nearest covered verified town centre, not an

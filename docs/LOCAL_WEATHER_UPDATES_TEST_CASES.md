@@ -24,6 +24,27 @@
 
 ## Viewing guide
 
+### Live navigation recheck — 21 November, after 17:15 MYT
+
+- Hosted preference before navigation: one enabled weather device, area Klang.
+- The latest MET bulletin changed at 17:00, cached at 17:15:04 MYT. It names
+  Klang, Kuala Selangor, Sabak Bernam, Kuala Langat and Sepang; no Petaling/PJ.
+  The real nearby list therefore had four groups, and View all was correctly absent.
+- At 375×812, opened the Sepang group from Nearby updates. Alerts showed Bandar
+  Bukit Puchong 2 / Sepang, valid until 21:00 MYT. No horizontal overflow.
+  Returning Home still displayed Klang; hosted preference remained Klang.
+- Opened PJ Alerts directly to exercise a full reload. It correctly showed no
+  matching warnings in the latest cached feed; hosted preference stayed Klang.
+  No obsolete PJ bulletin was inserted.
+- Six controlled checks reran successfully (NearbyTownReadings and
+  WeatherNoticeScope), including PJ URL preserving Klang and expansion from
+  five to eight combined rows and back. This is distinct from live-browser evidence.
+- Current live PJ click and live expanded list could not be repeated because the
+  current official feed has no PJ entry and only four nearby groups. Earlier live
+  five-to-seven expansion evidence above remains historical, not a current-feed claim.
+- Browser phone-width testing only; no physical phone test, provider sends,
+  manual JPS scrape, application code change or deployment in this recheck.
+
 1. Citizen Home: choose Klang. Below the forecast, the official warning shows
    area, provider conditions, validity, issue time and checked time.
 2. Read official warning expands the full original national bulletin. Other
