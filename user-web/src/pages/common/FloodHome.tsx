@@ -7,6 +7,7 @@ import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource } from "../citizen/homeData";
 import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
+import { useHomeRequest } from "../citizen/useHomeRequest";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { LocationForecast } from "../citizen/LocationForecast";
 import { OfficialWeatherWarnings } from '../citizen/OfficialWarningAlerts';
@@ -33,6 +34,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const [params] = useSearchParams();
   const area = useSelectedForecastArea();
   const uid = volunteer ? null : session?.uid || null;
+  const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
+  const ownedRequest = useHomeRequest(ownedRequestEnabled ? uid ?? undefined : undefined);
   const key = JSON.stringify([area, uid]);
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<LoadState | null>(null);
@@ -50,7 +53,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const awareness = result?.status === "ready" ? result.data.awareness : null;
   const advisory = awareness && awareness.status !== "unavailable" ? awareness.advisory : null;
   const rainfall = awareness && awareness.status !== "unavailable" ? awareness.rainfall : null;
-  const request = uid && result?.status === "ready" ? result.data.request : null;
+  const request = ownedRequestEnabled ? ownedRequest : uid && result?.status === "ready" ? result.data.request : null;
+  const requestLoading = ownedRequestEnabled ? request === null : !result;
   const content = result?.status === "ready" ? result.data.content : undefined;
   const warnings = content?.weatherWarnings;
   const liveWarnings = dataSource === homeDataSource && showLocationForecast;
@@ -153,7 +157,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </Link> : <div className="home-request-row">
         <span className="home-row-icon"><ClipboardList size={23} /></span><div className="home-row-copy">
           <strong>{!uid ? "Your request updates" : request?.status === "empty" ? "No active rescue request" : "Your request updates"}</strong>
-          <p>{!uid ? "Sign in to view your request." : !result ? "Loading…" : result.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
+          <p>{!uid ? "Sign in to view your request." : requestLoading ? "Loading…" : !ownedRequestEnabled && result?.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
           {!uid && <Link to="/access">Sign in <ChevronRight size={14} /></Link>}
         </div>
       </div>}

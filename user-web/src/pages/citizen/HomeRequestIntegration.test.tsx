@@ -1,0 +1,35 @@
+import { act, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, expect, it, vi } from 'vitest';
+import { CitizenHome } from './CitizenHome';
+const identity = vi.hoisted(() => ({ uid: 'owner' as string | null }));
+const load = vi.hoisted(() => vi.fn());
+vi.mock('../../app/context', () => ({ useSession: () => ({ session: identity.uid ? { uid: identity.uid } : null }) }));
+vi.mock('./trackingData', () => ({ trackingUpdateIntervalMs: 5000, trackingSource: { load } }));
+vi.mock('./LocationForecast', () => ({ LocationForecast: () => <div>Forecast</div> }));
+vi.mock('./useOfficialWeatherWarnings', () => ({ useOfficialWeatherWarnings: () => ({ feed: null, retry: vi.fn() }) }));
+vi.mock('./OfficialWarningAlerts', () => ({ OfficialWeatherWarnings: () => null }));
+vi.mock('./NearbyTownReadings', () => ({ NearbyTownReadings: () => null }));
+vi.mock('../../components/maps/GoogleBasemap', () => ({ GoogleBasemap: () => <div>Basemap</div> }));
+vi.mock('./homeData', async importOriginal => {
+  const original = await importOriginal<typeof import('./homeData')>();
+  return { ...original, homeDataSource: { load: async () => ({ awareness: { status: 'unavailable' }, request: { status: 'unavailable' } }) } };
+});
+afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); identity.uid = 'owner'; load.mockReset(); });
+it('connects the default Home to confirmed owned Track state independently of awareness', async () => {
+  vi.stubEnv('VITE_SUPABASE_URL', 'https://configured.example');
+  vi.useFakeTimers();
+  load.mockResolvedValue({ status: 'ready', records: [{ reference: 'TEST-OWNED', status: 'En route', submittedAt: '2026-11-21T12:00:00Z' }] });
+  const view = render(<MemoryRouter><CitizenHome /></MemoryRouter>);
+  await act(async () => {});
+  const request = within(screen.getByRole('region', { name: 'Your rescue request' }));
+  expect(request.getByText('TEST-OWNED')).toBeVisible();
+  expect(request.getByText('En route')).toBeVisible();
+  load.mockResolvedValue({ status: 'ready', records: [{ reference: 'TEST-OWNED', status: 'Completed', submittedAt: '2026-11-21T12:00:00Z' }] });
+  await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+  expect(request.getByText('Completed')).toBeVisible();
+  identity.uid = null;
+  view.rerender(<MemoryRouter><CitizenHome /></MemoryRouter>);
+  expect(request.queryByText('TEST-OWNED')).toBeNull();
+  expect(request.getByText('Sign in to view your request.')).toBeVisible();
+});
