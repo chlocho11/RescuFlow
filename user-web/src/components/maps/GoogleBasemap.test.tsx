@@ -2,8 +2,10 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { importLibrary } from '@googlemaps/js-api-loader';
 import { GoogleBasemap } from './GoogleBasemap';
+import { createRainForecast, type RainForecastController } from './rainForecast';
 
 vi.mock('@googlemaps/js-api-loader', () => ({ setOptions: vi.fn(), importLibrary: vi.fn() }));
+vi.mock('./rainForecast', () => ({ createRainForecast: vi.fn() }));
 const load = vi.mocked(importLibrary);
 const setZoom = vi.fn();
 const setOptions = vi.fn();
@@ -16,6 +18,27 @@ const mapConstructor = vi.fn(function () {
   };
 });
 const props = { items: [], onSelect: vi.fn(), zoom: 9 };
+
+it('loads Forecast only when enabled and disposes its controller when switching to radar', async () => {
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  const controller = { setHour: vi.fn(), setPlaying: vi.fn(), retry: vi.fn(), destroy: vi.fn() };
+  vi.mocked(createRainForecast).mockReturnValue(controller);
+  const controllerRef: { current: RainForecastController | null } = { current: null };
+  const publish = vi.fn();
+  const { rerender, unmount } = render(<GoogleBasemap {...props} forecastMode={false} forecastControllerRef={controllerRef} onForecastState={publish} />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+  act(() => tilesLoaded());
+  expect(createRainForecast).not.toHaveBeenCalled();
+  rerender(<GoogleBasemap {...props} forecastMode forecastControllerRef={controllerRef} onForecastState={publish} />);
+  expect(createRainForecast).toHaveBeenCalledOnce();
+  expect(controllerRef.current).toBe(controller);
+  expect(setOptions).toHaveBeenCalledWith({ minZoom: 4, maxZoom: 10 });
+  rerender(<GoogleBasemap {...props} forecastMode={false} radarMode forecastControllerRef={controllerRef} onForecastState={publish} />);
+  expect(controller.destroy).toHaveBeenCalledOnce();
+  expect(controllerRef.current).toBeNull();
+  unmount();
+  expect(controller.destroy).toHaveBeenCalledOnce();
+});
 
 it.each([0, null])('renders rainfall %s with millimetres and last-hour context rather than forecast probability', async (oneHourMm) => {
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');

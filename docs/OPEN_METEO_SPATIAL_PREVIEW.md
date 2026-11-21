@@ -2,6 +2,11 @@
 
 This is an isolated experiment, not an integrated Citizen/Volunteer feature.
 
+The original standalone preview remains available. Its approved behaviour is now
+integrated locally into both Maps; see [integration test cases and data flow](RAIN_FORECAST_MAP_TEST_CASES.md)
+for current implementation and verification. Historical preview measurements below
+are not a production quota or per-user transfer guarantee.
+
 ## Open and inspect
 
 With the existing user-web Vite server running, open

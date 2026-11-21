@@ -3,6 +3,21 @@
 Mobile-first Citizen and Volunteer application using React, Vite and TypeScript.
 The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handover.
 
+## Rain forecast map layer — 21 November 2026
+
+Citizen **Map → Forecast** and approved Volunteer **Map → Flood → Forecast**
+now display the shared Open-Meteo spatial rain layer. The map opens over Malaysia,
+including Sabah and Sarawak, with smooth colours, twelve hourly frames, MYT time,
+point readings in mm/h and source timestamps. The player stays above bottom
+navigation inside the app frame. Radar and Forecast have separate sources and
+timelines; enabling one disables the other where radar is available.
+
+The external renderer loads only on activation. Reads follow the visible map;
+there is no new backend ingestion, schedule or hosted deployment. Spatial quotas
+remain unconfirmed and the pinned renderer remains experimental. See the
+[executed test cases and verification guide](../docs/RAIN_FORECAST_MAP_TEST_CASES.md)
+for commands, live-browser evidence, source/licence details and remaining limits.
+
 ## Active flood shelters — 20 November 2026
 
 Citizen and Volunteer Map → Shelters / PPS now read active flood PPS from JKM.

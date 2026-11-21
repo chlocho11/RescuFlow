@@ -1,11 +1,12 @@
 /// <reference types="google.maps" />
-import { Component, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { Component, useEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 import type { CitizenMapRecord } from './citizenMapData';
 
 import { configureMaps } from "./mapsLoader";
 import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
+import { createRainForecast, type RainForecastController, type RainForecastState } from './rainForecast';
 const unavailable = "Google Maps could not load. Map layers and available records can still be opened from the list.";
 
 class BasemapBoundary extends Component<{ children: ReactNode; onRetry: () => void }, { failed: boolean }> {
@@ -31,7 +32,7 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
   return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
 }
 
-function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry }: {
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom }: {
   items: (MapItem & { sample?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
   onSelect: (id: string) => void;
   zoom: number;
@@ -46,6 +47,10 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   radarFrame?: RadarFrame;
   onViewportCenter?: (point: google.maps.LatLngLiteral) => void;
   onRetry: () => void;
+  forecastMode?: boolean;
+  onForecastState?: (state: RainForecastState) => void;
+  forecastControllerRef?: RefObject<RainForecastController | null>;
+  onForecastZoom?: (zoom: number) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -53,15 +58,17 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   const viewport = useRef({ center, zoom });
   const markersOnMap = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
   const radarActive = useRef(radarMode);
+  const forecastStateCallback = useRef(onForecastState);
+  useEffect(() => { forecastStateCallback.current = onForecastState; }, [onForecastState]);
   const [ready, setReady] = useState(false);
   const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
   const [status, setStatus] = useState(key ? 'Loading Google Maps…' : 'Google Maps is not configured. The map item list is still available.');
   useEffect(() => { select.current = onSelect; }, [onSelect]);
   useEffect(() => { viewport.current = { center, zoom }; }, [center, zoom]);
   useEffect(() => {
-    radarActive.current = radarMode;
-    for (const marker of markersOnMap.current) marker.gmpClickable = !radarMode;
-  }, [radarMode]);
+    radarActive.current = radarMode || forecastMode;
+    for (const marker of markersOnMap.current) marker.gmpClickable = !radarActive.current;
+  }, [radarMode, forecastMode]);
   useEffect(() => {
     if (!key) return;
     let disposed = false;
@@ -130,13 +137,24 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   }, [ready, onDragPosition]);
   useEffect(() => {
     if (!ready || !map.current) return;
-    if (radarMode !== undefined) {
+    if (forecastMode) {
+      map.current.setOptions({ minZoom: 4, maxZoom: 10 });
+    } else if (radarMode !== undefined) {
       const limit = radarMode ? radarZoom : null;
       map.current.setOptions({ minZoom: limit, maxZoom: limit });
     }
     map.current.setZoom(zoom);
-  }, [zoom, ready, radarMode]);
+  }, [zoom, ready, radarMode, forecastMode]);
   useEffect(() => { if (ready && center) map.current?.panTo(center); }, [center, ready]);
+  useEffect(() => {
+    if (!ready || !map.current || !forecastMode || !onForecastZoom) return;
+    const current = map.current;
+    const listener = current.addListener('zoom_changed', () => {
+      const value = current.getZoom();
+      if (value !== undefined) onForecastZoom(Math.max(4, Math.min(10, value)));
+    });
+    return () => listener.remove();
+  }, [ready, forecastMode, onForecastZoom]);
   useEffect(() => {
     if (!ready || !map.current || !onViewportCenter) return;
     const current = map.current;
@@ -148,6 +166,15 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
     report();
     return () => listener.remove();
   }, [ready, onViewportCenter]);
+  useEffect(() => {
+    if (!ready || !map.current || !forecastMode || radarMode) return;
+    const controller = createRainForecast(map.current, state => forecastStateCallback.current?.(state));
+    if (forecastControllerRef) forecastControllerRef.current = controller;
+    return () => {
+      controller.destroy();
+      if (forecastControllerRef?.current === controller) forecastControllerRef.current = null;
+    };
+  }, [ready, forecastMode, radarMode, forecastControllerRef]);
   useEffect(() => {
     if (!ready || !map.current || !radarFrame) return;
     const layers = map.current.overlayMapTypes;

@@ -42,6 +42,41 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it.each(['/map', '/volunteer/map'])('opens Forecast playback inside the shared map on %s', async path => {
+    render(<MemoryRouter initialEntries={[path]}><CitizenMap dataSource={source} /></MemoryRouter>);
+    const layers = screen.getByRole('group', { name: 'Flood map layers' });
+    await userEvent.click(within(layers).getByRole('button', { name: 'Forecast' }));
+    expect(screen.getByRole('region', { name: 'Rain forecast playback' })).toBeVisible();
+    expect(screen.queryByRole('region', { name: 'Map information' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Radar playback' })).toBeNull();
+    expect(screen.getByLabelText('Test map')).toHaveAttribute('data-zoom', '4');
+    await userEvent.click(screen.getByRole('button', { name: 'Close forecast' }));
+    expect(screen.queryByRole('region', { name: 'Rain forecast playback' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Map information' })).toBeVisible();
+    expect(within(layers).getByRole('button', { name: 'Forecast' })).toHaveFocus();
+  });
+  it('switches Forecast and radar independently without showing both playback panels', async () => {
+    vi.mocked(loadRadarFrames).mockResolvedValue([]);
+    vi.mocked(readRadarCoverage).mockResolvedValue(true);
+    await open();
+    const layers = screen.getByRole('group', { name: 'Flood map layers' });
+    await userEvent.click(within(layers).getByRole('button', { name: 'Forecast' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Rain radar' }));
+    expect(screen.queryByRole('region', { name: 'Rain forecast playback' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Radar playback' })).toBeVisible();
+    await userEvent.click(within(layers).getByRole('button', { name: 'Forecast' }));
+    expect(screen.getByRole('region', { name: 'Rain forecast playback' })).toBeVisible();
+    expect(screen.queryByRole('region', { name: 'Radar playback' })).toBeNull();
+  });
+  it('enables the requested observation layer when leaving Forecast', async () => {
+    await open();
+    const layers = screen.getByRole('group', { name: 'Flood map layers' });
+    await userEvent.click(within(layers).getByRole('button', { name: 'Forecast' }));
+    await userEvent.click(within(layers).getByRole('button', { name: 'Water level' }));
+    expect(screen.queryByRole('region', { name: 'Rain forecast playback' })).toBeNull();
+    expect(within(layers).getByRole('button', { name: 'Water level' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(screen.getByRole('region', { name: 'Map information' })).getByRole('heading', { name: 'Water level' })).toBeVisible();
+  });
   it("shows compact shelter facts and point-to-point navigation without displaying disaster type", async () => {
     const shelterSource: CitizenMapSource = { load: async () => ({ status: "ready", records: [{
       ...records[0], id: "jkm-7902", kind: "shelter", title: "SK Sungai Binjai", sample: false,

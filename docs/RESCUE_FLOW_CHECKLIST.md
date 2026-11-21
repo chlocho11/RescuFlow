@@ -1,5 +1,24 @@
 # RescuFlow status and verification checklist
 
+## Shared Forecast layer integration — 21 November 2026
+
+- Citizen Map and approved Volunteer Map → Flood → Forecast now use the real
+  Open-Meteo ECMWF spatial rain layer. Twelve hourly frames, MYT timestamps,
+  official palette, point mm/h readings and source update/run times are displayed.
+- Playback is inside the shared frame and mutually exclusive with RainViewer
+  radar. Closing/disabling cleans up the forecast's own tiles, requests, timers
+  and listeners. Forecast markers/sample values are excluded.
+- 50 focused tests across five files passed; production build and focused lint
+  passed. Live Chrome verified Citizen autoplay, Volunteer last-hour seeking,
+  point values, radar switching and forecast restoration. The real feed's
+  minute-only UTC timestamp format has a regression test.
+- Both roles fit at 375×812 with no page horizontal overflow; player bottom742
+  remains above navigation. Desktop Volunteer frame containment also verified.
+  No browser console errors in final checks. Real-phone acceptance remains pending.
+- Local integration only: no deployment, provider key, database write or schedule.
+  Experimental GPL-2.0 CDN renderer and unconfirmed spatial quotas remain limits.
+- [Test cases, executed commands, data flow and where to view](RAIN_FORECAST_MAP_TEST_CASES.md).
+
 ## Malaysia spatial rain preview — 21 November 2026
 
 - Owner-requested cleanup: removed region picker and the fixed rectangular

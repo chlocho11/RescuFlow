@@ -217,6 +217,28 @@
 .citizen-map.has-radar { display:grid; grid-template-rows:minmax(0,1fr) auto; }
 .citizen-map.has-radar .citizen-map-basemap { position:relative; grid-row:1; inset:auto; min-height:0; }
 
+.citizen-map.has-forecast { display:grid; grid-template-rows:minmax(0,1fr) auto; }
+.citizen-map.has-forecast .citizen-map-basemap { position:relative; grid-row:1; inset:auto; min-height:0; }
+.citizen-map.has-forecast .citizen-map-flood-layers { grid-row:1; bottom:8px; max-height:calc(100% - 96px); }
+.citizen-map.has-forecast .citizen-map-controls,
+.citizen-map.has-forecast .citizen-map-modes { grid-row:1; }
+.citizen-map-forecast { grid-row:2; z-index:6; min-width:0; max-width:100%; max-height:min(46dvh,290px); overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding:6px 16px 10px; border-top:1px solid #dce5eb; background:#fff; color:#203747; font-size:12px; line-height:1.4; }
+.forecast-player-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.forecast-player-heading strong { font-size:15px; }
+.forecast-player-heading small { margin-left:5px; color:#536571; font-size:11px; font-weight:500; }
+.forecast-player-heading > button { display:grid; place-items:center; flex:none; width:44px; height:44px; min-height:44px; padding:6px; border:0; border-radius:9px; background:transparent; color:#365f7d; }
+.forecast-player-time { text-align:center; font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; }
+.citizen-map-forecast p { margin:3px 0; overflow-wrap:anywhere; }
+.citizen-map-forecast .citizen-map-radar-endpoints { font-size:10px; }
+.citizen-map-forecast .citizen-map-radar-endpoints > span:last-child { text-align:right; }
+.forecast-player-source { display:block; color:#536571; font-size:10px; line-height:1.5; overflow-wrap:anywhere; }
+.forecast-player-source a { color:#365f7d; }
+.forecast-player-stale,.forecast-player-error { color:#8b451f; }
+.forecast-player-error button { min-height:44px; padding:4px 12px; border:1px solid #c7d4de; border-radius:8px; background:#fff; color:#365f7d; }
+.forecast-player-legend { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:4px 0; font-size:10px; }
+.forecast-player-legend span { display:flex; align-items:center; gap:4px; }
+.forecast-player-legend i { display:inline-block; width:12px; height:10px; border-radius:2px; }
+
 .rf-app.rf-citizen.rf-citizen-map-screen { padding-bottom:0; height:100dvh; min-height:0; }
 .citizen-map.has-case-cards .citizen-map-sheet-header.citizen-map-sr { position:absolute; }
 .citizen-map-case-carousel { scrollbar-width:none; }
