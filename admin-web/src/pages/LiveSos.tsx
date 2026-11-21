@@ -33,8 +33,8 @@ export function LiveSos({ mode }: { mode: Mode }) {
     mode={mode} id={mode === "operations" ? undefined : id} selected={mode === "operations" ? id : undefined} />;
 }
 
-function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveRevision = 0 }: {
-  id?: string; selected?: string; mode: Mode; drawer?: boolean; onDecision?: () => void; liveRevision?: number;
+function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveRevision = 0, parentError = "" }: {
+  id?: string; selected?: string; mode: Mode; drawer?: boolean; onDecision?: () => void; liveRevision?: number; parentError?: string;
 }) {
   const navigate = useNavigate();
   const [casesOpen, setCasesOpen] = useState(true);
@@ -48,9 +48,11 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
   const [broadcastRevision, setBroadcastRevision] = useState(0);
-  const automatic = mode === "operations" || drawer;
+  const [dataRevision, setDataRevision] = useState(0);
+  // The workspace owns refresh timing; its drawer follows each confirmed read.
+  const automatic = !drawer;
   useEffect(() => {
-    if (mode !== "operations") return;
+    if (drawer) return;
     let disposed = false;
     let channel: ReturnType<typeof supabase.channel> | undefined;
     let pending: number | undefined;
@@ -74,9 +76,15 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       window.clearTimeout(pending);
       if (channel) void supabase.removeChannel(channel);
     };
-  }, [mode]);
+  }, [drawer]);
 
   useEffect(() => {
+    // A recovery must confirm this detail again; clearing parentError alone
+    // must never restore facts/actions retained before its owner's failure.
+    if (drawer && parentError) {
+      setRows(undefined);
+      return;
+    }
     const controller = new AbortController();
     let timer: number | undefined;
     let loading = false;
@@ -105,10 +113,11 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       if (!controller.signal.aborted) {
         const next = result.data as Row[];
         setRows(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+        if (!drawer) setDataRevision(value => value + 1);
       }
     }
     function refreshCases() {
-      if (loading || controller.signal.aborted) return;
+      if (loading || controller.signal.aborted || document.visibilityState === "hidden") return;
       window.clearTimeout(timer);
       loading = true;
       void load().then(() => {
@@ -130,13 +139,17 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       else refreshCases();
     }
     refreshCases();
-    if (automatic) document.addEventListener("visibilitychange", onVisibilityChange);
+    if (automatic) {
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      window.addEventListener("online", refreshCases);
+    }
     return () => {
       controller.abort();
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("online", refreshCases);
     };
-  }, [id, mode, revision, filter, automatic, broadcastRevision, liveRevision]);
+  }, [id, mode, revision, filter, automatic, drawer, broadcastRevision, liveRevision, parentError]);
 
   async function review(reference: string, decision: "approved" | "rejected") {
     if (busy) return;
@@ -152,7 +165,8 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
     finally { setBusy(false); }
   }
 
-  const row = rows?.[0];
+  // Keep the draft mounted, but withdraw stale facts/actions when its refresh owner fails.
+  const row = parentError ? undefined : rows?.[0];
   const facts = row?.original;
   const refresh = () => { setRows(undefined); setError(""); setRevision(value => value + 1); };
   const tabs: Filter[] = mode === "missions" ? ["Ongoing", "Completed"] : ["All", "Pending", "Approved", "Rejected"];
@@ -192,7 +206,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
         radarMode={radarEnabled} radarFrame={radar.frame} onViewportCenter={radarEnabled ? setRadarCenter : undefined}
         onSelect={reference => navigate(`/operations/${reference}`)} /></div>
       {selected && <aside className="admin-case-detail" aria-label="Case details">
-        <ReviewWorkspace key={selected} mode="queue" id={selected} drawer onDecision={refresh} liveRevision={broadcastRevision} />
+        <ReviewWorkspace key={selected} mode="queue" id={selected} drawer onDecision={refresh} liveRevision={dataRevision} parentError={error} />
       </aside>}
       <aside id="admin-active-cases" className="admin-active-cases" aria-label="Active cases" hidden={!casesOpen}>
         <header><h1>Active cases</h1><button type="button" onClick={refresh}>Refresh</button></header>
@@ -225,7 +239,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
         if (filter !== tab) { setError(""); setRows(undefined); setFilter(tab); }
       }}>{tab}</button>)}
     </div>}
-    {error && <p role="alert">{error}</p>}
+    {(parentError || error) && <p role="alert">{parentError || error}</p>}
     {!rows && !error && <p role="status">Loading requests…</p>}
     {mode === "dashboard" && rows && <div className="admin-metrics admin-summary">
       <Link to="/sos" data-tone="pending"><span>Awaiting review</span><strong>{rows.filter(item => item.status === "under_review").length}</strong></Link>
