@@ -9,6 +9,10 @@ import { homeAreas, homeDataSource } from "../citizen/homeData";
 import { selectedForecastArea } from "../citizen/selectedForecastArea";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { LocationForecast } from "../citizen/LocationForecast";
+import { OfficialWeatherWarnings } from '../citizen/OfficialWarningAlerts';
+import { useOfficialWeatherWarnings } from '../citizen/useOfficialWeatherWarnings';
+import { NearbyTownReadings } from '../citizen/NearbyTownReadings';
+import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
 
 const noMarkers: [] = [];
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
@@ -49,6 +53,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const request = uid && result?.status === "ready" ? result.data.request : null;
   const content = result?.status === "ready" ? result.data.content : undefined;
   const warnings = content?.weatherWarnings;
+  const liveWarnings = dataSource === homeDataSource && showLocationForecast;
+  const official = useOfficialWeatherWarnings(liveWarnings ? area : undefined);
 
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
@@ -85,15 +91,14 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </Link>
     {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
 
-    {warnings ? warnings.status !== "unavailable" && warnings.entries.length > 0 ?
+    {liveWarnings ? <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} /> : warnings ? warnings.status === "ready" && warnings.entries.length > 0 ?
       <section className="home-advisory has-warning" aria-labelledby="home-advisory-title">
       <span className="home-advisory-icon"><TriangleAlert size={21} aria-hidden="true" /></span>
       <div>
         <h2 id="home-advisory-title">Weather warnings for {homeAreas[area].district}</h2>
-          {warnings.status === "stale" && <p>Warning data is stale. Check MET Malaysia for current warnings.</p>}
           {warnings.entries.map((warning, index) => <div key={index}>
             <h3>{warning.title}</h3>
-            <p>{warning.detail}</p>
+            <p>{weatherWarningConditions(warning.detail)}</p>
             <p>Issued <SourceTime value={warning.issuedAt} /> · Valid until <SourceTime value={warning.validTo} /></p>
           </div>)}
           <small>MET Malaysia via data.gov.my · Fetched <SourceTime value={warnings.fetchedAt} /></small>
@@ -132,13 +137,13 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>
 
     <section className="home-nearby" aria-labelledby="home-nearby-title">
-      <div className="home-section-heading"><h2 id="home-nearby-title">Nearby warnings</h2><Link to={awarenessPath("/alerts")}>All alerts <ChevronRight size={15} /></Link></div>
-      <div className="home-nearby-group">
+      <div className="home-section-heading"><h2 id="home-nearby-title">Nearby warnings</h2><Link to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
+      {liveWarnings ? <NearbyTownReadings area={area} /> : <div className="home-nearby-group">
         {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={awarenessPath(item.to === "/map" ? mapDestination(isHomeArea(item.title) ? item.title : area) : item.to)} state={{ returnTo: `${location.pathname}?${params}`, returnLabel: "Home" }} key={item.title}>
           <span className="home-row-icon">{item.to.startsWith("/alerts/") ? <TriangleAlert size={21} /> : <MapPin size={21} />}</span>
           <span className="home-row-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={17} />
         </Link>) : <p className="home-empty-row">Nearby warning information unavailable</p>}
-      </div>
+      </div>}
     </section>
 
     {!volunteer && <section className="home-requests" aria-labelledby="home-requests-title">

@@ -2,6 +2,7 @@ import { TriangleAlert } from 'lucide-react';
 import type { OfficialWarningFeed } from './officialWeatherWarnings';
 import { homeAreas, type HomeArea } from './homeAreas';
 import { notificationTime } from './notificationData';
+import { weatherWarningConditions } from './weatherWarningSummary';
 
 export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeArea; feed: OfficialWarningFeed | null; onRetry(): void }) {
   const district = area === 'Kuala Lumpur' ? 'Kuala Lumpur' : homeAreas[area].district;
@@ -14,6 +15,8 @@ export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeAre
       : <ul className="notification-list" aria-label="Active official weather warnings">{feed.entries.map(warning => <li className="notification-row" key={warning.id}>
         <span className="notification-icon warning" aria-hidden="true"><TriangleAlert size={23} /></span>
         <div className="notification-copy"><span className="notification-type">Official weather warning</span><h3>{warning.title}</h3>
+          <dl className="weather-warning-facts"><div><dt>Area</dt><dd>{area}{area !== district ? ` · ${district} district` : ''}</dd></div>
+            <div><dt>Expected</dt><dd>{weatherWarningConditions(warning.detail)}</dd></div></dl>
           <p>Valid until {notificationTime(warning.validTo)}</p>
           <details><summary>Read official warning</summary><p>{warning.detail}</p><p>Valid from {notificationTime(warning.validFrom)}</p></details>
           <time dateTime={warning.issuedAt}>Issued {notificationTime(warning.issuedAt)}</time>

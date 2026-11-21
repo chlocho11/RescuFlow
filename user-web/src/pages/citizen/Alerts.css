@@ -14,6 +14,14 @@
 .official-weather-status button { min-height:44px; padding:5px 12px; border:1px solid #c7d4de; border-radius:8px; background:#fff; color:#365f7d; }
 .official-weather-source { display:block; margin-top:8px; color:#536571; font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
 .official-weather-source a { color:#365f7d; }
+.weather-warning-facts { margin:10px 0; font-size:14px; line-height:1.5; }
+.weather-warning-facts div { margin:6px 0; }
+.weather-warning-facts dt { color:#536571; font-size:12px; }
+.weather-warning-facts dd { margin:0; overflow-wrap:anywhere; }
+.home-page .official-weather-section { margin:16px 0; }
+.weather-notice { position:relative; z-index:5; margin:10px; padding:12px 14px; border:1px solid #e3c476; border-radius:14px; background:#fff4d7; color:#46390f; overflow-wrap:anywhere; }
+.weather-notice a { display:block; color:inherit; font-weight:600; padding:6px 0; }
+.weather-notice button { min-height:44px; border:0; background:transparent; color:inherit; text-decoration:underline; }
 .notification-list>li+li { border-top:1px solid #cbd3da; }
 .notification-row { display:flex; align-items:flex-start; gap:13px; padding:19px 16px; text-decoration:none; color:#1c1c1e; min-height:100px; }
 .notification-row[data-unread=true] { background:#f0f5fa; }
