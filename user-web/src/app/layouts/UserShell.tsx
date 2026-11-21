@@ -37,7 +37,8 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
     document.getElementById("rf-main")?.focus({ preventScroll: true });
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
-  const selectedTown = selectedForecastArea(new URLSearchParams(location.search).get('area'));
+  // Reading another town's warning must not change the notification subscription.
+  const selectedTown = selectedForecastArea(null);
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
       {!volunteer && <WeatherPushPreferenceSync uid={session?.uid} area={selectedTown} />}

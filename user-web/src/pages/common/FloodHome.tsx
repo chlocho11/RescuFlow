@@ -137,7 +137,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>
 
     <section className="home-nearby" aria-labelledby="home-nearby-title">
-      <div className="home-section-heading"><h2 id="home-nearby-title">Nearby warnings</h2><Link to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
+      <div className="home-section-heading"><h2 id="home-nearby-title">{liveWarnings ? 'Nearby updates' : 'Nearby warnings'}</h2><Link to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
       {liveWarnings ? <NearbyTownReadings area={area} /> : <div className="home-nearby-group">
         {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={awarenessPath(item.to === "/map" ? mapDestination(isHomeArea(item.title) ? item.title : area) : item.to)} state={{ returnTo: `${location.pathname}?${params}`, returnLabel: "Home" }} key={item.title}>
           <span className="home-row-icon">{item.to.startsWith("/alerts/") ? <TriangleAlert size={21} /> : <MapPin size={21} />}</span>

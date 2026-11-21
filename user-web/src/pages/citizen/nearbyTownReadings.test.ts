@@ -10,11 +10,11 @@ function water(id: string, change: Partial<CitizenMapRecord> = {}): CitizenMapRe
     summary: '', meta: '', status: 'Observation', sample: false,
     waterLevel: { levelM: 4.2, observedAt: time, retrievedAt: time, district: 'Klang', condition: 'warning' }, ...change };
 }
-it('calculates distance from the selected town and excludes stations outside 10 km', () => {
+it('calculates distance from the selected town and excludes stations outside 30 km', () => {
   expect(townDistanceKm(homeAreas.Klang, homeAreas.Klang)).toBe(0);
   expect(townDistanceKm({ lat: 0, lng: 0 }, { lat: 0, lng: 1 })).toBeCloseTo(111.195, 2);
-  const result = nearbyTownReadings([water('near'), water('far', { position: { lat: 4, lng: 102 } })], 'Klang', now);
-  expect(result.entries.map(entry => entry.record.id)).toEqual(['near']);
+  const result = nearbyTownReadings([water('near'), water('pj', { position: homeAreas['Petaling Jaya'] }), water('far', { position: { lat: 4, lng: 102 } })], 'Klang', now);
+  expect(result.entries.map(entry => entry.record.id)).toEqual(['near', 'pj']);
 });
 it('skips stale, future, missing, normal and sample water readings', () => {
   const stale = water('stale'); stale.waterLevel!.observedAt = new Date(now - 30 * 60000).toISOString();

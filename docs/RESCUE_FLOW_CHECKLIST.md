@@ -1,5 +1,19 @@
 # RescuFlow status and verification checklist
 
+## Nearby updates expanded to 30 km — 21 November 2026
+
+- Home combines official MET warning district groups and fresh elevated river or
+  measured rainfall observations, sorted within 30 km of the selected town centre.
+- Warning distances refer to the nearest covered verified town centre, not an
+  official warning polygon. Duplicate bulletin/district groups are merged.
+- Nearest five preview and inline View all/collapse verified in Chrome: five to
+  seven to five rows. Petaling group included PJ, Shah Alam and Subang Jaya.
+- At 375 px, no horizontal overflow; nearby list width320. Existing JPS freshness
+  checks preserved. Notifications stay on the saved selected town when visiting
+  another town's warning URL. No backend deployment or schedule change.
+- 23 nearby/cache tests passed; notification scope and client regressions checked
+  separately. Build and focused lint passed. Real-phone testing remains pending.
+- [Data flow, tests and viewing guide](LOCAL_WEATHER_UPDATES_TEST_CASES.md).
 ## Local warning display, nearby readings and weather notifications — 21 November 2026
 
 - Shared Home and Citizen Alerts use short structured town warning cards, with

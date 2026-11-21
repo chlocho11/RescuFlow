@@ -53,7 +53,7 @@ export async function enableCitizenPush(uid: string) {
     throw error;
   }
   localStorage.setItem(deviceOwnerKey, uid);
-  await syncCitizenWeatherArea(uid, selectedForecastArea(new URLSearchParams(window.location.search).get('area')));
+  await syncCitizenWeatherArea(uid, selectedForecastArea(null));
   window.dispatchEvent(new Event('rescuflow:push-enabled'));
 }
 

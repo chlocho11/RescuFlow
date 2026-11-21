@@ -1,6 +1,26 @@
 # Local weather display and nearby observations
 
-21 November 2026. Selected town centre, not device GPS, anchors the 10 km radius.
+21 November 2026. Selected town centre, not device GPS, anchors the 30 km radius.
+
+## 30 km regional update increment
+
+- Nearby updates combines fresh official weather warnings with station observations.
+  Verified town centres within 30 km determine nearby district relevance; no precise
+  MET warning boundary is inferred. The nearest covered town supplies the distance.
+- Group identical bulletins once per district; list covered nearby towns, including
+  Petaling Jaya when relevant from Klang. Sort the combined list by distance.
+- Show nearest five updates. View all expands every matching row inline; Show
+  nearest five collapses it again. Both remain in the shared app frame.
+- Notifications follow the town explicitly saved in the location picker. Visiting
+  another town's warning URL does not change in-app or browser push subscriptions.
+- No new provider, database write, backend deployment or schedule for this increment.
+- 23 focused nearby/cache tests passed. Additional notification-scope/client tests
+  verify that reading a PJ warning leaves saved Klang notifications unchanged.
+- Live Chrome: Klang preview showed five rows; View all expanded to seven district
+  groups, then collapsed to five. Petaling row named Shah Alam, Subang Jaya and PJ.
+  MET cache checked 17:00 MYT, bulletin valid until 18:00 MYT. No fresh JPS readings
+  were presented. At 375 px, list width was 320 px with no horizontal page overflow.
+- Production build and focused lint passed; existing large-bundle advisory remains.
 
 ## Viewing guide
 
@@ -8,8 +28,9 @@
    area, provider conditions, validity, issue time and checked time.
 2. Read official warning expands the full original national bulletin. Other
    states do not fill the default card. Alerts uses the same structured card.
-3. Nearby warnings below the map lists fresh JPS station observations within
-   10 km of the selected town centre. All alerts preserves the selected town.
+3. Nearby updates below the map lists fresh official weather warnings and JPS
+   observations within 30 km of the selected town centre. View all appears when
+   more than five updates match. All alerts preserves the selected town.
 4. Station rows link to their map records. They show source observation time,
    measured value and distance. Observations are not official MET warnings.
 

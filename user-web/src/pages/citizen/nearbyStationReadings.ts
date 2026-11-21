@@ -2,6 +2,7 @@ import type { CitizenMapRecord } from '../../components/maps/citizenMapData';
 import { homeAreas, type HomeArea } from './homeAreas';
 
 type Point = { lat: number; lng: number };
+export const nearbyRadiusKm = 30;
 export type NearbyTownReading = { record: CitizenMapRecord; distanceKm: number; label: string; value: string; observedAt: string };
 export function townDistanceKm(a: Point, b: Point) {
   if (![a.lat, a.lng, b.lat, b.lng].every(Number.isFinite) || Math.abs(a.lat) > 90 || Math.abs(b.lat) > 90 || Math.abs(a.lng) > 180 || Math.abs(b.lng) > 180) return Infinity;
@@ -16,7 +17,7 @@ export function nearbyTownReadings(records: CitizenMapRecord[], area: HomeArea, 
     if (record.sample || seen.has(record.id)) continue;
     seen.add(record.id);
     const distanceKm = townDistanceKm(homeAreas[area], record.position);
-    if (distanceKm > 10) continue;
+    if (distanceKm > nearbyRadiusKm) continue;
     const observation = record.kind === 'station' ? record.waterLevel : record.kind === 'rainfall' ? record.rainfall : undefined;
     const observedAt = observation?.observedAt;
     if (!observedAt || !Number.isFinite(now) || !Number.isFinite(Date.parse(observedAt)) || Date.parse(observedAt) > now || now - Date.parse(observedAt) >= 30 * 60000) continue;

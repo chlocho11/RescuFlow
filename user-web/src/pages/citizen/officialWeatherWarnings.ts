@@ -51,13 +51,17 @@ export function currentOfficialWeatherWarnings(feed: OfficialWarningFeed, now: n
 }
 
 export async function loadOfficialWeatherWarnings(area: HomeArea, signal: AbortSignal, now = Date.now()): Promise<OfficialWarningFeed> {
+  return selectOfficialWeatherWarnings(await loadOfficialWarningCache(signal), area, now);
+}
+
+export async function loadOfficialWarningCache(signal: AbortSignal): Promise<unknown> {
   const base = import.meta.env.VITE_SUPABASE_URL?.trim(), key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
-  if (!base || !key) return unavailable();
+  if (!base || !key) return null;
   try {
     const response = await fetch(`${base}/rest/v1/weather_forecasts?district_id=eq.Ds057&select=warnings_fetched_at,selangor_warnings,warnings&limit=1`, {
       headers: { apikey: key }, signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
     });
-    if (!response.ok) return unavailable();
-    return selectOfficialWeatherWarnings(await response.json(), area, now);
-  } catch { return unavailable(); }
+    if (!response.ok) return null;
+    return await response.json();
+  } catch { return null; }
 }

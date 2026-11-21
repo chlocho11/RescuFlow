@@ -129,3 +129,5 @@
 .rf-home-screen .home-shortcut,
 .rf-home-screen .home-advisory,
 .rf-home-screen .home-map-preview { box-shadow:var(--home-box-shadow); }
+.nearby-view-all { min-height:44px; margin-top:10px; padding:10px 16px; border:1px solid #cbd6df; border-radius:10px; background:white; color:#365f7d; font:inherit; cursor:pointer; }
+.nearby-view-all:focus-visible { outline:3px solid #365f7d; outline-offset:3px; }
