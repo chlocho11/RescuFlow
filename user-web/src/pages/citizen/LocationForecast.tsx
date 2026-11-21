@@ -1,7 +1,7 @@
 import { CalendarDays, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Droplet, Sun } from "lucide-react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import type { HomeArea } from "./homeAreas";
-import { loadLocationForecast } from "./openMeteoForecast";
+import { useLocationForecast } from "./useLocationForecast";
 
 const zone = "Asia/Kuala_Lumpur";
 const hourFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, hour: "numeric", hour12: true });
@@ -24,28 +24,14 @@ function weather(code: number) {
   return { label: "Condition unavailable", Icon: Cloud };
 }
 
-type Forecast = Awaited<ReturnType<typeof loadLocationForecast>>;
-
 export function LocationForecast({ area }: { area: HomeArea }) {
-  const [forecast, setForecast] = useState<Forecast | "unavailable" | null>(null);
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    const controller = new AbortController();
-    void loadLocationForecast(area, controller.signal).then(value => {
-      if (!controller.signal.aborted) setForecast(value);
-    }).catch(() => {
-      if (!controller.signal.aborted) setForecast("unavailable");
-    });
-    return () => controller.abort();
-  }, [area, attempt]);
-
-  const data = forecast === "unavailable" ? null : forecast;
+  const { data, failed, loading, retry } = useLocationForecast(area);
   const points = data?.hours.map((hour, index) => ({
     x: (index + 0.5) * columnWidth, y: 50 - hour.probability * 0.44,
   })) ?? [];
 
   return <>
-    <section className="home-rainfall-panel home-live-forecast" aria-labelledby="home-rainfall-title" aria-busy={forecast === null}>
+    <section className="home-rainfall-panel home-live-forecast" aria-labelledby="home-rainfall-title" aria-busy={loading}>
       <h2 id="home-rainfall-title">Rainfall forecast</h2>
       <p>Next {data?.hours.length ?? 24} hours · {area}</p>
       {data ? <>
@@ -66,7 +52,7 @@ export function LocationForecast({ area }: { area: HomeArea }) {
             </ol>
             <div className="home-rain-chart">
               <h3>Chance of rain</h3>
-              <svg width="100%" height="56" viewBox={`0 0 ${columnWidth * points.length} 56`} aria-hidden="true">
+              <svg width="100%" height="56" viewBox={`0 0 ${columnWidth * Math.max(1, points.length)} 56`} aria-hidden="true">
                 <polyline fill="none" stroke="currentColor" strokeWidth="2" points={points.map(({ x, y }) => `${x},${y}`).join(" ")} />
                 {points.map(({ x, y }) => <circle key={x} cx={x} cy={y} r="3.5" fill="currentColor" />)}
               </svg>
@@ -81,16 +67,15 @@ export function LocationForecast({ area }: { area: HomeArea }) {
           </div>
         </div>
         <div className="home-weather-source">
-          {data.stale && <small>Showing the last available forecast. It may be out of date.</small>}
+          {data.stale && <small role="status">Showing the last available forecast. It may be out of date.</small>}
+          {failed && <small role="status">Forecast refresh failed. Showing retained data.</small>}
+          {data.stale && <button type="button" onClick={retry} disabled={loading}>Try forecast again</button>}
           <small><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Temperatures rounded</small>
           <small>Fetched <time dateTime={new Date(data.fetchedAt).toISOString()}>{fetchFormat.format(data.fetchedAt)} MYT</time></small>
         </div>
       </> : <div role="status">
-        <p>{forecast === null ? "Loading forecast…" : "Forecast unavailable for this location."}</p>
-        {forecast === "unavailable" && <button type="button" onClick={() => {
-          setForecast(null);
-          setAttempt(value => value + 1);
-        }}>Try forecast again</button>}
+        <p>{loading ? "Loading forecast…" : "Forecast unavailable for this location."}</p>
+        {failed && <button type="button" onClick={retry} disabled={loading}>Try forecast again</button>}
       </div>}
     </section>
     {data && <details className="home-daily-forecast">

@@ -1,9 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { HomeHeader } from "../../components/navigation/HomeHeader";
 import { CitizenHome } from "./CitizenHome";
+import { LocationForecast } from "./LocationForecast";
 
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: null }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => null }));
@@ -12,6 +13,23 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+});
+
+it("shows the actual remaining hours, retained-data failure and retry after an elapsed refresh", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-11-22T00:30:00Z"));
+  vi.stubEnv("VITE_SUPABASE_URL", "https://forecast.example.test");
+  const response = { area: "Subang Jaya", stale: false, fetchedAt: Date.now(), days: [],
+    hours: Array.from({ length: 24 }, (_, i) => ({ at: new Date(Date.UTC(2026, 10, 22, 1 + i)).toISOString(), temperature: 26, code: 61, probability: 80, rain: 1, showers: 0 })) };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json(response)).mockRejectedValue(new Error("offline")));
+  render(<LocationForecast area="Subang Jaya" />);
+  await act(async () => { await Promise.resolve(); });
+  expect(screen.getByText(/Next 24 hours/)).toBeVisible();
+  await act(async () => { await vi.advanceTimersByTimeAsync(30 * 60000); });
+  expect(screen.getByText(/Next 23 hours/)).toBeVisible();
+  expect(screen.getByText(/Forecast refresh failed/)).toBeVisible();
+  expect(screen.getByText(/It may be out of date/)).toBeVisible();
+  expect(screen.getByRole("button", { name: "Try forecast again" })).toBeEnabled();
 });
 
 it("shows 24 hours, rain chances and seven days for each location selected on Citizen Home", async () => {
