@@ -77,5 +77,27 @@ use one reactive saved town for Citizen and Volunteer awareness pages.
   enable Geocoding API, then allow Geocoding API alongside Maps JavaScript API in
   that existing restricted key. Preserve website restrictions. No key disclosure
   or replacement needed. Any billing changes remain separately authorised.
-- Live successful lookup remains blocked by provider activation until setup is
-  confirmed and another real request succeeds. Manual selection remains functional.
+- This blocked live success until the owner completed provider activation and
+  key restrictions. The successful recheck below supersedes that pending status.
+
+## Successful real current-location recheck
+
+21 November 2026, after owner confirmed Maps JavaScript API and Geocoding API
+were both enabled and allowed on the existing Maps key.
+
+- Reloaded the current local app, opened Home's picker and clicked Use current
+  location. Real device GPS plus Google reverse geocoding selected Klang from PJ.
+  No mocked coordinates/provider response used in this live check.
+- Home selector showed Klang; real hourly forecast identified Klang and had
+  24 entries. Expanded daily forecast contained seven entries. Nearby radius
+  label changed to 30 km from Klang town centre.
+- Default Map opened at the verified Klang town coordinate. Exact device
+  coordinates were not recorded in this evidence.
+- Default Alerts showed Klang's active THUNDERSTORMS WARNING, issued 17:00 MYT,
+  valid until 21:00 MYT, official cache checked at 18:00 MYT.
+- Hosted weather notification preference read-back showed Klang on the enabled
+  device, both after GPS selection and after navigating Map/Alerts. This proves
+  targeting updated; no new physical Windows delivery or closed-tab test claimed.
+- Returning Home retained Klang. Phone-width 375×812 check showed 24 hourly
+  entries and no horizontal page overflow. Physical-phone acceptance still pending.
+- No SOS action, new backend deployment, migration or schedule change performed.

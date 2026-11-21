@@ -2,12 +2,19 @@
 
 ## Shared selected town and current location — 21 November 2026
 
-- Follow-up diagnosis: real GPS returned, but Google reverse lookup returned
+- Successful live recheck after owner enabled/allowed Geocoding API: real GPS
+  and Google lookup selected Klang from PJ. Home, 24 hourly entries, seven daily
+  entries, nearby radius, default map centre and default Alerts all used Klang.
+  Hosted enabled-device weather preference was Klang before/after navigation.
+  Home retained it; at375×812 no horizontal overflow. Physical-phone check remains
+  pending; no new physical Windows delivery test was claimed. No app change needed.
+
+- Earlier follow-up diagnosis: real GPS returned, but Google reverse lookup returned
   REQUEST_DENIED: Geocoding API not activated. Owner must enable it in the Maps
   key's actual project and allow it on the existing key. Current console account
   default was a different project; no Cloud settings changed. Clear provider
   errors implemented; 18 resolver/Header checks, build and focused lint passed.
-  Successful live GPS-to-town selection remains pending provider setup.
+  This provider setup blocker was resolved in the successful recheck above.
 
 - Manual selection and explicit Home/Map GPS actions now use a shared reactive
   saved town. Home, town forecasts, default maps, Alerts and enabled weather push
