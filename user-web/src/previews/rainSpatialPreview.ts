@@ -10,7 +10,7 @@ type Spatial = {
   getValueFromLatLong: (lat: number, lon: number, url: string, zoom: number) => Promise<{ value: number }>;
 };
 type Metadata = { reference_time: string; last_modified_time: string; valid_times: string[]; variables: string[]; completed: boolean };
-document.querySelector('#preview')!.innerHTML = `<main><header><span>SPATIAL DATA · ISOLATED PREVIEW</span><h1>Malaysia rain forecast</h1><p>Peninsular Malaysia · Sabah · Sarawak</p></header><nav aria-label="Preview region" style="display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 14px"><button data-region="all">Malaysia</button><button data-region="west">Peninsular</button><button data-region="sabah">Sabah</button><button data-region="sarawak">Sarawak</button></nav><div id="map" aria-label="Malaysia rain forecast map"></div><section><div class="heading"><h2 id="time">Initialising…</h2><button id="play" disabled>▶ Play</button></div><input id="hour" type="range" min="0" max="11" value="0" disabled aria-label="Forecast hour"><div class="ends"><span id="start">—</span><span id="end">—</span></div><p id="reading" aria-live="polite">Tap the map to inspect rainfall.</p><div class="legend" id="legend">Loading spatial colour scale…</div><p id="status" role="status">Loading renderer…</p><p id="run" class="note"></p><p id="usage" class="note">Spatial requests: 0 · downloaded: 0 MB</p><p class="note">Real ECMWF IFS spatial forecast from Open-Meteo. Smooth interpolation changes appearance, not model accuracy (~9 km). Rainfall rate in mm/h; not rain probability, radar or a flood warning. Coverage includes surrounding seas and neighbouring countries.</p><p class="note">Manual preview · no automatic refresh · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo / ECMWF</a> · experimental <a href="https://github.com/open-meteo/weather-map-layer" target="_blank" rel="noreferrer">GPL-2.0 renderer</a></p></section></main>`;
+document.querySelector('#preview')!.innerHTML = `<main><header><span>SPATIAL DATA · ISOLATED PREVIEW</span><h1>Malaysia rain forecast</h1><p>Peninsular Malaysia · Sabah · Sarawak</p></header><div id="map" aria-label="Malaysia rain forecast map"></div><section><div class="heading"><h2 id="time">Initialising…</h2><button id="play" disabled>▶ Play</button></div><input id="hour" type="range" min="0" max="11" value="0" disabled aria-label="Forecast hour"><div class="ends"><span id="start">—</span><span id="end">—</span></div><p id="reading" aria-live="polite">Tap the map to inspect rainfall.</p><div class="legend" id="legend">Loading spatial colour scale…</div><p id="status" role="status">Loading renderer…</p><p id="run" class="note"></p><p id="usage" class="note">Spatial requests: 0 · downloaded: 0 MB</p><p class="note">Real ECMWF IFS spatial forecast from Open-Meteo. Smooth interpolation changes appearance, not model accuracy (~9 km). Rainfall rate in mm/h; not rain probability, radar or a flood warning. Coverage includes surrounding seas and neighbouring countries.</p><p class="note">Manual preview · no automatic refresh · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo / ECMWF</a> · experimental <a href="https://github.com/open-meteo/weather-map-layer" target="_blank" rel="noreferrer">GPL-2.0 renderer</a></p></section></main>`;
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const slider = el<HTMLInputElement>('hour');
 const play = el<HTMLButtonElement>('play');
@@ -65,9 +65,6 @@ function frame() {
       const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 256;
       canvas.style.opacity = '0.72';
       const n = 2 ** zoom, x = ((point.x % n) + n) % n;
-      const west = x / n * 360 - 180, east = (x + 1) / n * 360 - 180;
-      const lat = (y: number) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
-      if (east < 98 || west > 120 || lat(point.y) < 0 || lat(point.y + 1) > 8) return canvas;
       const controller = new AbortController(); controllers.add(controller);
       void spatial.omProtocol({ url: `${url}/${zoom}/${x}/${point.y}`, type: 'image' }, controller, renderSettings).then(result => {
         if (controller.signal.aborted || current !== generation) { result.data?.close?.(); return; }
@@ -97,12 +94,10 @@ async function start() {
   try {
     const moduleUrl = 'https://unpkg.com/@openmeteo/weather-map-layer@0.3.2/dist/index.mjs';
     spatial = await import(/* @vite-ignore */ moduleUrl) as Spatial;
-    renderSettings = { ...spatial.defaultOmProtocolSettings, clippingOptions: { bounds: [98, 0, 120, 8] } };
+    renderSettings = { ...spatial.defaultOmProtocolSettings, clippingOptions: undefined };
     configureMaps();
     const { Map } = await importLibrary('maps');
-    map = new Map(el('map'), { center: { lat: 4, lng: 109 }, zoom: 4, minZoom: 3, maxZoom: 10, mapTypeControl: false, streetViewControl: false, fullscreenControl: false, gestureHandling: 'greedy' });
-    // Bound reads to Malaysia's region, preventing accidental full-global downloads.
-    spatial.updateCurrentBounds([98, 0, 120, 8]);
+    map = new Map(el('map'), { center: { lat: 4, lng: 109 }, zoom: 4, minZoom: 4, maxZoom: 10, mapTypeControl: false, streetViewControl: false, fullscreenControl: false, gestureHandling: 'greedy' });
     const response = await fetch(`${base}latest.json`, { signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw new Error(`Metadata HTTP ${response.status}`);
     metadata = await response.json() as Metadata;
@@ -125,18 +120,22 @@ async function start() {
     });
     slider.max = String(times.length - 1); slider.disabled = false; play.disabled = false;
     map.addListener('click', (event: google.maps.MapMouseEvent) => { if (event.latLng) { selected = event.latLng.toJSON(); void inspect(); } });
-    document.querySelectorAll<HTMLButtonElement>('[data-region]').forEach(button => {
-      button.onclick = () => {
-        const regions: Record<string, google.maps.LatLngBoundsLiteral> = {
-          all: { west: 99.5, south: 0.8, east: 119.5, north: 7.5 }, west: { west: 99.5, south: 1, east: 104.5, north: 7 },
-          sabah: { west: 115.2, south: 4, east: 119.5, north: 7.5 }, sarawak: { west: 109.4, south: 0.8, east: 115.7, north: 5.2 },
-        };
-        stop(); selected = undefined; el('reading').textContent = 'Tap the map to inspect rainfall in this region.';
-        map.fitBounds(regions[button.dataset.region!], 16);
-      };
+    // Read beyond the viewport rather than cropping rain at an artificial country rectangle.
+    // Rebuild only after camera movement settles; never request the entire global field.
+    let viewportKey = '';
+    map.addListener('idle', () => {
+      const bounds = map.getBounds();
+      if (!bounds) return;
+      const southWest = bounds.getSouthWest(), northEast = bounds.getNorthEast();
+      const paddedBounds = [southWest.lng() - 2, Math.max(-85, southWest.lat() - 2), northEast.lng() + 2, Math.min(85, northEast.lat() + 2)];
+      const key = paddedBounds.map(value => value.toFixed(5)).join(',');
+      if (key === viewportKey) return;
+      viewportKey = key;
+      spatial.updateCurrentBounds(paddedBounds);
+      frame();
     });
     map.fitBounds({ west: 99.5, south: 0.8, east: 119.5, north: 7.5 }, 16);
-    frame();
+    status.textContent = 'Preparing the visible forecast area…';
   } catch (error) { status.textContent = `Spatial preview unavailable: ${error instanceof Error ? error.message : 'initialisation failed'}.`; }
 }
 void start();

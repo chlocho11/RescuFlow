@@ -7,9 +7,9 @@ This is an isolated experiment, not an integrated Citizen/Volunteer feature.
 With the existing user-web Vite server running, open
 http://localhost:5173/rain-spatial-preview.html.
 
-1. Malaysia shows both halves of the country; Peninsular, Sabah and Sarawak
-   buttons zoom to each region. The regional envelope includes nearby seas and
-   neighbouring countries, not an administrative Malaysia-only mask.
+1. The map starts with both halves of Malaysia visible. Pan and zoom normally;
+   the owner removed the Malaysia/Peninsular/Sabah/Sarawak picker on 21 November.
+   Forecasts continue across nearby seas and neighbouring countries.
 2. Play advances at four-second intervals after pending tiles finish. The slider selects the next 12 hourly
    periods. Labels use Asia/Kuala_Lumpur for all regions.
 3. Tap the map for a value sampled from the spatial renderer's loaded data.
@@ -23,9 +23,11 @@ http://localhost:5173/rain-spatial-preview.html.
   `@openmeteo/weather-map-layer` renderer, pinned to version 0.3.2 on UNPKG.
 - Google Maps canvas MapType adapter displays the generated ImageBitmaps.
   The ordinary application Maps loader/key is reused, without changing it.
-- Data reads are limited to [98°E, 0°N, 120°E, 8°N]. This prototype reads that
-  envelope for each new hour and reuses it when panning within the region.
-  Rendering is clipped to that envelope; the entire globe is not downloaded.
+- Data reads follow the settled viewport with two degrees of padding. The former
+  [98°E, 0°N, 120°E, 8°N] rendering clip caused a visible rectangular cutoff and
+  was removed. Forecasts now continue beyond the visible map instead of fading
+  genuine rainfall or implying the area outside the rectangle is dry.
+  Duplicate idle events do not reload the same view; minimum zoom is 4.
 - Linear interpolation and colour blending remove the earlier 22 km display
   squares. ECMWF's underlying nominal ~9 km resolution does not improve.
 - Precipitation is an hourly rate in mm/h. Only frames with a previous valid
@@ -36,6 +38,11 @@ http://localhost:5173/rain-spatial-preview.html.
 - CDN module and worker/WASM assets remain external preview dependencies.
 
 ## Verified browser evidence
+
+The initial fixed-envelope measurements below are historical. The picker/edge
+cleanup on 21 November loaded the visible forecast with 20 spatial HTTP requests
+and approximately 1.13 MiB of response bodies in the observed session, with zero
+recorded request/tile failures. Wide views can use more data than the old crop.
 
 Chrome rendered smooth tiles on the existing Google Map. First nationwide
 frame: 11 spatial HTTP requests, 0.57 MiB of response bodies and four rendered

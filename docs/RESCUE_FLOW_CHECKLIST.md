@@ -2,6 +2,13 @@
 
 ## Malaysia spatial rain preview — 21 November 2026
 
+- Owner-requested cleanup: removed region picker and the fixed rectangular
+  rendering cutoff. Spatial reads now follow the viewport with two degrees of
+  padding. Chrome verified playback, point inspection and keyboard panning;
+  no console errors or failed tiles were recorded. First view used 20 spatial
+  requests / 1.13 MiB; the four-frame/pan session used 79 requests / 4.63 MiB.
+  Type checking and focused preview lint passed. Preview remains unintegrated.
+
 - Isolated `/rain-spatial-preview.html` uses the existing Google Maps loader and
   real Open-Meteo ECMWF spatial files. No application navigation integration,
   new provider key, package installation, database write, deployment or schedule.
