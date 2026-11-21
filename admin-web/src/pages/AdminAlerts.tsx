@@ -1,63 +1,70 @@
 import { useEffect, useState } from "react";
-import { selangorDistricts, type SelangorWarning } from "../../../supabase/functions/weather-refresh/petaling-warnings";
-import { supabase } from "../../../user-web/src/lib/supabase";
+import { selangorDistricts, warningAreas } from "../../../supabase/functions/weather-refresh/petaling-warnings";
+import { loadOfficialWarningCache, selectOfficialWeatherWarnings, officialWarningFreshMs } from "../../../user-web/src/pages/citizen/officialWeatherWarnings";
 import { homeAreas, type HomeArea } from "../../../user-web/src/pages/citizen/homeAreas";
 import { loadLocationForecast } from "../../../user-web/src/pages/citizen/openMeteoForecast";
 import { formatAdminDateTime } from "./adminDateTime";
 
-type WarningSnapshot = {
-  warnings: SelangorWarning[];
-  checkedAt: string;
-  coverage: "Selangor" | "Petaling";
-};
 const towns = (Object.keys(homeAreas) as HomeArea[]).sort((a, b) => a.localeCompare(b));
-const staleAfter = 30 * 60_000;
-
-async function loadWarnings(signal: AbortSignal): Promise<WarningSnapshot | null> {
-  const query = () => supabase.from("weather_forecasts");
-  const result = await query().select("selangor_warnings,warnings_fetched_at")
-    .eq("district_id", "Ds057").abortSignal(signal).maybeSingle();
-  if (Array.isArray(result.data?.selangor_warnings) && result.data.warnings_fetched_at) {
-    return { warnings: result.data.selangor_warnings, checkedAt: result.data.warnings_fetched_at, coverage: "Selangor" };
-  }
-  if (result.error && result.error.code !== "42703") return null;
-  const legacy = await query().select("warnings,warnings_fetched_at")
-    .eq("district_id", "Ds057").abortSignal(signal).maybeSingle();
-  if (legacy.error || !Array.isArray(legacy.data?.warnings) || !legacy.data.warnings_fetched_at) return null;
-  const warnings = legacy.data.warnings as Omit<SelangorWarning, "districts">[];
-  return { warnings: warnings.map(warning => ({ ...warning, districts: ["Petaling"] })),
-    checkedAt: legacy.data.warnings_fetched_at, coverage: "Petaling" };
-}
+const warningDistricts = [...selangorDistricts, "Kuala Lumpur"];
+const warningDistrict = (area: HomeArea) => area === "Kuala Lumpur" ? "Kuala Lumpur" : homeAreas[area].district;
+const representatives = warningDistricts.flatMap(district => towns.filter(area => warningDistrict(area) === district).slice(0, 1));
 
 export function AdminAlerts() {
-  const [snapshot, setSnapshot] = useState<WarningSnapshot | null>();
+  const [snapshot, setSnapshot] = useState<unknown>();
+  const [clock, setClock] = useState(Date.now);
   const [revision, setRevision] = useState(0);
   const [district, setDistrict] = useState("");
   const [town, setTown] = useState<HomeArea>("Subang Jaya");
 
   useEffect(() => {
     const controller = new AbortController();
-    void loadWarnings(controller.signal).then(value => {
-      if (!controller.signal.aborted) setSnapshot(value);
-    }).catch(() => {
-      if (!controller.signal.aborted) setSnapshot(null);
-    });
-    return () => controller.abort();
+    let loading = false;
+    async function refresh() {
+      if (loading || controller.signal.aborted || document.visibilityState === "hidden") return;
+      loading = true;
+      try {
+        const value = await loadOfficialWarningCache(controller.signal);
+        if (!controller.signal.aborted) { setSnapshot(value); setClock(Date.now()); }
+      } catch {
+        if (!controller.signal.aborted) { setSnapshot(null); setClock(Date.now()); }
+      } finally { loading = false; }
+    }
+    const resume = () => { setClock(Date.now()); void refresh(); };
+    void refresh();
+    const timer = window.setInterval(() => { void refresh(); }, 60_000);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("online", resume);
+    return () => {
+      controller.abort(); window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("online", resume);
+    };
   }, [revision]);
 
-  const now = Date.now();
-  const stale = !!snapshot && now - Date.parse(snapshot.checkedAt) >= staleAfter;
-  const covered = !!snapshot && (snapshot.coverage === "Selangor" || district === "Petaling");
-  const active = snapshot?.warnings.filter(warning =>
-    Date.parse(warning.issuedAt) <= now && Date.parse(warning.validFrom) <= now && now < Date.parse(warning.validTo)) ?? [];
-  const visible = active.filter(warning => !district || warning.districts.length === 0 ||
-    warning.districts.some(area => area === district));
-  const matchingTowns = district ? towns.filter(area => homeAreas[area].district === district) : towns;
+  const areas = district ? representatives.filter(area => warningDistrict(area) === district) : representatives;
+  const feeds = areas.map(area => selectOfficialWeatherWarnings(snapshot, area, clock));
+  const stale = feeds.some(feed => feed.status === "stale");
+  const unavailable = !feeds.length || feeds.some(feed => feed.status === "unavailable");
+  const checkedAt = feeds.find(feed => feed.fetchedAt)?.fetchedAt;
+  const visible = stale || unavailable ? [] : [...new Map(feeds.flatMap(feed => feed.entries).map(entry => [entry.id, entry])).values()];
+  const matchingTowns = district ? towns.filter(area => warningDistrict(area) === district) : towns;
+
+  // Expiry and cache freshness must change even if a subsequent read never resolves.
+  useEffect(() => {
+    const now = Date.now();
+    const entries = representatives.flatMap(area => selectOfficialWeatherWarnings(snapshot, area, now).entries);
+    const fetchedAt = representatives.map(area => selectOfficialWeatherWarnings(snapshot, area, now).fetchedAt).find(Boolean);
+    const boundaries = [now + 60_000, ...(fetchedAt ? [Date.parse(fetchedAt) + officialWarningFreshMs] : []),
+      ...entries.flatMap(entry => [Date.parse(entry.validFrom), Date.parse(entry.validTo)])].filter(value => value > now);
+    const timer = window.setTimeout(() => setClock(Date.now()), Math.max(1, Math.min(...boundaries) - now));
+    return () => window.clearTimeout(timer);
+  }, [snapshot, clock]);
 
   function selectDistrict(value: string) {
     setDistrict(value);
-    if (value && homeAreas[town].district !== value) {
-      const firstTown = towns.find(area => homeAreas[area].district === value);
+    if (value && warningDistrict(town) !== value) {
+      const firstTown = towns.find(area => warningDistrict(area) === value);
       if (firstTown) setTown(firstTown);
     }
   }
@@ -71,8 +78,8 @@ export function AdminAlerts() {
       <div className="admin-weather-filters">
         <label className="admin-field">Warning district
           <select value={district} onChange={event => selectDistrict(event.target.value)}>
-            <option value="">All Selangor districts</option>
-            {selangorDistricts.map(area => <option key={area}>{area}</option>)}
+            <option value="">All Selangor districts and Kuala Lumpur</option>
+            {warningDistricts.map(area => <option key={area} value={area}>{area === "Kuala Lumpur" ? "Kuala Lumpur (Federal Territory)" : area}</option>)}
           </select>
         </label>
         <label className="admin-field">Forecast town
@@ -84,19 +91,17 @@ export function AdminAlerts() {
       <section className="admin-weather-panel" aria-labelledby="admin-warnings">
         <h2 id="admin-warnings">Official weather warnings</h2>
         <p className="admin-weather-source"><a href="https://developer.data.gov.my/realtime-api/weather">MET Malaysia via data.gov.my</a>
-          {snapshot && <> · Checked {formatAdminDateTime(snapshot.checkedAt)} MYT</>}
+          {checkedAt && <> · Checked {formatAdminDateTime(checkedAt)} MYT</>}
         </p>
-        {snapshot?.coverage === "Petaling" && <p>Cached coverage is limited to Petaling.</p>}
         {stale && <p className="admin-weather-stale" role="status">The last successful warning check is stale.</p>}
-        {snapshot === undefined ? <p role="status">Loading warnings…</p> : !snapshot ? <p role="status">Warning feed unavailable.</p> :
-          !visible.length ? <p role="status">{!covered ? "Warning coverage is unavailable for this selection." :
-            stale ? "The stale cache has no active warnings. Check MET Malaysia for current information." :
+        {snapshot === undefined ? <p role="status">Loading warnings…</p> : unavailable ? <p role="status">Warning feed unavailable.</p> :
+          !visible.length ? <p role="status">{stale ? "Warning information is stale. Check MET Malaysia for current information." :
               "No active warnings in the latest check."}</p> :
           <ul className="admin-warning-list">
-            {visible.map(warning => <li key={JSON.stringify([warning.title, warning.detail, warning.issuedAt, warning.validFrom, warning.validTo])}>
+            {visible.map(warning => <li key={warning.id}>
               <h3>{warning.title}</h3>
-              <p className="admin-weather-source">{warning.districts.join(", ") || "Selangor · Districts unspecified"}</p>
-              <p>{warning.detail}</p>
+              <p className="admin-weather-source">{warningAreas(warning.detail).join(", ")}</p>
+              <details><summary>Original bulletin</summary><p>{warning.detail}</p></details>
               <p className="admin-weather-source">Issued {formatAdminDateTime(warning.issuedAt)} MYT · Valid {formatAdminDateTime(warning.validFrom)} to {formatAdminDateTime(warning.validTo)} MYT</p>
             </li>)}
           </ul>}
