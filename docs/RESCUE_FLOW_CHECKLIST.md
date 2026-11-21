@@ -1,5 +1,17 @@
 # RescuFlow status and verification checklist
 
+## Official weather warnings in Citizen Alerts — 21 November 2026
+
+- Selected-town/district matching, explicit statewide Selangor and Kuala Lumpur,
+  current validity, 30-minute cache freshness and duplicate suppression implemented.
+- Reads existing weather cache every minute while Alerts is visible; resumes on
+  returning to the tab. Expiry removes cards without requiring another fetch.
+- 28 focused tests and production build passed. Chrome verified a real active
+  warning for Subang Jaya and KL, one card after reload, existing SOS cards and
+  no horizontal overflow at 375 px. Real-phone verification remains pending.
+- Local only; no new schedule, migration or push. Updated ingestion parser is
+  not deployed; future KL-only ingestion still requires that deployment.
+- [Test cases, data flow and viewing guide](OFFICIAL_WEATHER_ALERTS_TEST_CASES.md).
 ## Shared Forecast layer integration — 21 November 2026
 
 - Citizen Map and approved Volunteer Map → Flood → Forecast now use the real

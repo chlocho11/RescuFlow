@@ -1,0 +1,24 @@
+import { TriangleAlert } from 'lucide-react';
+import type { OfficialWarningFeed } from './officialWeatherWarnings';
+import { homeAreas, type HomeArea } from './homeAreas';
+import { notificationTime } from './notificationData';
+
+export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeArea; feed: OfficialWarningFeed | null; onRetry(): void }) {
+  const district = area === 'Kuala Lumpur' ? 'Kuala Lumpur' : homeAreas[area].district;
+  return <section className="official-weather-section" aria-label="Official weather warnings">
+    <h2>Official weather warnings</h2><p className="official-weather-location">{area}{area !== district ? ` · ${district} district` : ''}</p>
+    {!feed ? <p role="status">Checking official weather warnings…</p>
+      : feed.status !== 'ready' ? <div className="official-weather-status"><p role="status">{feed.status === 'stale' ? 'Weather warning data is out of date. Stale warnings are not shown.' : 'The official weather warning check is unavailable.'}</p>
+        <button type="button" onClick={onRetry} aria-label="Retry official warnings">Try again</button></div>
+      : !feed.entries.length ? <p className="official-weather-status">No matching warnings in the latest cached feed.</p>
+      : <ul className="notification-list" aria-label="Active official weather warnings">{feed.entries.map(warning => <li className="notification-row" key={warning.id}>
+        <span className="notification-icon warning" aria-hidden="true"><TriangleAlert size={23} /></span>
+        <div className="notification-copy"><span className="notification-type">Official weather warning</span><h3>{warning.title}</h3>
+          <p>Valid until {notificationTime(warning.validTo)}</p>
+          <details><summary>Read official warning</summary><p>{warning.detail}</p><p>Valid from {notificationTime(warning.validFrom)}</p></details>
+          <time dateTime={warning.issuedAt}>Issued {notificationTime(warning.issuedAt)}</time>
+        </div>
+      </li>)}</ul>}
+    <small className="official-weather-source"><a href="https://www.met.gov.my/" target="_blank" rel="noreferrer">MET Malaysia via data.gov.my</a>{feed?.fetchedAt && ` · Checked ${notificationTime(feed.fetchedAt)}`}</small>
+  </section>;
+}

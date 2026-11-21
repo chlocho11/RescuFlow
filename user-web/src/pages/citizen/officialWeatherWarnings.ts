@@ -1,0 +1,63 @@
+import { warningAreas } from '../../../../supabase/functions/weather-refresh/petaling-warnings';
+import { homeAreas, type HomeArea } from './homeAreas';
+
+export const officialWarningFreshMs = 30 * 60_000;
+export type OfficialWeatherWarning = { id: string; title: string; detail: string; issuedAt: string; validFrom: string; validTo: string };
+export type OfficialWarningFeed = { status: 'ready' | 'stale' | 'unavailable'; fetchedAt?: string; entries: OfficialWeatherWarning[] };
+
+function timestamp(value: unknown): string {
+  if (typeof value !== 'string') throw new Error('Missing warning timestamp');
+  const match = value.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/);
+  if (!match || !Number.isFinite(Date.parse(value))) throw new Error('Invalid warning timestamp');
+  const local = new Date(`${match[1]}Z`);
+  if (!Number.isFinite(local.getTime()) || local.toISOString().slice(0, 19) !== match[1]) throw new Error('Invalid warning date');
+  return new Date(value).toISOString();
+}
+const text = (value: string) => value.trim().replace(/\s+/g, ' ');
+const unavailable = (): OfficialWarningFeed => ({ status: 'unavailable', entries: [] });
+
+export function selectOfficialWeatherWarnings(payload: unknown, area: HomeArea, now: number): OfficialWarningFeed {
+  try {
+    if (!Number.isFinite(now) || !Array.isArray(payload) || payload.length !== 1 || !payload[0] || typeof payload[0] !== 'object') return unavailable();
+    const row = payload[0] as Record<string, unknown>;
+    const fetchedAt = timestamp(row.warnings_fetched_at);
+    if (Date.parse(fetchedAt) > now) return unavailable();
+    if (now - Date.parse(fetchedAt) >= officialWarningFreshMs) return { status: 'stale', fetchedAt, entries: [] };
+    const district = homeAreas[area].district;
+    const entries = Array.isArray(row.selangor_warnings) ? row.selangor_warnings : district === 'Petaling' && Array.isArray(row.warnings) ? row.warnings : null;
+    if (!entries) return unavailable();
+    const unique = new Map<string, OfficialWeatherWarning>();
+    for (const entry of entries) {
+      if (!entry || typeof entry !== 'object' || typeof entry.title !== 'string' || !entry.title.trim() || typeof entry.detail !== 'string' || !entry.detail.trim()) throw new Error('Invalid warning cache');
+      const issuedAt = timestamp(entry.issuedAt), validFrom = timestamp(entry.validFrom), validTo = timestamp(entry.validTo);
+      if (Date.parse(validFrom) >= Date.parse(validTo)) throw new Error('Invalid warning validity');
+      if (Date.parse(issuedAt) > now || Date.parse(issuedAt) > Date.parse(fetchedAt) || Date.parse(validFrom) > now || Date.parse(validTo) <= now) continue;
+      if (!/^(?:Thunderstorms? Warning|Continuous Rain Warning)\b/i.test(text(entry.title))) continue;
+      // Re-evaluate the explicit provider text: older cached arrays can have empty district lists.
+      if (!warningAreas(entry.detail).some(candidate => candidate === district || area === 'Kuala Lumpur' && candidate === 'Kuala Lumpur')) continue;
+      const title = text(entry.title), detail = text(entry.detail);
+      const id = `met:${JSON.stringify([title.toLowerCase(), detail.toLowerCase(), issuedAt, validFrom, validTo])}`;
+      if (!unique.has(id)) unique.set(id, { id, title, detail, issuedAt, validFrom, validTo });
+    }
+    return { status: 'ready', fetchedAt, entries: [...unique.values()].sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt)) };
+  } catch { return unavailable(); }
+}
+
+export function currentOfficialWeatherWarnings(feed: OfficialWarningFeed, now: number): OfficialWarningFeed {
+  if (feed.status !== 'ready' || !feed.fetchedAt) return feed;
+  if (Date.parse(feed.fetchedAt) > now) return unavailable();
+  if (now - Date.parse(feed.fetchedAt) >= officialWarningFreshMs) return { status: 'stale', fetchedAt: feed.fetchedAt, entries: [] };
+  return { ...feed, entries: feed.entries.filter(item => Date.parse(item.validFrom) <= now && now < Date.parse(item.validTo)) };
+}
+
+export async function loadOfficialWeatherWarnings(area: HomeArea, signal: AbortSignal, now = Date.now()): Promise<OfficialWarningFeed> {
+  const base = import.meta.env.VITE_SUPABASE_URL?.trim(), key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!base || !key) return unavailable();
+  try {
+    const response = await fetch(`${base}/rest/v1/weather_forecasts?district_id=eq.Ds057&select=warnings_fetched_at,selangor_warnings,warnings&limit=1`, {
+      headers: { apikey: key }, signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+    });
+    if (!response.ok) return unavailable();
+    return selectOfficialWeatherWarnings(await response.json(), area, now);
+  } catch { return unavailable(); }
+}

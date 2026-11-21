@@ -7,6 +7,8 @@ import { AdminAlertsLegacy } from "./AdminAlertsLegacy";
 import { notificationSource, notificationTime } from "./notificationData";
 import type { NotificationSource } from "./notificationData";
 import { useNotifications } from "./useNotifications";
+import { OfficialWeatherWarnings } from './OfficialWarningAlerts';
+import { useOfficialWeatherWarnings } from './useOfficialWeatherWarnings';
 export function Alerts({ admin = false, dataSource = notificationSource, preview = false }: { admin?: boolean; dataSource?: NotificationSource; preview?: boolean }) {
   return admin ? <AdminAlertsLegacy admin /> : <CitizenAlerts dataSource={dataSource} preview={preview} />;
 }
@@ -15,12 +17,15 @@ function CitizenAlerts({ dataSource, preview }: { dataSource: NotificationSource
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
   const [params] = useSearchParams();
   const area = selectedForecastArea(params.get("area"));
-  const rainAdvisories = useRainAdvisories(!preview && !prefix && dataSource === notificationSource ? area : undefined);
+  const officialEnabled = !preview && !prefix && dataSource === notificationSource;
+  const official = useOfficialWeatherWarnings(officialEnabled ? area : undefined);
+  const rainAdvisories = useRainAdvisories(officialEnabled ? area : undefined);
   const { snapshot, error, retry } = useNotifications(dataSource, preview || prefix ? undefined : session?.uid);
-  const records = snapshot?.records || [];
+  const records = (snapshot?.records || []).filter(item => !officialEnabled || !(item.kind === 'warning' && item.sample));
   return <section className="notification-page"><h1>Alerts</h1>
+    {officialEnabled && <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} />}
     <RainAdvisories area={area} advisories={rainAdvisories} />
-    {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>Notifications are unavailable.</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? rainAdvisories.length ? null : <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>No notifications yet</h2><p>Warnings and rescue updates will appear here.</p></div> : <ul className="notification-list" aria-label="Notifications">
+    {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>{officialEnabled ? 'SOS updates are unavailable.' : 'Notifications are unavailable.'}</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? rainAdvisories.length || official.feed?.entries.length ? null : <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>{officialEnabled ? 'No SOS updates yet' : 'No notifications yet'}</h2><p>Warnings and rescue updates will appear here.</p></div> : <ul className="notification-list" aria-label="Notifications">
       {[...records].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map(item => <li key={item.id}><Link className="notification-row" data-unread={!item.read} to={preview ? `/dev/preview/alerts?id=${encodeURIComponent(item.id)}` : `${prefix}/alerts/${encodeURIComponent(item.id)}`}>
         <span className={`notification-icon ${item.kind}`} aria-hidden="true">{item.kind === "warning" ? <TriangleAlert size={23} /> : <Bell size={23} />}</span>
         <div className="notification-copy"><span className="notification-type">{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span><h2>{item.title}</h2><p>{item.detail}</p><time dateTime={item.at}>{notificationTime(item.at)}</time></div>
