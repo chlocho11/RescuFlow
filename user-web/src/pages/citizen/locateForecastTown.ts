@@ -72,8 +72,16 @@ export function locateForecastTown(signal: AbortSignal): Promise<LocatedForecast
           let area: HomeArea;
           try { area = matchedTown(results, point); } catch (issue) { finish(issue as Error); return; }
           finish(undefined, { area, point, accuracy, observedAt: new Date(position.timestamp).toISOString() });
-        } catch {
-          finish(new Error('Town lookup is unavailable. Try again or choose a town manually.'));
+        } catch (issue) {
+          const description = issue && typeof issue === 'object' && 'code' in issue ? String(issue.code) : issue instanceof Error ? issue.message : '';
+          const code = ['REQUEST_DENIED', 'OVER_QUERY_LIMIT', 'OVER_DAILY_LIMIT', 'ZERO_RESULTS'].find(value => description.includes(value));
+          // Only a whitelisted status is logged, never the point or provider response.
+          if (code) console.warn(`Town lookup failed: ${code}`);
+          const message = code === 'REQUEST_DENIED' ? 'Google town lookup is blocked. Choose a town manually.'
+            : code === 'OVER_QUERY_LIMIT' || code === 'OVER_DAILY_LIMIT' ? 'Google town lookup quota is unavailable. Try later or choose a town manually.'
+            : code === 'ZERO_RESULTS' ? 'Your position could not be matched to a supported town. Choose a town manually.'
+            : 'Town lookup is unavailable. Try again or choose a town manually.';
+          finish(new Error(message));
         }
       })();
     }, issue => finish(new Error(issue.code === 1 ? 'Location permission denied. Choose a town manually.' : 'Location timed out or is unavailable. Try again or choose a town manually.')),

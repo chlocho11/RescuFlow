@@ -53,6 +53,14 @@ it('reports permission denial and provider failure without selecting a fallback 
   mocks.geocode.mockRejectedValue(new Error('REQUEST_DENIED'));
   await expect(locateForecastTown(new AbortController().signal)).rejects.toThrow(/lookup|manually/);
 });
+it.each([
+  ['REQUEST_DENIED', /Google town lookup is blocked/],
+  ['OVER_QUERY_LIMIT', /Google town lookup quota/],
+  ['ZERO_RESULTS', /supported town/],
+])('reports a safe actionable Google error for %s', async (code, message) => {
+  mocks.geocode.mockRejectedValue({ code });
+  await expect(locateForecastTown(new AbortController().signal)).rejects.toThrow(message);
+});
 it('rejects ambiguity rather than selecting the nearest unrelated town', async () => {
   mocks.geocode.mockResolvedValue({ results: [place('Petaling Jaya'), place('Subang Jaya')] });
   await expect(locateForecastTown(new AbortController().signal)).rejects.toThrow(/reliably|supported town/);

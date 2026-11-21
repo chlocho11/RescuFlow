@@ -2,6 +2,13 @@
 
 ## Shared selected town and current location — 21 November 2026
 
+- Follow-up diagnosis: real GPS returned, but Google reverse lookup returned
+  REQUEST_DENIED: Geocoding API not activated. Owner must enable it in the Maps
+  key's actual project and allow it on the existing key. Current console account
+  default was a different project; no Cloud settings changed. Clear provider
+  errors implemented; 18 resolver/Header checks, build and focused lint passed.
+  Successful live GPS-to-town selection remains pending provider setup.
+
 - Manual selection and explicit Home/Map GPS actions now use a shared reactive
   saved town. Home, town forecasts, default maps, Alerts and enabled weather push
   preferences follow it. Browser storage changes update other open tabs.

@@ -61,3 +61,21 @@ use one reactive saved town for Citizen and Volunteer awareness pages.
   No migration, sender deployment, recurring GPS, or new data schedule.
 
 [Google Geocoding service](https://developers.google.com/maps/documentation/javascript/geocoding).
+
+## Live provider diagnosis follow-up
+
+- Owner then reported the generic town lookup unavailable message. A live retry
+  returned Google REQUEST_DENIED, with console text explicitly stating that the
+  Geocoding API was not activated on the API project. GPS itself had returned.
+- Replaced the generic provider error with distinct denied/quota/no-results
+  guidance. Logs contain only whitelisted provider status, never points or raw
+  provider responses. Three new red-first tests added; 18 resolver/Header tests,
+  production build and focused lint passed.
+- Cloud console defaulted to DevFest2Workshop; searching RescuFlow in that current
+  account returned no project. No Cloud configuration was changed on that project.
+- Required owner setup: switch to the project owning the Maps key in .env.local,
+  enable Geocoding API, then allow Geocoding API alongside Maps JavaScript API in
+  that existing restricted key. Preserve website restrictions. No key disclosure
+  or replacement needed. Any billing changes remain separately authorised.
+- Live successful lookup remains blocked by provider activation until setup is
+  confirmed and another real request succeeds. Manual selection remains functional.
