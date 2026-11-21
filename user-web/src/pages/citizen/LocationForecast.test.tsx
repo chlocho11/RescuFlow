@@ -64,6 +64,6 @@ it("shows 24 hours, rain chances and seven days for each location selected on Ci
   expect(await screen.findAllByText("26°C")).toHaveLength(24);
   expect(within(screen.getByRole("list", { name: "Chance of rain by hour" })).getAllByText("72%")).toHaveLength(24);
   expect(await screen.findByText("No matching warnings in the latest cached feed.")).toBeVisible();
-  expect(screen.queryByText("Thunderstorms Warning")).not.toBeInTheDocument();
+  expect(within(screen.getByRole('region', { name: 'Official weather warnings' })).queryByText("Thunderstorms Warning")).not.toBeInTheDocument();
   expect(forecast.mock.calls.filter(([url]) => url.includes("/functions/"))).toHaveLength(2);
 });

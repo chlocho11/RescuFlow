@@ -6,7 +6,7 @@ import { isHomeArea, mapDestination } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource } from "../citizen/homeData";
-import { selectedForecastArea } from "../citizen/selectedForecastArea";
+import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { LocationForecast } from "../citizen/LocationForecast";
 import { OfficialWeatherWarnings } from '../citizen/OfficialWarningAlerts';
@@ -31,7 +31,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
   const [params] = useSearchParams();
-  const area = selectedForecastArea(params.get("area"));
+  const area = useSelectedForecastArea();
   const uid = volunteer ? null : session?.uid || null;
   const key = JSON.stringify([area, uid]);
   const [attempt, setAttempt] = useState(0);

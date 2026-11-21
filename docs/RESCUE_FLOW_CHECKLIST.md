@@ -1,5 +1,25 @@
 # RescuFlow status and verification checklist
 
+## Shared selected town and current location — 21 November 2026
+
+- Manual selection and explicit Home/Map GPS actions now use a shared reactive
+  saved town. Home, town forecasts, default maps, Alerts and enabled weather push
+  preferences follow it. Browser storage changes update other open tabs.
+- Current-location resolver uses existing Google geocoder and verified supported
+  town names; inaccurate/stale/unsupported/denied results keep the prior town.
+  Late GPS cannot override a newer manual selection. Exact point stays in memory.
+- Nearby warning browsing remains separate; selected-town notices are only
+  acknowledged when that selected town is actually viewed. SOS files unchanged.
+- 57 focused tests passed across resolver, map, shared store, Home/Header,
+  forecast, Alerts/notice and original SOS location tests. Build/type and focused
+  lint passed. Existing large-bundle advisory remains.
+- Live Chrome: manual Klang→PJ updated Home's real forecast, default Alerts,
+  map centre and hosted notification preference. Actual GPS request timed out;
+  error stayed visible in picker and selection stayed PJ. Controlled GPS success
+  passed; physical-phone and successful live-device GPS remain unverified.
+- Picker fit at 375×812, width360, no horizontal overflow. No database migration,
+  sender deployment, new schedule or continuous/background location tracking.
+- [Data flow, checks and where to view](SHARED_TOWN_SELECTION_TEST_CASES.md).
 ## Nearby updates expanded to 30 km — 21 November 2026
 
 - Live recheck after 17:15 MYT: current MET feed no longer names Petaling/PJ.

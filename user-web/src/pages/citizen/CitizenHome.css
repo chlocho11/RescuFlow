@@ -131,3 +131,4 @@
 .rf-home-screen .home-map-preview { box-shadow:var(--home-box-shadow); }
 .nearby-view-all { min-height:44px; margin-top:10px; padding:10px 16px; border:1px solid #cbd6df; border-radius:10px; background:white; color:#365f7d; font:inherit; cursor:pointer; }
 .nearby-view-all:focus-visible { outline:3px solid #365f7d; outline-offset:3px; }
+.home-location-message { position:absolute; left:12px; right:12px; top:100%; margin:0; padding:10px 14px; border:1px solid #cad9e3; border-radius:12px; background:#fff; color:#365f7d; font-size:13px; line-height:1.45; box-shadow:0 4px 16px #0001; z-index:20; overflow-wrap:anywhere; }

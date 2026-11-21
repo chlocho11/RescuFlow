@@ -1,8 +1,9 @@
 import { Check, ChevronDown, MapPin, Menu } from "lucide-react";
-import { useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router";
 import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
-import { saveForecastArea, selectedForecastArea } from "../../pages/citizen/selectedForecastArea";
+import { forecastAreaRevision, saveForecastArea, useSelectedForecastArea } from "../../pages/citizen/selectedForecastArea";
+import { locateForecastTown } from '../../pages/citizen/locateForecastTown';
 import { Dialog } from "../ui";
 
 export function HomeHeader({ onMenu, expanded, menuRef }: {
@@ -11,15 +12,36 @@ export function HomeHeader({ onMenu, expanded, menuRef }: {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState<string | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  const selected = selectedForecastArea(params.get("area"));
+  const selected = useSelectedForecastArea();
+  const [locating, setLocating] = useState(false);
+  const [locationMessage, setLocationMessage] = useState('');
+  const locationRequest = useRef<AbortController | null>(null);
+  useEffect(() => () => locationRequest.current?.abort(), []);
   const places = query === null ? [] : searchHomeAreas(query);
 
   function selectArea(area: HomeArea) {
+    locationRequest.current?.abort(); setLocating(false);
+    setLocationMessage('');
     saveForecastArea(area);
     const next = new URLSearchParams(params);
     next.set("area", area);
     setParams(next, { replace: true });
     setQuery(null);
+  }
+  function closePicker() { locationRequest.current?.abort(); setLocating(false); setQuery(null); }
+  async function locateCurrentTown() {
+    locationRequest.current?.abort();
+    const controller = new AbortController(); locationRequest.current = controller;
+    const revision = forecastAreaRevision();
+    setLocating(true); setLocationMessage('');
+    try {
+      const result = await locateForecastTown(controller.signal);
+      if (controller.signal.aborted || revision !== forecastAreaRevision()) return;
+      selectArea(result.area);
+      setLocationMessage(`Selected ${result.area}. Home, map and forecasts use this town. Enabled weather notifications sync when connected.`);
+    } catch (error) {
+      if (!controller.signal.aborted) setLocationMessage(error instanceof Error ? error.message : 'Could not match your location. Choose a town manually.');
+    } finally { if (locationRequest.current === controller) setLocating(false); }
   }
 
   return <header className="rf-user-header">
@@ -32,8 +54,11 @@ export function HomeHeader({ onMenu, expanded, menuRef }: {
       <span>{selected}</span>
       <ChevronDown size={16} aria-hidden="true" />
     </button>
-    {query !== null && <Dialog title="Select location" onClose={() => setQuery(null)} initialFocus={searchInput}>
+    {query !== null && <Dialog title="Select location" onClose={closePicker} initialFocus={searchInput}>
       <div className="home-location-picker">
+        <button type="button" className="nearby-view-all" onClick={() => void locateCurrentTown()} disabled={locating}>{locating ? 'Finding your town…' : 'Use current location'}</button>
+        <p className="home-observation-note">Uses your location once to match a supported town. You can choose a town manually instead.</p>
+        {locationMessage && <p role="status">{locationMessage}</p>}
         <label htmlFor="home-location-search">Search locations</label>
         <input ref={searchInput} id="home-location-search" type="search" placeholder="City, town or district"
           value={query} onChange={event => setQuery(event.target.value)} />
@@ -48,5 +73,6 @@ export function HomeHeader({ onMenu, expanded, menuRef }: {
         </ul>
       </div>
     </Dialog>}
+    {query === null && locationMessage && <p className="home-location-message" role="status">{locationMessage}</p>}
   </header>;
 }

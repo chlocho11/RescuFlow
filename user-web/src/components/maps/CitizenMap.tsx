@@ -5,6 +5,9 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { Link, useLocation, useSearchParams } from "react-router";
 import { mapDestination } from "../../app/navigation";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
+import type { HomeArea } from '../../pages/citizen/homeAreas';
+import { forecastAreaRevision, saveForecastArea, selectedForecastArea, subscribeForecastArea, useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
+import { locateForecastTown, type LocatedForecastTown } from '../../pages/citizen/locateForecastTown';
 import { FloodHubForecasts } from "./FloodHubForecasts";
 
 import { GoogleBasemap } from "./GoogleBasemap";
@@ -65,12 +68,35 @@ function listSummary(record: CitizenMapRecord) {
 
 
 export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: CitizenMapSource }) {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const savedArea = useSelectedForecastArea();
+  const [revision, setRevision] = useState(forecastAreaRevision);
+  const [deviceLocation, setDeviceLocation] = useState<LocatedForecastTown>();
+  const applyingDeviceLocation = useRef(false);
   const path = useLocation().pathname;
   const jpsPilot = import.meta.env.DEV && path === "/map" && params.get("jps") === "klang";
-  return <CitizenMapWorkspace key={params.toString()} dataSource={dataSource} params={params} jpsPilot={jpsPilot} />;
+  const area = params.has('area') ? resolveHomeArea(params.get('area')) : savedArea;
+  useEffect(() => subscribeForecastArea(() => {
+    setRevision(forecastAreaRevision());
+    if (applyingDeviceLocation.current) return;
+    setDeviceLocation(undefined);
+    const next = new URLSearchParams(params);
+    next.set('area', selectedForecastArea(null)); next.delete('record'); next.delete('jps');
+    if (next.toString() !== params.toString()) setParams(next, { replace: true });
+  }), [params, setParams]);
+  function selectDeviceLocation(value: LocatedForecastTown) {
+    applyingDeviceLocation.current = true;
+    setDeviceLocation(value);
+    const next = new URLSearchParams(params);
+    next.set('area', value.area); next.delete('record'); next.delete('jps');
+    setParams(next, { replace: true });
+    saveForecastArea(value.area);
+    applyingDeviceLocation.current = false;
+  }
+  return <CitizenMapWorkspace key={JSON.stringify([params.toString(), revision, savedArea])} dataSource={dataSource} params={params} area={area} jpsPilot={jpsPilot}
+    initialLocation={deviceLocation?.area === area ? deviceLocation : undefined} onLocationSelected={selectDeviceLocation} />;
 }
-function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: CitizenMapSource; params: URLSearchParams; jpsPilot: boolean }) {
+function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocation, onLocationSelected }: { dataSource: CitizenMapSource; params: URLSearchParams; area: HomeArea; jpsPilot: boolean; initialLocation?: LocatedForecastTown; onLocationSelected(value: LocatedForecastTown): void }) {
   const path = useLocation().pathname;
   const routePrefix = path.startsWith("/volunteer/") ? "/volunteer" : "";
   const includeLocalRiver = path === "/map" || path === "/volunteer/map";
@@ -104,6 +130,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   const [shelterArea, setShelterArea] = useState("all");
 
   const lifetime = useRef({ mounted: true, locationVersion: 0 });
+  const locationAbort = useRef<AbortController | null>(null);
 
   const sheetRef = useRef<HTMLDivElement>(null);
 
@@ -112,9 +139,9 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const [zoom, setZoom] = useState(jpsPilot || (includeLocalRiver && import.meta.env.DEV &&
-    !!import.meta.env.VITE_LOCAL_JPS_PUBLISHABLE_KEY?.trim() && resolveHomeArea(params.get("area")) === "Klang") ? 10 : 12);
+    !!import.meta.env.VITE_LOCAL_JPS_PUBLISHABLE_KEY?.trim() && area === "Klang") ? 10 : 12);
 
-  const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => homeAreas[jpsPilot ? "Klang" : resolveHomeArea(params.get("area"))]);
+  const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => initialLocation?.point ?? homeAreas[jpsPilot ? "Klang" : area]);
   const [radarEnabled, setRadarEnabled] = useState(false);
   const [forecastEnabled, setForecastEnabled] = useState(initialCategory === 'forecast');
   const [forecastZoom, setForecastZoom] = useState(4);
@@ -129,7 +156,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
   const [locating, setLocating] = useState(false);
 
-  const [locationMessage, setLocationMessage] = useState("");
+  const [locationMessage, setLocationMessage] = useState(() => initialLocation ? `Selected town: ${initialLocation.area} · Location accuracy ±${Math.round(initialLocation.accuracy)} m · Recorded ${new Date(initialLocation.observedAt).toLocaleTimeString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit' })} MYT` : '');
 
   useEffect(() => {
 
@@ -137,7 +164,7 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
 
     state.mounted = true;
 
-    return () => { state.mounted = false; state.locationVersion++; };
+    return () => { state.mounted = false; state.locationVersion++; locationAbort.current?.abort(); };
 
   }, []);
 
@@ -254,31 +281,17 @@ function CitizenMapWorkspace({ dataSource, params, jpsPilot }: { dataSource: Cit
   }
 
   function locate() {
-
-    if (!navigator.geolocation) { setLocationMessage("Location is unavailable in this browser."); return; }
-
     setLocating(true); setLocationMessage("");
-
     const version = ++lifetime.current.locationVersion;
-
-    navigator.geolocation.getCurrentPosition(position => {
-
-      if (!lifetime.current.mounted || version !== lifetime.current.locationVersion) return;
-
-      setLocating(false);
-
-      setCenter({ lat: position.coords.latitude, lng: position.coords.longitude });
-
-      setLocationMessage(`Location accuracy ±${Math.round(position.coords.accuracy)} m · Recorded ${new Date(position.timestamp).toLocaleTimeString("en-MY", { hour: "2-digit", minute: "2-digit" })}`);
-
-    }, issue => {
-
-      if (!lifetime.current.mounted || version !== lifetime.current.locationVersion) return;
-
-      setLocating(false); setLocationMessage(issue.code === 1 ? "Location permission denied. You can still browse the map." : "Location timed out or is unavailable. Try again.");
-
-    }, { timeout: 10000, maximumAge: 0 });
-
+    const selectionRevision = forecastAreaRevision();
+    locationAbort.current?.abort();
+    const controller = new AbortController(); locationAbort.current = controller;
+    const current = () => !controller.signal.aborted && lifetime.current.mounted && version === lifetime.current.locationVersion && selectionRevision === forecastAreaRevision();
+    void locateForecastTown(controller.signal).then(value => {
+      if (current()) onLocationSelected(value);
+    }).catch(issue => {
+      if (current()) setLocationMessage(issue instanceof Error ? issue.message : 'Location is unavailable. Choose a town manually.');
+    }).finally(() => { if (current()) setLocating(false); });
   }
 
   function pickRecord(record: CitizenMapRecord) {

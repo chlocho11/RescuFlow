@@ -1,7 +1,7 @@
 import { Bell, ChevronRight, TriangleAlert } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { RainAdvisories, useRainAdvisories } from "./RainAdvisories";
-import { selectedForecastArea } from "./selectedForecastArea";
+import { selectedForecastArea, useSelectedForecastArea } from "./selectedForecastArea";
 import { useSession } from "../../app/context";
 import { AdminAlertsLegacy } from "./AdminAlertsLegacy";
 import { notificationSource, notificationTime } from "./notificationData";
@@ -16,13 +16,15 @@ function CitizenAlerts({ dataSource, preview }: { dataSource: NotificationSource
   const { session } = useSession();
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
   const [params] = useSearchParams();
-  const area = selectedForecastArea(params.get("area"));
+  const selectedArea = useSelectedForecastArea();
+  const area = params.has('area') ? selectedForecastArea(params.get('area')) : selectedArea;
   const officialEnabled = !preview && !prefix && dataSource === notificationSource;
   const official = useOfficialWeatherWarnings(officialEnabled ? area : undefined);
   const rainAdvisories = useRainAdvisories(officialEnabled ? area : undefined);
   const { snapshot, error, retry } = useNotifications(dataSource, preview || prefix ? undefined : session?.uid);
   const records = (snapshot?.records || []).filter(item => !officialEnabled || !(item.kind === 'warning' && item.sample));
   return <section className="notification-page"><h1>Alerts</h1>
+    {officialEnabled && area !== selectedArea && <p className="home-observation-note">Viewing {area}. Your selected town and weather notifications remain {selectedArea}.</p>}
     {officialEnabled && <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} />}
     <RainAdvisories area={area} advisories={rainAdvisories} />
     {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>{officialEnabled ? 'SOS updates are unavailable.' : 'Notifications are unavailable.'}</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? rainAdvisories.length || official.feed?.entries.length ? null : <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>{officialEnabled ? 'No SOS updates yet' : 'No notifications yet'}</h2><p>Warnings and rescue updates will appear here.</p></div> : <ul className="notification-list" aria-label="Notifications">

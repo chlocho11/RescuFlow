@@ -10,7 +10,7 @@ import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 import { WeatherWarningNotice } from '../../pages/citizen/WeatherWarningNotice';
-import { selectedForecastArea } from '../../pages/citizen/selectedForecastArea';
+import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
 import { WeatherPushPreferenceSync } from '../../lib/WeatherPushPreferenceSync';
 
 
@@ -38,7 +38,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
   // Reading another town's warning must not change the notification subscription.
-  const selectedTown = selectedForecastArea(null);
+  const selectedTown = useSelectedForecastArea();
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
       {!volunteer && <WeatherPushPreferenceSync uid={session?.uid} area={selectedTown} />}
