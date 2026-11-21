@@ -107,4 +107,11 @@ describe("Citizen Home integration boundary", () => {
     expect(screen.queryByText("PRIVATE")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/access");
   });
+  it('labels Kuala Lumpur as its federal territory instead of Selangor', async () => {
+    localStorage.setItem('rescuflow:forecast-area', 'Kuala Lumpur');
+    const dataSource: HomeDataSource = { load: async () => ({ awareness: { status: 'unavailable' }, request: { status: 'empty' } }) };
+    const view = render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>);
+    expect(await screen.findByText('Kuala Lumpur, Federal Territory of Kuala Lumpur')).toBeVisible();
+    view.unmount(); localStorage.clear();
+  });
 });

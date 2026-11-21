@@ -2,13 +2,15 @@ import { missionStatusLabel } from "../../components/missionStatusLabel";
 import { ArrowRight, ChevronRight, CircleAlert, Map } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { FloodHome } from "../common/FloodHome";
 import type { HomeDataSource } from "../citizen/homeData";
 import { VolunteerMissionPanel } from "./VolunteerMissionPanel";
 import { volunteerHomeSource } from "./volunteerHomeData";
 import type { VolunteerHomeSnapshot, VolunteerHomeSource } from "./volunteerHomeData";
 import "./VolunteerHome.css";
+import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
+import { mapDestination } from "../../app/navigation";
 
 export function VolunteerHome({ dataSource = volunteerHomeSource, awarenessSource, preview = false }: { dataSource?: VolunteerHomeSource; awarenessSource?: HomeDataSource; preview?: boolean }) {
   const { session } = useSession();
@@ -16,9 +18,7 @@ export function VolunteerHome({ dataSource = volunteerHomeSource, awarenessSourc
   return <VolunteerHomeContent key={actorUid || "guest"} actorUid={actorUid} dataSource={dataSource} awarenessSource={awarenessSource} />;
 }
 function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actorUid?: string; dataSource: VolunteerHomeSource; awarenessSource?: HomeDataSource }) {
-  const [params] = useSearchParams();
-  const area = params.get("area");
-  const mapSearch = area ? `?${new URLSearchParams({ area })}` : "";
+  const area = useSelectedForecastArea();
   const [loaded, setLoaded] = useState<{ source: VolunteerHomeSource; value: VolunteerHomeSnapshot } | null>(null);
   const snapshot = loaded?.source === dataSource ? loaded.value : null;
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
@@ -61,7 +61,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
         <div><dt>Ongoing</dt><dd>{summary?.ongoing ?? "—"}</dd></div>
         <div><dt>Completed</dt><dd>{summary?.completed ?? "—"}</dd></div>
       </dl>
-      <Link className="volunteer-dashboard-map" to={`/volunteer/map${mapSearch}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
+      <Link className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
     </div>
     <section>
       <h2>Quick Actions</h2>

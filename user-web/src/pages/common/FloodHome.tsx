@@ -133,7 +133,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       <div className="home-map-preview" aria-label={`Map preview of ${area}`}>
         <GoogleBasemap items={noMarkers} onSelect={() => {}} zoom={12} center={homeAreas[area]} />
       </div>
-      <div className="home-map-caption"><MapPin size={14} /><span>{area}, Selangor</span><span>Basemap</span></div>
+      <div className="home-map-caption"><MapPin size={14} /><span>{area}, {area === "Kuala Lumpur" ? "Federal Territory of Kuala Lumpur" : "Selangor"}</span><span>Basemap</span></div>
     </section>
 
     <section className="home-nearby" aria-labelledby="home-nearby-title">

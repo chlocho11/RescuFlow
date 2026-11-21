@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
 import type { VolunteerHomeSnapshot } from "./volunteerHomeData";
 import { VolunteerHome } from "./VolunteerHome";
+import { saveForecastArea } from '../citizen/selectedForecastArea';
 const identity = vi.hoisted(() => ({ uid: "user-a" }));
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: identity.uid } }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Shared map</div> }));
@@ -53,4 +54,13 @@ it("discards private mission data when the authenticated identity changes", asyn
   rerender(<MemoryRouter><VolunteerHome dataSource={source} awarenessSource={weather} /></MemoryRouter>);
   await act(async () => first({ status: "ready", available: true, activeMission: { reference: "PRIVATE-FIRST", title: "Private old mission", area: "Old", people: 1, status: "Assigned", history: [] } }));
   expect(screen.queryByText("Private old mission")).not.toBeInTheDocument(); identity.uid = "user-a";
+});
+it('uses the saved town for live map even when the URL contains an old area', async () => {
+  localStorage.setItem('rescuflow:forecast-area', 'Klang');
+  const source = { load: async () => ({ status: 'ready' as const, available: false, activeMission: null }), setAvailability: vi.fn() };
+  const view = render(<MemoryRouter initialEntries={['/volunteer/home?area=Subang+Jaya']}><VolunteerHome dataSource={source} awarenessSource={weather} /></MemoryRouter>);
+  expect(screen.getByRole('link', { name: /View live map/ })).toHaveAttribute('href', '/volunteer/map?area=Klang');
+  await act(async () => { saveForecastArea('Petaling Jaya'); });
+  expect(screen.getByRole('link', { name: /View live map/ })).toHaveAttribute('href', '/volunteer/map?area=Petaling+Jaya');
+  view.unmount(); localStorage.clear();
 });
