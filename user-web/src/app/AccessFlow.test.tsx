@@ -96,7 +96,7 @@ it("continues from the saved Citizen profile to the requested screen", async () 
   const load = vi.spyOn(onboardingService, "load").mockResolvedValue({ fullName: "Citizen Example", phone: "+60000000000", icNumber: "EXAMPLE" });
   try {
     open("/account?returnTo=%2Fsos");
-    expect(await screen.findByRole("heading", { name: "Registration complete" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Profile saved" })).toBeInTheDocument();
     expect(screen.queryByText(/phone number remains unverified/i)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("link", { name: "Continue to SOS" }));
     expect(await screen.findByRole("heading", { name: "Request rescue" })).toBeInTheDocument();
@@ -199,8 +199,9 @@ it("uses contact saved in the Citizen profile preview without saving IC or creat
   await userEvent.type(screen.getByLabelText("Contact phone number"), "+60000000000");
   await userEvent.type(screen.getByLabelText("IC number"), "PREVIEW-ID-ONLY");
   await userEvent.click(screen.getByRole("button", { name: "Save and continue" }));
-  expect(await screen.findByRole("status")).toHaveTextContent("this preview only");
-  await userEvent.click(screen.getByRole("link", { name: "Continue" }));
+  expect(await screen.findByRole("heading", { name: "Profile saved" })).toBeInTheDocument();
+  expect(screen.getByText("Preview only · no account changes")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("link", { name: "Continue to SOS preview" }));
   expect(await screen.findByText("Profile Contact Example")).toBeInTheDocument();
   expect(screen.getByText("+60000000000")).toBeInTheDocument();
   expect(screen.queryByDisplayValue("PREVIEW-ID-ONLY")).not.toBeInTheDocument();

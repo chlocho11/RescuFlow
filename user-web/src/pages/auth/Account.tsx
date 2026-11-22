@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, useLocation, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { pageReturn, appBackState } from "../../app/navigation";
 import { useSession } from "../../app/context";
@@ -8,8 +8,10 @@ import { accessQuery, isVolunteerMissionPath, safeReturnTo } from "./accessFlow"
 import type { ProfileContact } from "../common/profileContact";
 import { onboardingService } from "./onboardingService";
 import type { OnboardingService, RegistrationRecord } from "./onboardingService";
+import { ProfileSaved } from './ProfileSaved';
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const destination = pageReturn(location.state, "/", "Home");
   const context = useSession();
   const { authReady, signOut, refreshAuth } = context;
@@ -54,13 +56,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const requiresVerification = session?.requiresVerification;
   if (!preview && !requiresVerification && loading) return <section className="access-page"><p role="status">Loading your saved registration…</p></section>;
   if (!preview && loadError) return <section className="access-page"><p role="alert">{error}</p><button className="access-primary" onClick={() => setLoadVersion(value => value + 1)}>Retry loading</button><button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button></section>;
-  if (!preview && !volunteer && saved && location.pathname === "/account") return <section className="access-page">
-    <header><h1>Registration complete</h1><p>{saved.fullName}</p></header>
-    <p>Your profile has been saved to your account.</p>
-    <Link className="access-primary" to={nextScreen} state={location.state}>Continue to {nextLabel}</Link>
-    <Link className="access-google" to="/profile">Edit profile</Link>
-    <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
-  </section>;
+  if (!volunteer && !requiresVerification && ((saved && (location.pathname === '/account' || notice === 'Your profile was saved.')) || (preview && notice === 'Contact details saved for this preview only.'))) return <ProfileSaved to={preview ? '/dev/preview/sos' : nextScreen} label={preview ? 'SOS preview' : nextLabel} state={location.state} preview={preview} onEdit={() => { setNotice(''); if (!preview) navigate(`/profile${location.search}`, { state: location.state, replace: true }); }} />;
   if (!preview && volunteer && saved?.status === "approved" && openingWorkspace) {
     return <Navigate to={volunteerDestination} state={location.state} replace />;
   }
