@@ -1,0 +1,41 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Request rescue$/ 2357ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Emergency alarm/ 1099ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Shelters/ 379ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Preparedness guide/ 148ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Open map$/ 141ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^Safety Guide$/ 112ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^My Missions$/ 123ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View All Cases$/ 131ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View live map$/ 122ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 535ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 52ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 77ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 104ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 89ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps dated history separate from fresh warnings and resets expansion on town changes 122ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 46ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation, actual date and JPS source during manual refresh failure 58ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts 378ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not change availability when the service rejects the command 108ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not infer availability or an active mission without a connected source 99ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > waits for acknowledgement before changing availability 97ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > opens a compact mission panel without embedding another map 175ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > discards private mission data when the authenticated identity changes 39ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > uses the saved town for live map even when the URL contains an old area 85ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > calculates distance from the selected town and excludes stations outside 30 km 4ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > skips stale, future, missing, normal and sample water readings 0ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > includes positive measured one-hour rainfall without inventing warning severity 2ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > sorts by distance, deduplicates station IDs and retains total count 1ms
+
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+   Start at  16:41:27
+   Duration  44.15s (environment 62%, tests 16%, import 11%, setup 11%, transform 1%)
+
+    Isolate  4 workers spawned · ~6.91s startup each (spawn + environment, per file)
+             at least ~20.72s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/nearby-lead/results.json

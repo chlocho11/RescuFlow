@@ -1,0 +1,43 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/components/maps/GoogleBasemap.test.tsx > loads Forecast only when enabled and disposes its controller when switching to radar 86ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > renders rainfall 0 with millimetres and last-hour context rather than forecast probability 89ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > renders rainfall null with millimetres and last-hour context rather than forecast probability 86ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps the water reading on an initially hidden label and reveals the selected station 92ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > explains missing configuration without requesting a map 92ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps the map host visible when the initial tiles are late and clears the message on arrival 18ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > automatically retries a failed SDK request and loads the map 3ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps an in-page retry when both SDK attempts fail 40ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > adds and removes radar without rebuilding the basemap 72ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > uses status and ownership styling for real case markers 66ms
+ × src/components/maps/GoogleBasemap.test.tsx > fits loaded cases once and does not reset a manually panned map on identical polling results 96ms
+   → expected "vi.fn()" to be called with arguments: [ { north: 3.1, south: 3, …(2) }, 40 ]
+
+Number of calls: 0
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/maps/GoogleBasemap.test.tsx > fits loaded cases once and does not reset a manually panned map on identical polling results
+AssertionError: expected "vi.fn()" to be called with arguments: [ { north: 3.1, south: 3, …(2) }, 40 ]
+
+Number of calls: 0
+
+ ❯ src/components/maps/GoogleBasemap.test.tsx:178:20
+    176|  const view=render(<GoogleBasemap {...props} fitItems items={[item,{..…
+    177|  await waitFor(()=>expect(mapConstructor).toHaveBeenCalled());expect(f…
+    178|  expect(fitBounds).toHaveBeenCalledWith({north:3.1,south:3,east:101.2,…
+       |                    ^
+    179|  view.rerender(<GoogleBasemap {...props} fitItems items={[{...item},{.…
+    180|  expect(fitBounds).toHaveBeenCalledOnce();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  16:46:08
+   Duration  8.28s (environment 71%, setup 17%, tests 9%, transform 2%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/map-fit-red/results.json

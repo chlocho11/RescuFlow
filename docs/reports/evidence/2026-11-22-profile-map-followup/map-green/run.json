@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-22T16:46:54.9921648+08:00",
+  "finishedAt": "2026-11-22T16:47:19.9291388+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/components/maps/GoogleBasemap.test.tsx",
+    "src/pages/volunteer/VolunteerCasesMap.test.tsx",
+    "src/pages/volunteer/volunteerCaseMapData.test.ts",
+    "src/pages/volunteer/VolunteerMap.test.tsx"
+  ]
+}

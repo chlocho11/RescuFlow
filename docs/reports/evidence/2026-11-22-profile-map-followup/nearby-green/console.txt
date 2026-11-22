@@ -1,0 +1,397 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 1273ms
+   → Unable to find an element with the text: /Petaling Jaya/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"Nearby updates"[39m
+      [33mclass[39m=[32m"nearby-updates"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"nearby-refresh"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRefresh latest[0m
+      [36m</button>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"home-observation-note"[39m
+      [36m>[39m
+        [0mWithin 30 km of [0m
+        [0mKlang[0m
+        [0m town centre · Official weather warnings and station observations. Warning distances use the nearest covered town centre, not a warning boundary.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"home-nearby-group"[39m
+        [33mid[39m=[32m"_r_0_"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"home-nearby-row"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/alerts?area=Shah%20Alam"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-triangle-alert lucide-alert-triangle"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"21"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"21"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 9v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 17h.01"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-copy"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mOfficial weather warning · [0m
+              [0mPetaling[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0mTHUNDERSTORMS WARNING[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0mNearest covered town: [0m
+              [0mShah Alam[0m
+              [0m · [0m
+              [0m8.6[0m
+              [0m km[0m
+            [36m</small>[39m
+            [36m<small>[39m
+              [0mMET Malaysia · Valid until [0m
+              [0m21 Nov, 04:01 pm MYT[0m
+            [36m</small>[39m
+          [36m</span>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-right"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"17"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"17"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 18 6-6-6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"home-nearby-row"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/map?area=Klang&category=station&record=test-0"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-waves-horizontal lucide-waves"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"21"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"21"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M2 12q2.5 2 5 0t5 0 5 0 5 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M2 19q2.5 2 5 0t5 0 5 0 5 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M2 5q2.5 2 5 0t5 0 5 0 5 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-copy"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mWater level · warning[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0mTEST ONLY station 0[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0m4.20 m at station datum[0m
+              [0m · [0m
+              [0m0.0[0m
+              [0m km[0m
+            [36m</small>[39m
+            [36m<small>[39m
+              [0mJPS · Observed [0m
+              [0m21 Nov 2026, 3:59 pm MYT[0m
+            [36m</small>[39m
+          [36m</span>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-right"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"17"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"17"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 18 6-6-6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"home-nearby-row"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/map?area=Klang&category=station&record=test-1"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-icon"[39m
+          ...
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 140ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 103ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 130ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 145ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps dated history separate from fresh warnings and resets expansion on town changes 307ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 69ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation, actual date and JPS source during manual refresh failure 112ms
+ ✓ src/pages/citizen/nearbyWeatherWarnings.test.ts > includes PJ near Klang, groups duplicate bulletins by district, excludes distant towns 30ms
+ ✓ src/pages/citizen/nearbyWeatherWarnings.test.ts > excludes stale, expired and failed warning checks 10ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > calculates distance from the selected town and excludes stations outside 30 km 9ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > skips stale, future, missing, normal and sample water readings 1ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > includes positive measured one-hour rainfall without inventing warning severity 5ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > sorts by distance, deduplicates station IDs and retains total count 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list
+TestingLibraryElementError: Unable to find an element with the text: /Petaling Jaya/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Nearby updates"
+      class="nearby-updates"
+    >
+      <button
+        class="nearby-refresh"
+        type="button"
+      >
+        Refresh latest
+      </button>
+      <p
+        class="home-observation-note"
+      >
+        Within 30 km of
+        Klang
+         town centre · Official weather warnings and station observations. Warning distances use the nearest covered town centre, not a warning boundary.
+      </p>
+      <div
+        class="home-nearby-group"
+        id="_r_0_"
+      >
+        <a
+          class="home-nearby-row"
+          data-discover="true"
+          href="/alerts?area=Shah%20Alam"
+        >
+          <span
+            class="home-row-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-triangle-alert lucide-alert-triangle"
+              fill="none"
+              height="21"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+              />
+              <path
+                d="M12 9v4"
+              />
+              <path
+                d="M12 17h.01"
+              />
+            </svg>
+          </span>
+          <span
+            class="home-row-copy"
+          >
+            <strong>
+              Official weather warning ·
+              Petaling
+            </strong>
+            <span>
+              THUNDERSTORMS WARNING
+            </span>
+            <small>
+              Nearest covered town:
+              Shah Alam
+               ·
+              8.6
+               km
+            </small>
+            <small>
+              MET Malaysia · Valid until
+              21 Nov, 04:01 pm MYT
+            </small>
+          </span>
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-right"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="17"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m9 18 6-6-6-6"
+            />
+          </svg>
+        </a>
+        <a
+          class="home-nearby-row"
+          data-discover="true"
+          href="/map?area=Klang&category=station&record=test-0"
+        >
+          <span
+            class="home-row-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-waves-horizontal lucide-waves"
+              fill="none"
+              height="21"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2 12q2.5 2 5 0t5 0 5 0 5 0"
+              />
+              <path
+                d="M2 19q2.5 2 5 0t5 0 5 0 5 0"
+              />
+              <path
+                d="M2 5q2.5 2 5 0t5 0 5 0 5 0"
+              />
+            </svg>
+          </span>
+          <span
+            class="home-row-copy"
+          >
+            <strong>
+              Water level · warning
+            </strong>
+            <span>
+              TEST ONLY station 0
+            </span>
+            <small>
+              4.20 m at station datum
+               ·
+              0.0
+               km
+            </small>
+            <small>
+              JPS · Observed
+              21 Nov 2026, 3:59 pm MYT
+            </small>
+          </span>
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-right"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="17"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m9 18 6-6-6-6"
+            />
+          </svg>
+        </a>
+        <a
+          class="home-nearby-row"
+          data-discover="true"
+          href="/map?area=Klang&category=station&record=test-1"
+        >
+          <span
+            class="home-row-icon"
+          ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/citizen/NearbyTownReadings.test.tsx:32:17
+     30|   expect(screen.getAllByRole('link')).toHaveLength(8);
+     31|   expect(screen.getByRole('link', { name: /Official weather warning · …
+     32|   expect(screen.getByText(/Petaling Jaya/)).toBeVisible();
+       |                 ^
+     33|   fireEvent.click(screen.getByRole('button', { name: 'Show priority th…
+     34|   expect(screen.getAllByRole('link')).toHaveLength(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 13 passed (14)
+   Start at  16:34:10
+   Duration  34.09s (environment 75%, setup 12%, tests 7%, import 4%, transform 1%)
+
+    Isolate  3 workers spawned · ~8.66s startup each (spawn + environment, per file)
+             at least ~17.32s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/nearby-green/results.json

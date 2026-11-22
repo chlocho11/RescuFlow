@@ -6,6 +6,8 @@ below was executed against the hosted app. See the dated
 
 **Latest follow-up:** clean **81 files / 418 tests passed**, exit0, no failures/skips. Both builds/lint, 21 collector fixtures and new local SQL suites passed. The final Volunteer warning-link correction then passed 17 focused tests. [Results and deployment boundaries](reports/2026-11-22-user-flow-fixes-report.md). Earlier 69-file overnight results remain historical.
 
+**Later Profile/Nearby/map follow-up:** 38 Profile/auth/SOS, 28 Nearby/Home and 24 map checks passed in focused runs; build/lint passed. Only the hosted map migration is applied. Three live ongoing pins and an accepted-case summary were verified. [Follow-up evidence and viewing guide](reports/2026-11-22-profile-nearby-map-followup.md).
+
 ## Eight approved follow-up fixes — 22 November afternoon
 
 See the [implementation/viewing report](reports/2026-11-22-user-flow-fixes-report.md)

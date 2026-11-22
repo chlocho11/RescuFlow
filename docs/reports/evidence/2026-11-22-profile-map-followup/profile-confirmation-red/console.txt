@@ -1,0 +1,471 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/pages/auth/AccountSaved.test.tsx > shows a designed saved confirmation only after server acknowledgement and keeps Continue intent 837ms
+   → Unable to find an accessible element with the role "heading" and name "Profile saved"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "Home":
+  [36m<a[39m
+    [33mclass[39m=[32m"access-back"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/"[39m
+  [36m/>[39m
+
+  Name "Continue to SOS":
+  [36m<a[39m
+    [33mclass[39m=[32m"access-guest"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/sos"[39m
+  [36m/>[39m
+
+  Name "Choose a different role":
+  [36m<a[39m
+    [33mclass[39m=[32m"access-guest"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/access?returnTo=%2Fsos"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Complete your profile":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Full name":
+  [36m<input[39m
+    [33mautocomplete[39m=[32m"name"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m"TEST ONLY Citizen"[39m
+  [36m/>[39m
+
+  Name "Contact phone number":
+  [36m<input[39m
+    [33maria-describedby[39m=[32m"contact-phone-status"[39m
+    [33mautocomplete[39m=[32m"tel"[39m
+    [33mplaceholder[39m=[32m"+60"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"tel"[39m
+    [33mvalue[39m=[32m"+60000000000"[39m
+  [36m/>[39m
+
+  Name "IC number":
+  [36m<input[39m
+    [33maria-describedby[39m=[32m"ic-privacy"[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m"TEST ONLY"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Save and continue":
+  [36m<button[39m
+    [33mclass[39m=[32m"access-primary"[39m
+  [36m/>[39m
+
+  Name "Sign out":
+  [36m<button[39m
+    [33mclass[39m=[32m"access-signout"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"access-notice"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"access-page onboarding-page"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"access-back"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-arrow-left"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"19"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"19"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m12 19-7-7 7-7"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M19 12H5"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [0mHome[0m
+      [36m</a>[39m
+      [36m<header>[39m
+        [36m<h1>[39m
+          [0mComplete your profile[0m
+        [36m</h1>[39m
+        [36m<p>[39m
+          [0mAdd your basic details to continue.[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"access-identity"[39m
+      [36m>[39m
+        [0mcitizen@example.test[0m
+      [36m</div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"access-form"[39m
+      [36m>[39m
+        [36m<label>[39m
+          [0mFull name[0m
+          [36m<input[39m
+            [33mautocomplete[39m=[32m"name"[39m
+            [33mrequired[39m=[32m""[39m
+            [33mvalue[39m=[32m"TEST ONLY Citizen"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label>[39m
+          [0mContact phone number[0m
+          [36m<input[39m
+            [33maria-describedby[39m=[32m"contact-phone-status"[39m
+            [33mautocomplete[39m=[32m"tel"[39m
+            [33mplaceholder[39m=[32m"+60"[39m
+            [33mrequired[39m=[32m""[39m
+            [33mtype[39m=[32m"tel"[39m
+            [33mvalue[39m=[32m"+60000000000"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<small[39m
+          [33mid[39m=[32m"contact-phone-status"[39m
+        [36m>[39m
+          [0mContact number · Unverified[0m
+        [36m</small>[39m
+        [36m<label>[39m
+          [0mIC number[0m
+          [36m<input[39m
+            [33maria-describedby[39m=[32m"ic-privacy"[39m
+            [33mautocomplete[39m=[32m"off"[39m
+            [33mrequired[39m=[32m""[39m
+            [33mvalue[39m=[32m"TEST ONLY"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<small[39m
+          [33mid[39m=[32m"ic-privacy"[39m
+        [36m>[39m
+          [0mPrivate identity information. This is not shown on public maps or case cards.[0m
+        [36m</small>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"access-primary"[39m
+        [36m>[39m
+          [0mSave and continue[0m
+        [36m</button>[39m
+      [36m</form>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"access-notice"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mYour profile was saved.[0m
+      [36m</p>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"access-guest"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/sos"[39m
+      [36m>[39m
+        [0mContinue to SOS[0m
+      [36m</a>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"access-signout"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mSign out[0m
+      [36m</button>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"access-guest"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/access?returnTo=%2Fsos"[39m
+      [36m>[39m
+        [0mChoose a different role[0m
+      [36m</a>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ✓ src/pages/auth/AccountSaved.test.tsx > keeps the form and retry on failed saves instead of a success state 122ms
+ ✓ src/pages/auth/AccountSaved.test.tsx > does not confirm another account after a pending save finishes 149ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/auth/AccountSaved.test.tsx > shows a designed saved confirmation only after server acknowledgement and keeps Continue intent
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Profile saved"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "Home":
+  <a
+    class="access-back"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Continue to SOS":
+  <a
+    class="access-guest"
+    data-discover="true"
+    href="/sos"
+  />
+
+  Name "Choose a different role":
+  <a
+    class="access-guest"
+    data-discover="true"
+    href="/access?returnTo=%2Fsos"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Complete your profile":
+  <h1 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Full name":
+  <input
+    autocomplete="name"
+    required=""
+    value="TEST ONLY Citizen"
+  />
+
+  Name "Contact phone number":
+  <input
+    aria-describedby="contact-phone-status"
+    autocomplete="tel"
+    placeholder="+60"
+    required=""
+    type="tel"
+    value="+60000000000"
+  />
+
+  Name "IC number":
+  <input
+    aria-describedby="ic-privacy"
+    autocomplete="off"
+    required=""
+    value="TEST ONLY"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Save and continue":
+  <button
+    class="access-primary"
+  />
+
+  Name "Sign out":
+  <button
+    class="access-signout"
+    type="button"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="access-notice"
+    role="status"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="access-page onboarding-page"
+    >
+      <a
+        class="access-back"
+        data-discover="true"
+        href="/"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-arrow-left"
+          fill="none"
+          height="19"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="19"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m12 19-7-7 7-7"
+          />
+          <path
+            d="M19 12H5"
+          />
+        </svg>
+        Home
+      </a>
+      <header>
+        <h1>
+          Complete your profile
+        </h1>
+        <p>
+          Add your basic details to continue.
+        </p>
+      </header>
+      <div
+        class="access-identity"
+      >
+        citizen@example.test
+      </div>
+      <form
+        class="access-form"
+      >
+        <label>
+          Full name
+          <input
+            autocomplete="name"
+            required=""
+            value="TEST ONLY Citizen"
+          />
+        </label>
+        <label>
+          Contact phone number
+          <input
+            aria-describedby="contact-phone-status"
+            autocomplete="tel"
+            placeholder="+60"
+            required=""
+            type="tel"
+            value="+60000000000"
+          />
+        </label>
+        <small
+          id="contact-phone-status"
+        >
+          Contact number · Unverified
+        </small>
+        <label>
+          IC number
+          <input
+            aria-describedby="ic-privacy"
+            autocomplete="off"
+            required=""
+            value="TEST ONLY"
+          />
+        </label>
+        <small
+          id="ic-privacy"
+        >
+          Private identity information. This is not shown on public maps or case cards.
+        </small>
+        <button
+          class="access-primary"
+        >
+          Save and continue
+        </button>
+      </form>
+      <p
+        class="access-notice"
+        role="status"
+      >
+        Your profile was saved.
+      </p>
+      <a
+        class="access-guest"
+        data-discover="true"
+        href="/sos"
+      >
+        Continue to SOS
+      </a>
+      <button
+        class="access-signout"
+        type="button"
+      >
+        Sign out
+      </button>
+      <a
+        class="access-guest"
+        data-discover="true"
+        href="/access?returnTo=%2Fsos"
+      >
+        Choose a different role
+      </a>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/auth/AccountSaved.test.tsx:20:16
+     18|  expect(screen.queryByRole('heading',{name:'Profile saved'})).toBeNull…
+     19|  await act(async()=>finish());
+     20|  expect(screen.getByRole('heading',{name:'Profile saved'})).toBeVisibl…
+       |                ^
+     21|  expect(screen.getByRole('status',{name:'Profile saved'}).querySelecto…
+     22|  expect(screen.getByRole('link',{name:'Continue to SOS'})).toHaveAttri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  16:34:39
+   Duration  11.43s (environment 61%, import 14%, setup 12%, tests 10%, transform 3%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/profile-confirmation-red/results.json

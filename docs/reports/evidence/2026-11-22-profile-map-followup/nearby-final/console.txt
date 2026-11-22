@@ -1,0 +1,27 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 847ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 82ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 62ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 136ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 112ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps dated history separate from fresh warnings and resets expansion on town changes 246ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 67ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation, actual date and JPS source during manual refresh failure 93ms
+ ✓ src/pages/citizen/nearbyWeatherWarnings.test.ts > includes PJ near Klang, groups duplicate bulletins by district, excludes distant towns 18ms
+ ✓ src/pages/citizen/nearbyWeatherWarnings.test.ts > excludes stale, expired and failed warning checks 11ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > calculates distance from the selected town and excludes stations outside 30 km 8ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > skips stale, future, missing, normal and sample water readings 1ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > includes positive measured one-hour rainfall without inventing warning severity 6ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > sorts by distance, deduplicates station IDs and retains total count 2ms
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  16:35:18
+   Duration  28.27s (environment 72%, setup 15%, tests 6%, import 5%, transform 1%)
+
+    Isolate  3 workers spawned · ~6.89s startup each (spawn + environment, per file)
+             at least ~13.78s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/nearby-final/results.json

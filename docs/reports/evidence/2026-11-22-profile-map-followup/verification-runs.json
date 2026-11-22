@@ -1,0 +1,115 @@
+[
+  {
+    "directory": "map-fit-red",
+    "exitCode": 1,
+    "tests": 11,
+    "passed": 10,
+    "failed": 1,
+    "failureExamples": [
+      "fits loaded cases once and does not reset a manually panned map on identical polling results"
+    ],
+    "finishedAt": "2026-11-22T16:46:16.7733408+08:00"
+  },
+  {
+    "directory": "map-green",
+    "exitCode": 0,
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "failureExamples": [],
+    "finishedAt": "2026-11-22T16:47:19.9291388+08:00"
+  },
+  {
+    "directory": "nearby-disclosure-final",
+    "exitCode": 0,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "failureExamples": [],
+    "finishedAt": "2026-11-22T16:36:40.1781642+08:00"
+  },
+  {
+    "directory": "nearby-final",
+    "exitCode": 0,
+    "tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "failureExamples": [],
+    "finishedAt": "2026-11-22T16:35:46.5861361+08:00"
+  },
+  {
+    "directory": "nearby-green",
+    "exitCode": 1,
+    "tests": 14,
+    "passed": 13,
+    "failed": 1,
+    "failureExamples": [
+      "combines official warnings with observations, shows three priority updates and expands all inside the list"
+    ],
+    "finishedAt": "2026-11-22T16:34:45.5330165+08:00"
+  },
+  {
+    "directory": "nearby-lead",
+    "exitCode": 0,
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "failureExamples": [],
+    "finishedAt": "2026-11-22T16:42:11.8953502+08:00"
+  },
+  {
+    "directory": "nearby-red",
+    "exitCode": 1,
+    "tests": 7,
+    "passed": 5,
+    "failed": 2,
+    "failureExamples": [
+      "combines official warnings with observations, shows three priority updates and expands all inside the list",
+      "retains old zero rainfall without presenting a current alert"
+    ],
+    "finishedAt": "2026-11-22T16:32:26.927876+08:00"
+  },
+  {
+    "directory": "profile-confirmation-red",
+    "exitCode": 1,
+    "tests": 3,
+    "passed": 2,
+    "failed": 1,
+    "failureExamples": [
+      "shows a designed saved confirmation only after server acknowledgement and keeps Continue intent"
+    ],
+    "finishedAt": "2026-11-22T16:34:51.43377+08:00"
+  },
+  {
+    "directory": "profile-final",
+    "exitCode": 0,
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "failureExamples": [],
+    "finishedAt": "2026-11-22T16:39:08.9065815+08:00"
+  },
+  {
+    "directory": "profile-green",
+    "exitCode": 1,
+    "tests": 38,
+    "passed": 37,
+    "failed": 1,
+    "failureExamples": [
+      "uses contact saved in the Citizen profile preview without saving IC or creating an identity"
+    ],
+    "finishedAt": "2026-11-22T16:37:15.4658946+08:00"
+  },
+  {
+    "directory": "profile-red",
+    "exitCode": 1,
+    "tests": 5,
+    "passed": 3,
+    "failed": 2,
+    "failureExamples": [
+      "shows a designed saved confirmation only after server acknowledgement and keeps Continue intent",
+      "shows the current profile values and lets the citizen edit this request's contact"
+    ],
+    "finishedAt": "2026-11-22T16:34:18.4731034+08:00"
+  }
+]

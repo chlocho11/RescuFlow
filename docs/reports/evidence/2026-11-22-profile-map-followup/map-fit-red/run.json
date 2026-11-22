@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-22T16:46:06.9348016+08:00",
+  "finishedAt": "2026-11-22T16:46:16.7733408+08:00",
+  "exitCode": 1,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/components/maps/GoogleBasemap.test.tsx"
+  ]
+}

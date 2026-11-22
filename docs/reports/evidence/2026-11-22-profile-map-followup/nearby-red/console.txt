@@ -1,0 +1,526 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 210ms
+   → expected [ <a …(3)>…(3)</a>, …(4) ] to have a length of 3 but got 5
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 30ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 33ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 104ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 73ms
+ × src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 1009ms
+   → Unable to find role="button" and name "Previous readings (1)"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"Nearby updates"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRefresh latest[0m
+      [36m</button>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"home-observation-note"[39m
+      [36m>[39m
+        [0mWithin 30 km of [0m
+        [0mKlang[0m
+        [0m town centre · Official weather warnings and station observations. Warning distances use the nearest covered town centre, not a warning boundary.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"home-nearby-group"[39m
+        [33mid[39m=[32m"nearby-updates-list"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"home-empty-row"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mOfficial weather warning check is unavailable.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"home-nearby-row"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/map?area=Klang&category=rainfall&record=old-zero"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"21"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"21"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 14v6"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 14v6"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 16v6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-copy"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mPrevious observation[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0mTEST ONLY river[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0m0.0 mm in the last hour[0m
+              [0m · [0m
+              [0m0.0[0m
+              [0m km[0m
+            [36m</small>[39m
+            [36m<small>[39m
+              [0mJPS · Observed [0m
+              [0mYesterday · 20 Nov 2026, 4:00 pm MYT[0m
+            [36m</small>[39m
+          [36m</span>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-right"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"17"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"17"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 18 6-6-6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</a>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"home-empty-row"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mNo fresh station readings available within 30 km. Previous observations, where available, do not confirm current conditions.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"home-observation-note"[39m
+      [36m>[39m
+        [0mChecked [0m
+        [0m21 Nov, 04:00 pm MYT[0m
+        [0m. Current alerts use observations less than 30 minutes old. Previous observations are dated context only.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"Nearby updates"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRefresh latest[0m
+      [36m</button>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"home-observation-note"[39m
+      [36m>[39m
+        [0mWithin 30 km of [0m
+        [0mKlang[0m
+        [0m town centre · Official weather warnings and station observations. Warning distances use the nearest covered town centre, not a warning boundary.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"home-nearby-group"[39m
+        [33mid[39m=[32m"nearby-updates-list"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"home-empty-row"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mOfficial weather warning check is unavailable.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"home-nearby-row"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/map?area=Klang&category=rainfall&record=old-zero"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"21"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"21"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 14v6"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 14v6"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 16v6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"home-row-copy"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mPrevious observation[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0mTEST ONLY river[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0m0.0 mm in the last hour[0m
+              [0m · [0m
+              [0m0.0[0m
+              [0m km[0m
+            [36m</small>[39m
+            [36m<small>[39m
+              [0mJPS · Observed [0m
+              [0mYesterday · 20 Nov 2026, 4:00 pm MYT[0m
+            [36m</small>[39m
+          [36m</span>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-right"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"17"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"17"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 18 6-6-6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</a>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"home-empty-row"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mNo fresh station readings available within 30 km. Previous observations, where available, do not confirm current conditions.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"home-observation-note"[39m
+      [36m>[39m
+        [0mChecked [0m
+        [0m21 Nov, 04:00 pm MYT[0m
+        [0m. Current alerts use observations less than 30 minutes old. Previous observations are dated context only.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation, actual date and JPS source during manual refresh failure 71ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list
+AssertionError: expected [ <a …(3)>…(3)</a>, …(4) ] to have a length of 3 but got 5
+
+- Expected
++ Received
+
+- 3
++ 5
+
+ ❯ src/pages/citizen/NearbyTownReadings.test.tsx:27:39
+     25|   render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRout…
+     26|   await screen.findByRole('button', { name: 'View all (8)' });
+     27|   expect(screen.getAllByRole('link')).toHaveLength(3);
+       |                                       ^
+     28|   fireEvent.click(screen.getByRole('button', { name: 'View all (8)' })…
+     29|   expect(screen.getAllByRole('link')).toHaveLength(8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert
+TestingLibraryElementError: Unable to find role="button" and name "Previous readings (1)"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Nearby updates"
+    >
+      <button
+        type="button"
+      >
+        Refresh latest
+      </button>
+      <p
+        class="home-observation-note"
+      >
+        Within 30 km of
+        Klang
+         town centre · Official weather warnings and station observations. Warning distances use the nearest covered town centre, not a warning boundary.
+      </p>
+      <div
+        class="home-nearby-group"
+        id="nearby-updates-list"
+      >
+        <p
+          class="home-empty-row"
+          role="status"
+        >
+          Official weather warning check is unavailable.
+        </p>
+        <a
+          class="home-nearby-row"
+          data-discover="true"
+          href="/map?area=Klang&category=rainfall&record=old-zero"
+        >
+          <span
+            class="home-row-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-cloud-rain"
+              fill="none"
+              height="21"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+              />
+              <path
+                d="M16 14v6"
+              />
+              <path
+                d="M8 14v6"
+              />
+              <path
+                d="M12 16v6"
+              />
+            </svg>
+          </span>
+          <span
+            class="home-row-copy"
+          >
+            <strong>
+              Previous observation
+            </strong>
+            <span>
+              TEST ONLY river
+            </span>
+            <small>
+              0.0 mm in the last hour
+               ·
+              0.0
+               km
+            </small>
+            <small>
+              JPS · Observed
+              Yesterday · 20 Nov 2026, 4:00 pm MYT
+            </small>
+          </span>
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-right"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="17"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m9 18 6-6-6-6"
+            />
+          </svg>
+        </a>
+        <p
+          class="home-empty-row"
+          role="status"
+        >
+          No fresh station readings available within 30 km. Previous observations, where available, do not confirm current conditions.
+        </p>
+      </div>
+      <p
+        class="home-observation-note"
+      >
+        Checked
+        21 Nov, 04:00 pm MYT
+        . Current alerts use observations less than 30 minutes old. Previous observations are dated context only.
+      </p>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Nearby updates"
+    >
+      <button
+        type="button"
+      >
+        Refresh latest
+      </button>
+      <p
+        class="home-observation-note"
+      >
+        Within 30 km of
+        Klang
+         town centre · Official weather warnings and station observations. Warning distances use the nearest covered town centre, not a warning boundary.
+      </p>
+      <div
+        class="home-nearby-group"
+        id="nearby-updates-list"
+      >
+        <p
+          class="home-empty-row"
+          role="status"
+        >
+          Official weather warning check is unavailable.
+        </p>
+        <a
+          class="home-nearby-row"
+          data-discover="true"
+          href="/map?area=Klang&category=rainfall&record=old-zero"
+        >
+          <span
+            class="home-row-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-cloud-rain"
+              fill="none"
+              height="21"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+              />
+              <path
+                d="M16 14v6"
+              />
+              <path
+                d="M8 14v6"
+              />
+              <path
+                d="M12 16v6"
+              />
+            </svg>
+          </span>
+          <span
+            class="home-row-copy"
+          >
+            <strong>
+              Previous observation
+            </strong>
+            <span>
+              TEST ONLY river
+            </span>
+            <small>
+              0.0 mm in the last hour
+               ·
+              0.0
+               km
+            </small>
+            <small>
+              JPS · Observed
+              Yesterday · 20 Nov 2026, 4:00 pm MYT
+            </small>
+          </span>
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-right"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="17"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m9 18 6-6-6-6"
+            />
+          </svg>
+        </a>
+        <p
+          class="home-empty-row"
+          role="status"
+        >
+          No fresh station readings available within 30 km. Previous observations, where available, do not confirm current conditions.
+        </p>
+      </div>
+      <p
+        class="home-observation-note"
+      >
+        Checked
+        21 Nov, 04:00 pm MYT
+        . Current alerts use observations less than 30 minutes old. Previous observations are dated context only.
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/pages/citizen/NearbyTownReadings.test.tsx:74:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  16:32:17
+   Duration  8.70s (environment 54%, tests 18%, setup 13%, import 11%, transform 3%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/nearby-red/results.json

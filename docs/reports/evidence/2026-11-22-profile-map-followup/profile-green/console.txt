@@ -1,0 +1,77 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/auth/AccountSaved.test.tsx > shows a designed saved confirmation only after server acknowledgement and keeps Continue intent 977ms
+ ✓ src/pages/auth/AccountSaved.test.tsx > keeps the form and retry on failed saves instead of a success state 170ms
+ ✓ src/pages/auth/AccountSaved.test.tsx > does not confirm another account after a pending save finishes 177ms
+ ✓ src/pages/auth/AccountSaved.test.tsx > does not label contact numbers unverified in either role 57ms
+ ✓ src/pages/citizen/ReportContact.test.tsx > shows the current profile values and lets the citizen edit this request's contact 1091ms
+ ✓ src/pages/citizen/ReportContact.test.tsx > does not invent a profile when contact data is unavailable 10ms
+ ✓ src/app/AccessFlow.test.tsx > asks guests to sign in for Track and returns Home when dismissed 1118ms
+ ✓ src/app/AccessFlow.test.tsx > preserves the protected intent through role selection 309ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase email sign-in with the entered credentials 927ms
+ ✓ src/app/AccessFlow.test.tsx > does not create an account when passwords differ 1381ms
+ ✓ src/app/AccessFlow.test.tsx > collects Citizen IC without inheriting a sample profile or storing it locally 369ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase password recovery without exposing the account existence 508ms
+ ✓ src/app/AccessFlow.test.tsx > requires email verification before collecting profile information 111ms
+ ✓ src/app/AccessFlow.test.tsx > does not report an unconnected profile as saved 972ms
+ ✓ src/app/AccessFlow.test.tsx > refreshes verified Firebase identity before showing the IC form 135ms
+ ✓ src/app/AccessFlow.test.tsx > opens /sos for a signed-in Citizen without phone verification 423ms
+ ✓ src/app/AccessFlow.test.tsx > opens /track for a signed-in Citizen without phone verification 440ms
+ ✓ src/app/AccessFlow.test.tsx > continues from the saved Citizen profile to the requested screen 268ms
+ ✓ src/app/AccessFlow.test.tsx > collects Volunteer IC and actual document selections without granting mission access 68ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending blocked then opens Home immediately when approval is refreshed 258ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved Google sign-ins without acknowledgement 910ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved email/password sign-ins without acknowledgement 2300ms
+ ✓ src/app/AccessFlow.test.tsx > offers a development preview without creating a Firebase session 516ms
+ × src/app/AccessFlow.test.tsx > uses contact saved in the Citizen profile preview without saving IC or creating an identity 1248ms
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  this preview only
+Received:
+  Profile saved
+ ✓ src/app/AccessFlow.test.tsx > opens the alarm as a guest without asking for sign-in or playing audio 84ms
+ ✓ src/app/AccessFlow.test.tsx > preserves Profile through guest role selection 167ms
+ ✓ src/app/AccessFlow.test.tsx > keeps Volunteer navigation on shared information destinations 155ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending Volunteers out of Home after sign-in 45ms
+ ✓ src/app/AccessFlow.test.tsx > keeps rejected Volunteers out of Home after sign-in 34ms
+ ✓ src/app/AccessFlow.test.tsx > shows a recoverable error rather than Home when application loading fails 43ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination /volunteer/missions 70ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination https://example.test/steal 110ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > prefills saved citizen contact in the normal SOS form, with request-only editing and next-request defaults 1686ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > preserves an explicit request override when profile loading finishes later 976ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > clears the request draft on UID changes and ignores the old pending profile 1314ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > shows loading then a missing saved-contact fallback while Edit remains available 1109ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > shows failed profile loading and lets the citizen enter request contact 1011ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > does not show late profile failure after explicit request contact is entered 853ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/AccessFlow.test.tsx > uses contact saved in the Citizen profile preview without saving IC or creating an identity
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  this preview only
+Received:
+  Profile saved
+ ❯ src/app/AccessFlow.test.tsx:202:45
+    200|   await userEvent.type(screen.getByLabelText("IC number"), "PREVIEW-ID…
+    201|   await userEvent.click(screen.getByRole("button", { name: "Save and c…
+    202|   expect(await screen.findByRole("status")).toHaveTextContent("this pr…
+       |                                             ^
+    203|   await userEvent.click(screen.getByRole("link", { name: "Continue" })…
+    204|   expect(await screen.findByText("Profile Contact Example")).toBeInThe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 37 passed (38)
+   Start at  16:36:05
+   Duration  69.93s (environment 46%, tests 33%, import 10%, setup 9%, transform 2%)
+
+    Isolate  4 workers spawned · ~8.23s startup each (spawn + environment, per file)
+             at least ~24.70s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/profile-green/results.json

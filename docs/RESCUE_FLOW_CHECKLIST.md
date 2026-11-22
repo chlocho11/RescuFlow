@@ -3,7 +3,7 @@
 This matrix supersedes the historical status sections below. Inspect source and the
 [user-flow fixes report](reports/2026-11-22-user-flow-fixes-report.md) for the latest checks.
 Implementation, hosted deployment, controlled tests and physical-device evidence
-are separate. Latest local feature baseline: `05d1f8f` on `sos-tracking-ui`. The eight owner-approved follow-up fixes are documented in the [step-by-step report](reports/2026-11-22-user-flow-fixes-report.md) and [execution ledger](reports/2026-11-22-user-flow-fixes-ledger.md). No push or deployment.
+are separate. Latest local feature baseline: `57325ad` on `sos-tracking-ui`. The eight owner-approved follow-up fixes are documented in the [step-by-step report](reports/2026-11-22-user-flow-fixes-report.md) and [execution ledger](reports/2026-11-22-user-flow-fixes-ledger.md). No push or deployment.
 
 **Regression follow-up, 22 November, 13:48 MYT:** the full shared frontend suite
 passed **69 files / 317 tests**, no failures, skips or unhandled errors. Windows
@@ -12,7 +12,9 @@ completed the unchanged isolated suite. Both builds/lint and 21 collector fixtur
 tests passed. [Results, diagnosis and remaining tests](reports/2026-11-22-regression-report.md).
 The original late overnight report remains historical; no push or deployment.
 
-**Latest follow-up:** all eight fixes are local commits. Clean regression **81 files / 418 tests passed**, both builds/lint, 21 collector fixtures and new local SQL suites passed. A final Volunteer warning-link correction then passed 17 focused tests. Hosted chat/map migrations and real-phone acceptance remain pending. See the viewing report for exact boundaries.
+**Earlier user-flow follow-up:** all eight fixes are local commits. Clean regression **81 files / 418 tests passed**, both builds/lint, 21 collector fixtures and new local SQL suites passed. A final Volunteer warning-link correction then passed 17 focused tests. The hosted map exception is recorded in the later follow-up below; chat and real-phone acceptance remain pending. See the viewing reports for exact boundaries.
+
+**Profile/map follow-up:** saved confirmation and contact cleanup, compact three-update Nearby, and hosted map migration are verified. **Only 202611220002 is now hosted**; 202611220001/chat remains absent. Live map showed all three ongoing pins. [Latest viewing guide and exact test boundaries](reports/2026-11-22-profile-nearby-map-followup.md).
 
 ## Current implementation and verification matrix
 
@@ -24,7 +26,7 @@ The original late overnight report remains historical; no push or deployment.
 | Admin rescue views | SOS Queue, Live Ops, Missions and Dashboard now receive protected broadcasts + visible 15s fallback; recovery preserves drafts/filters | New controlled tests cover arrival/change/removal, hidden/resume/reconnect, denial/failure and deferred drawer recovery. Read-only browser entry checks; no live incoming status event generated overnight. Local change only | Admin SOS Queue / Live Ops / Missions / Dashboard |
 | Volunteer acceptance / progress | Canonical Missions with Available/Active/Completed; atomic server commands; Google Maps uses assigned saved destination | Historical same-request En route → Assistance in progress → Completed and automatic Citizen Track/Alerts evidence below. True simultaneous two-Volunteer claim and current hosted denial/privacy acceptance remain pending | Volunteer Missions / Map → Cases; Navigate |
 | Assigned communication | Private trusted chat + safe phone handoff in Citizen Track and Volunteer Missions; completed read-only | 21 focused tests/local SQL passed; migration 202611220001 not hosted. No real message/call sent | Assigned request/mission → Message or Call |
-| Volunteer case map | Available/ongoing safe summaries, coarse other positions, exact own assignment, status colours and own ring | 23 focused tests/local SQL passed; migration 202611220002 not hosted. Browser basemap/unavailable state verified; actual hosted pins and physical phone pending | Volunteer Map → Cases |
+| Volunteer case map | Available/ongoing safe summaries, coarse other positions, exact own assignment, status colours and own ring | 24 focused map tests/local SQL passed; only migration 202611220002 applied/recorded hosted. Browser verified three ongoing pins and accepted-case summary. Live own-assignment ring and physical phone pending | Volunteer Map → Cases |
 | Home forecast | 92 towns on demand; existing four-town scheduled cache path; up to 24 upcoming hours (actual retained count shown) and seven daily forecasts | New visible refresh at fetched-time expiry, stale/failed retention/retry, hourly clock and area-race tests. Live Klang data loaded. No schedule/deployment changed or current scheduler log audit performed | Citizen / Volunteer Home |
 | Official warnings | Selected town/district, Selangor statewide and KL matching; validated cached feed plus explicit browser Refresh latest; dated warning history | Admin now removes stale/expired cards on time, refreshes each visible minute, includes KL. Controlled positive/negative cases; live cached feed had no active warnings. Admin hourly forecast remains one-shot, separate from warning refresh | Home / Alerts; Admin Weather & Alerts |
 | Nearby updates / shared town | 30 km nearest-five + View all, official warnings and fresh observations; dated last-known fallback and manual file reload; notification town unchanged | Prior GPS/shared-town evidence retained. Overnight KL label and Volunteer map link verified; selected town restored to Klang | Home picker / Nearby updates / Map / Alerts |
@@ -35,14 +37,14 @@ The original late overnight report remains historical; no push or deployment.
 | Shelters | JKM flood-only manual PPS file, counts/source times/map focus/directions | Fixture checks passed; no new collection or deployment. Real-phone checks pending | Map → Shelters / PPS |
 | Radar / rain forecast map | RainViewer observations and separate experimental Open-Meteo spatial forecast playback, within frame | Prior browser evidence retained; no new provider integration. Spatial numerical quota and renderer distribution/licence obligations remain unresolved; no flood-safe route guarantee | Map → Radar / Forecast |
 | AI assistance / priority | Approved FastAPI/Pydantic/Gemini boundary; not connected | Contracts, deterministic priority policy, implementation and multilingual evaluation still required; not part of this run | About; future Admin enrichment |
-| Release / infrastructure | Eight follow-up fixes committed separately (Home has two commits); no push or deployment | Docker/local PostgreSQL now available: new chat/map SQL suites passed with fixture rollback. Two migrations applied via local SQL only, CLI history not recorded. Deno/Edge and hosted acceptance remain pending. Clean full frontend regression: 81 files / 418 tests passed; final Volunteer warning-link follow-up 17 focused tests passed | Git log; follow-up report; test catalogue |
+| Release / infrastructure | Eight follow-up fixes committed separately, plus Profile/Nearby/map follow-up; no push. Only the later owner-approved map migration was applied hosted | Docker/local PostgreSQL now available: new chat/map SQL suites passed with fixture rollback. Two migrations applied via local SQL only, CLI history not recorded. Deno/Edge and hosted acceptance remain pending. Clean full frontend regression: 81 files / 418 tests passed; final Volunteer warning-link follow-up 17 focused tests passed | Git log; follow-up report; test catalogue |
 
 ## Next acceptance work (requires its own approved increment where applicable)
 
 - [ ] Physical-phone sign-in, permissions, upload, layout, resume and Google Maps handoff.
 - [x] New communication and case-map SQL/RLS/eligibility suites passed locally with rollback fixtures.
 - [ ] Remaining existing local transaction/Edge suites and Deno checks; reconcile the two raw-applied local migrations with CLI history.
-- [ ] Authorised hosted communication/case-map migrations, two-account chat, phone handoff and actual status-pin browser checks.
+- [ ] Authorised hosted communication migration, two-account chat and phone handoff. Map migration and actual ongoing pins verified 22 November; own-assignment live ring/phone checks remain.
 - [ ] Documented simultaneous Volunteer claim, pending/revoked denial and unrelated-Citizen/photo access checks.
 - [ ] Authorised deployment and qualifying live rain-advisory/scheduler checks.
 - [ ] Distinct closed-tab SOS/weather push and real-phone delivery checks.

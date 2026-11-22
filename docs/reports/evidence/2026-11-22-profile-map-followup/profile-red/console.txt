@@ -1,0 +1,67 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/pages/auth/AccountSaved.test.tsx > shows a designed saved confirmation only after server acknowledgement and keeps Continue intent 232ms
+   → expected <small id="contact-phone-status"></small> to be null
+ ✓ src/pages/auth/AccountSaved.test.tsx > keeps the form and retry on failed saves instead of a success state 675ms
+ ✓ src/pages/auth/AccountSaved.test.tsx > does not confirm another account after a pending save finishes 206ms
+ × src/pages/citizen/ReportContact.test.tsx > shows the current profile values and lets the citizen edit this request's contact 114ms
+   → expected <small></small> to be null
+ ✓ src/pages/citizen/ReportContact.test.tsx > does not invent a profile when contact data is unavailable 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/auth/AccountSaved.test.tsx > shows a designed saved confirmation only after server acknowledgement and keeps Continue intent
+AssertionError: expected <small id="contact-phone-status"></small> to be null
+
+- Expected:
+null
+
++ Received:
+<small
+  id="contact-phone-status"
+>
+  Contact number · Unverified
+</small>
+
+ ❯ src/pages/auth/AccountSaved.test.tsx:16:44
+     14|  const source={load:async()=>null,submit:vi.fn(()=>new Promise<void>(r…
+     15|  open(source); await fill();
+     16|  expect(screen.queryByText(/unverified/i)).toBeNull();
+       |                                            ^
+     17|  await userEvent.click(screen.getByRole('button',{name:'Save and conti…
+     18|  expect(screen.getByRole('button',{name:'Saving…'})).toBeDisabled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/citizen/ReportContact.test.tsx > shows the current profile values and lets the citizen edit this request's contact
+AssertionError: expected <small></small> to be null
+
+- Expected:
+null
+
++ Received:
+<small>
+  Contact number · Unverified
+</small>
+
+ ❯ src/pages/citizen/ReportContact.test.tsx:11:45
+      9|   expect(screen.getByText("Example Citizen")).toBeInTheDocument();
+     10|   expect(screen.getByText("+60000000000")).toBeInTheDocument();
+     11|   expect(screen.queryByText(/unverified/i)).toBeNull();
+       |                                             ^
+     12|   await userEvent.click(screen.getByRole("button", { name: "Edit conta…
+     13|   const editor = screen.getByRole("dialog", { name: "Edit contact" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 3 passed (5)
+   Start at  16:33:54
+   Duration  23.88s (environment 67%, import 13%, setup 13%, tests 5%, transform 2%)
+
+    Isolate  2 workers spawned · ~8.07s startup each (spawn + environment, per file)
+             at least ~8.07s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-profile-map-followup/profile-red/results.json

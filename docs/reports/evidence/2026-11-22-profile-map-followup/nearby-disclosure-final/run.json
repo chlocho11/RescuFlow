@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-22T16:36:26.1789166+08:00",
+  "finishedAt": "2026-11-22T16:36:40.1781642+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/citizen/NearbyTownReadings.test.tsx"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-22T16:36:04.0999943+08:00",
+  "finishedAt": "2026-11-22T16:37:15.4658946+08:00",
+  "exitCode": 1,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/auth/AccountSaved.test.tsx",
+    "src/pages/citizen/ReportContact.test.tsx",
+    "src/app/AccessFlow.test.tsx",
+    "src/pages/citizen/SosContactIntegration.test.tsx"
+  ]
+}
