@@ -1,0 +1,7 @@
+.nearby-updates .nearby-refresh,.nearby-updates .nearby-previous-toggle { min-height:44px; border:1px solid #d6e0e8; border-radius:12px; background:#f8fbfd; color:#315b70; padding:10px 14px; font:inherit; font-weight:600; }
+.nearby-updates .nearby-previous { margin-top:14px; border:1px solid #e2e7eb; border-radius:14px; overflow:hidden; }
+.nearby-updates .nearby-previous-toggle { width:100%; display:flex; align-items:center; justify-content:space-between; text-align:left; border:0; border-radius:0; }
+.nearby-updates .nearby-previous-toggle[aria-expanded=true] svg { transform:rotate(90deg); }
+.nearby-updates .nearby-previous .home-observation-note { padding:0 14px; }
+.nearby-updates .nearby-previous .home-nearby-group { box-shadow:none; border-radius:0; }
+.nearby-updates :is(button,a):focus-visible { outline:3px solid #315b70; outline-offset:3px; }

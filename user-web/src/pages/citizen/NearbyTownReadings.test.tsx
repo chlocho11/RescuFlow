@@ -19,18 +19,19 @@ beforeEach(() => {
   loaders.rain.mockResolvedValue({ status: 'ready', records: [] });
   loaders.warnings.mockResolvedValue(null);
 });
-it('combines official warnings with observations, shows nearest five and expands all inside the list', async () => {
+it('combines official warnings with observations, shows three priority updates and expands all inside the list', async () => {
   loaders.water.mockResolvedValue({ status: 'ready', records: Array.from({ length: 7 }, (_, index) => ({ ...record, id: `test-${index}`, title: `TEST ONLY station ${index}`, position: { lat: homeAreas.Klang.lat + index * .01, lng: homeAreas.Klang.lng } })) });
   loaders.warnings.mockResolvedValue([{ warnings_fetched_at: new Date(now).toISOString(), selangor_warnings: [{ title: 'THUNDERSTORMS WARNING', detail: 'TEST ONLY Selangor (Petaling)', issuedAt: new Date(now - 60000).toISOString(), validFrom: new Date(now - 60000).toISOString(), validTo: new Date(now + 60000).toISOString() }] }]);
   render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
   await screen.findByRole('button', { name: 'View all (8)' });
-  expect(screen.getAllByRole('link')).toHaveLength(5);
+  expect(screen.getAllByRole('link')).toHaveLength(3);
+  expect(screen.getAllByRole('link')[0]).toHaveAccessibleName(/Official weather warning/);
   fireEvent.click(screen.getByRole('button', { name: 'View all (8)' }));
   expect(screen.getAllByRole('link')).toHaveLength(8);
   expect(screen.getByRole('link', { name: /Official weather warning · Petaling/ })).toHaveAttribute('href', expect.stringContaining('/alerts?area='));
-  expect(screen.getByText(/Petaling Jaya/)).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'Show nearest five' }));
-  expect(screen.getAllByRole('link')).toHaveLength(5);
+  expect(screen.getByText(/Nearest covered town: Shah Alam/)).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Show priority three' }));
+  expect(screen.getAllByRole('link')).toHaveLength(3);
 });
 afterEach(() => { vi.useRealTimers(); });
 it('shows structured nearby observations with a station map destination', async () => {
@@ -63,15 +64,39 @@ it('retains dated observations neutrally when they become 30 minutes old', async
   await act(async () => { render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>); });
   expect(screen.getByRole('link', { name: /Water level · warning/ })).toBeVisible();
   await act(async () => { await vi.advanceTimersByTimeAsync(1001); });
+  expect(screen.queryByText('TEST ONLY river')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Previous readings (1)' }));
   expect(screen.getByText('TEST ONLY river')).toBeVisible();
   expect(screen.getByText('Previous observation')).toBeVisible();
+});
+
+it('keeps dated history separate from fresh warnings and resets expansion on town changes', async () => {
+  loaders.water.mockResolvedValue({ status: 'ready', records: Array.from({length:5},(_,index)=>({ ...record,id:`old-${index}`,title:`TEST ONLY old ${index}`,waterLevel:{...record.waterLevel!,observedAt:new Date(now-86400000).toISOString()} })) });
+  loaders.warnings.mockResolvedValue([{warnings_fetched_at:new Date(now).toISOString(),selangor_warnings:[{title:'THUNDERSTORMS WARNING',detail:'TEST ONLY Selangor (Petaling)',issuedAt:new Date(now-60000).toISOString(),validFrom:new Date(now-60000).toISOString(),validTo:new Date(now+60000).toISOString()}]}]);
+  const view=render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
+  expect(await screen.findByRole('link',{name:/Official weather warning/})).toBeVisible();
+  const previous=screen.getByRole('button',{name:'Previous readings (5)'});
+  expect(previous).toHaveAttribute('aria-expanded','false');
+  expect(screen.queryByText('TEST ONLY old 0')).toBeNull();
+  fireEvent.click(previous);
+  expect(screen.getAllByText('Previous observation')).toHaveLength(3);
+  fireEvent.click(screen.getByRole('button',{name:'View all previous readings (5)'}));
+  expect(screen.getAllByText('Previous observation')).toHaveLength(5);
+  view.rerender(<MemoryRouter><NearbyTownReadings area="Kajang" /></MemoryRouter>);
+  await screen.findByText(/Within 30 km of Kajang/);
+  view.rerender(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
+  expect(await screen.findByRole('button',{name:'Previous readings (5)'})).toHaveAttribute('aria-expanded','false');
+  expect(screen.queryByText('TEST ONLY old 0')).toBeNull();
 });
 
 it('retains old zero rainfall without presenting a current alert', async () => {
   loaders.water.mockResolvedValue({ status: 'ready', records: [] });
   loaders.rain.mockResolvedValue({ status: 'ready', records: [{ ...record, id: 'old-zero', kind: 'rainfall', waterLevel: undefined, rainfall: { state: 'Selangor', district: 'Klang', oneHourMm: 0, observedAt: new Date(now - 86400000).toISOString(), retrievedAt: null } }] });
   render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
-  expect(await screen.findByText('Previous observation')).toBeVisible();
+  const previous = await screen.findByRole('button', { name: 'Previous readings (1)' });
+  expect(screen.queryByText('Previous observation')).toBeNull();
+  fireEvent.click(previous);
+  expect(screen.getByText('Previous observation')).toBeVisible();
   expect(screen.getByText(/0.0 mm in the last hour/)).toBeVisible();
   expect(screen.getByText(/Yesterday/)).toBeVisible();
 });
