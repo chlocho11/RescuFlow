@@ -5,6 +5,13 @@ This matrix supersedes the historical status sections below. Inspect source and 
 Implementation, hosted deployment, controlled tests and physical-device evidence
 are separate. Local feature baseline: `e7407e9` on `sos-tracking-ui`.
 
+**Regression follow-up, 22 November, 13:48 MYT:** the full shared frontend suite
+passed **69 files / 317 tests**, no failures, skips or unhandled errors. Windows
+Modern Standby interrupted earlier runs; a temporary keep-awake test wrapper
+completed the unchanged isolated suite. Both builds/lint and 21 collector fixture
+tests passed. [Results, diagnosis and remaining tests](reports/2026-11-22-regression-report.md).
+The original late overnight report remains historical; no push or deployment.
+
 ## Current implementation and verification matrix
 
 | Feature | Current position | Evidence / remaining acceptance | Where to view |

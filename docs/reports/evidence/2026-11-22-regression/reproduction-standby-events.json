@@ -1,0 +1,12 @@
+[
+  {
+    "time": "2026-11-22T13:22:51.8918155+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "time": "2026-11-22T13:37:13.3882666+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+  }
+]

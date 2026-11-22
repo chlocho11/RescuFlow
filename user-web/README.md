@@ -37,6 +37,12 @@ forecast panel retains its existing town/manual-refresh behavior.
 - [Current status and remaining acceptance](../docs/RESCUE_FLOW_CHECKLIST.md)
 - [Reproducible test catalogue](../docs/RESCUE_FLOW_TEST_CATALOGUE.md)
 - [Overnight report and viewing guide](../docs/reports/2026-11-22-morning-report.md)
+- [Completed full regression and Windows sleep diagnosis](../docs/reports/2026-11-22-regression-report.md)
+
+On Windows with PowerShell 7, run `pwsh -NoProfile -File scripts/test-user-web.ps1`
+from the repository root for the complete shared test suite with temporary idle-
+sleep protection and JSON/console reports. Keep the laptop plugged in and lid open.
+The wrapper releases its requests afterward without changing permanent power settings.
 
 ## Rain forecast map layer — 21 November 2026
 

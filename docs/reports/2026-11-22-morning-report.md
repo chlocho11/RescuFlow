@@ -1,5 +1,10 @@
 # RescuFlow morning report — 22 November 2026
 
+**Later follow-up, 13:48 MYT:** full regression is now complete: **69 files / 317
+tests passed**, exit 0, no failures, skips or unhandled errors. Windows Modern
+Standby interrupted the earlier attempts. [Follow-up report and evidence](2026-11-22-regression-report.md).
+The overnight timing and incomplete results below are retained as dated history.
+
 Owner approved six stabilization tasks, verification and reporting, with local
 commits only. Run started 01:43 MYT; report deadline 07:00 MYT.
 Report finalized after 09:48 MYT: the deadline was missed during a stalled tool call/runtime reset. No further app implementation was added after the six feature commits.

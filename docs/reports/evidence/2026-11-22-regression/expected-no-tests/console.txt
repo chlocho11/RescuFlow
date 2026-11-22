@@ -1,0 +1,10 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+No test files found, exiting with code 1
+
+filter: __missing_regression_fixture__
+include: src/**/*.test.{ts,tsx}
+exclude:  **/node_modules/**, **/.git/**
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-regression/expected-no-tests/results.json

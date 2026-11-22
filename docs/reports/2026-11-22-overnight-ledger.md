@@ -68,7 +68,7 @@ reported separately in the final morning report.
   only its eventual actual result. No test config/application change for this.
 - Docker recheck remained unavailable; Deno absent. No local SQL/Edge suites run;
   no production rollback-test substitute. Manual collector fixtures21/21 passed.
-- Both production builds passed; existing >500kB chunk advisories. User lint exit0
+- Both production builds passed; existing >500kB chunk advisories. User lint exit 0
   retained3 existing warnings (radar/FloodHub effects, advisory fast-refresh export).
 - Browser interruptions recovered through fresh connected Chrome tabs. Final
   Volunteer375×812 read: document360/frame360, no horizontal document overflow.
@@ -89,3 +89,23 @@ reported separately in the final morning report.
   verified results. Local SQL/Edge/physical-device acceptance is still pending.
 - Docs now contain a current matrix, historical evidence, test catalogue, report,
   viewing links and the successful Settings screenshot. No push/deployment.
+
+## Separately approved full regression follow-up — 22 November, 13:48 MYT
+
+Owner requested completion/diagnosis after the overnight report. Windows System
+506/507 events establish Modern Standby gaps matching the interrupted runs;
+reproduction slept 13:22:51–13:37:13 and finished 68 files / 316 assertions plus 1 unhandled
+worker-start timeout. It was not a passing full run.
+
+Added scripts/test-user-web.ps1: temporary System/Execution power requests,
+installed runner/default thread isolation, console+JSON+exit metadata, finally
+cleanup. Reviewed; stale-results finding fixed by replacing only three known
+artifacts. Expected no-test failure returned 1, released requests and removed a
+seeded old passing marker. No permanent power/display/security changes.
+
+Guarded full run 13:38:49–13:48:47: 69 files / 317 tests passed, 0 failed/skipped/todo and
+no unhandled runner errors; exit 0, requests released, 0 standby entries recorded.
+Both fresh builds/lint passed (existing warnings retained); 21 collector fixtures
+passed. No app code, provider, schema, schedule, hosted rescue state, push or
+deployment changed. Current evidence and remaining acceptance are in
+2026-11-22-regression-report.md. Historical overnight results remain intact.

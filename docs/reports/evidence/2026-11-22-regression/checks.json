@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-22",
+  "applicationChanges": false,
+  "userWeb": {"buildExit": 0, "lintExit": 0, "existingLintWarnings": 3, "mainChunkKB": 793.90},
+  "adminWeb": {"buildExit": 0, "lintExit": 0, "mainChunkKB": 659.47},
+  "collectorFixtures": {"exit": 0, "passed": 21, "failed": 0, "liveCollectorsRun": false},
+  "powershellParser": "passed",
+  "docker": "engine pipe unavailable",
+  "deno": "not installed",
+  "push": false,
+  "deploy": false
+}

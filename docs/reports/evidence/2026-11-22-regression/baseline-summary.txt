@@ -1,0 +1,54 @@
+ ✓ src/pages/citizen/selangorWarnings.test.ts > keeps a multi-district warning once, without taking districts from another state 13ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > keeps a state mention without guessing district coverage, and omits expired or unrelated warnings 2ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > rejects a truncated feed rather than publishing a partial all-clear 3ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: W.P. Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: WP Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: Wilayah Persekutuan Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: Federal Territory of Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > preserves a combined Selangor/KL warning once and keeps Selangor districts separate 5ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > recognizes a whole-state entry in the official top-level bullet area list without borrowing neighbouring districts 2ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > does not turn another state, a road reference or a parenthesised false district into a KL territory warning 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > rejects calendar rollover and malformed provider timestamps 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > skips future-issued warnings but retains a valid future start for consumer-side validity filtering 1ms
+ ✓ src/pages/citizen/weatherWarningSummary.test.ts > keeps the provider conditions but removes its national area list 7ms
+ ✓ src/pages/citizen/weatherWarningSummary.test.ts > does not invent conditions from unfamiliar bulletins 1ms
+ ✓ src/pages/citizen/sosModel.test.ts > never assumes a confirmed location or emergency from a sample 6ms
+ ✓ src/pages/citizen/sosModel.test.ts > rejects invalid coordinates and fractional people counts 1ms
+ ✓ src/app/navigation.test.ts > keeps safe known origins and rejects external or privileged return links 15ms
+ ✓ src/app/navigation.test.ts > builds distinct observation and shelter map destinations 3ms
+ ✓ src/app/navigation.test.ts > preserves known protected deep links through authentication 3ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start threads worker for test files C:/Users/chloe/RescuFlow/user-web/src/test/LiveOpsUpdates.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.B8VfM7Mf.js:5899:94
+ ❯ runNextTicks node:internal/process/task_queues:64:5
+ ❯ process.processTimers node:internal/timers:538:9
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.B8VfM7Mf.js:5899:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/vitest/dist/chunks/index.B8VfM7Mf.js:5396:58
+ ❯ listOnTimeout node:internal/timers:605:17
+ ❯ process.processTimers node:internal/timers:541:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  68 passed (68)
+      Tests  316 passed (316)
+     Errors  1 error
+   Start at  13:18:55
+   Duration  1360.19s (environment 73%, setup 14%, tests 8%, import 5%, transform 1%)
+
+    Isolate  68 workers spawned · ~5.49s startup each (spawn + environment, per file)
+             at least ~367.77s faster with isolate: false — reuses workers across files instead of one per file
+
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice

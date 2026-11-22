@@ -4,6 +4,11 @@ Updated 22 November 2026. This is the test index, not a claim that every test
 below was executed against the hosted app. See the dated
 [morning report](reports/2026-11-22-morning-report.md) for actual results and blockers.
 
+**Latest regression follow-up:** **69 files / 317 tests passed**, exit 0, no failed,
+skipped, todo or unhandled errors, completed 22 November at 13:48 MYT. Both builds/
+lint and 21 collector fixtures also passed. [Full follow-up and evidence](reports/2026-11-22-regression-report.md)
+supersede the earlier incomplete-run status. Hosted/phone acceptance remains separate.
+
 ## Evidence levels
 
 - **Controlled:** Vitest/Testing Library or Node fixtures. Providers, identity and
@@ -31,7 +36,7 @@ Focused counts overlap; do not sum them into a full-suite count.
 
 ```powershell
 # From user-web; runs the shared suite including Admin components
-npm test -- --pool=forks --maxWorkers=1 --reporter=verbose
+npm test -- --maxWorkers=1 --reporter=verbose
 npm run build
 npm run lint
 
@@ -41,13 +46,18 @@ npm run lint
 
 # From repository root; fixtures only, does not fetch or replace manual files
 node --test scripts/jps-klang-pilot.test.mjs scripts/jps-selangor-manual.test.mjs scripts/jps-rainfall-manual.test.mjs scripts/jkm-shelters-manual.test.mjs
+
+# Windows / PowerShell 7: full suite with temporary idle-sleep protection
+pwsh -NoProfile -File scripts/test-user-web.ps1
 ```
 
-The normal Vitest thread-pool full run stalled without an assertion result during
+Historical overnight attempts: the normal Vitest thread-pool full run stalled without an assertion result during
 the overnight run. It was stopped; a fresh fork-pool run was used instead. Do not
 interpret the interrupted log as a pass. Individual focused thread runs passed. The fork retry also stalled after 254 passing
-assertions across 53 files without a final summary; full regression remains incomplete.
-The pool override is a verification command, not an application/config change.
+assertions across 53 files without a final summary; full regression was incomplete at that point.
+The pool override was a diagnostic command, not an application/config change.
+The later successful full run used the existing **thread** pool and isolation.
+Windows sleep/resume events explain the overnight gaps; no pool change was needed.
 
 ## Existing function coverage and acceptance still needed
 

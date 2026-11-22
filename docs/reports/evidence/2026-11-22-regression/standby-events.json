@@ -1,0 +1,82 @@
+[
+  {
+    "time": "2026-11-22T01:41:09.6969805+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "time": "2026-11-22T01:41:14.3046644+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Touchpad."
+  },
+  {
+    "time": "2026-11-22T01:52:30.6243712+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "time": "2026-11-22T02:02:42.2606631+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+  },
+  {
+    "time": "2026-11-22T02:17:48.9982167+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "time": "2026-11-22T03:00:22.1528901+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T03:00:22.1546344+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T04:00:57.5621245+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T04:00:57.5639529+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T05:06:19.6197163+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T05:06:19.6215634+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T05:11:07.2725159+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T05:11:07.2738230+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T05:12:22.1710496+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T05:12:22.1727524+08:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "time": "2026-11-22T09:47:44.1584507+08:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+  }
+]
