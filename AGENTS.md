@@ -52,8 +52,10 @@ for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coord
   Citizen access must not be gated by phone verification.
 - Volunteer applicants remain pending until trusted Admin approval. Enforce
   approved UID-linked eligibility at the server boundary.
-- Show approval once, persist its acknowledgement, and send later approved
-  logins directly to Volunteer Home. Both sign-in methods follow this flow.
+- Owner instruction, 22 November 2026: send every approved Volunteer login
+  directly to Volunteer Home (or a safe mission intent), including first approval.
+  Do not show an approval/ID confirmation interstitial or require acknowledgement.
+  Both sign-in methods follow this flow; pending/rejected users remain blocked.
 - The unique four-digit Volunteer ID is an operational identifier. The owner
   removed ID confirmation from sign-in. Approval email delivery requires a
   configured sender and actual delivery verification.

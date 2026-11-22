@@ -1,16 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { pageReturn, appBackState } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, isVolunteerMissionPath, safeReturnTo } from "./accessFlow";
 import type { ProfileContact } from "../common/profileContact";
-import { acknowledgeVolunteerApproval, onboardingService } from "./onboardingService";
+import { onboardingService } from "./onboardingService";
 import type { OnboardingService, RegistrationRecord } from "./onboardingService";
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const location = useLocation();
-  const navigate = useNavigate();
   const destination = pageReturn(location.state, "/", "Home");
   const context = useSession();
   const { authReady, signOut, refreshAuth } = context;
@@ -22,7 +21,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const [params] = useSearchParams();
   const requestedScreen = params.get("returnTo");
   const volunteerDestination = isVolunteerMissionPath(requestedScreen) ? requestedScreen : "/volunteer/home";
-  const openingWorkspace = location.pathname === "/volunteer/account" || (location.pathname === "/volunteer/application-status" && !!requestedScreen);
+  const openingWorkspace = location.pathname === "/volunteer/account" || location.pathname === "/volunteer/application-status";
   const nextScreen = requestedScreen === "/sos" || requestedScreen === "/track" ? requestedScreen : "/";
   const nextLabel = nextScreen === "/sos" ? "SOS" : nextScreen === "/track" ? "Track" : "Home";
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
@@ -62,7 +61,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
     <Link className="access-google" to="/profile">Edit profile</Link>
     <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
   </section>;
-  if (!preview && volunteer && saved?.status === "approved" && saved.approvalAcknowledged && openingWorkspace) {
+  if (!preview && volunteer && saved?.status === "approved" && openingWorkspace) {
     return <Navigate to={volunteerDestination} state={location.state} replace />;
   }
   if (!preview && volunteer && saved) return <section className="access-page">
@@ -86,21 +85,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
     {saved.reviewReason && <p>{saved.reviewReason}</p>}
     {saved.status === "approved" && session?.uid && <>
       {(saved.volunteerCode || saved.volunteerId) && <p>Volunteer ID: {saved.volunteerCode || saved.volunteerId}</p>}
-      {saved.approvalAcknowledged
-        ? <Link className="access-primary" to="/volunteer/home">Open Volunteer Home</Link>
-        : <button className="access-primary" disabled={busy} onClick={async () => {
-          const uid = session.uid!;
-          const identity = activeIdentity.current;
-          setBusy(true); setError("");
-          try {
-            await acknowledgeVolunteerApproval(uid);
-            if (mounted.current && activeIdentity.current === identity) navigate(volunteerDestination, { state: location.state, replace: true });
-          } catch {
-            if (mounted.current && activeIdentity.current === identity) setError("Could not save your approval acknowledgement. Please try again.");
-          } finally {
-            if (mounted.current && activeIdentity.current === identity) setBusy(false);
-          }
-        }}>{busy ? "Saving…" : volunteerDestination === "/volunteer/home" ? "Continue to Volunteer Home" : "Continue to missions"}</button>}
+      <Link className="access-primary" to="/volunteer/home">Open Volunteer Home</Link>
     </>}
     {error && <p role="alert" className="access-error">{error}</p>}
     <Link className="access-primary" to="/">Return to public Home</Link>

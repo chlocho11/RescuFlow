@@ -101,3 +101,19 @@ behaviour was verified with the actual shell and controlled source tests.
 **Where to check:** sign in as Citizen → Home. After a confirmed Admin/Volunteer
 change, a notice and red counts appear within the foreground refresh interval.
 Open Alerts to read an update, or Track to open its request. Push is unchanged.
+
+## 5. Approved Volunteer entry
+
+Approved Volunteers enter Home directly for both sign-in methods, including first
+approval. Pending/rejected states remain restricted; failed eligibility reads allow
+Retry. Acknowledgement is no longer an access condition. The operational ID is
+preserved in the application record. AGENTS.md records this approved change.
+
+Forty-three tests in three files, TypeScript and focused lint passed. Independent
+review found no introduced defect. The currently signed-in approved browser account
+was opened at /volunteer/account and redirected directly to /volunteer/home with
+no approval screen. A fresh password/Google authentication was not repeated; both
+methods and first/later approval are covered by controlled auth-flow tests.
+
+**Where to check:** Volunteer sign-in → Home. Pending accounts still see their
+application status. There is no four-digit or approval acknowledgement step.

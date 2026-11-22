@@ -113,40 +113,40 @@ it("collects Volunteer IC and actual document selections without granting missio
   expect(screen.getByText("Approval is required before accessing missions.")).toBeInTheDocument();
 });
 
-it("shows Volunteer application progress from pending to approved on refresh", async () => {
+it("keeps pending blocked then opens Home immediately when approval is refreshed", async () => {
   api.observeIdentity.mockImplementation(next => { next({ uid: "uid-volunteer", email: "volunteer@example.test", emailVerified: true, providerData: [] }); return () => {}; });
   const application = { fullName: "Volunteer Example", phone: "+60000000000", icNumber: "EXAMPLE" };
   const load = vi.spyOn(onboardingService, "load")
     .mockResolvedValueOnce({ ...application, status: "pending" })
     .mockResolvedValue({ ...application, status: "approved", volunteerId: "V-EXAMPLE", volunteerCode: "1024" });
+  const access = vi.spyOn(registration, "hasVolunteerWorkspaceAccess").mockResolvedValue(true);
   try {
     open("/volunteer/application-status");
     const progress = await screen.findByRole("region", { name: "Application progress" }, { timeout: 10000 });
     expect(within(progress).getByText("Awaiting Admin review")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Continue to Volunteer Home" })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Refresh status" }));
-    expect(await screen.findByRole("heading", { name: "Application approved" })).toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Application progress" })).getByText("Approved for missions")).toBeInTheDocument();
-    expect(screen.getByText("Volunteer ID: 1024")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Four-digit Volunteer ID")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Continue to Volunteer Home" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Volunteer Home" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Application progress" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Volunteer ID: 1024")).not.toBeInTheDocument();
   } finally {
     load.mockRestore();
+    access.mockRestore();
   }
 });
 
-it.each(["Google", "email/password"])("shows approval once and goes straight Home on later %s sign-ins", async method => {
+it.each(["Google", "email/password"])("opens Home on first and later approved %s sign-ins without acknowledgement", async method => {
   const identity = { uid: "uid-volunteer", email: "volunteer@example.test", emailVerified: true, providerData: [{ providerId: method === "Google" ? "google.com" : "password" }] };
   let observe: (value: typeof identity | null) => void = () => {};
   api.observeIdentity.mockImplementation(next => { observe = next; next(null); return () => {}; });
   const signIn = vi.spyOn(api, method === "Google" ? "googleSignIn" : "emailSignIn").mockImplementation(async () => observe(identity));
-  let acknowledged = false;
+  const acknowledged = false;
   const load = vi.spyOn(onboardingService, "load").mockImplementation(async () => ({
     fullName: "Volunteer Example", phone: "+60000000000", icNumber: "EXAMPLE",
     status: "approved", volunteerCode: "1024", approvalAcknowledged: acknowledged,
   }));
-  const access = vi.spyOn(registration, "hasVolunteerWorkspaceAccess").mockImplementation(async () => acknowledged);
-  const save = vi.spyOn(registration, "acknowledgeVolunteerApproval").mockImplementation(async () => { acknowledged = true; });
+  const access = vi.spyOn(registration, "hasVolunteerWorkspaceAccess").mockResolvedValue(true);
+  const save = vi.spyOn(registration, "acknowledgeVolunteerApproval").mockRejectedValue(new Error("Legacy acknowledgement must not be needed"));
   async function submitLogin() {
     if (method === "Google") {
       await userEvent.click(screen.getByRole("button", { name: "Continue with Google" }));
@@ -159,22 +159,22 @@ it.each(["Google", "email/password"])("shows approval once and goes straight Hom
   try {
     const first = open("/volunteer/login");
     await submitLogin();
-    expect(await screen.findByRole("heading", { name: "Application approved" })).toBeInTheDocument();
-    expect(screen.queryByLabelText("Four-digit Volunteer ID")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Continue to Volunteer Home" }));
     expect(await screen.findByRole("heading", { name: "Volunteer Home" })).toBeInTheDocument();
-    expect(save).toHaveBeenCalledWith(identity.uid);
+    expect(screen.queryByRole("heading", { name: "Application approved" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Volunteer ID: 1024")).not.toBeInTheDocument();
+    expect(save).not.toHaveBeenCalled();
     first.unmount();
 
     open("/volunteer/login");
     await submitLogin();
     expect(await screen.findByRole("heading", { name: "Volunteer Home" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Application approved" })).not.toBeInTheDocument();
-    expect(save).toHaveBeenCalledTimes(1);
+    expect(save).not.toHaveBeenCalled();
     const nav = screen.getByRole("navigation", { name: "Volunteer navigation" });
     await userEvent.click(within(nav).getByRole("link", { name: "More" }));
     await userEvent.click(await screen.findByRole("link", { name: "Application and credentials" }));
-    expect(await screen.findByText("Volunteer ID: 1024")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Volunteer Home" })).toBeInTheDocument();
+    expect(screen.queryByText("Volunteer ID: 1024")).not.toBeInTheDocument();
   } finally {
     signIn.mockReset();
     load.mockRestore();
@@ -228,4 +228,33 @@ it("keeps Volunteer navigation on shared information destinations", async () => 
   await userEvent.click(await screen.findByRole("link", { name: "Emergency contacts" }));
   expect(screen.getByRole("navigation", { name: "Volunteer navigation" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Back to Preparedness" })).toHaveAttribute("href", "/volunteer/preparedness");
+});
+
+it.each([['pending', 'Application submitted'], ['rejected', 'Application not approved']])('keeps %s Volunteers out of Home after sign-in', async (status, heading) => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: 'uid-volunteer', email: 'volunteer@example.test', emailVerified: true, providerData: [] }); return () => {}; });
+  const load = vi.spyOn(onboardingService, 'load').mockResolvedValue({ fullName: 'Volunteer Example', phone: '+60000000000', icNumber: 'EXAMPLE', status });
+  try {
+    open('/volunteer/login');
+    expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Volunteer Home' })).not.toBeInTheDocument();
+  } finally { load.mockRestore(); }
+});
+it('shows a recoverable error rather than Home when application loading fails', async () => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: 'uid-volunteer', email: 'volunteer@example.test', emailVerified: true, providerData: [] }); return () => {}; });
+  const load = vi.spyOn(onboardingService, 'load').mockRejectedValue(new Error('Read failed'));
+  try {
+    open('/volunteer/login');
+    expect(await screen.findByRole('button', { name: 'Retry loading' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Volunteer Home' })).not.toBeInTheDocument();
+  } finally { load.mockRestore(); }
+});
+it.each([['/volunteer/missions', 'Missions'], ['https://example.test/steal', 'Volunteer Home']])('preserves only safe approved Volunteer destination %s', async (intent, heading) => {
+  api.observeIdentity.mockImplementation(next => { next({ uid: 'uid-volunteer', email: 'volunteer@example.test', emailVerified: true, providerData: [] }); return () => {}; });
+  const load = vi.spyOn(onboardingService, 'load').mockResolvedValue({ fullName: 'Volunteer Example', phone: '+60000000000', icNumber: 'EXAMPLE', status: 'approved', approvalAcknowledged: false });
+  const access = vi.spyOn(registration, 'hasVolunteerWorkspaceAccess').mockResolvedValue(true);
+  try {
+    open('/volunteer/login?returnTo=' + encodeURIComponent(intent));
+    expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Application approved' })).not.toBeInTheDocument();
+  } finally { load.mockRestore(); access.mockRestore(); }
 });

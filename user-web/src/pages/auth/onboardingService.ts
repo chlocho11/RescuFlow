@@ -79,10 +79,10 @@ export const onboardingService: OnboardingService = {
 export async function hasVolunteerWorkspaceAccess(uid: string, signal: AbortSignal) {
   await connect(uid);
   const { data, error } = await supabase.from('volunteer_applications')
-    .select('status,approval_acknowledged_at').eq('uid', uid).abortSignal(signal).maybeSingle();
+    .select('status').eq('uid', uid).abortSignal(signal).maybeSingle();
   requireOwner(uid);
   if (error) throw error;
-  return data?.status === 'approved' && !!data.approval_acknowledged_at;
+  return data?.status === 'approved';
 }
 
 export async function acknowledgeVolunteerApproval(uid: string) {
