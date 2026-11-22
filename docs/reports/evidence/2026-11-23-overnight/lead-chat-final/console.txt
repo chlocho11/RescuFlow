@@ -1,0 +1,26 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 1252ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 29ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 55ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 31ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 110ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps an acknowledged message when an older in-flight poll finishes afterwards 178ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not overlap slow polls on reconnect and ignores late data from a previous account 36ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > loads only a validated private conversation through the trusted RPC 20ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > rejects wrong references, oversized or malformed messages and inconsistent completed permissions 4ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > requires the verified same Firebase owner before and after the command 1ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > passes the unchanged idempotency key and validates send acknowledgement 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > provides only a safe telephone handoff, never URL/control-code input 1ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > bounds a hung transport and cancels on caller abort 16ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  05:09:11
+   Duration  27.13s (environment 76%, setup 10%, tests 7%, import 5%, transform 2%)
+
+    Isolate  2 workers spawned · ~10.37s startup each (spawn + environment, per file)
+             at least ~10.37s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-overnight/lead-chat-final/results.json

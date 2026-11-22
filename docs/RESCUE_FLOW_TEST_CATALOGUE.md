@@ -8,6 +8,8 @@ below was executed against the hosted app. See the dated
 
 **Later Profile/Nearby/map follow-up:** 38 Profile/auth/SOS, 28 Nearby/Home and 24 map checks passed in focused runs; build/lint passed. Only the hosted map migration is applied. Three live ongoing pins and an accepted-case summary were verified. [Follow-up evidence and viewing guide](reports/2026-11-22-profile-nearby-map-followup.md).
 
+**23 November overnight partial result:** 13 chat tests, local security SQL and four concurrent transaction scenarios passed. Chat backend now hosted; no two-account browser exchange or full-suite rerun completed. Existing418-test result remains22November evidence. [Actual results and blockers](reports/2026-11-23-0500-report.md).
+
 ## Eight approved follow-up fixes — 22 November afternoon
 
 See the [implementation/viewing report](reports/2026-11-22-user-flow-fixes-report.md)

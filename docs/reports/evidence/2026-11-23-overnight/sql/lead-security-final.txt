@@ -1,0 +1,47 @@
+BEGIN
+DO
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+SET
+                                                   set_config
+-----------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+DO
+RESET
+INSERT 0 1
+SET
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-volunteer","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                    set_config
+------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":false}
+(1 row)
+
+DO
+RESET
+UPDATE 1
+SET
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-volunteer","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                     set_config
+--------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-no-contact","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+SET
+DO
+ROLLBACK

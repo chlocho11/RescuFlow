@@ -1,0 +1,5 @@
+PASS: simultaneous same-client-ID retries return one durable message
+PASS: send locks first, completion waits; message commits before completion
+PASS: completion locks first, send waits then rejects without inserting
+PASS: approval revocation locks first, citizen send waits then rejects
+PASS: all owned TEST ONLY fixtures removed

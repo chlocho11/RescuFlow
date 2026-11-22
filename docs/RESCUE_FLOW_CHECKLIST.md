@@ -1,9 +1,9 @@
-# RescuFlow current status — 22 November 2026
+# RescuFlow current status — 23 November 2026
 
 This matrix supersedes the historical status sections below. Inspect source and the
 [user-flow fixes report](reports/2026-11-22-user-flow-fixes-report.md) for the latest checks.
 Implementation, hosted deployment, controlled tests and physical-device evidence
-are separate. Latest local feature baseline: `57325ad` on `sos-tracking-ui`. The eight owner-approved follow-up fixes are documented in the [step-by-step report](reports/2026-11-22-user-flow-fixes-report.md) and [execution ledger](reports/2026-11-22-user-flow-fixes-ledger.md). No push or deployment.
+are separate. Latest local feature baseline: `3f4b77c` on `sos-tracking-ui`. The eight owner-approved follow-up fixes are documented in the [step-by-step report](reports/2026-11-22-user-flow-fixes-report.md) and [execution ledger](reports/2026-11-22-user-flow-fixes-ledger.md). No push or deployment.
 
 **Regression follow-up, 22 November, 13:48 MYT:** the full shared frontend suite
 passed **69 files / 317 tests**, no failures, skips or unhandled errors. Windows
@@ -16,6 +16,8 @@ The original late overnight report remains historical; no push or deployment.
 
 **Profile/map follow-up:** saved confirmation and contact cleanup, compact three-update Nearby, and hosted map migration are verified. **Only 202611220002 is now hosted**; 202611220001/chat remains absent. Live map showed all three ongoing pins. [Latest viewing guide and exact test boundaries](reports/2026-11-22-profile-nearby-map-followup.md).
 
+**23 November overnight — partial:** only the approved chat migration is now hosted/recorded, with map retained. Chat race fixed; 13 closing chat tests and local security/concurrency checks passed. Browser verification stalled and returned after05:00; no two-account exchange, new labelled SOS journey or full regression completed. [Late report and viewing guide](reports/2026-11-23-0500-report.md). Known older-mission100-row lookup omission remains unfixed.
+
 ## Current implementation and verification matrix
 
 | Feature | Current position | Evidence / remaining acceptance | Where to view |
@@ -25,7 +27,7 @@ The original late overnight report remains historical; no push or deployment.
 | SOS / photos / Track | Original SOS saved through trusted commands; private uploads; automatic Track; saved Profile contact with request-only Edit | Historical live submission/progress evidence retained. Overnight Home summary matches an existing owned Track reference/status. No new SOS or mission writes. Saved-contact adapter/form checks passed; current browser Profile is empty, so live nonempty prefill remains pending. Concurrent retry/private-photo cross-account acceptance still pending | Citizen SOS, Home → Your rescue request, Track |
 | Admin rescue views | SOS Queue, Live Ops, Missions and Dashboard now receive protected broadcasts + visible 15s fallback; recovery preserves drafts/filters | New controlled tests cover arrival/change/removal, hidden/resume/reconnect, denial/failure and deferred drawer recovery. Read-only browser entry checks; no live incoming status event generated overnight. Local change only | Admin SOS Queue / Live Ops / Missions / Dashboard |
 | Volunteer acceptance / progress | Canonical Missions with Available/Active/Completed; atomic server commands; Google Maps uses assigned saved destination | Historical same-request En route → Assistance in progress → Completed and automatic Citizen Track/Alerts evidence below. True simultaneous two-Volunteer claim and current hosted denial/privacy acceptance remain pending | Volunteer Missions / Map → Cases; Navigate |
-| Assigned communication | Private trusted chat + safe phone handoff in Citizen Track and Volunteer Missions; completed read-only | 21 focused tests/local SQL passed; migration 202611220001 not hosted. No real message/call sent | Assigned request/mission → Message or Call |
+| Assigned communication | Private trusted chat + safe phone handoff in Citizen Track and Volunteer Missions; completed read-only | Chat migration202611220001 hosted/recorded23Nov; 13 closing chat tests and expanded local SQL/concurrency checks passed. Hosted message count0; real two-account delivery and calls not verified | Assigned request/mission → Message or Call |
 | Volunteer case map | Available/ongoing safe summaries, coarse other positions, exact own assignment, status colours and own ring | 24 focused map tests/local SQL passed; only migration 202611220002 applied/recorded hosted. Browser verified three ongoing pins and accepted-case summary. Live own-assignment ring and physical phone pending | Volunteer Map → Cases |
 | Home forecast | 92 towns on demand; existing four-town scheduled cache path; up to 24 upcoming hours (actual retained count shown) and seven daily forecasts | New visible refresh at fetched-time expiry, stale/failed retention/retry, hourly clock and area-race tests. Live Klang data loaded. No schedule/deployment changed or current scheduler log audit performed | Citizen / Volunteer Home |
 | Official warnings | Selected town/district, Selangor statewide and KL matching; validated cached feed plus explicit browser Refresh latest; dated warning history | Admin now removes stale/expired cards on time, refreshes each visible minute, includes KL. Controlled positive/negative cases; live cached feed had no active warnings. Admin hourly forecast remains one-shot, separate from warning refresh | Home / Alerts; Admin Weather & Alerts |
@@ -44,7 +46,9 @@ The original late overnight report remains historical; no push or deployment.
 - [ ] Physical-phone sign-in, permissions, upload, layout, resume and Google Maps handoff.
 - [x] New communication and case-map SQL/RLS/eligibility suites passed locally with rollback fixtures.
 - [ ] Remaining existing local transaction/Edge suites and Deno checks; reconcile the two raw-applied local migrations with CLI history.
-- [ ] Authorised hosted communication migration, two-account chat and phone handoff. Map migration and actual ongoing pins verified 22 November; own-assignment live ring/phone checks remain.
+- [x] Chat migration202611220001 applied and recorded23November; map retained.
+- [ ] Two-account chat, labelled full rescue flow, phone handoff and live own-assignment ring.
+- [ ] Fix targeted lookup for older owned missions omitted by the100-row list cap; test foreground refresh/reconnect.
 - [ ] Documented simultaneous Volunteer claim, pending/revoked denial and unrelated-Citizen/photo access checks.
 - [ ] Authorised deployment and qualifying live rain-advisory/scheduler checks.
 - [ ] Distinct closed-tab SOS/weather push and real-phone delivery checks.

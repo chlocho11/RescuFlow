@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-11-23T05:11:27.6635199+08:00",
+  "hostedMigration": "202611220001_sos_communication.sql",
+  "migrationSha256": "44C850C40F5C24F5BDF2C51C414EA004344ADE5BD0E0D67C226C6BB7FD66111A",
+  "chatFunctionExists": true,
+  "senderExists": true,
+  "chatHistoryRecorded": true,
+  "mapFunctionPreserved": true,
+  "anonymousConversationExecute": false,
+  "authenticatedDirectTableRead": false,
+  "hostedMessageCount": 0,
+  "hostedTestRecordsCreated": 0,
+  "frontendDeployed": false,
+  "otherDeployments": false,
+  "gitPushed": false,
+  "liveTwoAccountVerified": false,
+  "userWebBuildExit": 0,
+  "userWebLintExit": 0,
+  "fullRegressionRun": false
+}
