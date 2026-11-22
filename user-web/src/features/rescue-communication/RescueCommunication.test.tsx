@@ -59,3 +59,40 @@ it('recovers a pending send after polling failure and retry without changing its
  expect(source.send.mock.calls[0][1]).toBe(source.send.mock.calls[1][1]);
  await act(async()=>finish({id:'TEST-message',senderRole:'citizen',text:'TEST retry',at:'2026-11-22T00:00:00Z'}));
 });
+
+it('keeps an acknowledged message when an older in-flight poll finishes afterwards', async () => {
+ vi.useFakeTimers(); vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');
+ let finishPoll!: (value: Conversation) => void;
+ const saved = { id:'TEST-acknowledged', senderRole:'citizen' as const, text:'TEST ONLY acknowledged', at:'2026-11-23T00:00:00Z' };
+ const source = { load: vi.fn<ConversationSource['load']>().mockResolvedValueOnce(current()).mockImplementationOnce(()=>new Promise(resolve=>{finishPoll=resolve;})).mockResolvedValue({ ...current(), messages:[saved] }), send: vi.fn<ConversationSource['send']>().mockResolvedValue(saved) };
+ render(<RescueCommunication reference={reference} actorUid="citizen" source={source} initiallyOpen />);
+ await act(async()=>{});
+ await act(async()=>vi.advanceTimersByTimeAsync(5000));
+ fireEvent.change(screen.getByRole('textbox'),{target:{value:saved.text}}); fireEvent.click(screen.getByRole('button',{name:'Send message'}));
+ await act(async()=>{});
+ expect(screen.getByText(saved.text,{selector:'p'})).toBeInTheDocument();
+ await act(async()=>finishPoll({ ...current(), status:'completed', canSend:false, partner:{ name:'TEST Volunteer', phone:null } }));
+ expect(screen.getByText(saved.text,{selector:'p'})).toBeInTheDocument();
+ expect(screen.getByText('Read-only after completion.')).toBeInTheDocument();
+ expect(screen.queryByRole('textbox')).toBeNull(); expect(screen.queryByRole('link',{name:/Call/})).toBeNull();
+ await act(async()=>vi.advanceTimersByTimeAsync(5000));
+ expect(source.load).toHaveBeenCalledTimes(3);
+ expect(screen.getByText(saved.text,{selector:'p'})).toBeInTheDocument();
+});
+
+it('does not overlap slow polls on reconnect and ignores late data from a previous account', async () => {
+ vi.useFakeTimers(); vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');
+ let finishOld!: (value: Conversation) => void;
+ const source = { load:vi.fn<ConversationSource['load']>().mockImplementationOnce(()=>new Promise(resolve=>{finishOld=resolve;})).mockResolvedValue({ ...current(), partner:{name:'TEST new partner',phone:null} }), send:vi.fn() };
+ const { rerender } = render(<RescueCommunication reference={reference} actorUid="TEST old account" source={source} initiallyOpen />);
+ act(()=>{ window.dispatchEvent(new Event('online')); document.dispatchEvent(new Event('visibilitychange')); });
+ await act(async()=>vi.advanceTimersByTimeAsync(15000));
+ expect(source.load).toHaveBeenCalledTimes(1);
+ rerender(<RescueCommunication reference={reference} actorUid="TEST new account" source={source} initiallyOpen />);
+ await act(async()=>{});
+ expect(screen.getByText('TEST new partner')).toBeInTheDocument();
+ await act(async()=>finishOld(current()));
+ expect(screen.queryByText('TEST Volunteer')).toBeNull();
+ expect(screen.getByText('TEST new partner')).toBeInTheDocument();
+ expect(source.load.mock.calls[0][1].signal.aborted).toBe(true);
+});

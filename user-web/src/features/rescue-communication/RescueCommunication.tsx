@@ -11,6 +11,7 @@ export function RescueCommunication({ reference, source = conversationSource, ac
 function CommunicationWorkspace({ reference, source, uid, initiallyOpen, completed }: { reference: string; source: ConversationSource; uid?: string; initiallyOpen: boolean; completed: boolean }) {
  const [open,setOpen] = useState(initiallyOpen), [snapshot,setSnapshot] = useState<Conversation>(), [text,setText] = useState(''), [busy,setBusy] = useState(false), [error,setError] = useState(''), [loadError,setLoadError] = useState(false), [attempt,setAttempt] = useState(0);
  const lifetime = useRef<AbortController | null>(null), pending = useRef<{ text: string; id: string } | null>(null);
+ const acknowledgedRevision = useRef(0);
  useEffect(() => {
   const controller = new AbortController(); lifetime.current = controller;
   let timer: number | undefined, loading = false;
@@ -19,7 +20,12 @@ function CommunicationWorkspace({ reference, source, uid, initiallyOpen, complet
    window.clearTimeout(timer);
    if (!uid || loading || controller.signal.aborted || document.visibilityState !== 'visible') return;
    loading = true;
-   try { const result = await source.load(reference,{ actorUid: uid, signal: controller.signal }); if (!controller.signal.aborted) { setSnapshot(result); setLoadError(false); } }
+   const startedRevision = acknowledgedRevision.current;
+   try { const result = await source.load(reference,{ actorUid: uid, signal: controller.signal }); if (!controller.signal.aborted) {
+    // A poll started before a send acknowledgement may contain an older message list.
+    // Still apply server permissions immediately; the next poll reconciles messages.
+    setSnapshot(previous => previous && startedRevision !== acknowledgedRevision.current ? { ...result, messages: previous.messages } : result); setLoadError(false);
+   } }
    catch { if (!controller.signal.aborted) { setSnapshot(undefined); setLoadError(true); } }
    finally { loading = false; schedule(); }
   }
@@ -35,6 +41,7 @@ function CommunicationWorkspace({ reference, source, uid, initiallyOpen, complet
   try {
    const saved = await source.send(reference,pending.current.id,clean,{ actorUid: uid, signal: controller.signal });
    if (controller.signal.aborted) return;
+   acknowledgedRevision.current += 1;
    setSnapshot(previous => previous && ({ ...previous, messages: [...previous.messages.filter(item => item.id !== saved.id),saved].slice(-100) }));
    pending.current = null; setText('');
   } catch { if (!controller.signal.aborted) setError('Message could not be confirmed. Your text is kept; retry to check the same send.'); }
