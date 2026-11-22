@@ -1,0 +1,43 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts 731ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not change availability when the service rejects the command 230ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not infer availability or an active mission without a connected source 97ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > waits for acknowledgement before changing availability 146ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > opens a compact mission panel without embedding another map 295ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > discards private mission data when the authenticated identity changes 79ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > uses the saved town for live map even when the URL contains an old area 438ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows nearest five and expands all inside the list 1052ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 74ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 63ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 121ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 89ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 49ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation, actual date and JPS source during manual refresh failure 125ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with source and MYT validity, then removes it on district change 568ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > expires displayed warnings at the validity boundary without needing another request 71ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > suppresses stale warnings and shows an unavailable check without fabricating an all-clear 79ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows official warnings alongside SOS updates and excludes development weather samples 135ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > replaces the same warning during polling rather than appending duplicate cards 54ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > ignores a late response for the previous town after switching districts 40ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > refreshes all mounted warning consumers from one public provider request without clearing the current card 173ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > matches selected towns to their official district, and KL separately 16ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > recomputes explicit statewide coverage from fresh older cache rows without guessing ambiguous prose 3ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > skips stale, future-cache, expired, not-yet-valid and future-issued warnings 8ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > keeps one stable card per warning across duplicates, equivalent UTC times and repeated refreshes 3ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > distinguishes a verified empty cache from missing or malformed data 5ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > reads only the existing public Supabase cache, and returns unavailable on failure 35ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > keeps expired or stale warnings only as previous updates 2ms
+ ✓ src/pages/citizen/manualWeatherRefresh.test.ts > deduplicates manual provider checks, throttles repeats and preserves a validated snapshot after failure 21ms
+ ✓ src/pages/citizen/manualWeatherRefresh.test.ts > keeps deduplicated expired manual warnings after a successful empty provider refresh 13ms
+
+ Test Files  5 passed (5)
+      Tests  30 passed (30)
+   Start at  15:10:50
+   Duration  59.50s (environment 69%, setup 13%, import 9%, tests 8%, transform 1%)
+
+    Isolate  5 workers spawned · ~8.30s startup each (spawn + environment, per file)
+             at least ~33.20s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix3-lead/results.json

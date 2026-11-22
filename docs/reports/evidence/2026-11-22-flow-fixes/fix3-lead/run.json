@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-11-22T15:10:49.2041917+08:00",
+  "finishedAt": "2026-11-22T15:11:49.9638787+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/citizen/manualWeatherRefresh.test.ts",
+    "src/pages/citizen/OfficialWeatherWarnings.test.tsx",
+    "src/pages/citizen/NearbyTownReadings.test.tsx",
+    "src/pages/citizen/officialWeatherWarnings.test.ts",
+    "src/pages/volunteer/VolunteerHome.test.tsx"
+  ]
+}

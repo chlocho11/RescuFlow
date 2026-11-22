@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-22T15:50:47.0187007+08:00",
+  "finishedAt": "2026-11-22T15:51:34.4306457+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/citizen/OfficialWeatherWarnings.test.tsx",
+    "src/pages/citizen/Alerts.test.tsx",
+    "src/pages/citizen/AlertDetail.test.tsx",
+    "src/app/layouts/WeatherNoticeScope.test.tsx"
+  ]
+}

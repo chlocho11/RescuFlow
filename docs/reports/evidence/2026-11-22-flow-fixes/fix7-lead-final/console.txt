@@ -1,0 +1,34 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps the case sheet open after acceptance and routes to the assigned rescue coordinates 1027ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > uses one Missions workspace with Available, Active and Completed views 245ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > opens a selected case inside the canonical workspace and keeps it open after accepting 444ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/activity with return context preserved 22ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/missions/legacy-ref with return context preserved 10ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > leaves an unowned or missing selected case unavailable instead of exposing another mission 60ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not rewrite navigation when an accepted command finishes after leaving Missions 152ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 1081ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 53ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 46ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 31ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 145ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > keeps the request unchanged if cancellation is rejected by the service 918ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > never offers cancellation after assignment and keeps completed conversation read-only 126ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > connects assigned communication without requiring a legacy Volunteer projection 57ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > loads only a validated private conversation through the trusted RPC 11ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > rejects wrong references, oversized or malformed messages and inconsistent completed permissions 6ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > requires the verified same Firebase owner before and after the command 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > passes the unchanged idempotency key and validates send acknowledgement 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > provides only a safe telephone handoff, never URL/control-code input 1ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > bounds a hung transport and cancels on caller abort 7ms
+
+ Test Files  4 passed (4)
+      Tests  21 passed (21)
+   Start at  15:27:17
+   Duration  41.71s (environment 65%, setup 12%, tests 11%, import 10%, transform 1%)
+
+    Isolate  4 workers spawned · ~6.89s startup each (spawn + environment, per file)
+             at least ~20.66s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix7-lead-final/results.json

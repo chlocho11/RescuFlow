@@ -1,0 +1,30 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > opens real warnings from Volunteer Nearby without loading Citizen or scenario SOS updates 484ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with source and MYT validity, then removes it on district change 113ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > expires displayed warnings at the validity boundary without needing another request 57ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > suppresses stale warnings and shows an unavailable check without fabricating an all-clear 93ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows official warnings alongside SOS updates and excludes development weather samples 131ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > replaces the same warning during polling rather than appending duplicate cards 51ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > ignores a late response for the previous town after switching districts 30ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > refreshes all mounted warning consumers from one public provider request without clearing the current card 209ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > retains a cached warning as dated history after expiry and the first empty manual refresh 109ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > opens details, acknowledges read and retains read styling on return 1016ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > keeps details visible when saving read state fails 66ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > returns an alert opened from Home to Home 30ms
+ ✓ src/app/layouts/WeatherNoticeScope.test.tsx > keeps saved Klang notifications when opening a nearby PJ warning URL 454ms
+ ✓ src/app/layouts/WeatherNoticeScope.test.tsx > shows a scoped pending/failure notice and retries without changing the selected town 272ms
+ ✓ src/pages/citizen/Alerts.test.tsx > shows one mixed list with distinct types and explicit unread state 634ms
+ ✓ src/pages/citizen/Alerts.test.tsx > shows an unavailable state without manufacturing notifications 29ms
+ ✓ src/pages/citizen/Alerts.test.tsx > keeps preview read receipts separate for different identities 13ms
+
+ Test Files  4 passed (4)
+      Tests  17 passed (17)
+   Start at  15:50:47
+   Duration  46.38s (environment 63%, setup 15%, import 12%, tests 9%, transform 1%)
+
+    Isolate  4 workers spawned · ~7.42s startup each (spawn + environment, per file)
+             at least ~22.27s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/volunteer-warnings-green/results.json

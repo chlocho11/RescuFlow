@@ -1,0 +1,716 @@
+[
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix1-agent-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:26:44.9239098+08:00",
+    "finishedAt": "2026-11-22T14:27:43.237974+08:00",
+    "files": 5,
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix1-agent-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:24:52.1482278+08:00",
+    "finishedAt": "2026-11-22T14:25:07.7429661+08:00",
+    "files": 2,
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix1-agent-integration-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:24:10.3861512+08:00",
+    "finishedAt": "2026-11-22T14:24:29.6246619+08:00",
+    "files": 1,
+    "tests": 3,
+    "passed": 1,
+    "failed": 2,
+    "pending": 0,
+    "failureExamples": [
+      "prefills saved citizen contact in the normal SOS form, with request-only editing and next-request defaults",
+      "clears the request draft on UID changes and ignores the old pending profile"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix1-agent-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:23:15.7571182+08:00",
+    "finishedAt": "2026-11-22T14:23:34.5632415+08:00",
+    "files": 1,
+    "tests": 15,
+    "passed": 1,
+    "failed": 14,
+    "pending": 0,
+    "failureExamples": [
+      "reads only the verified owner contact JSON projection",
+      "rejects unavailable or mismatched identity before query: null"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix1-agent-status-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:26:02.6741616+08:00",
+    "finishedAt": "2026-11-22T14:26:17.1402137+08:00",
+    "files": 1,
+    "tests": 6,
+    "passed": 4,
+    "failed": 2,
+    "pending": 0,
+    "failureExamples": [
+      "shows loading then a missing saved-contact fallback while Edit remains available",
+      "shows failed profile loading and lets the citizen enter request contact"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix2-order-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:34:39.3566216+08:00",
+    "finishedAt": "2026-11-22T14:34:53.8316724+08:00",
+    "files": 1,
+    "tests": 7,
+    "passed": 6,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix4-lead",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:14:31.0886631+08:00",
+    "finishedAt": "2026-11-22T15:15:44.5888733+08:00",
+    "files": 7,
+    "tests": 27,
+    "passed": 26,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "names the Volunteer destination Missions and uses its canonical route"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix7-lead",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:26:12.3004437+08:00",
+    "finishedAt": "2026-11-22T15:26:57.384251+08:00",
+    "files": 4,
+    "tests": 21,
+    "passed": 19,
+    "failed": 2,
+    "pending": 0,
+    "failureExamples": [
+      "keeps the case sheet open after acceptance and routes to the assigned rescue coordinates",
+      "opens a selected case inside the canonical workspace and keeps it open after accepting"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix8-ui-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:23:16.5957181+08:00",
+    "finishedAt": "2026-11-22T15:23:39.7861849+08:00",
+    "files": 4,
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix8-ui-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:19:18.4875431+08:00",
+    "finishedAt": "2026-11-22T15:19:26.106037+08:00",
+    "files": 1,
+    "tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix2-scroll-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:55:17.2408199+08:00",
+    "finishedAt": "2026-11-22T14:56:19.6368938+08:00",
+    "files": 6,
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix2-scroll-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:40:46.6417111+08:00",
+    "finishedAt": "2026-11-22T14:41:51.3533832+08:00",
+    "files": 4,
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix2-scroll-pop-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:45:04.2801261+08:00",
+    "finishedAt": "2026-11-22T14:45:59.1515293+08:00",
+    "files": 4,
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix2-scroll-pop-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:44:31.6569963+08:00",
+    "finishedAt": "2026-11-22T14:44:44.9849236+08:00",
+    "files": 1,
+    "tests": 7,
+    "passed": 6,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "uses a returned Home entry own scroll on later browser Back instead of its old app-return marker"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix2-scroll-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:34:18.5251951+08:00",
+    "finishedAt": "2026-11-22T14:34:18.5569585+08:00",
+    "files": 1,
+    "tests": null,
+    "passed": null,
+    "failed": null,
+    "pending": null,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-cache-history-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:14:38.2748947+08:00",
+    "finishedAt": "2026-11-22T15:14:51.116647+08:00",
+    "files": 1,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-cache-history-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:13:13.2558655+08:00",
+    "finishedAt": "2026-11-22T15:13:26.0105514+08:00",
+    "files": 1,
+    "tests": 8,
+    "passed": 7,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "retains a cached warning as dated history after expiry and the first empty manual refresh"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-focused",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:00:33.9276836+08:00",
+    "finishedAt": "2026-11-22T15:01:08.8781183+08:00",
+    "files": 4,
+    "tests": 21,
+    "passed": 21,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-history-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:56:56.4362572+08:00",
+    "finishedAt": "2026-11-22T14:57:13.1752648+08:00",
+    "files": 2,
+    "tests": 13,
+    "passed": 12,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "keeps expired or stale warnings only as previous updates"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-nearby-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:01:44.2854214+08:00",
+    "finishedAt": "2026-11-22T15:01:54.5882378+08:00",
+    "files": 1,
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-nearby-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:55:21.3787972+08:00",
+    "finishedAt": "2026-11-22T14:55:33.099392+08:00",
+    "files": 1,
+    "tests": 6,
+    "passed": 4,
+    "failed": 2,
+    "pending": 0,
+    "failureExamples": [
+      "retains dated observations neutrally when they become 30 minutes old",
+      "retains old zero rainfall without presenting a current alert"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T14:54:27.9282734+08:00",
+    "finishedAt": "2026-11-22T14:54:37.3012194+08:00",
+    "files": 1,
+    "tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-review-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:08:29.4607722+08:00",
+    "finishedAt": "2026-11-22T15:09:17.974465+08:00",
+    "files": 4,
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-review-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:07:39.0912469+08:00",
+    "finishedAt": "2026-11-22T15:08:02.081165+08:00",
+    "files": 2,
+    "tests": 9,
+    "passed": 8,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "keeps deduplicated expired manual warnings after a successful empty provider refresh"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix3-volunteer-nearby-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:09:05.5361844+08:00",
+    "finishedAt": "2026-11-22T15:09:21.9055486+08:00",
+    "files": 1,
+    "tests": 7,
+    "passed": 6,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix4-badges-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:10:01.7844299+08:00",
+    "finishedAt": "2026-11-22T15:10:15.1176182+08:00",
+    "files": 1,
+    "tests": 2,
+    "passed": 1,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "shows separate accessible event and request counts, capped visually"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix4-focused",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:11:15.7619197+08:00",
+    "finishedAt": "2026-11-22T15:12:10.081577+08:00",
+    "files": 5,
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix5-green",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:10:49.227684+08:00",
+    "finishedAt": "2026-11-22T15:11:44.22716+08:00",
+    "files": 3,
+    "tests": 38,
+    "passed": 36,
+    "failed": 2,
+    "pending": 0,
+    "failureExamples": [
+      "opens Home on first and later approved Google sign-ins without acknowledgement",
+      "opens Home on first and later approved email/password sign-ins without acknowledgement"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix5-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:09:48.1756936+08:00",
+    "finishedAt": "2026-11-22T15:10:25.661072+08:00",
+    "files": 2,
+    "tests": 31,
+    "passed": 27,
+    "failed": 4,
+    "pending": 0,
+    "failureExamples": [
+      "keeps pending blocked then opens Home immediately when approval is refreshed",
+      "opens Home on first and later approved Google sign-ins without acknowledgement"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix6-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:16:39.1329954+08:00",
+    "finishedAt": "2026-11-22T15:17:43.2979895+08:00",
+    "files": 5,
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix6-green",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:15:29.9526317+08:00",
+    "finishedAt": "2026-11-22T15:16:00.310497+08:00",
+    "files": 3,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix6-late-navigation-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:22:50.3482226+08:00",
+    "finishedAt": "2026-11-22T15:23:00.4481052+08:00",
+    "files": 1,
+    "tests": 7,
+    "passed": 6,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "does not rewrite navigation when an accepted command finishes after leaving Missions"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix6-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:13:57.5788213+08:00",
+    "finishedAt": "2026-11-22T15:14:36.8482679+08:00",
+    "files": 3,
+    "tests": 13,
+    "passed": 9,
+    "failed": 4,
+    "pending": 0,
+    "failureExamples": [
+      "names the Volunteer destination Missions and uses its canonical route",
+      "uses one Missions workspace with Available, Active and Completed views"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix7-retry-race-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:24:51.2253349+08:00",
+    "finishedAt": "2026-11-22T15:24:59.5581314+08:00",
+    "files": 1,
+    "tests": 5,
+    "passed": 4,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "recovers a pending send after polling failure and retry without changing its message key"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix7-ui-component-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:17:41.9863756+08:00",
+    "finishedAt": "2026-11-22T15:17:54.4772633+08:00",
+    "files": 1,
+    "tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix7-ui-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:21:03.9009481+08:00",
+    "finishedAt": "2026-11-22T15:21:39.7273505+08:00",
+    "files": 3,
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix7-ui-green",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:18:45.079776+08:00",
+    "finishedAt": "2026-11-22T15:19:04.2193128+08:00",
+    "files": 2,
+    "tests": 9,
+    "passed": 8,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "shows an honest unavailable state rather than a fabricated chat on denial"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix7-ui-service-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:16:27.8504332+08:00",
+    "finishedAt": "2026-11-22T15:16:38.0593959+08:00",
+    "files": 1,
+    "tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix7-ui-tracking-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:19:27.6536687+08:00",
+    "finishedAt": "2026-11-22T15:19:38.3168631+08:00",
+    "files": 1,
+    "tests": 3,
+    "passed": 2,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "connects assigned communication without requiring a legacy Volunteer projection"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix8-data-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:17:25.7161711+08:00",
+    "finishedAt": "2026-11-22T15:17:39.4497236+08:00",
+    "files": 1,
+    "tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix8-ignore-abort-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:27:30.5222133+08:00",
+    "finishedAt": "2026-11-22T15:27:44.4284539+08:00",
+    "files": 1,
+    "tests": 7,
+    "passed": 6,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "settles an aborted request even when the transport ignores cancellation"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\volunteer-warnings-red",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:50:03.9859056+08:00",
+    "finishedAt": "2026-11-22T15:50:16.8803279+08:00",
+    "files": 1,
+    "tests": 9,
+    "passed": 8,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "opens real warnings from Volunteer Nearby without loading Citizen or scenario SOS updates"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix6-lead",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:23:59.122888+08:00",
+    "finishedAt": "2026-11-22T15:24:27.0889532+08:00",
+    "files": 4,
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\track-regression-recovery",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:36:41.0368609+08:00",
+    "finishedAt": "2026-11-22T15:37:23.9267525+08:00",
+    "files": 4,
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix2-order-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:35:34.8456012+08:00",
+    "finishedAt": "2026-11-22T14:36:10.296387+08:00",
+    "files": 3,
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\full-regression",
+    "exitCode": 1,
+    "startedAt": "2026-11-22T15:29:46.1730714+08:00",
+    "finishedAt": "2026-11-22T15:44:17.9468003+08:00",
+    "files": 81,
+    "tests": 418,
+    "passed": 417,
+    "failed": 1,
+    "pending": 0,
+    "failureExamples": [
+      "shows new requests and each stored mission stage automatically"
+    ]
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\full-regression-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:37:41.4383525+08:00",
+    "finishedAt": "2026-11-22T15:50:51.1332225+08:00",
+    "files": 81,
+    "tests": 418,
+    "passed": 418,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix3-lead",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:10:49.2041917+08:00",
+    "finishedAt": "2026-11-22T15:11:49.9638787+08:00",
+    "files": 5,
+    "tests": 30,
+    "passed": 30,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\fix5-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:12:21.4014619+08:00",
+    "finishedAt": "2026-11-22T15:13:11.2367033+08:00",
+    "files": 3,
+    "tests": 43,
+    "passed": 43,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix8-lead",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:28:12.8612915+08:00",
+    "finishedAt": "2026-11-22T15:28:51.9839477+08:00",
+    "files": 4,
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix7-lead-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:27:17.0937897+08:00",
+    "finishedAt": "2026-11-22T15:27:59.7552054+08:00",
+    "files": 4,
+    "tests": 21,
+    "passed": 21,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix1-lead",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:29:46.8201587+08:00",
+    "finishedAt": "2026-11-22T14:30:50.4281251+08:00",
+    "files": 5,
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix4-lead-final",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:16:53.1927761+08:00",
+    "finishedAt": "2026-11-22T15:18:03.9103009+08:00",
+    "files": 6,
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\volunteer-warnings-green",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T15:50:47.0187007+08:00",
+    "finishedAt": "2026-11-22T15:51:34.4306457+08:00",
+    "files": 4,
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  },
+  {
+    "directory": "docs\\reports\\evidence\\2026-11-22-flow-fixes\\fix2-scroll-lead",
+    "exitCode": 0,
+    "startedAt": "2026-11-22T14:59:22.1998597+08:00",
+    "finishedAt": "2026-11-22T15:00:04.8543529+08:00",
+    "files": 4,
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "pending": 0,
+    "failureExamples": []
+  }
+]

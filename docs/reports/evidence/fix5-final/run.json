@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-22T15:12:21.4014619+08:00",
+  "finishedAt": "2026-11-22T15:13:11.2367033+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/app/AccessFlow.test.tsx",
+    "src/pages/auth/onboardingService.test.ts",
+    "src/app/GoogleAccess.test.tsx"
+  ]
+}

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > keeps public Home accessible without sign-in 1075ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > uses Google sign-in and displays the authenticated account 694ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > keeps SOS as an authenticated rescue intent from the public Map 226ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > shows a recoverable popup error without creating a session 117ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > restores Firebase identity without another popup 44ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > does not grant Volunteer operations to a Google-authenticated user 82ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > does not present scenario profiles as the signed-in person's records 38ms
+ ✓ src/app/homeScroll.test.tsx > waits for delayed Home content then restores and stops 17ms
+ ✓ src/app/homeScroll.test.tsx > cancels delayed restoration on user interaction and cleanup 6ms
+ ✓ src/app/homeScroll.test.tsx > carries the source entry through app Back without mixing fresh Home navigation 223ms
+ ✓ src/app/homeScroll.test.tsx > restores browser Back per entry and clears positions when identity changes 126ms
+ ✓ src/app/homeScroll.test.tsx > restores after data takes longer than five seconds 22ms
+ ✓ src/app/homeScroll.test.tsx > keeps the entry across shell unmount and uses the actual MobilePage Back link 523ms
+ ✓ src/app/homeScroll.test.tsx > uses a returned Home entry own scroll on later browser Back instead of its old app-return marker 99ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Request rescue$/ 646ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Emergency alarm/ 222ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Shelters/ 219ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Preparedness guide/ 205ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Open map$/ 184ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^Safety Guide$/ 140ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^My Missions$/ 130ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View All Cases$/ 120ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View live map$/ 125ms
+ ✓ src/app/navigation.test.ts > keeps safe known origins and rejects external or privileged return links 17ms
+ ✓ src/app/navigation.test.ts > builds distinct observation and shelter map destinations 2ms
+ ✓ src/app/navigation.test.ts > preserves known protected deep links through authentication 2ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  14:59:23
+   Duration  41.54s (environment 61%, tests 13%, setup 12%, import 10%, transform 3%)
+
+    Isolate  4 workers spawned · ~6.43s startup each (spawn + environment, per file)
+             at least ~19.29s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix2-scroll-lead/results.json

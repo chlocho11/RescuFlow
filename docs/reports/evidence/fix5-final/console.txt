@@ -1,0 +1,56 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/app/AccessFlow.test.tsx > asks guests to sign in for Track and returns Home when dismissed 1088ms
+ ✓ src/app/AccessFlow.test.tsx > preserves the protected intent through role selection 309ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase email sign-in with the entered credentials 815ms
+ ✓ src/app/AccessFlow.test.tsx > does not create an account when passwords differ 1243ms
+ ✓ src/app/AccessFlow.test.tsx > collects Citizen IC without inheriting a sample profile or storing it locally 356ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase password recovery without exposing the account existence 399ms
+ ✓ src/app/AccessFlow.test.tsx > requires email verification before collecting profile information 120ms
+ ✓ src/app/AccessFlow.test.tsx > does not report an unconnected profile as saved 1107ms
+ ✓ src/app/AccessFlow.test.tsx > refreshes verified Firebase identity before showing the IC form 121ms
+ ✓ src/app/AccessFlow.test.tsx > opens /sos for a signed-in Citizen without phone verification 418ms
+ ✓ src/app/AccessFlow.test.tsx > opens /track for a signed-in Citizen without phone verification 380ms
+ ✓ src/app/AccessFlow.test.tsx > continues from the saved Citizen profile to the requested screen 282ms
+ ✓ src/app/AccessFlow.test.tsx > collects Volunteer IC and actual document selections without granting mission access 73ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending blocked then opens Home immediately when approval is refreshed 222ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved Google sign-ins without acknowledgement 1062ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved email/password sign-ins without acknowledgement 2425ms
+ ✓ src/app/AccessFlow.test.tsx > offers a development preview without creating a Firebase session 481ms
+ ✓ src/app/AccessFlow.test.tsx > uses contact saved in the Citizen profile preview without saving IC or creating an identity 1276ms
+ ✓ src/app/AccessFlow.test.tsx > opens the alarm as a guest without asking for sign-in or playing audio 52ms
+ ✓ src/app/AccessFlow.test.tsx > preserves Profile through guest role selection 146ms
+ ✓ src/app/AccessFlow.test.tsx > keeps Volunteer navigation on shared information destinations 340ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending Volunteers out of Home after sign-in 113ms
+ ✓ src/app/AccessFlow.test.tsx > keeps rejected Volunteers out of Home after sign-in 120ms
+ ✓ src/app/AccessFlow.test.tsx > shows a recoverable error rather than Home when application loading fails 85ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination /volunteer/missions 77ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination https://example.test/steal 125ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > keeps public Home accessible without sign-in 1560ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > uses Google sign-in and displays the authenticated account 727ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > keeps SOS as an authenticated rescue intent from the public Map 451ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > shows a recoverable popup error without creating a session 169ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > restores Firebase identity without another popup 51ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > does not grant Volunteer operations to a Google-authenticated user 129ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > does not present scenario profiles as the signed-in person's records 52ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not send one person's profile after the signed-in account changes 11ms
+ ✓ src/pages/auth/onboardingService.test.ts > binds the server command to the initiating UID without sending client approval 7ms
+ ✓ src/pages/auth/onboardingService.test.ts > allows an approved Volunteer regardless of legacy acknowledgement null 5ms
+ ✓ src/pages/auth/onboardingService.test.ts > allows an approved Volunteer regardless of legacy acknowledgement 2026-11-21T00:00:00Z 2ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for pending 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for rejected 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for revoked 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for undefined 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for a missing application or failed read 2ms
+ ✓ src/pages/auth/onboardingService.test.ts > rejects a changed or unverified identity during the approval lookup 2ms
+
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+   Start at  15:12:22
+   Duration  48.90s (environment 44%, tests 35%, import 9%, setup 9%, transform 2%)
+
+    Isolate  3 workers spawned · ~7.49s startup each (spawn + environment, per file)
+             at least ~14.98s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/fix5-final/results.json

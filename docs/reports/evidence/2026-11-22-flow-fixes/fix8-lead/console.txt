@@ -1,0 +1,36 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > projects only bounded validated safe summaries and preserves missing positions in list 12ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > rejects precise unowned points, contradictory ownership, invalid statuses and oversized pages 3ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > keeps own exact assigned position and rejects nonfinite coordinates 2ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > uses private paginated RPC, abort signal and strips unexpected sensitive keys 5ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > rejects missing, mismatched and unverified identity before RPC 8ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > rejects failures and identity changes while a request settles 3ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > settles an aborted request even when the transport ignores cancellation 3ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > keeps missing locations in the list and other assignments read only 778ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > shows unavailable on failure without old pins 59ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > links own and available cases to the canonical mission workspace 81ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > loads further pages and presents confirmed counts 2052ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > refreshes only while visible, does not overlap, and aborts stalled requests 52ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > loads Forecast only when enabled and disposes its controller when switching to radar 159ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > renders rainfall 0 with millimetres and last-hour context rather than forecast probability 109ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > renders rainfall null with millimetres and last-hour context rather than forecast probability 96ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps the water reading on an initially hidden label and reveals the selected station 119ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > explains missing configuration without requesting a map 334ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps the map host visible when the initial tiles are late and clears the message on arrival 46ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > automatically retries a failed SDK request and loads the map 14ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps an in-page retry when both SDK attempts fail 77ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > adds and removes radar without rebuilding the basemap 90ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > uses status and ownership styling for real case markers 79ms
+ ✓ src/pages/volunteer/VolunteerMap.test.tsx > keeps an area map visible when the Volunteer cases queue is empty 706ms
+
+ Test Files  4 passed (4)
+      Tests  23 passed (23)
+   Start at  15:28:13
+   Duration  38.40s (environment 65%, tests 13%, setup 13%, import 8%, transform 1%)
+
+    Isolate  4 workers spawned · ~6.36s startup each (spawn + environment, per file)
+             at least ~19.08s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix8-lead/results.json

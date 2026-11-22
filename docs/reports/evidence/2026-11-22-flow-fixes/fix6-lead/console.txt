@@ -1,0 +1,39 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps the case sheet open after acceptance and routes to the assigned rescue coordinates 583ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > uses one Missions workspace with Available, Active and Completed views 183ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > opens a selected case inside the canonical workspace and keeps it open after accepting 261ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/activity with return context preserved 25ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/missions/legacy-ref with return context preserved 18ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > leaves an unowned or missing selected case unavailable instead of exposing another mission 87ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not rewrite navigation when an accepted command finishes after leaving Missions 233ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Request rescue$/ 281ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Emergency alarm/ 132ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Shelters/ 213ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Preparedness guide/ 134ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Open map$/ 107ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^Safety Guide$/ 85ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^My Missions$/ 127ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View All Cases$/ 102ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View live map$/ 120ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts 309ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not change availability when the service rejects the command 94ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not infer availability or an active mission without a connected source 39ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > waits for acknowledgement before changing availability 82ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > opens a compact mission panel without embedding another map 247ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > discards private mission data when the authenticated identity changes 22ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > uses the saved town for live map even when the URL contains an old area 73ms
+ ✓ src/components/navigation/BottomNavigation.test.tsx > shows separate accessible event and request counts, capped visually 182ms
+ ✓ src/components/navigation/BottomNavigation.test.tsx > never leaks Citizen badges into Volunteer navigation 17ms
+ ✓ src/components/navigation/BottomNavigation.test.tsx > names the Volunteer destination Missions and uses its canonical route 28ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  15:23:59
+   Duration  27.00s (environment 57%, tests 15%, import 15%, setup 12%, transform 1%)
+
+    Isolate  4 workers spawned · ~3.93s startup each (spawn + environment, per file)
+             at least ~11.80s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix6-lead/results.json

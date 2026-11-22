@@ -32,8 +32,10 @@ record limitations and a short viewing guide. No repeated permission gates.
 
 ## Verification and reporting
 
-- [ ] Verify/commit steps 1–8 separately; update execution ledger with exact checks.
-- [ ] Run full user-web suite (also covers Admin) with scripts/test-user-web.ps1.
-- [ ] Both builds/lint and relevant local SQL checks; record blocked runtimes.
-- [ ] Update current checklist/catalogue with local versus deployed status.
-- [ ] Finish with commits, view links and unverified/blocked work. No push/deploy.
+- [x] Verify/commit steps 1–8 separately; update execution ledger with exact checks.
+- [x] Run full user-web suite (also covers Admin) with scripts/test-user-web.ps1.
+- [x] Both builds/lint and relevant local SQL checks; record blocked runtimes.
+- [x] Update current checklist/catalogue with local versus deployed status.
+- [x] Finish with commits, view links and unverified/blocked work. No push/deploy.
+
+Executed 22 November. See the [ledger](../../reports/2026-11-22-user-flow-fixes-ledger.md) and [report](../../reports/2026-11-22-user-flow-fixes-report.md). Hosted migrations/live chat/case pins and physical-device acceptance remain separate; completion here refers to local implementation and recorded verification.

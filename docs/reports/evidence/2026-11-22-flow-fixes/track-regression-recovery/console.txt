@@ -1,0 +1,24 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 1186ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 44ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 54ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 36ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 162ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > keeps the request unchanged if cancellation is rejected by the service 563ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > never offers cancellation after assignment and keeps completed conversation read-only 94ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > connects assigned communication without requiring a legacy Volunteer projection 51ms
+ ✓ src/pages/citizen/Track.test.tsx > clears the previous person's records as soon as the UID changes 147ms
+ ✓ src/pages/citizen/Track.test.tsx > shows new requests and each stored mission stage automatically 518ms
+ ✓ src/app/layouts/UserShellRescueEvents.test.tsx > announces a new SOS event and updates both navigation counts while Track is absent 623ms
+
+ Test Files  4 passed (4)
+      Tests  11 passed (11)
+   Start at  15:36:41
+   Duration  41.79s (environment 65%, setup 12%, import 12%, tests 9%, transform 2%)
+
+    Isolate  4 workers spawned · ~6.91s startup each (spawn + environment, per file)
+             at least ~20.73s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/track-regression-recovery/results.json

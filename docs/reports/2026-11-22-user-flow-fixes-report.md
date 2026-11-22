@@ -184,8 +184,8 @@ read-only summary. Flood layers remain under Flood.
 
 The first complete sweep exposed an outdated Track test mock missing the real
 SessionContext export. Its partial mock now preserves that export; the four-file
-Track/communication/shell recovery run passed all 11 tests. A fresh full run is
-being recorded separately, preserving the first run's diagnostic evidence.
+Track/communication/shell recovery run passed all 11 tests. A fresh full run passed all 81 files / 418 tests, exit 0, with no failed or
+skipped tests. The first run is retained as diagnostic evidence.
 
 No new hosted SOS, approval, mission, chat, role or notification preference writes
 were made. The one live Alerts read receipt is browser-local. No pushes or
@@ -218,3 +218,7 @@ and selected Klang unchanged. This follow-up was verified separately after the
 
 **Where to check:** Volunteer Home → Nearby updates → a weather warning, or
 Volunteer Alerts with a viewing town. Refresh latest uses the same real feed.
+
+Final checks: both application builds and lint exited 0; 21 collector fixtures
+passed; both new local SQL suites passed with rollback. Existing bundle and three
+user-web lint advisories remain. [Full regression results](evidence/2026-11-22-flow-fixes/full-regression-final/results.json), [run metadata](evidence/2026-11-22-flow-fixes/full-regression-final/run.json), and [verification summary](evidence/2026-11-22-flow-fixes/verification-runs.json).

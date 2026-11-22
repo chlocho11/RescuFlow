@@ -4,10 +4,33 @@ Updated 22 November 2026. This is the test index, not a claim that every test
 below was executed against the hosted app. See the dated
 [morning report](reports/2026-11-22-morning-report.md) for actual results and blockers.
 
-**Latest regression follow-up:** **69 files / 317 tests passed**, exit 0, no failed,
-skipped, todo or unhandled errors, completed 22 November at 13:48 MYT. Both builds/
-lint and 21 collector fixtures also passed. [Full follow-up and evidence](reports/2026-11-22-regression-report.md)
-supersede the earlier incomplete-run status. Hosted/phone acceptance remains separate.
+**Latest follow-up:** clean **81 files / 418 tests passed**, exit0, no failures/skips. Both builds/lint, 21 collector fixtures and new local SQL suites passed. The final Volunteer warning-link correction then passed 17 focused tests. [Results and deployment boundaries](reports/2026-11-22-user-flow-fixes-report.md). Earlier 69-file overnight results remain historical.
+
+## Eight approved follow-up fixes — 22 November afternoon
+
+See the [implementation/viewing report](reports/2026-11-22-user-flow-fixes-report.md)
+for per-feature evidence and deployment boundaries. The older overnight runtime
+blockers below are historical: Docker is now running and the two new SQL suites
+passed locally. Deno and hosted acceptance remain separate.
+
+| Fix | Reproducible automated checks | Live / remaining checks |
+| --- | --- | --- |
+| SOS contact | profileContact, SosContactIntegration, ReportContact, SosForm | Missing-profile/Edit/reset verified; live populated Profile prefill pending |
+| Home Back/order | homeScroll, navigation, HomeOrigin, VolunteerHome | Citizen SOS/Alarm Back, Volunteer Back/order checked; physical phone pending |
+| Refresh/Nearby | manualWeatherRefresh, OfficialWeatherWarnings, NearbyTownReadings | Public explicit refresh and dated JPS checked; no scrape/schedule |
+| SOS notices/badges | CitizenRescueEventsProvider, UserShellRescueEvents, BottomNavigation, Track/Alerts | Stored live updates/badges checked; new-event shell tests controlled |
+| Approved login | AccessFlow, GoogleAccess, onboardingService | Existing approved browser entry redirects Home; fresh both-method physical login pending |
+| Missions | LiveMissions, VolunteerHome, BottomNavigation, HomeOrigin | Tabs, own completed sheet, legacy redirect checked; no hosted accept/progress mutation |
+| Communication | features/rescue-communication + TrackingDetail + LiveMissions; supabase/tests/sos_communication.sql | Local SQL rollback passed; migration220001 not hosted; real messages/calls pending |
+| Case map | volunteerCaseMapData, VolunteerCasesMap, VolunteerMap, GoogleBasemap; supabase/tests/volunteer_case_map.sql | Local SQL rollback passed; real basemap/unavailable state checked; migration220002/pins/phone pending |
+
+Run frontend checks with `./scripts/test-user-web.ps1 -TestFiles @('src/...test.tsx')`
+from repository root in PowerShell7, or omit TestFiles for the full suite. The
+wrapper keeps normal isolation and removes its temporary sleep request on exit.
+SQL suites use a disposable/authorised **local** PostgreSQL session, `psql -X -v
+ON_ERROR_STOP=1`, and roll back their synthetic fixtures. Do not run them against
+hosted data as an alternative to approval. Raw-applied migrations have not been
+recorded in local Supabase CLI migration history; reconcile before future CLI use.
 
 ## Evidence levels
 

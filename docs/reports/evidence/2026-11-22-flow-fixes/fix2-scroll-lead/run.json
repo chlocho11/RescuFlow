@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-22T14:59:22.1998597+08:00",
+  "finishedAt": "2026-11-22T15:00:04.8543529+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/common/HomeOrigin.test.tsx",
+    "src/app/homeScroll.test.tsx",
+    "src/app/navigation.test.ts",
+    "src/app/GoogleAccess.test.tsx"
+  ]
+}

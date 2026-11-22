@@ -1,0 +1,473 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/app/AccessFlow.test.tsx > asks guests to sign in for Track and returns Home when dismissed 1106ms
+ ✓ src/app/AccessFlow.test.tsx > preserves the protected intent through role selection 309ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase email sign-in with the entered credentials 767ms
+ ✓ src/app/AccessFlow.test.tsx > does not create an account when passwords differ 1165ms
+ ✓ src/app/AccessFlow.test.tsx > collects Citizen IC without inheriting a sample profile or storing it locally 360ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase password recovery without exposing the account existence 413ms
+ ✓ src/app/AccessFlow.test.tsx > requires email verification before collecting profile information 97ms
+ ✓ src/app/AccessFlow.test.tsx > does not report an unconnected profile as saved 855ms
+ ✓ src/app/AccessFlow.test.tsx > refreshes verified Firebase identity before showing the IC form 155ms
+ ✓ src/app/AccessFlow.test.tsx > opens /sos for a signed-in Citizen without phone verification 500ms
+ ✓ src/app/AccessFlow.test.tsx > opens /track for a signed-in Citizen without phone verification 407ms
+ ✓ src/app/AccessFlow.test.tsx > continues from the saved Citizen profile to the requested screen 236ms
+ ✓ src/app/AccessFlow.test.tsx > collects Volunteer IC and actual document selections without granting mission access 101ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending blocked then opens Home immediately when approval is refreshed 205ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved Google sign-ins without acknowledgement 858ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved email/password sign-ins without acknowledgement 2460ms
+ ✓ src/app/AccessFlow.test.tsx > offers a development preview without creating a Firebase session 502ms
+ ✓ src/app/AccessFlow.test.tsx > uses contact saved in the Citizen profile preview without saving IC or creating an identity 1290ms
+ ✓ src/app/AccessFlow.test.tsx > opens the alarm as a guest without asking for sign-in or playing audio 76ms
+ ✓ src/app/AccessFlow.test.tsx > preserves Profile through guest role selection 121ms
+ ✓ src/app/AccessFlow.test.tsx > keeps Volunteer navigation on shared information destinations 185ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending Volunteers out of Home after sign-in 39ms
+ ✓ src/app/AccessFlow.test.tsx > keeps rejected Volunteers out of Home after sign-in 58ms
+ ✓ src/app/AccessFlow.test.tsx > shows a recoverable error rather than Home when application loading fails 45ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination /volunteer/missions 86ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination https://example.test/steal 200ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /map 803ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /volunteer/map 268ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > switches Forecast and radar independently without showing both playback panels 370ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > enables the requested observation layer when leaving Forecast 266ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows compact shelter facts and point-to-point navigation without displaying disaster type 377ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet 575ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows a water reading in the list and focuses the larger map without opening details 506ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows manually saved Selangor stations on the normal Water level layer 1160ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens regional radar, plays timestamped frames and restores the previous zoom 865ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows no coverage without displaying radar tiles 260ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > keeps its sheet collapsed while multiple map layers change 337ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens grouped list details and returns to the list without a delayed badge 311ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens details directly from a pin and preserves details when its layer is removed 304ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > retains category lists after clearing layers and collapses through Escape 643ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows public case cards with status and opens details without leaving the map 496ms
+ ✓ src/components/maps/CitizenMap.test.tsx > opens the observation requested by a page link 140ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > prefills saved citizen contact in the normal SOS form, with request-only editing and next-request defaults 1642ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > preserves an explicit request override when profile loading finishes later 925ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > clears the request draft on UID changes and ignores the old pending profile 933ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > shows loading then a missing saved-contact fallback while Edit remains available 893ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > shows failed profile loading and lets the citizen enter request contact 921ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > does not show late profile failure after explicit request contact is entered 843ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > keeps public Home accessible without sign-in 1519ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > uses Google sign-in and displays the authenticated account 701ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > keeps SOS as an authenticated rescue intent from the public Map 263ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > shows a recoverable popup error without creating a session 130ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > restores Firebase identity without another popup 48ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > does not grant Volunteer operations to a Google-authenticated user 112ms
+ ✓ src/app/GoogleAccess.test.tsx > Firebase Google access > does not present scenario profiles as the signed-in person's records 45ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > keeps missing locations in the list and other assignments read only 480ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > shows unavailable on failure without old pins 36ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > links own and available cases to the canonical mission workspace 48ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > loads further pages and presents confirmed counts 1824ms
+ ✓ src/pages/volunteer/VolunteerCasesMap.test.tsx > refreshes only while visible, does not overlap, and aborts stalled requests 58ms
+ ✓ src/pages/citizen/SosLocation.test.tsx > opens a full-page searchable picker and confirms the returned place 1027ms
+ ✓ src/pages/citizen/SosLocation.test.tsx > keeps manual pin placement available if address search fails 882ms
+ ✓ src/pages/citizen/SosLocation.test.tsx > does not request device location on mount 90ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > keeps the original content in the requested order without the slogan 962ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not present sample weather or someone else's request as real data 377ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > retries a failed adapter without claiming successful conditions or a saved request 241ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > accepts real-shaped data through the interface and retains source provenance 232ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > discards a previous account's delayed response after an identity change 146ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not display a returned request without a signed-in UID 214ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > labels Kuala Lumpur as its federal territory instead of Selangor 112ms
+ ✓ src/components/navigation/HomeHeader.test.tsx > lists all verified places in A–Z order and updates the selected area from search 2271ms
+ ✓ src/components/navigation/HomeHeader.test.tsx > selects the resolved current town and keeps the previous selection on failure 1358ms
+ ✓ src/components/navigation/HomeHeader.test.tsx > does not let late GPS override a manual town choice 799ms
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows the actual remaining hours, retained-data failure and retry after an elapsed refresh 638ms
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows 24 hours, rain chances and seven days for each location selected on Citizen Home 1747ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps the case sheet open after acceptance and routes to the assigned rescue coordinates 648ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > uses one Missions workspace with Available, Active and Completed views 225ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > opens a selected case inside the canonical workspace and keeps it open after accepting 290ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/activity with return context preserved 23ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/missions/legacy-ref with return context preserved 15ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > leaves an unowned or missing selected case unavailable instead of exposing another mission 62ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not rewrite navigation when an accepted command finishes after leaving Missions 143ms
+ ✓ src/pages/citizen/SosDetails.test.tsx > validates citizen facts before handing them to review 596ms
+ ✓ src/pages/citizen/SosDetails.test.tsx > retains reported urgency separately and passes actual selected files to review 1626ms
+ ✓ src/pages/auth/PhoneAuthTest.test.tsx > local phone authentication > requires an international number before contacting Firebase 953ms
+ ✓ src/pages/auth/PhoneAuthTest.test.tsx > local phone authentication > retains the verification step after a wrong code and accepts a retry 1046ms
+ ✓ src/pages/auth/PhoneAuthTest.test.tsx > local phone authentication > explains an unavailable emulator and allows retrying 289ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > opens the normal map at the saved town when no viewing area is provided 173ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > allows a read-only map area without changing the saved town, then follows a manual selection 156ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > uses a resolved GPS town as the saved selection and map URL while keeping the map at the GPS point 592ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > keeps the previous selection when location lookup fails 141ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > does not apply an old GPS result after a newer manual town selection 151ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > also cancels pending GPS when the user explicitly reselects the same town 134ms
+ ✓ src/components/maps/CitizenMapLocation.test.tsx > ignores a location response after leaving the map 78ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows nearest five and expands all inside the list 886ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 95ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 98ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 124ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 95ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 46ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation, actual date and JPS source during manual refresh failure 103ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > queue updates incoming/status/removal and recovers failure, hidden/resume/online with cleanup 705ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > missions updates incoming/status/removal and recovers failure, hidden/resume/online with cleanup 282ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > dashboard updates incoming/status/removal and recovers failure, hidden/resume/online with cleanup 347ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > operations updates incoming/status/removal and recovers failure, hidden/resume/online with cleanup 208ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > queue retains the selected filter during passive refresh 96ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > missions retains the selected filter during passive refresh 49ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > retains review notes in queue detail 173ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > retains review notes in drawer with one refresh owner 131ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > withdraws open drawer details on parent read failure and recovers the draft 203ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > withdraws open drawer details on parent reviewer denial and recovers the draft 202ms
+ ✓ src/test/AdminQueueUpdates.test.tsx > keeps recovered drawer actions hidden until its own deferred read is confirmed 157ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with source and MYT validity, then removes it on district change 898ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > expires displayed warnings at the validity boundary without needing another request 127ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > suppresses stale warnings and shows an unavailable check without fabricating an all-clear 151ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows official warnings alongside SOS updates and excludes development weather samples 217ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > replaces the same warning during polling rather than appending duplicate cards 66ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > ignores a late response for the previous town after switching districts 40ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > refreshes all mounted warning consumers from one public provider request without clearing the current card 258ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > retains a cached warning as dated history after expiry and the first empty manual refresh 103ms
+ ✓ src/pages/citizen/ReportContact.test.tsx > shows the current profile values and lets the citizen edit this request's contact 836ms
+ ✓ src/pages/citizen/ReportContact.test.tsx > does not invent a profile when contact data is unavailable 9ms
+ ✓ src/pages/citizen/SosForm.test.tsx > keeps unconfirmed submission in Review and reuses the retry key 743ms
+ ✓ src/pages/citizen/SosForm.test.tsx > shows a receipt only after service acknowledgement and never passes preview as a UID 277ms
+ ✓ src/pages/citizen/SosForm.test.tsx > clears the original SOS draft when the authenticated UID changes 136ms
+ ✓ src/pages/citizen/SosForm.test.tsx > does not change an acknowledged submission when a late profile read finishes 214ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 1064ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 45ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 44ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 35ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 114ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Request rescue$/ 633ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Emergency alarm/ 228ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Shelters/ 201ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Preparedness guide/ 254ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=false link /^Open map$/ 263ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^Safety Guide$/ 139ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^My Missions$/ 111ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View All Cases$/ 123ms
+ ✓ src/pages/common/HomeOrigin.test.tsx > carries the originating Home entry on volunteer=true link /^View live map$/ 126ms
+ ✓ src/test/AdminApp.test.tsx > uses one sign-in and preserves the requested review page 1376ms
+ ✓ src/test/AdminApp.test.tsx > keeps ordinary Firebase accounts outside the Admin workspace 38ms
+ ✓ src/test/AdminApp.test.tsx > opens Volunteer Approvals when the account only has Volunteer review access 80ms
+ ✓ src/components/navigation/SideNavigation.test.tsx > groups guest destinations and closes after navigation 836ms
+ ✓ src/components/navigation/SideNavigation.test.tsx > preserves Volunteer eligibility destinations without approval badges 159ms
+ ✓ src/components/navigation/SideNavigation.test.tsx > handles Escape without leaving a scroll lock 46ms
+ ✓ src/components/navigation/SideNavigation.test.tsx > keeps the drawer open and reports failed sign-out 144ms
+ ✓ src/components/navigation/SideNavigation.test.tsx > returns focus to the menu opener after unmount 115ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > loads Forecast only when enabled and disposes its controller when switching to radar 157ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > renders rainfall 0 with millimetres and last-hour context rather than forecast probability 100ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > renders rainfall null with millimetres and last-hour context rather than forecast probability 88ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps the water reading on an initially hidden label and reveals the selected station 110ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > explains missing configuration without requesting a map 379ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps the map host visible when the initial tiles are late and clears the message on arrival 128ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > automatically retries a failed SDK request and loads the map 15ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > keeps an in-page retry when both SDK attempts fail 60ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > adds and removes radar without rebuilding the basemap 83ms
+ ✓ src/components/maps/GoogleBasemap.test.tsx > uses status and ownership styling for real case markers 75ms
+ ✓ src/pages/common/EmergencyAlarm.test.tsx > does not play until tapped and stops when leaving the page 559ms
+ ✓ src/pages/common/EmergencyAlarm.test.tsx > keeps Stop available during audio startup and ignores late playback results 119ms
+ ✓ src/pages/common/EmergencyAlarm.test.tsx > shows playback failure without claiming the alarm is sounding 98ms
+ ✓ src/pages/common/EmergencyAlarm.test.tsx > stops on pagehide 114ms
+ ✓ src/pages/common/EmergencyAlarm.test.tsx > stops audio when the tab becomes hidden 82ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > keeps the request unchanged if cancellation is rejected by the service 561ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > never offers cancellation after assignment and keeps completed conversation read-only 92ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > connects assigned communication without requiring a legacy Volunteer projection 30ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > opens details, acknowledges read and retains read styling on return 813ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > keeps details visible when saving read state fails 67ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > returns an alert opened from Home to Home 99ms
+ ✓ src/app/homeScroll.test.tsx > waits for delayed Home content then restores and stops 25ms
+ ✓ src/app/homeScroll.test.tsx > cancels delayed restoration on user interaction and cleanup 6ms
+ ✓ src/app/homeScroll.test.tsx > carries the source entry through app Back without mixing fresh Home navigation 175ms
+ ✓ src/app/homeScroll.test.tsx > restores browser Back per entry and clears positions when identity changes 80ms
+ ✓ src/app/homeScroll.test.tsx > restores after data takes longer than five seconds 17ms
+ ✓ src/app/homeScroll.test.tsx > keeps the entry across shell unmount and uses the actual MobilePage Back link 549ms
+ ✓ src/app/homeScroll.test.tsx > uses a returned Home entry own scroll on later browser Back instead of its old app-return marker 59ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > suppresses warning cards at the exact thirty-minute cache boundary without a new response 641ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > removes expired cards exactly while a refresh is unresolved 266ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > rejects invalid cache timestamps 90ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > rejects 2026-11-21T17:00:00.001Z cache timestamps 73ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > supports Kuala Lumpur separately, deduplicates and distinguishes no-match from failure 154ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > refreshes each visible minute, pauses hidden, resumes/reconnects and cleans up 134ms
+ ✓ src/test/AdminWeatherWarnings.test.tsx > ignores an obsolete refresh response 120ms
+ ✓ src/pages/citizen/Track.test.tsx > clears the previous person's records as soon as the UID changes 179ms
+ × src/pages/citizen/Track.test.tsx > shows new requests and each stored mission stage automatically 542ms
+   → [vitest] No "SessionContext" export is defined on the "../../app/context" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+ ✓ src/pages/common/FloodHome.test.tsx > uses the same awareness content and changes only the role-specific slots 1262ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts 739ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not change availability when the service rejects the command 254ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not infer availability or an active mission without a connected source 71ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > waits for acknowledgement before changing availability 135ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > opens a compact mission panel without embedding another map 306ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > discards private mission data when the authenticated identity changes 56ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > uses the saved town for live map even when the URL contains an old area 206ms
+ ✓ src/pages/citizen/Alerts.test.tsx > shows one mixed list with distinct types and explicit unread state 468ms
+ ✓ src/pages/citizen/Alerts.test.tsx > shows an unavailable state without manufacturing notifications 33ms
+ ✓ src/pages/citizen/Alerts.test.tsx > keeps preview read receipts separate for different identities 6ms
+ ✓ src/app/layouts/MobilePage.test.tsx > returns shared pages to the known originating page instead of always Home 333ms
+ ✓ src/app/layouts/MobilePage.test.tsx > does not send a restricted Volunteer back into another guarded screen 685ms
+ ✓ src/app/layouts/MobilePage.test.tsx > returns Admin chat to its originating SOS review 23ms
+ ✓ src/pages/volunteer/VolunteerMap.test.tsx > keeps an area map visible when the Volunteer cases queue is empty 731ms
+ ✓ src/app/layouts/UserShellRescueEvents.test.tsx > announces a new SOS event and updates both navigation counts while Track is absent 544ms
+ ✓ src/pages/common/CitizenPushSettings.test.tsx > shows selected town separately from the last confirmed notification town and offers retry 467ms
+ ✓ src/pages/common/CitizenPushSettings.test.tsx > renders saving, confirmed and disabled status without stale account status 30ms
+ ✓ src/pages/common/CitizenPushSettings.test.tsx > keeps Settings disabled after turning off during a pending town save 192ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > labels forecast times in MYT, keeps zero rainfall and separates the forecast source from radar 590ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > sends play, seek and close actions to the controller 142ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > distinguishes loading, missing readings, stale data and source failure 125ms
+ ✓ src/pages/citizen/TrackList.test.tsx > filters history without hiding active requests and opens the selected record 712ms
+ ✓ src/pages/citizen/HomeRequestIntegration.test.tsx > connects the default Home to confirmed owned Track state independently of awareness 501ms
+ ✓ src/test/LiveOpsUpdates.test.tsx > updates the open case list for incoming reports and progress changes without refreshing 592ms
+ ✓ src/app/layouts/WeatherNoticeScope.test.tsx > keeps saved Klang notifications when opening a nearby PJ warning URL 528ms
+ ✓ src/app/layouts/WeatherNoticeScope.test.tsx > shows a scoped pending/failure notice and retries without changing the selected town 215ms
+ ✓ src/pages/citizen/RainAdvisories.test.tsx > groups consecutive qualifying hours and keeps the same alert across refreshes 10ms
+ ✓ src/pages/citizen/RainAdvisories.test.tsx > skips stale forecasts and forecasts below the threshold 1ms
+ ✓ src/pages/citizen/RainAdvisories.test.tsx > saves and serves one advisory through the scheduled forecast handler 55ms
+ ✓ src/pages/citizen/RainAdvisories.test.tsx > shows the saved advisory only for the selected town 362ms
+ ✓ src/pages/citizen/ReportPhotos.test.tsx > keeps a named placeholder when an uploaded image cannot be loaded 393ms
+ ✓ src/pages/citizen/ReportPhotos.test.tsx > does not fabricate photos for a submission without media 21ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /about 417ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /volunteer/about 55ms
+ ✓ src/pages/citizen/selectedForecastArea.test.tsx > updates all mounted consumers immediately after selecting a town 135ms
+ ✓ src/pages/citizen/selectedForecastArea.test.tsx > reacts to another tab changing the saved selection 319ms
+ ✓ src/pages/citizen/WeatherWarningNotice.test.tsx > shows an in-frame notice and remembers dismissal for the selected town and account 402ms
+ ✓ src/pages/citizen/WeatherWarningNotice.test.tsx > does not show a second notice while reading Alerts 6ms
+ ✓ src/pages/citizen/WeatherWarningNotice.test.tsx > does not acknowledge Klang while browsing another town warning 20ms
+ ✓ src/components/missions/MissionRow.test.tsx > Volunteer assignment rows > exposes Assigned in the list before the mission is opened 367ms
+ ✓ src/components/missions/MissionRow.test.tsx > Volunteer assignment rows > exposes En route in the list before the mission is opened 45ms
+ ✓ src/components/missions/MissionRow.test.tsx > Volunteer assignment rows > exposes Assistance in progress in the list before the mission is opened 31ms
+ ✓ src/components/missions/MissionRow.test.tsx > Volunteer assignment rows > exposes Completed in the list before the mission is opened 27ms
+ ✓ src/components/maps/FloodHubForecasts.test.tsx > shows a distinct empty forecast state for Klang 370ms
+ ✓ src/components/navigation/BottomNavigation.test.tsx > shows separate accessible event and request counts, capped visually 616ms
+ ✓ src/components/navigation/BottomNavigation.test.tsx > never leaks Citizen badges into Volunteer navigation 51ms
+ ✓ src/components/navigation/BottomNavigation.test.tsx > names the Volunteer destination Missions and uses its canonical route 89ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > populates unread history without a notice then announces later generic events while Track is absent 78ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > projects rejection, persists receipts and synchronises storage changes 12ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > bounds hung reads, prevents overlap and recovers without a late overwrite 13ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > pauses hidden reads and clears data immediately on UID change 13ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > hides confirmed records on a failed refresh and restores them on reconnect 14ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > reports receipt failures without clearing unread events 9ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > shares one owned query with Home and Alerts default hooks 8ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > projects only timed rescue transitions with one reference and no private facts 2ms
+ ✓ src/components/ui.test.tsx > rescue progress presentation > distinguishes the recorded current stage from future stages without inventing timestamps 140ms
+ ✓ src/components/ui.test.tsx > rescue progress presentation > does not suggest further progress for a completed request 16ms
+ ✓ src/pages/citizen/useLocationForecast.test.tsx > refreshes at cached expiry and throttles an unchanged stale endpoint response 59ms
+ ✓ src/pages/citizen/useLocationForecast.test.tsx > refreshes after fifteen minutes and retains stale data with a retry after failure 14ms
+ ✓ src/pages/citizen/useLocationForecast.test.tsx > removes elapsed hours using the clock even without a new response 11ms
+ ✓ src/pages/citizen/useLocationForecast.test.tsx > pauses hidden polling and refreshes once when due on resume or reconnect 11ms
+ ✓ src/pages/citizen/useLocationForecast.test.tsx > aborts obsolete towns and unmounts, ignores late data, and prevents overlapping refreshes 13ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > publishes pending then confirmed town only after successful persistence 64ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > keeps last confirmed town while a new selection saves and ignores superseded completion 17ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > shows failed persistence and supports explicit retry and minute recovery 16ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > reports timeout and ignores late success before a new retry succeeds 13ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > does not label an off or unsupported device as synced 9ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > makes offline failure visible, suppresses hidden retries, and recovers on online/resume 10ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > hides another UID/town and clears signed-out state despite late responses 12ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > invalidates a pending success when the device is disabled 8ms
+ ✓ src/lib/WeatherPushPreferenceSync.test.tsx > does not drop an explicit retry while the previous attempt is pending 7ms
+ ✓ src/lib/citizenWeatherPreference.test.ts > serializes old/new town saves so the latest selected town remains last 97ms
+ ✓ src/lib/citizenWeatherPreference.test.ts > does not save for another UID or an account that changed 3ms
+ ✓ src/lib/citizenWeatherPreference.test.ts > reports failed persistence and permits a later retry 9ms
+ ✓ src/lib/citizenWeatherPreference.test.ts > releases the serialized queue after a hung device preflight and ignores its late result 23ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > resolves a fresh precise position to a verified town using structured locality 25ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > handles Klang and Kuala Lumpur with supported state/country components 5ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects unsupported or inconsistent provider areas 9ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects unsupported or inconsistent provider areas 3ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects unsupported or inconsistent provider areas 3ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects stale, future, inaccurate or invalid GPS before reverse lookup 5ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects stale, future, inaccurate or invalid GPS before reverse lookup 4ms
+stderr | src/pages/citizen/locateForecastTown.test.ts > reports permission denial and provider failure without selecting a fallback town
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects stale, future, inaccurate or invalid GPS before reverse lookup 3ms
+Town lookup failed: REQUEST_DENIED
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects stale, future, inaccurate or invalid GPS before reverse lookup 3ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > reports permission denial and provider failure without selecting a fallback town 9ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > reports a safe actionable Google error for REQUEST_DENIED 3ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > reports a safe actionable Google error for OVER_QUERY_LIMIT 2ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > reports a safe actionable Google error for ZERO_RESULTS 2ms
+
+stderr | src/pages/citizen/locateForecastTown.test.ts > reports a safe actionable Google error for REQUEST_DENIED
+Town lookup failed: REQUEST_DENIED
+
+stderr | src/pages/citizen/locateForecastTown.test.ts > reports a safe actionable Google error for OVER_QUERY_LIMIT
+Town lookup failed: OVER_QUERY_LIMIT
+
+stderr | src/pages/citizen/locateForecastTown.test.ts > reports a safe actionable Google error for ZERO_RESULTS
+Town lookup failed: ZERO_RESULTS
+
+ ✓ src/pages/citizen/locateForecastTown.test.ts > rejects ambiguity rather than selecting the nearest unrelated town 3ms
+ ✓ src/pages/citizen/locateForecastTown.test.ts > aborts immediately and ignores late GPS and provider callbacks 67ms
+ ✓ src/lib/weatherPush.test.tsx > syncs the selected town for the signed-in Citizen and resyncs town changes 88ms
+ ✓ src/lib/weatherPush.test.tsx > does not sync a signed-out account 6ms
+ ✓ src/lib/weatherPush.test.tsx > retries a failed sync on returning to the app 37ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > selects newest active request ahead of newer terminal history and exposes summary only 106ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > uses newest terminal fallback and distinguishes empty and unavailable 25ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > polls confirmed progress without subscribing and hides stale status on read failure 20ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > stops hidden polling, refreshes immediately on resume and online, and cleans up 21ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > masks previous account immediately and ignores late responses after switching or signing out 10ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > does not overlap slow reads and aborts an unmounted request 8ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > bounds a hung read, aborts it, and recovers on reconnect even if the old source ignores abort 8ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > selects exactly 12 upcoming hourly periods, canonical UTC instants for MYT display 21ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > accepts the official minute-precision valid_times and canonicalises them to UTC 5ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > rejects incomplete metadata instead of substituting rainfall 6ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > rejects future metadata instead of substituting rainfall 3ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > rejects missing-variable metadata instead of substituting rainfall 2ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > rejects gap metadata instead of substituting rainfall 2ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > rejects invalid-date metadata instead of substituting rainfall 1ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > marks a source older than 12 hours stale 1ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > does not silently skip a missing immediately upcoming hour 4ms
+ ✓ src/components/maps/rainForecast.test.ts > rain forecast metadata > rejects half-hour valid times rather than labelling a different hourly file 4ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > pads the viewport, avoids country clipping and leaves foreign overlays intact 28ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > ignores identical idle events and identical hour choices 3ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > pauses autoplay when manually seeking, including the current hour 10ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > shows fetch failure, then supports explicit retry 7ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > does not install overlays or publish after disposal during module loading 3ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > ignores a late metadata response after the layer is disabled 3ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > reports tile failure instead of substituting dry rainfall 25ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > closes a late bitmap when the selected frame changed 6ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > waits for pending tile reads before advancing autoplay 9ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > preserves zero and treats 0 as missing during point lookup 5ms
+ ✓ src/components/maps/rainForecast.test.ts > spatial forecast lifecycle > preserves zero and treats NaN as missing during point lookup 3ms
+ ✓ src/pages/common/profileContact.test.ts > reads only the verified owner contact JSON projection 14ms
+ ✓ src/pages/common/profileContact.test.ts > rejects unavailable or mismatched identity before query: null 6ms
+ ✓ src/pages/common/profileContact.test.ts > rejects unavailable or mismatched identity before query: {"uid":"different","emailVerified":true} 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects unavailable or mismatched identity before query: {"uid":"owner","emailVerified":false} 2ms
+ ✓ src/pages/common/profileContact.test.ts > does not read a profile for preview or missing UID 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects account changes during access provisioning 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects account changes while the query is pending 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"other","profileUid":"owner","schemaVersion":1,"fullName":"Test citizen","phone":"+60123456789"} 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"other","schemaVersion":1,"fullName":"Test citizen","phone":"+60123456789"} 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"owner","schemaVersion":2,"fullName":"Test citizen","phone":"+60123456789"} 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"owner","schemaVersion":1,"fullName":"Test citizen","phone":""} 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"owner","schemaVersion":1,"fullName":123,"phone":"+60123456789"} 1ms
+ ✓ src/pages/common/profileContact.test.ts > distinguishes missing saved contact from failed reads 1ms
+ ✓ src/pages/common/profileContact.test.ts > rejects cancellation before accessing identity or querying 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects cancellation even if the transport completes with data 2ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > matches selected towns to their official district, and KL separately 15ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > recomputes explicit statewide coverage from fresh older cache rows without guessing ambiguous prose 4ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > skips stale, future-cache, expired, not-yet-valid and future-issued warnings 8ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > keeps one stable card per warning across duplicates, equivalent UTC times and repeated refreshes 3ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > distinguishes a verified empty cache from missing or malformed data 2ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > reads only the existing public Supabase cache, and returns unavailable on failure 17ms
+ ✓ src/pages/citizen/officialWeatherWarnings.test.ts > keeps expired or stale warnings only as previous updates 2ms
+ ✓ src/components/maps/citizenMapData.test.ts > returns an unavailable production source instead of silently supplying sample records 8ms
+ ✓ src/components/maps/citizenMapData.test.ts > keeps development cases public-safe and separate from private identities 16ms
+ ✓ src/pages/citizen/manualWeatherRefresh.test.ts > deduplicates manual provider checks, throttles repeats and preserves a validated snapshot after failure 35ms
+ ✓ src/pages/citizen/manualWeatherRefresh.test.ts > keeps deduplicated expired manual warnings after a successful empty provider refresh 19ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > projects only bounded validated safe summaries and preserves missing positions in list 11ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > rejects precise unowned points, contradictory ownership, invalid statuses and oversized pages 3ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > keeps own exact assigned position and rejects nonfinite coordinates 2ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > uses private paginated RPC, abort signal and strips unexpected sensitive keys 4ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > rejects missing, mismatched and unverified identity before RPC 4ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > rejects failures and identity changes while a request settles 2ms
+ ✓ src/pages/volunteer/volunteerCaseMapData.test.ts > settles an aborted request even when the transport ignores cancellation 2ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > classifies a recent 1 m reading using station-specific JPS thresholds 8ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > classifies a recent 2 m reading using station-specific JPS thresholds 1ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > classifies a recent 3 m reading using station-specific JPS thresholds 1ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > classifies a recent 4 m reading using station-specific JPS thresholds 1ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > keeps every station, preserves zero and missing values, and shows actual observation dates 22ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > does not colour an old reading green even with station thresholds 2ms
+ ✓ src/components/maps/selangorWaterLevels.test.ts > returns unavailable station entries when the manual file cannot load 2ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not send one person's profile after the signed-in account changes 15ms
+ ✓ src/pages/auth/onboardingService.test.ts > binds the server command to the initiating UID without sending client approval 5ms
+ ✓ src/pages/auth/onboardingService.test.ts > allows an approved Volunteer regardless of legacy acknowledgement null 4ms
+ ✓ src/pages/auth/onboardingService.test.ts > allows an approved Volunteer regardless of legacy acknowledgement 2026-11-21T00:00:00Z 2ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for pending 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for rejected 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for revoked 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for undefined 1ms
+ ✓ src/pages/auth/onboardingService.test.ts > does not grant workspace access for a missing application or failed read 3ms
+ ✓ src/pages/auth/onboardingService.test.ts > rejects a changed or unverified identity during the approval lookup 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > loads only a validated private conversation through the trusted RPC 13ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > rejects wrong references, oversized or malformed messages and inconsistent completed permissions 7ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > requires the verified same Firebase owner before and after the command 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > passes the unchanged idempotency key and validates send acknowledgement 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > provides only a safe telephone handoff, never URL/control-code input 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > bounds a hung transport and cancels on caller abort 11ms
+ ✓ src/components/maps/klangSnapshot.test.ts > loads the local Supabase river snapshot and keeps rainfall and warnings separate 27ms
+ ✓ src/components/maps/klangSnapshot.test.ts > labels old measured values stale and preserves a missing observation 4ms
+ ✓ src/pages/citizen/homeData.test.ts > shows the last successful Petaling forecast as stale without sample readings 27ms
+ ✓ src/pages/citizen/homeData.test.ts > shows only warnings that are still active and preserves their source times 3ms
+ ✓ src/app/navigation.test.ts > keeps safe known origins and rejects external or privileged return links 9ms
+ ✓ src/app/navigation.test.ts > builds distinct observation and shelter map destinations 1ms
+ ✓ src/app/navigation.test.ts > preserves known protected deep links through authentication 1ms
+ ✓ src/lib/citizenPushWorker.test.ts > displays weather notifications with a dedicated title and same-app Alerts destination 24ms
+ ✓ src/lib/citizenPushWorker.test.ts > preserves SOS tracking and refuses arbitrary external notification-click destinations 7ms
+ ✓ src/lib/citizenPushWorker.test.ts > activates the weather-capable worker for existing open tabs 6ms
+ ✓ src/lib/citizenPushWorker.test.ts > does not show an already expired weather warning after delayed delivery 5ms
+ ✓ src/components/maps/jkmShelters.test.ts > publishes only active flood PPS with valid coordinates and preserves zero and occupancy above 100% 31ms
+ ✓ src/components/maps/jkmShelters.test.ts > distinguishes a verified empty file from failed retrieval without sample fallback 3ms
+ ✓ src/components/maps/jkmShelters.test.ts > does not report zero active shelters when active flood records fail validation 2ms
+ ✓ src/components/maps/jkmShelters.test.ts > does not turn unknown counts into zeros or replace an unknown update time with the fetch time 3ms
+ ✓ src/pages/citizen/nearbyWeatherWarnings.test.ts > includes PJ near Klang, groups duplicate bulletins by district, excludes distant towns 16ms
+ ✓ src/pages/citizen/nearbyWeatherWarnings.test.ts > excludes stale, expired and failed warning checks 7ms
+ ✓ src/components/maps/jpsRainfall.test.ts > preserves all 306 entries, zero rainfall, region-specific identity and observation dates 19ms
+ ✓ src/components/maps/jpsRainfall.test.ts > rejects negative, future, malformed and duplicate measurements 3ms
+ ✓ src/components/maps/jpsRainfall.test.ts > keeps station locations and Unavailable readings on file failure 2ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > keeps a multi-district warning once, without taking districts from another state 12ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > keeps a state mention without guessing district coverage, and omits expired or unrelated warnings 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > rejects a truncated feed rather than publishing a partial all-clear 2ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: W.P. Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: WP Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: Wilayah Persekutuan Kuala Lumpur 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: Federal Territory of Kuala Lumpur 0ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > matches explicit Kuala Lumpur territory wording: Kuala Lumpur 0ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > preserves a combined Selangor/KL warning once and keeps Selangor districts separate 3ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > recognizes a whole-state entry in the official top-level bullet area list without borrowing neighbouring districts 2ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > does not turn another state, a road reference or a parenthesised false district into a KL territory warning 0ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > rejects calendar rollover and malformed provider timestamps 1ms
+ ✓ src/pages/citizen/selangorWarnings.test.ts > skips future-issued warnings but retains a valid future start for consumer-side validity filtering 1ms
+ ✓ src/test/dev-mocks/scenario.test.ts > shared rescue scenario > records a timestamped synthetic responder position separately from mission status 7ms
+ ✓ src/test/dev-mocks/scenario.test.ts > shared rescue scenario > keeps another Citizen’s rescue updates out of personal alerts 2ms
+ ✓ src/test/dev-mocks/scenario.test.ts > shared rescue scenario > carries one request through approval, assignment and completion 4ms
+ ✓ src/test/dev-mocks/scenario.test.ts > shared rescue scenario > rejects pending volunteers, duplicate claims and invalid progress 3ms
+ ✓ src/test/dev-mocks/scenario.test.ts > shared rescue scenario > projects only approved public-safe case fields 2ms
+ ✓ src/test/dev-mocks/scenario.test.ts > shared rescue scenario > never projects a private address into a public area label 1ms
+ ✓ src/lib/firebaseAccess.test.ts > returns the Firebase token without another login or provisioning call when ready 8ms
+ ✓ src/lib/firebaseAccess.test.ts > provisions only a missing claim and refreshes the same Firebase identity 11ms
+ ✓ src/lib/firebaseAccess.test.ts > never uses a provisioning response after the browser account changes 5ms
+ ✓ src/lib/firebaseAccess.test.ts > signed-out access has no token and unverified accounts cannot bootstrap 1ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > calculates distance from the selected town and excludes stations outside 30 km 11ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > skips stale, future, missing, normal and sample water readings 2ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > includes positive measured one-hour rainfall without inventing warning severity 5ms
+ ✓ src/pages/citizen/nearbyTownReadings.test.ts > sorts by distance, deduplicates station IDs and retains total count 2ms
+ ✓ src/pages/citizen/sosModel.test.ts > never assumes a confirmed location or emergency from a sample 7ms
+ ✓ src/pages/citizen/sosModel.test.ts > rejects invalid coordinates and fractional people counts 1ms
+ ✓ src/pages/common/alarmPlayer.test.ts > does not start an oscillator when stopped during an outstanding resume 9ms
+ ✓ src/pages/common/alarmPlayer.test.ts > rejects unsupported browser audio 3ms
+ ✓ src/pages/common/alarmPlayer.test.ts > releases the audio nodes and tone timer on Stop 9ms
+ ✓ src/pages/citizen/weatherWarningSummary.test.ts > keeps the provider conditions but removes its national area list 7ms
+ ✓ src/pages/citizen/weatherWarningSummary.test.ts > does not invent conditions from unfamiliar bulletins 1ms
+ ✓ src/pages/auth/accessFlow.test.ts > rejects external destinations and privileged routes 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/citizen/Track.test.tsx > shows new requests and each stored mission stage automatically
+Error: [vitest] No "SessionContext" export is defined on the "../../app/context" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("../../app/context"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ RescueCommunication src/features/rescue-communication/RescueCommunication.tsx:7:29
+
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 80 passed (81)
+      Tests  1 failed | 417 passed (418)
+   Start at  15:29:46
+   Duration  870.72s (environment 69%, setup 13%, tests 11%, import 7%)
+
+    Isolate  81 workers spawned · ~7.50s startup each (spawn + environment, per file)
+             at least ~600.29s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/full-regression/results.json

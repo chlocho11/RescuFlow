@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-11-22T15:54:33.3376115+08:00",
+  "userBuild": 0,
+  "userLint": 0,
+  "adminBuild": 0,
+  "adminLint": 0,
+  "collectorFixtures": {
+    "failed": 0,
+    "passed": 21
+  },
+  "localSql": {
+    "communication": "passed; synthetic fixtures rolled back",
+    "caseMap": "passed; synthetic fixtures rolled back",
+    "localCliHistoryRecorded": false,
+    "hostedApplied": false
+  },
+  "advisories": [
+    "Existing >500kB production chunks in both applications",
+    "Three existing user-web lint warnings; no lint errors"
+  ],
+  "noPush": true,
+  "noDeployment": true,
+  "finalVolunteerWarningTypeLint": "passed; 17 focused tests passed; real browser feed verified"
+}

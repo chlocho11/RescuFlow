@@ -1,0 +1,37 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/citizen/AlertDetail.test.tsx > opens details, acknowledges read and retains read styling on return 966ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > keeps details visible when saving read state fails 54ms
+ ✓ src/pages/citizen/AlertDetail.test.tsx > returns an alert opened from Home to Home 30ms
+ ✓ src/pages/citizen/Track.test.tsx > clears the previous person's records as soon as the UID changes 159ms
+ ✓ src/pages/citizen/Track.test.tsx > shows new requests and each stored mission stage automatically 722ms
+ ✓ src/app/layouts/UserShellRescueEvents.test.tsx > announces a new SOS event and updates both navigation counts while Track is absent 704ms
+ ✓ src/pages/citizen/Alerts.test.tsx > shows one mixed list with distinct types and explicit unread state 703ms
+ ✓ src/pages/citizen/Alerts.test.tsx > shows an unavailable state without manufacturing notifications 41ms
+ ✓ src/pages/citizen/Alerts.test.tsx > keeps preview read receipts separate for different identities 6ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > populates unread history without a notice then announces later generic events while Track is absent 124ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > projects rejection, persists receipts and synchronises storage changes 13ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > bounds hung reads, prevents overlap and recovers without a late overwrite 13ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > pauses hidden reads and clears data immediately on UID change 11ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > hides confirmed records on a failed refresh and restores them on reconnect 17ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > reports receipt failures without clearing unread events 14ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > shares one owned query with Home and Alerts default hooks 14ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > projects only timed rescue transitions with one reference and no private facts 3ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > selects newest active request ahead of newer terminal history and exposes summary only 45ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > uses newest terminal fallback and distinguishes empty and unavailable 10ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > polls confirmed progress without subscribing and hides stale status on read failure 7ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > stops hidden polling, refreshes immediately on resume and online, and cleans up 7ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > masks previous account immediately and ignores late responses after switching or signing out 7ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > does not overlap slow reads and aborts an unmounted request 4ms
+ ✓ src/pages/citizen/useHomeRequest.test.tsx > bounds a hung read, aborts it, and recovers on reconnect even if the old source ignores abort 5ms
+
+ Test Files  6 passed (6)
+      Tests  24 passed (24)
+   Start at  15:16:53
+   Duration  69.80s (environment 72%, setup 13%, import 8%, tests 6%, transform 1%)
+
+    Isolate  6 workers spawned · ~8.53s startup each (spawn + environment, per file)
+             at least ~42.66s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix4-lead-final/results.json
