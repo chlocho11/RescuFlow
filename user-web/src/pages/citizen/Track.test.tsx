@@ -7,7 +7,7 @@ import { trackingUpdateIntervalMs } from "./trackingData";
 afterEach(() => vi.useRealTimers());
 const identity = vi.hoisted(() => ({ uid: "A" }));
 const readRequests = vi.hoisted(() => vi.fn());
-vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: identity.uid } }) }));
+vi.mock("../../app/context", async original => ({ ...await original<typeof import('../../app/context')>(), useSession: () => ({ session: { uid: identity.uid } }) }));
 vi.mock("../../lib/firebase", () => ({ auth: { currentUser: identity } }));
 vi.mock("../../lib/supabase", () => ({
   supabase: { from: () => ({ select: () => ({ eq: () => ({ order: () => ({ abortSignal: readRequests }) }) }) }) },
