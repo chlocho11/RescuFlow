@@ -1,0 +1,28 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts 659ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not change availability when the service rejects the command 164ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > does not infer availability or an active mission without a connected source 69ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > waits for acknowledgement before changing availability 141ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > opens a compact mission panel without embedding another map 296ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > discards private mission data when the authenticated identity changes 53ms
+ ✓ src/pages/volunteer/VolunteerHome.test.tsx > uses the saved town for live map even when the URL contains an old area 157ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > keeps the original content in the requested order without the slogan 1105ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not present sample weather or someone else's request as real data 299ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > retries a failed adapter without claiming successful conditions or a saved request 306ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > accepts real-shaped data through the interface and retains source provenance 308ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > discards a previous account's delayed response after an identity change 150ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not display a returned request without a signed-in UID 248ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > labels Kuala Lumpur as its federal territory instead of Selangor 87ms
+ ✓ src/pages/common/FloodHome.test.tsx > uses the same awareness content and changes only the role-specific slots 866ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  14:35:35
+   Duration  34.38s (environment 58%, tests 15%, import 14%, setup 10%, transform 2%)
+
+    Isolate  3 workers spawned · ~6.84s startup each (spawn + environment, per file)
+             at least ~13.68s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix2-order-green/results.json

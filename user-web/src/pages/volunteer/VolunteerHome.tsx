@@ -19,6 +19,7 @@ export function VolunteerHome({ dataSource = volunteerHomeSource, awarenessSourc
 }
 function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actorUid?: string; dataSource: VolunteerHomeSource; awarenessSource?: HomeDataSource }) {
   const area = useSelectedForecastArea();
+
   const [loaded, setLoaded] = useState<{ source: VolunteerHomeSource; value: VolunteerHomeSnapshot } | null>(null);
   const snapshot = loaded?.source === dataSource ? loaded.value : null;
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
@@ -64,14 +65,6 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
       <Link className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
     </div>
     <section>
-      <h2>Quick Actions</h2>
-      <div className="volunteer-dashboard-actions">
-        <Link to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
-        <Link to="/volunteer/activity"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
-      </div>
-      {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
-    </section>
-    <section>
       <div className="volunteer-dashboard-heading"><h2>Available Cases</h2><Link to="/volunteer/missions">View All Cases <ChevronRight size={16} aria-hidden="true" /></Link></div>
       <div className="volunteer-dashboard-cases">
         {summary?.cases.length ? summary.cases.map(item => <Link key={item.reference} to={`/volunteer/missions/${encodeURIComponent(item.reference)}`}>
@@ -80,10 +73,18 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
         </Link>) : <p>{!snapshot ? "Loading cases…" : !summary ? "Case information unavailable." : "No approved cases are waiting."}</p>}
       </div>
     </section>
+    <section>
+      <h2>Quick Actions</h2>
+      <div className="volunteer-dashboard-actions">
+        <Link to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
+        <Link to="/volunteer/activity"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
+      </div>
+      {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
+    </section>
     {availability}
   </section>;
   return <>
-    <FloodHome variant="volunteer" dataSource={awarenessSource} afterForecast={dashboard} showLocationForecast />
+    <FloodHome variant="volunteer" dataSource={awarenessSource} beforeForecast={dashboard} afterForecast={<></>} showLocationForecast />
     {panel && ready && <VolunteerMissionPanel mission={ready.activeMission} openerRef={opener} onClose={() => setPanel(false)} />}
   </>;
 }

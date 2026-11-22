@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-22T14:35:34.8456012+08:00",
+  "finishedAt": "2026-11-22T14:36:10.2963870+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/volunteer/VolunteerHome.test.tsx",
+    "src/pages/common/FloodHome.test.tsx",
+    "src/pages/citizen/CitizenHome.test.tsx"
+  ]
+}

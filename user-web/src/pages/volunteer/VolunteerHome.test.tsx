@@ -9,7 +9,23 @@ const identity = vi.hoisted(() => ({ uid: "user-a" }));
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: identity.uid } }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Shared map</div> }));
 vi.mock("../../components/maps/MapView", () => ({ MapView: () => <div>Old map</div> }));
+vi.mock('../citizen/LocationForecast', () => ({ LocationForecast: () => <section aria-label="Rainfall forecast"><h2>Rainfall forecast</h2></section> }));
 const weather = { load: async () => ({ awareness: { status: "unavailable" as const }, request: { status: "unavailable" as const } }) };
+it('orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts', async () => {
+  const source = { load: async () => ({ status: 'ready' as const, available: true, activeMission: null,
+    dashboard: { waiting: 1, ongoing: 0, completed: 0, cases: [{ reference: 'TEST-CASE', emergency: 'Evacuation help', people: 2 }] } }), setAvailability: vi.fn() };
+  render(<MemoryRouter initialEntries={['/volunteer/home']}><VolunteerHome dataSource={source} awarenessSource={weather} /></MemoryRouter>);
+  await screen.findByText('Evacuation help');
+  const summary = screen.getByText('Registered volunteers');
+  const available = screen.getByRole('heading', { name: 'Available Cases' });
+  const quick = screen.getByRole('heading', { name: 'Quick Actions' });
+  const forecast = screen.getByRole('heading', { name: 'Rainfall forecast' });
+  for (const [earlier, later] of [[summary, available], [available, quick], [quick, forecast]]) {
+    expect(earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  }
+  expect(screen.queryByRole('link', { name: 'Request rescue' })).toBeNull();
+  expect(screen.getByRole('switch', { name: 'Available for missions' })).toBeEnabled();
+});
 it("does not change availability when the service rejects the command", async () => {
   const source = { load: vi.fn().mockResolvedValue({ status: "ready", available: true, activeMission: null }), setAvailability: vi.fn().mockRejectedValue(new Error("Could not save availability")) };
   render(<MemoryRouter><VolunteerHome dataSource={source} awarenessSource={weather} /></MemoryRouter>);

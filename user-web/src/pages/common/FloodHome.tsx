@@ -26,7 +26,7 @@ function SourceTime({ value }: { value: string | null }) {
 }
 type LoadState = { key: string; status: "ready"; data: HomeSnapshot } | { key: string; status: "error" };
 
-export function FloodHome({ dataSource = homeDataSource, variant = "citizen", controls, primaryShortcut, afterForecast, showLocationForecast = false }: { dataSource?: HomeDataSource; variant?: "citizen" | "volunteer"; controls?: ReactNode; primaryShortcut?: ReactNode; afterForecast?: ReactNode; showLocationForecast?: boolean }) {
+export function FloodHome({ dataSource = homeDataSource, variant = "citizen", controls, primaryShortcut, beforeForecast, afterForecast, showLocationForecast = false }: { dataSource?: HomeDataSource; variant?: "citizen" | "volunteer"; controls?: ReactNode; primaryShortcut?: ReactNode; beforeForecast?: ReactNode; afterForecast?: ReactNode; showLocationForecast?: boolean }) {
   const location = useLocation();
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
@@ -63,6 +63,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
     {controls}
+    {beforeForecast}
 
     {showLocationForecast ? <LocationForecast key={area} area={area} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
       <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
