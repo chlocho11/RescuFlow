@@ -32,12 +32,13 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
   return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
 }
 
-function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom }: {
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom }: {
   items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
   onSelect: (id: string) => void;
   zoom: number;
   center?: google.maps.LatLngLiteral;
   publicMarkers?: boolean;
+  fitItems?: boolean;
   activeStationId?: string | null;
   onPickPosition?: (point: google.maps.LatLngLiteral) => void;
   mapLabel?: string;
@@ -54,6 +55,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
+  const fittedPositions = useRef('');
   const select = useRef(onSelect);
   const viewport = useRef({ center, zoom });
   const markersOnMap = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
@@ -146,6 +148,16 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
     map.current.setZoom(zoom);
   }, [zoom, ready, radarMode, forecastMode]);
   useEffect(() => { if (ready && center) map.current?.panTo(center); }, [center, ready]);
+  useEffect(() => {
+    if (!fitItems || !ready || !map.current || radarMode || forecastMode) return;
+    const points = items.map(item => item.position).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
+    const signature = JSON.stringify(points.map(point => [point.lat, point.lng]).sort());
+    if (!points.length) { fittedPositions.current = ''; return; }
+    if (fittedPositions.current === signature) return;
+    fittedPositions.current = signature;
+    map.current.setOptions({ maxZoom: 15 });
+    map.current.fitBounds({ north: Math.max(...points.map(point => point.lat)), south: Math.min(...points.map(point => point.lat)), east: Math.max(...points.map(point => point.lng)), west: Math.min(...points.map(point => point.lng)) }, 40);
+  }, [fitItems, ready, items, radarMode, forecastMode]);
   useEffect(() => {
     if (!ready || !map.current || !forecastMode || !onForecastZoom) return;
     const current = map.current;

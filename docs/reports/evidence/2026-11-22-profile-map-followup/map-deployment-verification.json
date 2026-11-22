@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-11-22T16:48:48.2518946+08:00",
+  "migration": "202611220002_volunteer_case_map.sql",
+  "sha256": "5928C9C6A1C5DAA5135F9F07CDBB6D277C639D76476195A82E0054A5CD699258",
+  "hosted": {
+    "chatMigrationRecorded": false,
+    "mapMigrationRecorded": true,
+    "mapFunctionExists": true,
+    "anonymousExecute": false,
+    "authenticatedExecute": true,
+    "chatFunctionExists": false
+  },
+  "browser": {
+    "summaryInsideFrame": true,
+    "ownHighlightLiveTested": false,
+    "otherAssignmentReadOnly": true,
+    "assignedPinOpensSummary": true,
+    "ongoingCaseCount": 3,
+    "currentAccountOwnAssignments": 0,
+    "allThreePinsInsideViewport": true
+  },
+  "localSql": "passed with synthetic fixture rollback",
+  "hostedRescueRecordsChanged": false,
+  "chatDeployed": false,
+  "gitPushed": false
+}

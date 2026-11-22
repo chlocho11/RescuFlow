@@ -8,12 +8,13 @@ vi.mock('@googlemaps/js-api-loader', () => ({ setOptions: vi.fn(), importLibrary
 vi.mock('./rainForecast', () => ({ createRainForecast: vi.fn() }));
 const load = vi.mocked(importLibrary);
 const setZoom = vi.fn();
+const fitBounds = vi.fn();
 const setOptions = vi.fn();
 const layers: unknown[] = [];
 let tilesLoaded: () => void;
 const mapConstructor = vi.fn(function () {
   return {
-    setZoom, setOptions, panTo: vi.fn(),
+    setZoom, setOptions, fitBounds, panTo: vi.fn(),
     overlayMapTypes: { push: (layer: unknown) => layers.push(layer), getArray: () => layers, removeAt: (index: number) => layers.splice(index, 1) },
   };
 });
@@ -166,4 +167,17 @@ it('uses status and ownership styling for real case markers', async () => {
  expect(nodes[0]).toHaveClass('case-assigned','is-own-assignment');
  expect(nodes[1]).toHaveClass('case-en_route');
  expect(nodes[1]).not.toHaveClass('is-own-assignment');
+});
+
+it('fits loaded cases once and does not reset a manually panned map on identical polling results',async()=>{
+ vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY','test-key');
+ Object.assign(google.maps,{marker:{AdvancedMarkerElement:class {addEventListener(){} removeEventListener(){}}}});
+ const item={id:'one',title:'Test case',kind:'case' as const,position:{lat:3,lng:101},summary:'',meta:'',status:'Assigned',sample:false};
+ const view=render(<GoogleBasemap {...props} fitItems items={[item,{...item,id:'two',position:{lat:3.1,lng:101.2}}]}/>);
+ await waitFor(()=>expect(mapConstructor).toHaveBeenCalled());expect(fitBounds).not.toHaveBeenCalled();act(()=>tilesLoaded());
+ expect(fitBounds).toHaveBeenCalledWith({north:3.1,south:3,east:101.2,west:101},40);
+ view.rerender(<GoogleBasemap {...props} fitItems items={[{...item},{...item,id:'two',position:{lat:3.1,lng:101.2}}]}/>);
+ expect(fitBounds).toHaveBeenCalledOnce();
+ view.rerender(<GoogleBasemap {...props} fitItems items={[{...item,position:{lat:4,lng:102}}]}/>);
+ expect(fitBounds).toHaveBeenCalledTimes(2);
 });

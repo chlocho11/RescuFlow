@@ -48,7 +48,7 @@ function CaseWorkspace({uid,area}:{uid?:string;area:string|null}) {
  const chosen=records.find(row=>row.reference===selected);
  return <div className="volunteer-cases-view">
  <div className="volunteer-cases-basemap" aria-label="Case locations">
- <GoogleBasemap items={items} publicMarkers onSelect={setSelected} zoom={12} center={homeAreas[resolveHomeArea(area)]} mapLabel="Volunteer case locations"/>
+ <GoogleBasemap items={items} fitItems publicMarkers onSelect={setSelected} zoom={12} center={homeAreas[resolveHomeArea(area)]} mapLabel="Volunteer case locations"/>
  </div>
  <section className="volunteer-map-cases" aria-labelledby="volunteer-cases-title">
  <h1 id="volunteer-cases-title">Rescue cases</h1>
