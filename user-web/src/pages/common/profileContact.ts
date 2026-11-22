@@ -1,10 +1,38 @@
+import { auth } from '../../lib/firebase';
+import { firebaseAccessToken } from '../../lib/firebaseAccess';
+import { supabase } from '../../lib/supabase';
+
 export type ProfileContact = { fullName: string; phone: string };
 export interface ProfileContactSource {
-  // A real adapter must read only the authenticated owner's contact projection.
-  // IC and identity documents must not enter SOS contact or AI payloads.
   read(context: { actorUid?: string; signal: AbortSignal }): Promise<ProfileContact | null>;
 }
 export const profileContactSource: ProfileContactSource = {
-  // Persistent profiles are not connected. Never substitute a scenario profile.
-  async read() { return null; },
+  async read({ actorUid, signal }) {
+    signal.throwIfAborted();
+    if (!actorUid) return null;
+    const owner = auth.currentUser;
+    function requireOwner() {
+      signal.throwIfAborted();
+      if (!owner || auth.currentUser !== owner || owner.uid !== actorUid || !owner.emailVerified)
+        throw new Error('Sign in and verify your email before loading contact details.');
+    }
+    requireOwner();
+    const token = await firebaseAccessToken();
+    requireOwner();
+    if (!token) throw new Error('Sign in before loading contact details.');
+    const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
+    // Project only contact and ownership fields: IC/documents must never enter this flow.
+    const { data, error } = await supabase.from('citizen_profiles')
+      .select('uid,profileUid:profile->>uid,schemaVersion:profile->schemaVersion,fullName:profile->>fullName,phone:profile->>phone')
+      .eq('uid', actorUid).abortSignal(requestSignal).maybeSingle();
+    requireOwner();
+    requestSignal.throwIfAborted();
+    if (error) throw new Error('Contact details could not be loaded. Use Edit to enter contact details for this request.');
+    if (!data) return null;
+    const row = data as unknown as { uid: unknown; profileUid: unknown; schemaVersion: unknown; fullName: unknown; phone: unknown };
+    if (row.uid !== actorUid || row.profileUid !== actorUid || row.schemaVersion !== 1 ||
+        typeof row.fullName !== 'string' || !row.fullName.trim() || typeof row.phone !== 'string' || !row.phone.trim())
+      throw new Error('Your saved contact details could not be read. Use Edit to enter contact details for this request.');
+    return { fullName: row.fullName.trim(), phone: row.phone.trim() };
+  },
 };

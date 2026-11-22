@@ -1,0 +1,42 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > prefills saved citizen contact in the normal SOS form, with request-only editing and next-request defaults 1995ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > preserves an explicit request override when profile loading finishes later 875ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > clears the request draft on UID changes and ignores the old pending profile 946ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > shows loading then a missing saved-contact fallback while Edit remains available 944ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > shows failed profile loading and lets the citizen enter request contact 850ms
+ ✓ src/pages/citizen/SosContactIntegration.test.tsx > does not show late profile failure after explicit request contact is entered 890ms
+ ✓ src/pages/citizen/SosDetails.test.tsx > validates citizen facts before handing them to review 601ms
+ ✓ src/pages/citizen/SosDetails.test.tsx > retains reported urgency separately and passes actual selected files to review 1315ms
+ ✓ src/pages/citizen/SosForm.test.tsx > keeps unconfirmed submission in Review and reuses the retry key 727ms
+ ✓ src/pages/citizen/SosForm.test.tsx > shows a receipt only after service acknowledgement and never passes preview as a UID 325ms
+ ✓ src/pages/citizen/SosForm.test.tsx > clears the original SOS draft when the authenticated UID changes 150ms
+ ✓ src/pages/citizen/SosForm.test.tsx > does not change an acknowledged submission when a late profile read finishes 256ms
+ ✓ src/pages/citizen/ReportContact.test.tsx > shows the current profile values and lets the citizen edit this request's contact 1407ms
+ ✓ src/pages/citizen/ReportContact.test.tsx > does not invent a profile when contact data is unavailable 9ms
+ ✓ src/pages/common/profileContact.test.ts > reads only the verified owner contact JSON projection 24ms
+ ✓ src/pages/common/profileContact.test.ts > rejects unavailable or mismatched identity before query: null 13ms
+ ✓ src/pages/common/profileContact.test.ts > rejects unavailable or mismatched identity before query: {"uid":"different","emailVerified":true} 4ms
+ ✓ src/pages/common/profileContact.test.ts > rejects unavailable or mismatched identity before query: {"uid":"owner","emailVerified":false} 3ms
+ ✓ src/pages/common/profileContact.test.ts > does not read a profile for preview or missing UID 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects account changes during access provisioning 3ms
+ ✓ src/pages/common/profileContact.test.ts > rejects account changes while the query is pending 4ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"other","profileUid":"owner","schemaVersion":1,"fullName":"Test citizen","phone":"+60123456789"} 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"other","schemaVersion":1,"fullName":"Test citizen","phone":"+60123456789"} 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"owner","schemaVersion":2,"fullName":"Test citizen","phone":"+60123456789"} 3ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"owner","schemaVersion":1,"fullName":"Test citizen","phone":""} 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects invalid owner or contact fields: {"uid":"owner","profileUid":"owner","schemaVersion":1,"fullName":123,"phone":"+60123456789"} 2ms
+ ✓ src/pages/common/profileContact.test.ts > distinguishes missing saved contact from failed reads 2ms
+ ✓ src/pages/common/profileContact.test.ts > rejects cancellation before accessing identity or querying 3ms
+ ✓ src/pages/common/profileContact.test.ts > rejects cancellation even if the transport completes with data 2ms
+
+ Test Files  5 passed (5)
+      Tests  29 passed (29)
+   Start at  14:29:47
+   Duration  62.64s (environment 57%, tests 19%, setup 13%, import 11%, transform 1%)
+
+    Isolate  5 workers spawned · ~7.26s startup each (spawn + environment, per file)
+             at least ~29.02s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-22-flow-fixes/fix1-lead/results.json

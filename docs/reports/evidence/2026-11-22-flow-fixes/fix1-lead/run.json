@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-11-22T14:29:46.8201587+08:00",
+  "finishedAt": "2026-11-22T14:30:50.4281251+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/common/profileContact.test.ts",
+    "src/pages/citizen/SosContactIntegration.test.tsx",
+    "src/pages/citizen/SosForm.test.tsx",
+    "src/pages/citizen/SosDetails.test.tsx",
+    "src/pages/citizen/ReportContact.test.tsx"
+  ]
+}

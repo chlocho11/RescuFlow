@@ -1,0 +1,37 @@
+[
+  {
+    "stage": "fix1-agent-final",
+    "success": true,
+    "passed": 29,
+    "failed": 0,
+    "files": 5
+  },
+  {
+    "stage": "fix1-agent-green",
+    "success": true,
+    "passed": 18,
+    "failed": 0,
+    "files": 2
+  },
+  {
+    "stage": "fix1-agent-integration-red",
+    "success": false,
+    "passed": 1,
+    "failed": 2,
+    "files": 1
+  },
+  {
+    "stage": "fix1-agent-red",
+    "success": false,
+    "passed": 1,
+    "failed": 14,
+    "files": 1
+  },
+  {
+    "stage": "fix1-agent-status-red",
+    "success": false,
+    "passed": 4,
+    "failed": 2,
+    "files": 1
+  }
+]

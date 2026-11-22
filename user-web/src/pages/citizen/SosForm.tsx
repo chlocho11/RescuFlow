@@ -26,11 +26,14 @@ function SosWorkspace({ preview, submissionService, actorUid, contactSource }: {
   const [receipt, setReceipt] = useState<SosReceipt>();
   const receiptRef = useRef<SosReceipt | undefined>(undefined);
   const contactEdited = useRef(false);
+  const [contactStatus, setContactStatus] = useState<"loading" | "unavailable" | "failed" | "ready">(actorUid || preview ? "loading" : "unavailable");
   useEffect(() => {
     const controller = new AbortController();
     if (actorUid || preview) void contactSource.read({ actorUid, signal: controller.signal }).then(contact => {
+      if (controller.signal.aborted) return;
+      setContactStatus(contact ? "ready" : "unavailable");
       if (contact && !controller.signal.aborted && !contactEdited.current && !receiptRef.current) setValue(previous => ({ ...previous, contact: { ...contact } }));
-    }).catch(() => { /* Keep the empty contact editor available on source failure. */ });
+    }).catch(() => { if (!controller.signal.aborted) setContactStatus("failed"); });
     return () => controller.abort();
   }, [actorUid, preview, contactSource]);
   const submissionKey = useRef(crypto.randomUUID());
@@ -55,7 +58,7 @@ function SosWorkspace({ preview, submissionService, actorUid, contactSource }: {
   return <section className="sos-page">
     <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : destination.to} state={parentNavigationState(location.state)} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
     <SosProgress step={step} />
-    {step === 0 ? <SosDetails value={value} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
+    {step === 0 ? <SosDetails value={value} contactStatus={contactStatus} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
       <SosReview value={value} onEdit={edit} busy={busy || !!receipt} onContactChange={receipt ? undefined : contact => update({ ...value, contact })} />
       {error && <p className="sos-error" role="alert">{error}</p>}
       {!receipt && <button type="button" className="sos-submit" disabled={busy} onClick={() => { void submit(); }}>{busy ? "Sending…" : error ? "Try again" : "Submit SOS"}</button>}

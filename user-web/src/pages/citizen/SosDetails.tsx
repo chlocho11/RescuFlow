@@ -8,7 +8,7 @@ import type { SosInput } from "./sosModel";
 const emergencies = ["Trapped by floodwater", "Medical help", "Evacuation help", "Other flood emergency"];
 const levels = ["Ankle deep", "Knee to waist", "Above waist", "Not sure"];
 const extraOptions = ["Child", "Older adult", "Person with disability", "Medical needs"];
-export function SosDetails({ value, onChange, onReview }: { value: SosInput; onChange(value: SosInput): void; onReview(value: SosInput): void }) {
+export function SosDetails({ value, contactStatus, onChange, onReview }: { value: SosInput; contactStatus?: "loading" | "unavailable" | "failed" | "ready"; onChange(value: SosInput): void; onReview(value: SosInput): void }) {
   const [error, setError] = useState("");
   const errorRef = useRef<HTMLParagraphElement>(null);
   function update<K extends keyof SosInput>(key: K, next: SosInput[K]) { onChange({ ...value, [key]: next }); setError(""); }
@@ -30,7 +30,7 @@ export function SosDetails({ value, onChange, onReview }: { value: SosInput; onC
     <section className="sos-form-section"><label className="sos-upload">Photos (optional)<span><ImagePlus size={24} />Add photos</span><input type="file" aria-label="Photos (optional)" accept="image/jpeg,image/png" multiple onChange={event => update("photos", [...value.photos, ...Array.from(event.target.files || [])])} /></label>
     {!!value.photos.length && <div className="sos-photo-list">{value.photos.map((file, index) => <div key={`${file.name}-${index}`}><ReportImage photo={{ name: file.name, file }} label={`Selected photo ${index + 1}`} /><span>{file.name}</span><button type="button" aria-label={`Remove photo ${index + 1}`} onClick={() => update("photos", value.photos.filter((_, current) => current !== index))}><X size={16} /></button></div>)}</div>}<small>Up to two JPEG or PNG photos, 1 MB each.</small></section>
     <label className="sos-description">Describe the situation<textarea required rows={5} value={value.description} onChange={event => update("description", event.target.value)} placeholder="Tell us what is happening and what help is needed." /></label>
-    <section className="sos-contact-group"><ReportContact value={value.contact} onChange={contact => update("contact", contact)} /></section>
+    <section className="sos-contact-group">{!value.contact && contactStatus && contactStatus !== "ready" && <p className="sos-field-hint" role="status">{contactStatus === "loading" ? "Loading saved contact… You can use Edit to enter contact details now." : contactStatus === "failed" ? "Saved contact could not be loaded. Use Edit to enter contact details for this request." : "No saved contact details are available. Use Edit to enter contact details for this request."}</p>}<ReportContact value={value.contact} onChange={contact => update("contact", contact)} /></section>
     {error && <p className="sos-error" role="alert" ref={errorRef} tabIndex={-1}>{error}</p>}
     <button type="submit" className="sos-submit">Review request</button>
   </form>;
