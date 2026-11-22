@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
-import { pageReturn } from "../../app/navigation";
+import { pageReturn, appBackState } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { authErrorMessage, sendVerification } from "../../lib/googleAuth";
 import { accessQuery, isVolunteerMissionPath, safeReturnTo } from "./accessFlow";
@@ -115,7 +115,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
     } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(false); }
   }
   return <section className="access-page onboarding-page">
-    <Link className="access-back" to={preview ? "/dev/preview" : destination.to}><ArrowLeft size={19} />{preview ? "Screens" : destination.label}</Link>
+    <Link className="access-back" to={preview ? "/dev/preview" : destination.to} state={appBackState(location.state)}><ArrowLeft size={19} />{preview ? "Screens" : destination.label}</Link>
     <header><h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
     <div className="access-identity">{session?.email || "Profile preview"}</div>
     {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :

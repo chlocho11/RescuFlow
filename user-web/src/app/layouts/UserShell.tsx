@@ -6,6 +6,7 @@ import type { Role } from "../../../../dev-mocks/scenario";
 import { Feedback } from "../../components/ui";
 import { useSession } from "../context";
 import { MobilePage } from "./MobilePage";
+import { useHomeScroll } from "../homeScroll";
 import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
@@ -29,13 +30,12 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   const { session, signOut, clear } = useSession();
   const location = useLocation();
   const path = location.pathname;
+  useHomeScroll(role, session?.uid);
   const alarmScreen = path === "/alarm" || path === "/volunteer/alarm";
   const mapScreen = path.endsWith("/map");
   const homeScreen = path === "/" || path === "/volunteer/home" || (!session && /^\/(sos|track|requests|chat)(?:\/|$)/.test(path));
   useEffect(() => {
     clear();
-    window.scrollTo(0, 0);
-    document.getElementById("rf-main")?.focus({ preventScroll: true });
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
   // Reading another town's warning must not change the notification subscription.

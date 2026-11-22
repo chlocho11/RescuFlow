@@ -1,8 +1,8 @@
 import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, MapPin, Megaphone, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router";
-import { isHomeArea, mapDestination } from "../../app/navigation";
+import { Link, useLocation } from "react-router";
+import { isHomeArea, mapDestination, navigationOrigin } from "../../app/navigation";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource } from "../citizen/homeData";
@@ -31,7 +31,6 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
-  const [params] = useSearchParams();
   const area = useSelectedForecastArea();
   const uid = volunteer ? null : session?.uid || null;
   const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
@@ -70,7 +69,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       <div className="home-current-rain">
         <CloudRain size={36} aria-hidden="true" />
         <div>
-          {rainfall?.alertId ? <Link className="home-current-reading" to={awarenessPath(mapDestination(area, "rainfall", rainfall.alertId))}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
+          {rainfall?.alertId ? <Link state={navigationOrigin(location)} className="home-current-reading" to={awarenessPath(mapDestination(area, "rainfall", rainfall.alertId))}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
           {rainfall && <span>{rainfall.detail}</span>}
         </div>
       </div>
@@ -88,7 +87,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </div>
     </section>}
 
-    <Link className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
+    <Link state={navigationOrigin(location)} className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
       <Waves size={22} />
       <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
       <span className="home-river-reading">{content?.river && <><strong>{content.river.value}</strong><small>{content.river.timeLabel}</small></>}</span>
@@ -118,23 +117,23 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         <p>{advisory ? advisory.detail : "Check official guidance and local conditions."}</p>
         {advisory ? <>
           <small>{advisory.source} · {advisory.timeLabel || <>Issued <SourceTime value={advisory.observedAt} /></>}</small>
-          <Link className="home-alert-button" to={awarenessPath(`/alerts/${encodeURIComponent(advisory.alertId)}`)} state={{ returnTo: `${location.pathname}?${params}`, returnLabel: "Home" }}>View alert <ChevronRight size={15} /></Link>
+          <Link className="home-alert-button" to={awarenessPath(`/alerts/${encodeURIComponent(advisory.alertId)}`)} state={navigationOrigin(location)}>View alert <ChevronRight size={15} /></Link>
         </> : result?.status === "error" ? <button type="button" onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button> : null}
       </div>
     </section>}
 
     {afterForecast ?? <>
     <nav className="home-shortcuts" aria-label="Quick actions">
-      {primaryShortcut || <Link className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>}
-      <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")}><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
-      <Link className="home-shortcut" to={awarenessPath(mapDestination(area, "shelter"))}><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
-      <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={{ returnTo: `${location.pathname}?${params}`, returnLabel: "Home" }}><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
+      {primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>}
+      <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")}><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
+      <Link state={navigationOrigin(location)} className="home-shortcut" to={awarenessPath(mapDestination(area, "shelter"))}><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
+      <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
     </nav>
 
 
 
     <section className="home-map-section" aria-labelledby="home-map-title">
-      <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link to={awarenessPath(mapDestination(area))}>Open map <ArrowUpRight size={15} /></Link></div>
+      <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link state={navigationOrigin(location)} to={awarenessPath(mapDestination(area))}>Open map <ArrowUpRight size={15} /></Link></div>
       <div className="home-map-preview" aria-label={`Map preview of ${area}`}>
         <GoogleBasemap items={noMarkers} onSelect={() => {}} zoom={12} center={homeAreas[area]} />
       </div>
@@ -142,9 +141,9 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>
 
     <section className="home-nearby" aria-labelledby="home-nearby-title">
-      <div className="home-section-heading"><h2 id="home-nearby-title">{liveWarnings ? 'Nearby updates' : 'Nearby warnings'}</h2><Link to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
+      <div className="home-section-heading"><h2 id="home-nearby-title">{liveWarnings ? 'Nearby updates' : 'Nearby warnings'}</h2><Link state={navigationOrigin(location)} to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
       {liveWarnings ? <NearbyTownReadings area={area} /> : <div className="home-nearby-group">
-        {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={awarenessPath(item.to === "/map" ? mapDestination(isHomeArea(item.title) ? item.title : area) : item.to)} state={{ returnTo: `${location.pathname}?${params}`, returnLabel: "Home" }} key={item.title}>
+        {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={awarenessPath(item.to === "/map" ? mapDestination(isHomeArea(item.title) ? item.title : area) : item.to)} state={navigationOrigin(location)} key={item.title}>
           <span className="home-row-icon">{item.to.startsWith("/alerts/") ? <TriangleAlert size={21} /> : <MapPin size={21} />}</span>
           <span className="home-row-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={17} />
         </Link>) : <p className="home-empty-row">Nearby warning information unavailable</p>}
@@ -152,14 +151,14 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>
 
     {!volunteer && <section className="home-requests" aria-labelledby="home-requests-title">
-      <div className="home-section-heading"><h2 id="home-requests-title">Your rescue request</h2><Link to="/track">Track <ChevronRight size={15} /></Link></div>
-      {request?.status === "ready" ? <Link className="home-request-row" to="/track">
+      <div className="home-section-heading"><h2 id="home-requests-title">Your rescue request</h2><Link state={navigationOrigin(location)} to="/track">Track <ChevronRight size={15} /></Link></div>
+      {request?.status === "ready" ? <Link state={navigationOrigin(location)} className="home-request-row" to="/track">
         <span className="home-row-icon"><ClipboardList size={23} /></span><span className="home-row-copy"><strong>{request.reference}</strong><span className="home-request-status">{request.label}</span><small>Submitted <SourceTime value={request.submittedAt} /></small></span><ChevronRight size={18} />
       </Link> : <div className="home-request-row">
         <span className="home-row-icon"><ClipboardList size={23} /></span><div className="home-row-copy">
           <strong>{!uid ? "Your request updates" : request?.status === "empty" ? "No active rescue request" : "Your request updates"}</strong>
           <p>{!uid ? "Sign in to view your request." : requestLoading ? "Loading…" : !ownedRequestEnabled && result?.status === "error" ? "Your request could not load. Try again above." : request?.status === "empty" ? "Your next submitted request will appear here." : "Request information unavailable."}</p>
-          {!uid && <Link to="/access">Sign in <ChevronRight size={14} /></Link>}
+          {!uid && <Link state={navigationOrigin(location)} to="/access">Sign in <ChevronRight size={14} /></Link>}
         </div>
       </div>}
     </section>}

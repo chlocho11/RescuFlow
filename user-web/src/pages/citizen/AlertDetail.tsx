@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Bell, TriangleAlert } from "lucide-react";
-import { pageReturn, parentNavigationState } from "../../app/navigation";
+import { pageReturn, appBackState } from "../../app/navigation";
 import { Link, useLocation, useParams } from "react-router";
 import { useSession } from "../../app/context";
 import { AdminAlertDetailLegacy } from "./AdminAlertDetailLegacy";
@@ -27,7 +27,7 @@ function CitizenAlertDetail({ id, actorUid, dataSource, back }: { id: string; ac
     });
     return () => controller.abort();
   }, [item, dataSource, actorUid]);
-  return <section className="notification-page notification-detail"><header><Link to={destination.to} state={parentNavigationState(location.state)} aria-label={`Back to ${destination.label}`}><ArrowLeft size={22} /><span>{destination.label}</span></Link></header>
+  return <section className="notification-page notification-detail"><header><Link to={destination.to} state={appBackState(location.state)} aria-label={`Back to ${destination.label}`}><ArrowLeft size={22} /><span>{destination.label}</span></Link></header>
     {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>Notification details are unavailable.</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notification…</p> : !item ? <div className="notification-empty"><h1>Notification unavailable</h1><p>This notification could not be found.</p></div> : <article>
       <div className="notification-detail-type"><span className={`notification-icon ${item.kind}`} aria-hidden="true">{item.kind === "warning" ? <TriangleAlert size={25} /> : <Bell size={25} />}</span><span>{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span></div>
       <h1>{item.title}</h1><time dateTime={item.at}>{notificationTime(item.at)}</time>

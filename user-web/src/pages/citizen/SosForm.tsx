@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
-import { pageReturn, parentNavigationState } from "../../app/navigation";
+import { pageReturn, appBackState } from "../../app/navigation";
 import { Link, useLocation } from "react-router";
 import { profileContactSource } from "../common/profileContact";
 import type { ProfileContactSource } from "../common/profileContact";
@@ -56,7 +56,7 @@ function SosWorkspace({ preview, submissionService, actorUid, contactSource }: {
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
   return <section className="sos-page">
-    <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : destination.to} state={parentNavigationState(location.state)} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
+    <header>{step === 1 ? <button type="button" className="sos-back" aria-label={receipt ? "Back to receipt" : "Back to edit"} disabled={busy} onClick={() => receipt ? setStep(2) : edit()}><ArrowLeft size={20} /></button> : <Link className="sos-back" to={preview ? "/dev/preview" : destination.to} state={appBackState(location.state)} aria-label="Back"><ArrowLeft size={20} /></Link>}<h1 ref={heading} tabIndex={-1}>{step === 0 ? "Request rescue" : step === 1 ? "Review request" : "Request received"}</h1></header>
     <SosProgress step={step} />
     {step === 0 ? <SosDetails value={value} contactStatus={contactStatus} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
       <SosReview value={value} onEdit={edit} busy={busy || !!receipt} onContactChange={receipt ? undefined : contact => update({ ...value, contact })} />

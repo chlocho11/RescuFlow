@@ -42,3 +42,20 @@ Use the same browser origin and Citizen account as your saved Profile.
 8. Safe available/ongoing case-map summaries.
 
 Backend changes will be prepared/tested locally where possible, not deployed.
+
+## 2. Home order and Back position
+
+Volunteer Home now orders Dashboard, Available cases, Quick Actions, then Forecast.
+Layout commit: 80b8532. Fifteen focused tests passed; normal Volunteer Home at
+375 x 812 stayed within the frame with no horizontal overflow.
+
+Home remembers each history entry's scroll position, scoped to the account and
+role. Returning through an app Back link or browser Back restores that entry,
+including when Home content loads later. Identity changes clear saved positions.
+Twenty-six focused navigation/origin/auth tests passed; independent review clear.
+Live Citizen SOS/Alarm Back restored the scrolled Home; Volunteer Home app Back
+and browser history were checked. No SOS was saved and no alarm sounded.
+
+**Where to check:** scroll down Citizen or Volunteer Home, open a shortcut, then
+use Back. It should return to the same part of Home. In Volunteer Home, Dashboard
+and Available cases appear above Quick Actions and Forecast.

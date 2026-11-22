@@ -2,7 +2,7 @@ import { missionStatusLabel } from "../../components/missionStatusLabel";
 import { ArrowRight, ChevronRight, CircleAlert, Map } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { FloodHome } from "../common/FloodHome";
 import type { HomeDataSource } from "../citizen/homeData";
 import { VolunteerMissionPanel } from "./VolunteerMissionPanel";
@@ -10,7 +10,7 @@ import { volunteerHomeSource } from "./volunteerHomeData";
 import type { VolunteerHomeSnapshot, VolunteerHomeSource } from "./volunteerHomeData";
 import "./VolunteerHome.css";
 import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
-import { mapDestination } from "../../app/navigation";
+import { mapDestination, navigationOrigin } from "../../app/navigation";
 
 export function VolunteerHome({ dataSource = volunteerHomeSource, awarenessSource, preview = false }: { dataSource?: VolunteerHomeSource; awarenessSource?: HomeDataSource; preview?: boolean }) {
   const { session } = useSession();
@@ -19,7 +19,7 @@ export function VolunteerHome({ dataSource = volunteerHomeSource, awarenessSourc
 }
 function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actorUid?: string; dataSource: VolunteerHomeSource; awarenessSource?: HomeDataSource }) {
   const area = useSelectedForecastArea();
-
+  const location = useLocation();
   const [loaded, setLoaded] = useState<{ source: VolunteerHomeSource; value: VolunteerHomeSnapshot } | null>(null);
   const snapshot = loaded?.source === dataSource ? loaded.value : null;
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
@@ -62,12 +62,12 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
         <div><dt>Ongoing</dt><dd>{summary?.ongoing ?? "—"}</dd></div>
         <div><dt>Completed</dt><dd>{summary?.completed ?? "—"}</dd></div>
       </dl>
-      <Link className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
+      <Link state={navigationOrigin(location)} className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
     </div>
     <section>
-      <div className="volunteer-dashboard-heading"><h2>Available Cases</h2><Link to="/volunteer/missions">View All Cases <ChevronRight size={16} aria-hidden="true" /></Link></div>
+      <div className="volunteer-dashboard-heading"><h2>Available Cases</h2><Link state={navigationOrigin(location)} to="/volunteer/missions">View All Cases <ChevronRight size={16} aria-hidden="true" /></Link></div>
       <div className="volunteer-dashboard-cases">
-        {summary?.cases.length ? summary.cases.map(item => <Link key={item.reference} to={`/volunteer/missions/${encodeURIComponent(item.reference)}`}>
+        {summary?.cases.length ? summary.cases.map(item => <Link state={navigationOrigin(location)} key={item.reference} to={`/volunteer/missions/${encodeURIComponent(item.reference)}`}>
           <CircleAlert size={18} aria-hidden="true" />
           <span><strong>{item.emergency}</strong><small>{item.people} {item.people === 1 ? "person" : "people"} reported</small></span>
         </Link>) : <p>{!snapshot ? "Loading cases…" : !summary ? "Case information unavailable." : "No approved cases are waiting."}</p>}
@@ -76,8 +76,8 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     <section>
       <h2>Quick Actions</h2>
       <div className="volunteer-dashboard-actions">
-        <Link to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
-        <Link to="/volunteer/activity"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/activity"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
       </div>
       {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
     </section>

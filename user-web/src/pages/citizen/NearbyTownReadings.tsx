@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronRight, CloudRain, TriangleAlert, Waves } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import type { CitizenMapRecord } from '../../components/maps/citizenMapData';
-import { mapDestination } from '../../app/navigation';
+import { mapDestination, navigationOrigin } from '../../app/navigation';
 import type { HomeArea } from './homeAreas';
 import { nearbyTownReadings } from './nearbyStationReadings';
 import { notificationTime } from './notificationData';
@@ -73,13 +73,13 @@ export function NearbyTownReadings({ area }: { area: HomeArea }) {
       {!current ? <p className="home-empty-row" role="status">Checking nearby station readings…</p> : <>
         {(current.riverUnavailable || current.rainfallUnavailable) && <p className="home-empty-row" role="status">{current.riverUnavailable && current.rainfallUnavailable ? 'Water-level and rainfall data are unavailable.' : current.riverUnavailable ? 'Water-level data is unavailable.' : 'Rainfall data is unavailable.'}</p>}
         {weather.status !== 'ready' && <p className="home-empty-row" role="status">{weather.status === 'stale' ? 'Official weather warning check is out of date; old warnings are excluded.' : 'Official weather warning check is unavailable.'}</p>}
-        {entries.map(entry => entry.kind === 'weather' ? <Link className="home-nearby-row" key={entry.item.id} to={`${volunteer ? '/volunteer' : ''}/alerts?area=${encodeURIComponent(entry.item.nearestTown)}`}>
+        {entries.map(entry => entry.kind === 'weather' ? <Link state={navigationOrigin(location)} className="home-nearby-row" key={entry.item.id} to={`${volunteer ? '/volunteer' : ''}/alerts?area=${encodeURIComponent(entry.item.nearestTown)}`}>
           <span className="home-row-icon"><TriangleAlert size={21} aria-hidden="true" /></span>
           <span className="home-row-copy"><strong>Official weather warning · {entry.item.district}</strong><span>{entry.item.title}</span>
             <small>{entry.item.towns.join(', ')}</small><small>Nearest covered town: {entry.item.nearestTown} · {entry.item.distanceKm.toFixed(1)} km</small>
             <small>{weatherWarningConditions(entry.item.detail)}</small><small>MET Malaysia · Valid until {notificationTime(entry.item.validTo)}</small><small>Checked {notificationTime(weather.fetchedAt!)}</small></span>
           <ChevronRight size={17} aria-hidden="true" />
-        </Link> : <Link className="home-nearby-row" key={entry.item.record.id} to={`${volunteer ? '/volunteer' : ''}${mapDestination(area, entry.item.record.kind, entry.item.record.id)}`}>
+        </Link> : <Link state={navigationOrigin(location)} className="home-nearby-row" key={entry.item.record.id} to={`${volunteer ? '/volunteer' : ''}${mapDestination(area, entry.item.record.kind, entry.item.record.id)}`}>
           <span className="home-row-icon">{entry.item.record.kind === 'station' ? <Waves size={21} aria-hidden="true" /> : <CloudRain size={21} aria-hidden="true" />}</span>
           <span className="home-row-copy"><strong>{entry.item.label}</strong><span>{entry.item.record.title}</span><small>{entry.item.value} · {entry.item.distanceKm.toFixed(1)} km</small><small>JPS · Observed {notificationTime(entry.item.observedAt)}</small></span>
           <ChevronRight size={17} aria-hidden="true" />

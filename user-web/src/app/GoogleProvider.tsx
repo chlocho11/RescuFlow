@@ -6,6 +6,7 @@ import { firebaseSignOut, googleSignIn, observeIdentity, refreshIdentity } from 
 import { disableCitizenPush } from "../lib/citizenPush";
 import { SessionContext } from "./context";
 import type { SosDraft } from "./context";
+import { resetHomeScrollIdentity } from './homeScroll';
 
 export function GoogleProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -16,9 +17,11 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
   // Navigation intent only. Never use this value as server authorisation.
   const role = useLocation().pathname.startsWith("/volunteer") ? "volunteer" : "citizen";
   useEffect(() => observeIdentity((identity) => {
+    resetHomeScrollIdentity(identity?.uid);
     setUser(identity); setReady(true);
     if (!identity) saveDraft(null);
   }, () => {
+    resetHomeScrollIdentity(undefined);
     setUser(null); setReady(true);
     setError("Unable to restore your sign-in. Please sign in again.");
   }), []);
@@ -27,11 +30,12 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
     authReady, error, notice: "", draft, saveDraft,
     clear: () => setError(""),
     signIn: async () => { await googleSignIn(); },
-    refreshAuth: async () => { const identity = await refreshIdentity(); setUser(identity); refresh(value => value + 1); return !!identity?.emailVerified; },
+    refreshAuth: async () => { const identity = await refreshIdentity(); resetHomeScrollIdentity(identity?.uid); setUser(identity); refresh(value => value + 1); return !!identity?.emailVerified; },
     signOut: async () => {
       try {
         if (user) await disableCitizenPush(user.uid).catch(() => {});
         await firebaseSignOut();
+        resetHomeScrollIdentity(undefined);
         setUser(null); saveDraft(null); setError("");
       }
       catch { setError("Sign-out failed. Check your connection and try again."); }
