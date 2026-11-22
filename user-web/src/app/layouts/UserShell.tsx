@@ -1,3 +1,4 @@
+import { CitizenRescueEventsProvider, useCitizenRescueEvents } from '../../pages/citizen/CitizenRescueEventsProvider';
 import { Menu, ShieldCheck, User } from "lucide-react";
 import { useEffect,useRef,useState } from "react";
 import { Link,Outlet,useLocation } from "react-router";
@@ -25,6 +26,13 @@ import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weath
 
 
 export function UserShell({ role = "citizen" }: { role?: Role }) {
+  const { session } = useSession();
+  return role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
+}
+function UserShellContent({ role }: { role: Role }) {
+  const rescueEvents = useCitizenRescueEvents();
+  const unread = rescueEvents?.notificationsSnapshot?.records.filter(item => !item.read) ?? [];
+  const unreadRequests = new Set(unread.map(item => item.reference).filter(Boolean)).size;
   const [drawer, setDrawer] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { session, signOut, clear } = useSession();
@@ -80,9 +88,10 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
           {weatherSync.status === 'failed' && <button type="button" className="rf-button" onClick={retryWeatherPreferenceSync}>Retry notification town</button>}
         </div>}
         {!volunteer && <WeatherWarningNotice uid={session?.uid} area={selectedTown} />}
+        {!volunteer && rescueEvents?.notice && <aside className="weather-notice" role="status" aria-label="New SOS update"><strong>{rescueEvents.notice.title}</strong><Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link><button type="button" onClick={rescueEvents.dismissNotice} aria-label="Dismiss SOS update">Dismiss</button></aside>}
         <Outlet />
       </main>
-      <BottomNavigation volunteer={volunteer} />
+      <BottomNavigation volunteer={volunteer} unreadAlerts={unread.length} unreadRequests={unreadRequests} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
     </div>
   );

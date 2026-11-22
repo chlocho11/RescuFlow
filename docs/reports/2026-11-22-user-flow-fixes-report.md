@@ -81,3 +81,23 @@ in-progress tests changed shared files.
 Nearby updates → Refresh latest. Older station readings remain visible with their
 real dates. View all expands within the same list. Current alerts still require
 fresh data; a refresh does not turn an old observation into a new one.
+
+## 4. In-app SOS events and navigation badges
+
+Citizen Home, Track and Alerts now share one bounded five-second foreground
+tracking read. New confirmed status events produce a generic in-app notice even
+when Track is closed. Alerts counts unread events; Track counts affected requests.
+Read receipts are shared in this browser and account; opening a request clears its
+related events. Initial history gets badges without a burst of old popups. Hidden
+tabs pause polling and resume on return; failed reads show unavailable.
+
+Lead: six files / 24 tests passed, plus navigation badge tests in the five-file
+Missions integration run. Independent review found no actionable defect. Live
+Citizen Alerts displayed saved updates and the navigation showed two updated
+requests and five unread events after one detail was read. No new hosted SOS or
+mission transition was created in this increment; new-event while-Track-closed
+behaviour was verified with the actual shell and controlled source tests.
+
+**Where to check:** sign in as Citizen → Home. After a confirmed Admin/Volunteer
+change, a notice and red counts appear within the foreground refresh interval.
+Open Alerts to read an update, or Track to open its request. Push is unchanged.

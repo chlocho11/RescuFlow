@@ -32,7 +32,7 @@ function CitizenAlertDetail({ id, actorUid, dataSource, back }: { id: string; ac
       <div className="notification-detail-type"><span className={`notification-icon ${item.kind}`} aria-hidden="true">{item.kind === "warning" ? <TriangleAlert size={25} /> : <Bell size={25} />}</span><span>{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span></div>
       <h1>{item.title}</h1><time dateTime={item.at}>{notificationTime(item.at)}</time>
       <div className="notification-message"><p>{item.detail}</p>{item.area && <p className="notification-related">{item.area}</p>}{item.related && <p className="notification-related">{item.related}</p>}</div>
-      {item.kind === "rescue" && !item.sample && actorUid && <Link to="/track">Open Citizen Track</Link>}
+      {item.kind === "rescue" && !item.sample && actorUid && <Link to="/track" state={item.reference ? { requestReference: item.reference } : undefined}>Open Citizen Track</Link>}
       {readError && <p className="notification-read-error" role="alert">Read status could not be saved. You can still read this notification.</p>}
     </article>}
   </section>;

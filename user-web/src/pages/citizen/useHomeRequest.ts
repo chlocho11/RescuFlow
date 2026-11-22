@@ -1,3 +1,4 @@
+import { useCitizenRescueEvents } from "./CitizenRescueEventsProvider";
 import { useEffect, useState } from "react";
 import type { HomeRequest } from "./homeData";
 import { trackingSource, trackingUpdateIntervalMs, type TrackingSnapshot, type TrackingSource } from "./trackingData";
@@ -11,9 +12,11 @@ function summarize(snapshot: TrackingSnapshot): HomeRequest {
 
 /** An owned, confirmed summary; private report facts remain in Track. */
 export function useHomeRequest(uid?: string, source: TrackingSource = trackingSource): HomeRequest | null {
+  const shared = useCitizenRescueEvents();
+  const useShared = source === trackingSource && !!uid && shared?.uid === uid;
   const [state, setState] = useState<{ uid: string; source: TrackingSource; request: HomeRequest }>();
   useEffect(() => {
-    if (!uid) return;
+    if (!uid || useShared) return;
     const controller = new AbortController();
     let timer: number | undefined;
     let loading = false;
@@ -56,7 +59,8 @@ export function useHomeRequest(uid?: string, source: TrackingSource = trackingSo
       document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("online", resume);
     };
-  }, [uid, source]);
+  }, [uid, source, useShared]);
   if (!uid) return { status: "unavailable" };
+  if (useShared) return shared.trackingSnapshot ? summarize(shared.trackingSnapshot) : null;
   return state?.uid === uid && state.source === source ? state.request : null;
 }

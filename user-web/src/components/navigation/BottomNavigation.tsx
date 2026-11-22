@@ -11,11 +11,11 @@ const volunteerItems = [
   { to: "/volunteer/map", label: "Map", icon: Map }, { to: "/volunteer/activity", label: "Track", icon: Clock3 },
   { to: "/volunteer/more", label: "More", icon: Menu },
 ];
-export function BottomNavigation({ volunteer = false, preview = false }: { volunteer?: boolean; preview?: boolean }) {
+export function BottomNavigation({ volunteer = false, preview = false, unreadAlerts = 0, unreadRequests = 0 }: { volunteer?: boolean; preview?: boolean; unreadAlerts?: number; unreadRequests?: number }) {
   return <nav className="rf-bottom rf-bottom-shared" aria-label={volunteer ? "Volunteer navigation" : "Citizen navigation"}>
     {(volunteer ? volunteerItems : citizenItems).map(({ to, label, icon: Icon }) =>
-      <NavLink className={`rf-bottom-link${label === "SOS" ? " rf-bottom-sos" : ""}`} key={to} to={preview && import.meta.env.DEV && to === "/volunteer/home" ? "/dev/preview/volunteer-home" : preview && import.meta.env.DEV && ["/sos", "/track", "/alerts"].includes(to) ? `/dev/preview${to}` : to} end={to === "/" || to.endsWith("/home")}>
-        <Icon aria-hidden="true" strokeWidth={1.8} /><span>{label}</span>
+      <NavLink aria-label={!volunteer && label === "Alerts" && unreadAlerts > 0 ? `Alerts, ${unreadAlerts} unread updates` : !volunteer && label === "Track" && unreadRequests > 0 ? `Track, ${unreadRequests} updated requests` : undefined} className={`rf-bottom-link${label === "SOS" ? " rf-bottom-sos" : ""}`} key={to} to={preview && import.meta.env.DEV && to === "/volunteer/home" ? "/dev/preview/volunteer-home" : preview && import.meta.env.DEV && ["/sos", "/track", "/alerts"].includes(to) ? `/dev/preview${to}` : to} end={to === "/" || to.endsWith("/home")}>
+        <span className="rf-nav-icon"><Icon aria-hidden="true" strokeWidth={1.8} />{!volunteer && (label === "Alerts" ? unreadAlerts : label === "Track" ? unreadRequests : 0) > 0 && <span className="rf-nav-badge" aria-hidden="true">{Math.min(label === "Alerts" ? unreadAlerts : unreadRequests, 99)}{(label === "Alerts" ? unreadAlerts : unreadRequests) > 99 ? "+" : ""}</span>}</span><span>{label}</span>
       </NavLink>)}
   </nav>;
 }

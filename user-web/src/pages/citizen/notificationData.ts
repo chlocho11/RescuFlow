@@ -4,7 +4,7 @@ import type { TrackingSnapshot } from "./trackingData";
 
 export type NotificationRecord = {
   id: string; kind: "warning" | "rescue"; title: string; detail: string;
-  at: string; read: boolean; area?: string; related?: string; sample?: boolean;
+  at: string; read: boolean; area?: string; related?: string; sample?: boolean; reference?: string;
 };
 export type NotificationSnapshot = { status: "ready" | "unavailable"; records: NotificationRecord[] };
 export type NotificationContext = { actorUid?: string; signal: AbortSignal };
@@ -14,6 +14,7 @@ export interface NotificationSource {
   subscribe?(context: NotificationContext, next: (snapshot: NotificationSnapshot) => void): () => void;
 }
 const rescueMessages: Record<string, string> = {
+  Rejected: "Your SOS was rejected. Review the request for details.",
   Approved: "Your SOS was approved.",
   Assigned: "A Volunteer accepted your SOS.",
   "En route": "Your Volunteer is en route.",
@@ -28,21 +29,26 @@ async function publicWarnings(context: NotificationContext): Promise<Notificatio
   return (await publicNotificationSource.load(context)).records;
 }
 
-async function rescueNotifications(context: NotificationContext & { actorUid: string }, snapshot: TrackingSnapshot): Promise<NotificationSnapshot> {
-  const warnings = await publicWarnings(context);
-  return {
-    status: snapshot.status,
-    records: [...warnings, ...snapshot.records.flatMap(request => request.history.flatMap(event => {
-      const title = rescueMessages[event.label];
-      if (!title || !event.at) return [];
-      const id = `rescue-${request.reference}-${event.label.toLowerCase().replaceAll(" ", "-")}`;
-      let read = false;
-      try { read = localStorage.getItem(readKey(context.actorUid, id)) === "1"; } catch { /* Storage may be disabled. */ }
-      return [{ id, kind: "rescue" as const, title, detail: request.title, at: event.at, read }];
-    }))],
-  };
+export const rescueReadEvent = "rescuflow:rescue-alert-read";
+export function rescueEventsFromTracking(snapshot: TrackingSnapshot): NotificationSnapshot {
+ return { status: snapshot.status, records: snapshot.status !== "ready" ? [] : snapshot.records.flatMap(request => request.history.flatMap(event => {
+  const title = rescueMessages[event.label];
+  if (!title || !event.at) return [];
+  const id = `rescue-${request.reference}-${event.label.toLowerCase().replaceAll(" ", "-")}`;
+  return [{ id, kind: "rescue" as const, title, detail: "Rescue status update", reference: request.reference, at: event.at, read: false }];
+ })) };
 }
-
+export function projectRescueNotifications(uid: string, snapshot: TrackingSnapshot): NotificationSnapshot {
+ const projected = rescueEventsFromTracking(snapshot);
+ return { ...projected, records: projected.records.map(item => {
+  let read = false;
+  try { read = localStorage.getItem(readKey(uid, item.id)) === "1"; } catch { /* Storage may be disabled. */ }
+  return { ...item, read };
+ }) };
+}
+async function rescueNotifications(context: NotificationContext & { actorUid: string }, snapshot: TrackingSnapshot) {
+ return projectRescueNotifications(context.actorUid, snapshot);
+}
 export const notificationSource: NotificationSource = {
   async load(context) {
     if (context.actorUid) return rescueNotifications({ ...context, actorUid: context.actorUid }, await trackingSource.load(context));
@@ -52,6 +58,7 @@ export const notificationSource: NotificationSource = {
   async markRead(id, context) {
     if (id.startsWith("rescue-") && context.actorUid && auth.currentUser?.uid === context.actorUid && !context.signal.aborted) {
       localStorage.setItem(readKey(context.actorUid, id), "1");
+      window.dispatchEvent(new Event(rescueReadEvent));
       return;
     }
     if (import.meta.env.DEV) {
@@ -72,4 +79,3 @@ export function notificationTime(value: string) {
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }).format(date) + " MYT" : "Time unavailable";
 }
-
