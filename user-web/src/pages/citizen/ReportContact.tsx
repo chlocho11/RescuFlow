@@ -10,9 +10,9 @@ export function ReportContact({ value, onChange, headingLevel = 2, disabled = fa
     onChange?.({ fullName: name.trim(), phone: phone.trim() }); setEditing(false);
   }
   return <div className="report-contact"><div className="sos-box-heading"><Heading>Contact</Heading>{onChange && <button type="button" disabled={disabled} aria-label="Edit contact" onClick={() => { setName(value?.fullName || ""); setPhone(value?.phone || ""); setError(""); setEditing(true); }}>Edit <ChevronRight size={14} /></button>}</div>
-    {value ? <><dl><div><dt>Full name</dt><dd>{value.fullName}</dd></div><div><dt>Phone</dt><dd>{value.phone}</dd></div></dl><small>Contact number · Unverified</small></> : <p>Contact details are not available yet.</p>}
+    {value ? <><dl><div><dt>Full name</dt><dd>{value.fullName}</dd></div><div><dt>Phone</dt><dd>{value.phone}</dd></div></dl></> : <p>Contact details are not available yet.</p>}
     {editing && <Dialog title="Edit contact" onClose={() => setEditing(false)}><div className="sos-contact-editor" onKeyDown={event => { if (event.key === "Enter" && event.target instanceof HTMLInputElement) { event.preventDefault(); event.stopPropagation(); save(); } }}>
-      <p>Changes apply to this request.</p><label>Full name<input autoComplete="name" value={name} onChange={event => setName(event.target.value)} /></label><label>Contact phone number<input type="tel" autoComplete="tel" value={phone} onChange={event => setPhone(event.target.value)} /></label><small>This is contact information, not a verified phone number.</small>
+      <p>Changes apply to this request.</p><label>Full name<input autoComplete="name" value={name} onChange={event => setName(event.target.value)} /></label><label>Contact phone number<input type="tel" autoComplete="tel" value={phone} onChange={event => setPhone(event.target.value)} /></label>
       {error && <p className="sos-error" role="alert">{error}</p>}<button type="button" className="sos-submit" onClick={save}>Use contact details</button>
     </div></Dialog>}
   </div>;

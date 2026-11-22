@@ -8,8 +8,10 @@ it("shows the current profile values and lets the citizen edit this request's co
   render(<Example />);
   expect(screen.getByText("Example Citizen")).toBeInTheDocument();
   expect(screen.getByText("+60000000000")).toBeInTheDocument();
+  expect(screen.queryByText(/unverified/i)).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Edit contact" }));
   const editor = screen.getByRole("dialog", { name: "Edit contact" });
+  expect(within(editor).queryByText(/verified phone number/i)).toBeNull();
   await userEvent.clear(within(editor).getByLabelText("Contact phone number"));
   await userEvent.type(within(editor).getByLabelText("Contact phone number"), "+60000000001");
   await userEvent.click(within(editor).getByRole("button", { name: "Use contact details" }));

@@ -119,8 +119,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
       finally { if (stillCurrent()) setBusy(false); }
     }}>
       <label>Full name<input required autoComplete="name" value={fullName} onChange={e => setName(e.target.value)} /></label>
-      <label>Contact phone number<input required type="tel" autoComplete="tel" placeholder="+60" value={phone} onChange={e => setPhone(e.target.value)} aria-describedby="contact-phone-status" /></label>
-      <small id="contact-phone-status">Contact number · Unverified</small>
+      <label>Contact phone number<input required type="tel" autoComplete="tel" placeholder="+60" value={phone} onChange={e => setPhone(e.target.value)} /></label>
       <label>IC number<input required autoComplete="off" value={icNumber} onChange={e => setIc(e.target.value)} aria-describedby="ic-privacy" /></label>
       <small id="ic-privacy">Private identity information. This is not shown on public maps or case cards.</small>
       {volunteer && <>

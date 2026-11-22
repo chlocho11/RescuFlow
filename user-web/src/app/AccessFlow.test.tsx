@@ -48,7 +48,7 @@ it("collects Citizen IC without inheriting a sample profile or storing it locall
   expect(await screen.findByLabelText("IC number")).toHaveValue("");
   expect(screen.getByLabelText("Full name" )).toHaveValue("");
   expect(screen.getByLabelText("Contact phone number")).toHaveValue("");
-  expect(screen.getByText(/Unverified/)).toBeInTheDocument();
+  expect(screen.queryByText(/Unverified/)).not.toBeInTheDocument();
   expect(spy).not.toHaveBeenCalled(); spy.mockRestore();
 });
 

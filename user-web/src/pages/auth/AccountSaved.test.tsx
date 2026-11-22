@@ -39,3 +39,7 @@ it('does not confirm another account after a pending save finishes',async()=>{
  identity.uid='other-test'; view.rerender(<MemoryRouter initialEntries={['/profile?returnTo=%2Fsos']}><Account profileService={source}/></MemoryRouter>);
  await act(async()=>finish()); expect(screen.queryByRole('heading',{name:'Profile saved'})).toBeNull();
 });
+
+it('does not label Citizen contact numbers unverified',async()=>{
+ open({load:async()=>null,submit:async()=>{}});await fill();expect(screen.queryByText(/unverified/i)).toBeNull();
+});
