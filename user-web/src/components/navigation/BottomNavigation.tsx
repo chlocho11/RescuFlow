@@ -8,7 +8,7 @@ const citizenItems = [
 ];
 const volunteerItems = [
   { to: "/volunteer/home", label: "Home", icon: Home },
-  { to: "/volunteer/map", label: "Map", icon: Map }, { to: "/volunteer/activity", label: "Track", icon: Clock3 },
+  { to: "/volunteer/map", label: "Map", icon: Map }, { to: "/volunteer/missions", label: "Missions", icon: Clock3 },
   { to: "/volunteer/more", label: "More", icon: Menu },
 ];
 export function BottomNavigation({ volunteer = false, preview = false, unreadAlerts = 0, unreadRequests = 0 }: { volunteer?: boolean; preview?: boolean; unreadAlerts?: number; unreadRequests?: number }) {

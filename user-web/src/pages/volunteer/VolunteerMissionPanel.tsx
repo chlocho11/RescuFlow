@@ -27,7 +27,7 @@ export function VolunteerMissionPanel({ mission, onClose, openerRef }: { mission
       <p className="volunteer-mission-reference">{mission.reference}</p><h3 className="volunteer-mission-title">{mission.title}</h3>
       <dl className="volunteer-mission-facts"><div><dt>Area</dt><dd>{mission.area}</dd></div><div><dt>People reported</dt><dd>{mission.people}</dd></div><div><dt>Status</dt><dd>{missionStatusLabel(mission.status)}</dd></div></dl>
       {!!mission.history.length && <StatusTimeline events={mission.history} formatTime={formatTime} />}
-      <Link className="volunteer-mission-continue" to={`/volunteer/missions/${encodeURIComponent(mission.reference)}`} state={navigationOrigin(location)} onClick={() => { navigating.current = true; onClose(); }}>Continue mission</Link>
+      <Link className="volunteer-mission-continue" to={`/volunteer/missions?tab=active&case=${encodeURIComponent(mission.reference)}`} state={navigationOrigin(location)} onClick={() => { navigating.current = true; onClose(); }}>Continue mission</Link>
     </> : <><h3>No active mission</h3><p>Your accepted mission will appear here.</p><Link className="volunteer-mission-continue" to="/volunteer/missions" state={navigationOrigin(location)} onClick={() => { navigating.current = true; onClose(); }}>Browse missions</Link></>}</div>
   </dialog>, document.body);
 }

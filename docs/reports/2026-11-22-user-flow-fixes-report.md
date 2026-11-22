@@ -117,3 +117,22 @@ methods and first/later approval are covered by controlled auth-flow tests.
 
 **Where to check:** Volunteer sign-in → Home. Pending accounts still see their
 application status. There is no four-digit or approval acknowledgement step.
+
+## 6. One Volunteer Missions workspace
+
+Volunteer navigation now says Missions. Available, Active and Completed are tabs
+of one page; Home cases and My Missions link into it. A case opens in the same
+contained sheet. Acceptance/progress moves to the relevant tab without opening a
+separate details page. Legacy activity/details routes redirect with Back context.
+A reviewed late-response navigation race was reproduced and fixed with lifecycle
+and current-identity guards.
+
+Lead four-file run: 26 tests passed, including the new late-response regression.
+Live approved browser account: My Missions opened Active, Completed opened its
+existing assigned history inside the frame with no document overflow, and the old
+activity URL redirected to Missions/Active. No hosted acceptance/progress writes
+were performed; acceptance and exact Google Maps destination passed controlled
+normal-component tests. Existing maps/navigation remain separate from route safety.
+
+**Where to check:** Volunteer Home → My Missions, or bottom Missions → Available,
+Active, Completed. Home Available Cases uses the same workspace and sheet.

@@ -15,7 +15,7 @@ import { EmergencyAlarm } from "../pages/common/EmergencyAlarm";
 import { Contacts } from "../pages/common/Contacts";
 import { Preparedness } from "../pages/common/Preparedness";
 import { Settings } from "../pages/common/Settings";
-import { LiveMissions } from "../pages/volunteer/LiveMissions";
+import { LegacyMissionRedirect, LiveMissions } from "../pages/volunteer/LiveMissions";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
 import { VolunteerMap } from "../pages/volunteer/VolunteerMap";
 import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
@@ -101,9 +101,9 @@ export default function UserApp() {
             <Route path="more" element={<VolunteerMore />} />
             <Route path="home" element={<VolunteerHome />} />
             <Route path="missions" element={<LiveMissions />} />
-            <Route path="missions/:id" element={<LiveMissions />} />
+            <Route path="missions/:id" element={<LegacyMissionRedirect />} />
             <Route path="map" element={<VolunteerMap />} />
-            <Route path="activity" element={<LiveMissions activity />} />
+            <Route path="activity" element={<LegacyMissionRedirect activity />} />
             <Route path="chat/:id" element={<Chat role="volunteer" />} />
           </Route>
         </Route>

@@ -8,8 +8,8 @@ Eight fixes approved in chat on22November2026. Local commits only, no push/deplo
 | 2 Home restoration/order | Verified: 26 scroll/origin tests; 15 layout tests; browser Back and 375 px layout | 80b8532 layout; 7489c72 scroll |
 | 3 Refresh/last-known nearby | Verified focused tests and live public refresh; dated JPS retained | a92a082 |
 | 4 In-app rescue events/badges | Focused shell/provider tests and live stored Alerts/badges verified | 4716374 |
-| 5 Direct approved Volunteer login | 43 tests and live approved entry verified | Local feature commit |
-| 6 Canonical Missions | Waiting | — |
+| 5 Direct approved Volunteer login | 43 tests and live approved entry verified | 8f93aa4 |
+| 6 Canonical Missions | 26 lead tests, live tabs/sheet/legacy route verified | Local feature commit |
 | 7 Private assigned communication | Waiting; migration220001 reserved | — |
 | 8 Case-map summaries | Waiting; migration220002 reserved | — |
 

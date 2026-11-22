@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navigation } from "lucide-react";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
 import { MobilePage } from "../../app/layouts/MobilePage";
 import { useSession } from "../../app/context";
 import { auth } from "../../lib/firebase";
@@ -8,7 +8,6 @@ import { supabase } from "../../lib/supabase";
 import { validPoint, type RescueLocation } from "../citizen/sosModel";
 import { SosProgress } from "../citizen/SosProgress";
 import { Dialog } from "../../components/ui";
-import { pageReturn } from "../../app/navigation";
 import "./VolunteerHome.css";
 
 const progress = {
@@ -71,28 +70,53 @@ function MissionDetails({ mission, busy, save, decline }: {
   </>;
 }
 
-export function LiveMissions({ activity = false, embedded = false }: { activity?: boolean; embedded?: boolean }) {
+// Compatibility entry points preserve the caller's return-to context while
+// moving every detail into the one Missions workspace.
+export function LegacyMissionRedirect({ activity = false }: { activity?: boolean }) {
   const { id } = useParams();
-  const { session } = useSession();
-  return <MissionWorkspace key={session?.uid + ":" + (id ?? "") + ":" + activity} uid={session?.uid} id={id} activity={activity} embedded={embedded} />;
+  const location = useLocation();
+  const query = new URLSearchParams();
+  if (activity) query.set("tab", "active");
+  if (id) query.set("case", id);
+  return <Navigate to={`/volunteer/missions${query.size ? `?${query}` : ""}`} replace state={location.state} />;
 }
 
-function MissionWorkspace({ uid, id, activity, embedded }: { uid?: string; id?: string; activity: boolean; embedded: boolean }) {
-  const navigate = useNavigate();
+export function LiveMissions({ activity = false, embedded = false }: { activity?: boolean; embedded?: boolean }) {
+  const { session } = useSession();
+  return <MissionWorkspace key={session?.uid || "guest"} uid={session?.uid} activity={activity} embedded={embedded} />;
+}
+
+function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity: boolean; embedded: boolean }) {
   const location = useLocation();
+  const [params, setParams] = useSearchParams();
+  const requestedTab = params.get("tab");
+  const tab = embedded ? "available" : requestedTab === "active" || requestedTab === "completed" ? requestedTab : activity ? "active" : "available";
+  const [embeddedSelection, setEmbeddedSelection] = useState<string>();
+  const selected = embedded ? embeddedSelection : params.get("case") || undefined;
+  function chooseTab(value: string) {
+    const query = new URLSearchParams(params); query.set("tab", value); query.delete("case");
+    setParams(query, { state: location.state }); setError("");
+  }
+  function selectCase(reference?: string, nextTab?: string) {
+    if (embedded) { setEmbeddedSelection(reference); return; }
+    const query = new URLSearchParams(params);
+    if (reference) query.set("case", reference); else query.delete("case");
+    if (nextTab) query.set("tab", nextTab);
+    setParams(query, { replace: true, state: location.state });
+  }
+  const lifetime = useRef<AbortController | null>(null);
+  useEffect(() => { const controller = new AbortController(); lifetime.current = controller; return () => controller.abort(); }, []);
   const [missions, setMissions] = useState<Mission[]>();
   const [error, setError] = useState("");
   const [approvalRequired, setApprovalRequired] = useState(false);
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
-  const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState<string>();
   const [declined, setDeclined] = useState<string[]>([]);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       if (!uid || auth.currentUser?.uid !== uid) throw new Error("Sign in as a Volunteer to view missions.");
-      const result = await supabase.rpc("volunteer_sos_missions", { p_reference: id ?? null }).abortSignal(controller.signal);
+      const result = await supabase.rpc("volunteer_sos_missions", { p_reference: null }).abortSignal(controller.signal);
       if (controller.signal.aborted || auth.currentUser?.uid !== uid) return;
       if (result.error?.code === "42501") { setApprovalRequired(true); setMissions([]); return; }
       if (result.error || !Array.isArray(result.data)) throw new Error("Missions could not be loaded. Refresh to try again.");
@@ -103,57 +127,56 @@ function MissionWorkspace({ uid, id, activity, embedded }: { uid?: string; id?: 
       if (!controller.signal.aborted) { setMissions([]); setError(issue instanceof Error ? issue.message : "Missions could not be loaded."); }
     });
     return () => controller.abort();
-  }, [uid, id, revision]);
+  }, [uid, revision]);
 
   async function saveMission(reference: string, stage?: Progress) {
-    if (!uid || auth.currentUser?.uid !== uid || busy) return;
+    const controller = lifetime.current;
+    if (!uid || auth.currentUser?.uid !== uid || busy || !controller || controller.signal.aborted) return;
+    const current = () => !controller.signal.aborted && auth.currentUser?.uid === uid;
     setBusy(true);
     setError("");
     try {
       const { error: issue } = stage
         ? await supabase.rpc("update_sos_mission_progress", { p_reference: reference, p_status: stage })
         : await supabase.rpc("accept_sos_mission", { p_reference: reference });
+      if (!current()) return;
       if (issue) {
         if (issue.code === "42501") throw new Error(stage ? "Only the assigned, approved Volunteer can update this mission." : "An approved Volunteer application is required.");
         if (issue.code === "PT409") throw new Error(stage ? "The mission status has changed. Check the current status before trying again." : "This mission is no longer available.");
         throw new Error("The mission update could not be confirmed. Check the current status before trying again.");
       }
-    } catch (issue) { setError(issue instanceof Error ? issue.message : "The mission update could not be confirmed."); }
-    finally { setBusy(false); setMissions(undefined); setRevision(value => value + 1); }
+      selectCase(reference, stage === "completed" ? "completed" : "active");
+    } catch (issue) { if (current()) setError(issue instanceof Error ? issue.message : "The mission update could not be confirmed."); }
+    finally { if (current()) { setBusy(false); setMissions(undefined); setRevision(value => value + 1); } }
   }
 
   const shown = missions?.filter(mission => {
-    if (id) return true;
-    if (!activity) return mission.status === "approved" && !declined.includes(mission.reference);
-    return mission.status !== "approved" && (filter === "All" || (filter === "Completed") === (mission.status === "completed"));
+    if (declined.includes(mission.reference)) return false;
+    return tab === "available" ? mission.status === "approved" : tab === "completed" ? mission.status === "completed" : mission.status !== "approved" && mission.status !== "completed";
   });
   const selectedMission = missions?.find(mission => mission.reference === selected);
-  function dismiss() { setSelected(undefined); setError(""); }
+  function dismiss() { selectCase(undefined); setError(""); }
   function decline(reference: string) {
-    if (id) {
-      navigate(pageReturn(location.state, "/volunteer/missions", "Missions").to, { replace: true });
-      return;
-    }
     setDeclined(previous => [...previous, reference]);
     dismiss();
   }
   const content = <div className="volunteer-missions">
-    {!id && <div className="volunteer-mission-toolbar">
-      {activity && <div className="track-filters" role="group" aria-label="Mission filters">
-        {["All", "Active", "Completed"].map(value => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}
+    <div className="volunteer-mission-toolbar">
+      {!embedded && <div className="track-filters" role="group" aria-label="Mission filters">
+        {([['available', 'Available'], ['active', 'Active'], ['completed', 'Completed']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={tab === value} onClick={() => chooseTab(value)}>{label}</button>)}
       </div>}
       <button type="button" className="rf-button" disabled={busy} onClick={() => { setError(""); setMissions(undefined); setRevision(value => value + 1); }}>Refresh missions</button>
-    </div>}
+    </div>
       {error && !selected && <p role="alert">{error}</p>}
       {!shown && <p role="status">Loading missions…</p>}
       {approvalRequired && <p>An approved Volunteer application is required. <Link to="/volunteer/application-status">Check application status</Link></p>}
-      {!approvalRequired && !error && shown?.length === 0 && <p className="volunteer-mission-card">{id ? "This mission is no longer available." : activity ? "No assignments match this filter." : "No approved missions are available."}</p>}
+      {!approvalRequired && !error && shown?.length === 0 && <p className="volunteer-mission-card">{tab === "available" ? "No approved missions are available." : tab === "completed" ? "No completed missions yet." : "No active missions yet."}</p>}
       {shown?.map(mission => <article className="volunteer-mission-card" key={mission.reference}>
-        <header><h2>{mission.emergency}</h2>{!id && <span className="volunteer-mission-status" data-status={mission.status}>{missionStatus(mission)}</span>}</header>
-        {id ? <MissionDetails mission={mission} busy={busy} save={stage => void saveMission(mission.reference, stage)} decline={() => decline(mission.reference)} /> : <>
+        <header><h2>{mission.emergency}</h2><span className="volunteer-mission-status" data-status={mission.status}>{missionStatus(mission)}</span></header>
+        <>
           <p>{mission.people} {mission.people === 1 ? "person" : "people"} reported</p>
-          <button type="button" className="volunteer-case-open" onClick={() => setSelected(mission.reference)}>Open mission<span className="notification-sr"> for {mission.emergency}</span></button>
-        </>}
+          <button type="button" className="volunteer-case-open" onClick={() => selectCase(mission.reference)}>Open mission<span className="notification-sr"> for {mission.emergency}</span></button>
+        </>
       </article>)}
       {selected && <Dialog title={selectedMission?.emergency ?? "Mission details"} onClose={dismiss}>
         <div className="volunteer-case-sheet">
@@ -164,5 +187,5 @@ function MissionWorkspace({ uid, id, activity, embedded }: { uid?: string; id?: 
       </Dialog>}
     </div>;
   if (embedded) return content;
-  return <MobilePage title={id ? "Mission details" : activity ? "Track missions" : "Missions"} large back={id ? "/volunteer/missions" : "/volunteer/home"} backLabel={id ? "Missions" : "Home"}>{content}</MobilePage>;
+  return <MobilePage title="Missions" large back="/volunteer/home" backLabel="Home">{content}</MobilePage>;
 }

@@ -25,6 +25,8 @@ it('orders dashboard, available cases and quick actions before forecast without 
     expect(earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   }
   expect(screen.queryByRole('link', { name: 'Request rescue' })).toBeNull();
+  expect(screen.getByRole('link', { name: /Evacuation help/ })).toHaveAttribute('href', '/volunteer/missions?tab=available&case=TEST-CASE');
+  expect(screen.getByRole('link', { name: /My Missions/ })).toHaveAttribute('href', '/volunteer/missions?tab=active');
   expect(screen.getByRole('heading', { name: 'Nearby updates' })).toBeInTheDocument();
   expect(screen.getByText('Nearby station updates')).toBeInTheDocument();
   expect(screen.getByRole('switch', { name: 'Available for missions' })).toBeEnabled();

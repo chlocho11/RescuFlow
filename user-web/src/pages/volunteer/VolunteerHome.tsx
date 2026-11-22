@@ -68,7 +68,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     <section>
       <div className="volunteer-dashboard-heading"><h2>Available Cases</h2><Link state={navigationOrigin(location)} to="/volunteer/missions">View All Cases <ChevronRight size={16} aria-hidden="true" /></Link></div>
       <div className="volunteer-dashboard-cases">
-        {summary?.cases.length ? summary.cases.map(item => <Link state={navigationOrigin(location)} key={item.reference} to={`/volunteer/missions/${encodeURIComponent(item.reference)}`}>
+        {summary?.cases.length ? summary.cases.map(item => <Link state={navigationOrigin(location)} key={item.reference} to={`/volunteer/missions?tab=available&case=${encodeURIComponent(item.reference)}`}>
           <CircleAlert size={18} aria-hidden="true" />
           <span><strong>{item.emergency}</strong><small>{item.people} {item.people === 1 ? "person" : "people"} reported</small></span>
         </Link>) : <p>{!snapshot ? "Loading cases…" : !summary ? "Case information unavailable." : "No approved cases are waiting."}</p>}
@@ -78,7 +78,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
       <h2>Quick Actions</h2>
       <div className="volunteer-dashboard-actions">
         <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
-        <Link state={navigationOrigin(location)} to="/volunteer/activity"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
       </div>
       {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
     </section>
