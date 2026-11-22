@@ -33,7 +33,7 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
 }
 
 function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom }: {
-  items: (MapItem & { sample?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
+  items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
   onSelect: (id: string) => void;
   zoom: number;
   center?: google.maps.LatLngLiteral;
@@ -196,6 +196,10 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
       const content = publicMarkers ? document.createElement('div') : undefined;
       if (content) {
         content.className = `citizen-map-marker ${item.kind}`;
+        if (item.kind === 'case' && item.caseStatus) {
+          content.classList.add(`case-${item.caseStatus}`);
+          content.classList.toggle('is-own-assignment', item.ownAssignment === true);
+        }
         const shapes: Record<string, string> = {
           station: '<path d="M3 8q3-4 6 0t6 0 6 0M3 15q3-4 6 0t6 0 6 0"/>',
           warning: '<path d="m12 3 10 18H2Z"/><path d="M12 9v5m0 3v1"/>',
@@ -231,7 +235,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         map: map.current, position: item.position,
         title: `${item.sample === false ? '' : 'Sample: '}${item.title}`,
         content,
-        zIndex: activeStationId === item.id ? 1000 : undefined,
+        zIndex: activeStationId === item.id ? 1000 : item.ownAssignment ? 900 : undefined,
         gmpClickable: !radarActive.current,
       });
       const handleClick = () => {

@@ -163,3 +163,31 @@ Supabase migration-history entry; reconcile that before later CLI migration work
 request → Message/Call; Volunteer Missions → Active → open mission → Message/Call.
 After Completed, only conversation history remains. Until migration deployment,
 communication is unavailable rather than simulated.
+
+## 8. Available and ongoing cases on Volunteer Map
+
+Map → Cases now uses a dedicated approved-Volunteer projection, with Available,
+Assigned, On the way and Assisting marker colours. Own assignments have a ring and
+exact saved coordinates; other cases expose only rounded approximate areas and
+limited emergency/people/status fields. Other assignments are read-only. Missing
+coordinates stay in the list. Pagination shows confirmed counts and supports Load
+more. Foreground polling is bounded and stops overlapping requests; failed reads
+clear pins rather than keeping misleading state.
+
+Lead four-file run: 23 tests passed, including a transport that ignores abort.
+Local SQL tests passed and rolled back fixtures. Review found marker base styles
+were missing outside the flood map; feature-scoped geometry/white icons/border were
+added. Browser confirmed the real Google basemap, legend and honest unavailable
+state (hosted RPC is not deployed). Frame width 640 stayed within the observed
+718-pixel viewport without horizontal overflow. The viewport tool did not produce
+the requested 375-pixel width in this check, so exact phone/pin rendering is still
+pending; it is not counted as a real-phone test.
+
+**Deployment boundary:** migration 202611220002 is prepared/applied locally only;
+not hosted and not recorded in local CLI migration history. Actual hosted coloured
+pins and multi-account map behaviour remain pending an authorised migration and
+live check. No precise locations of other Volunteers are exposed.
+
+**Where to check:** Volunteer Map → Cases. After migration deployment, open a pin
+or listed case; available/own cases link to Missions. Other ongoing cases show a
+read-only summary. Flood layers remain under Flood.

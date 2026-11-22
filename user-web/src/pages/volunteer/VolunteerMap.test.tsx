@@ -6,7 +6,7 @@ import { VolunteerMap } from "./VolunteerMap";
 
 vi.mock("../../components/maps/MapView", () => ({ MapView: () => <div>Flood layers</div> }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Area basemap</div> }));
-vi.mock("./LiveMissions", () => ({ LiveMissions: () => <p>No approved missions are available.</p> }));
+vi.mock("./VolunteerCasesMap", () => ({ VolunteerCasesMap: () => <section aria-label="Rescue cases"><div>Area basemap</div><p>No available or ongoing cases.</p></section> }));
 
 it("keeps an area map visible when the Volunteer cases queue is empty", async () => {
   render(<MemoryRouter initialEntries={["/volunteer/map?area=Klang"]}><VolunteerMap /></MemoryRouter>);
@@ -14,6 +14,6 @@ it("keeps an area map visible when the Volunteer cases queue is empty", async ()
   await userEvent.click(screen.getByRole("link", { name: "Cases" }));
   expect(screen.getByRole("link", { name: "Cases" })).toHaveAttribute("aria-current", "page");
   expect(screen.getByText("Area basemap")).toBeVisible();
-  expect(screen.getByRole("region", { name: "Approved cases" })).toHaveTextContent("No approved missions are available.");
+  expect(screen.getByRole("region", { name: "Rescue cases" })).toHaveTextContent("No available or ongoing cases.");
   expect(screen.getByRole("link", { name: "Flood" })).toHaveAttribute("href", "/volunteer/map?area=Klang");
 });

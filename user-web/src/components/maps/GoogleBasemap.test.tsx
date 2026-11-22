@@ -151,3 +151,19 @@ it('adds and removes radar without rebuilding the basemap', async () => {
   expect(setZoom).toHaveBeenLastCalledWith(9);
   expect(mapConstructor).toHaveBeenCalledTimes(1);
 });
+
+it('uses status and ownership styling for real case markers', async () => {
+ vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY','test-key');
+ const nodes:HTMLElement[]=[];
+ Object.assign(google.maps,{marker:{AdvancedMarkerElement:class {
+ constructor(options:{content:HTMLElement}){nodes.push(options.content);}
+ addEventListener(){} removeEventListener(){}
+ }}});
+ const base={id:'case-1',title:'Assigned · Your mission',kind:'case' as const,position:{lat:3,lng:101},summary:'',meta:'',status:'',sample:false,caseStatus:'assigned' as const,ownAssignment:true};
+ render(<GoogleBasemap {...props} items={[base,{...base,id:'case-2',caseStatus:'en_route',ownAssignment:false}]} publicMarkers/>);
+ await waitFor(()=>expect(mapConstructor).toHaveBeenCalled());
+ act(()=>tilesLoaded());
+ expect(nodes[0]).toHaveClass('case-assigned','is-own-assignment');
+ expect(nodes[1]).toHaveClass('case-en_route');
+ expect(nodes[1]).not.toHaveClass('is-own-assignment');
+});
