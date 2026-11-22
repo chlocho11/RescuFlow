@@ -52,3 +52,12 @@ it('reads only the existing public Supabase cache, and returns unavailable on fa
   vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 503 })));
   expect(await loadOfficialWeatherWarnings('Subang Jaya', new AbortController().signal, now)).toMatchObject({ status: 'unavailable', entries: [] });
 });
+
+it('keeps expired or stale warnings only as previous updates', () => {
+  const expired = selectOfficialWeatherWarnings(cache([{ ...warning, validTo: '2026-11-21T14:59:59+08:00' }]), 'Subang Jaya', now);
+  expect(expired.entries).toHaveLength(0);
+  expect(expired.previousEntries).toHaveLength(1);
+  const stale = selectOfficialWeatherWarnings(cache([warning], 30 * 60000), 'Subang Jaya', now);
+  expect(stale.entries).toHaveLength(0);
+  expect(stale.previousEntries).toHaveLength(1);
+});

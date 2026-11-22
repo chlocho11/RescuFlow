@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { currentOfficialWeatherWarnings, loadOfficialWeatherWarnings, officialWarningFreshMs, type OfficialWarningFeed } from './officialWeatherWarnings';
+import { manualWeatherEvent, manualWeatherSnapshot, refreshManualWeather } from './manualWeatherRefresh';
+import { selectOfficialWeatherWarnings } from './officialWeatherWarnings';
 import type { HomeArea } from './homeAreas';
 
 export function useOfficialWeatherWarnings(area?: HomeArea) {
   const [result, setResult] = useState<{ area: HomeArea; feed: OfficialWarningFeed }>();
   const [clock, setClock] = useState(Date.now);
-  const [attempt, setAttempt] = useState(0);
+  const [manual, setManual] = useState(manualWeatherSnapshot);
+  useEffect(() => {
+    const update = () => { setManual(manualWeatherSnapshot()); setClock(Date.now()); };
+    window.addEventListener(manualWeatherEvent, update);
+    return () => window.removeEventListener(manualWeatherEvent, update);
+  }, []);
   useEffect(() => {
     if (!area) return;
     const selected = area, controller = new AbortController();
@@ -15,7 +22,7 @@ export function useOfficialWeatherWarnings(area?: HomeArea) {
       loading = true;
       try {
         const feed = await loadOfficialWeatherWarnings(selected, controller.signal);
-        if (!controller.signal.aborted) { setResult({ area: selected, feed }); setClock(Date.now()); }
+        if (!controller.signal.aborted) { setResult(previous => feed.status === 'unavailable' && previous?.area === selected ? previous : { area: selected, feed }); setClock(Date.now()); }
       } finally { loading = false; }
     }
     void load();
@@ -23,20 +30,29 @@ export function useOfficialWeatherWarnings(area?: HomeArea) {
     const resume = () => { setClock(Date.now()); if (!document.hidden) void load(); };
     document.addEventListener('visibilitychange', resume);
     return () => { controller.abort(); window.clearInterval(poll); document.removeEventListener('visibilitychange', resume); };
-  }, [area, attempt]);
+  }, [area]);
+  const manualFeed = area && manual.payload ? selectOfficialWeatherWarnings(manual.payload, area, clock) : undefined;
+  const cachedFeed = area && result?.area === area ? currentOfficialWeatherWarnings(result.feed, clock) : undefined;
+  const manualWins = manualFeed && (!cachedFeed?.fetchedAt || Date.parse(manualFeed.fetchedAt ?? '') >= Date.parse(cachedFeed.fetchedAt));
+  const activeIds = new Set(manualFeed?.entries.map(entry => entry.id));
+  const history = new Map([...cachedFeed?.entries ?? [], ...cachedFeed?.previousEntries ?? [], ...manualFeed?.previousEntries ?? []]
+    .filter(entry => !activeIds.has(entry.id)).map(entry => [entry.id, entry]));
+  const feed = manualWins ? { ...manualFeed, previousEntries: [...history.values()].sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt)).slice(0, 10) } : cachedFeed;
+  const fetchedAt = feed?.fetchedAt;
+  const expiries = feed?.entries.map(item => item.validTo).join(',') ?? '';
   // Re-check expiry and cache age even when no newer response arrives.
   useEffect(() => {
-    if (!result || !area || result.area !== area) return;
-    const now = Date.now(), feed = result.feed;
+    if (!area) return;
+    const now = Date.now();
     const boundaries = [now + 60000,
-      ...(feed.fetchedAt ? [Date.parse(feed.fetchedAt) + officialWarningFreshMs] : []),
-      ...feed.entries.map(item => Date.parse(item.validTo)),
+      ...(fetchedAt ? [Date.parse(fetchedAt) + officialWarningFreshMs] : []),
+      ...expiries.split(',').map(value => Date.parse(value)),
     ].filter(value => value > now);
     const timer = window.setTimeout(() => setClock(Date.now()), Math.max(1, Math.min(...boundaries) - now));
     return () => window.clearTimeout(timer);
-  }, [result, area, clock]);
+  }, [fetchedAt, expiries, area, clock]);
   return {
-    feed: area && result?.area === area ? currentOfficialWeatherWarnings(result.feed, clock) : null,
-    retry: () => { setResult(undefined); setAttempt(value => value + 1); },
+    feed: feed ? { ...feed, refreshing: manual.busy, refreshError: manual.error } : manual.busy || manual.error ? { status: 'unavailable' as const, entries: [], refreshing: manual.busy, refreshError: manual.error } : null,
+    retry: () => { void refreshManualWeather(); },
   };
 }

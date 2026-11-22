@@ -3,7 +3,7 @@ import { homeAreas, type HomeArea } from './homeAreas';
 
 export const officialWarningFreshMs = 30 * 60_000;
 export type OfficialWeatherWarning = { id: string; title: string; detail: string; issuedAt: string; validFrom: string; validTo: string };
-export type OfficialWarningFeed = { status: 'ready' | 'stale' | 'unavailable'; fetchedAt?: string; entries: OfficialWeatherWarning[] };
+export type OfficialWarningFeed = { status: 'ready' | 'stale' | 'unavailable'; fetchedAt?: string; entries: OfficialWeatherWarning[]; previousEntries?: OfficialWeatherWarning[]; refreshing?: boolean; refreshError?: string };
 
 function timestamp(value: unknown): string {
   if (typeof value !== 'string') throw new Error('Missing warning timestamp');
@@ -22,32 +22,34 @@ export function selectOfficialWeatherWarnings(payload: unknown, area: HomeArea, 
     const row = payload[0] as Record<string, unknown>;
     const fetchedAt = timestamp(row.warnings_fetched_at);
     if (Date.parse(fetchedAt) > now) return unavailable();
-    if (now - Date.parse(fetchedAt) >= officialWarningFreshMs) return { status: 'stale', fetchedAt, entries: [] };
+    const stale = now - Date.parse(fetchedAt) >= officialWarningFreshMs;
     const district = homeAreas[area].district;
     const entries = Array.isArray(row.selangor_warnings) ? row.selangor_warnings : district === 'Petaling' && Array.isArray(row.warnings) ? row.warnings : null;
     if (!entries) return unavailable();
-    const unique = new Map<string, OfficialWeatherWarning>();
-    for (const entry of entries) {
+    const unique = new Map<string, OfficialWeatherWarning>(), previous = new Map<string, OfficialWeatherWarning>();
+    const history = Array.isArray(row.previous_selangor_warnings) ? row.previous_selangor_warnings : [];
+    for (const { entry, historical } of [...entries.map(entry => ({ entry, historical: false })), ...history.map(entry => ({ entry, historical: true }))]) {
       if (!entry || typeof entry !== 'object' || typeof entry.title !== 'string' || !entry.title.trim() || typeof entry.detail !== 'string' || !entry.detail.trim()) throw new Error('Invalid warning cache');
       const issuedAt = timestamp(entry.issuedAt), validFrom = timestamp(entry.validFrom), validTo = timestamp(entry.validTo);
       if (Date.parse(validFrom) >= Date.parse(validTo)) throw new Error('Invalid warning validity');
-      if (Date.parse(issuedAt) > now || Date.parse(issuedAt) > Date.parse(fetchedAt) || Date.parse(validFrom) > now || Date.parse(validTo) <= now) continue;
+      if (Date.parse(issuedAt) > now || Date.parse(issuedAt) > Date.parse(fetchedAt) || Date.parse(validFrom) > now) continue;
       if (!/^(?:Thunderstorms? Warning|Continuous Rain Warning)\b/i.test(text(entry.title))) continue;
       // Re-evaluate the explicit provider text: older cached arrays can have empty district lists.
       if (!warningAreas(entry.detail).some(candidate => candidate === district || area === 'Kuala Lumpur' && candidate === 'Kuala Lumpur')) continue;
       const title = text(entry.title), detail = text(entry.detail);
       const id = `met:${JSON.stringify([title.toLowerCase(), detail.toLowerCase(), issuedAt, validFrom, validTo])}`;
-      if (!unique.has(id)) unique.set(id, { id, title, detail, issuedAt, validFrom, validTo });
+      const target = historical || stale || Date.parse(validTo) <= now ? previous : unique;
+      if (!target.has(id)) target.set(id, { id, title, detail, issuedAt, validFrom, validTo });
     }
-    return { status: 'ready', fetchedAt, entries: [...unique.values()].sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt)) };
+    return { status: stale ? 'stale' : 'ready', fetchedAt, entries: [...unique.values()].sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt)), previousEntries: [...previous.values()].filter(entry => !unique.has(entry.id)).slice(0, 10) };
   } catch { return unavailable(); }
 }
 
 export function currentOfficialWeatherWarnings(feed: OfficialWarningFeed, now: number): OfficialWarningFeed {
   if (feed.status !== 'ready' || !feed.fetchedAt) return feed;
   if (Date.parse(feed.fetchedAt) > now) return unavailable();
-  if (now - Date.parse(feed.fetchedAt) >= officialWarningFreshMs) return { status: 'stale', fetchedAt: feed.fetchedAt, entries: [] };
-  return { ...feed, entries: feed.entries.filter(item => Date.parse(item.validFrom) <= now && now < Date.parse(item.validTo)) };
+  if (now - Date.parse(feed.fetchedAt) >= officialWarningFreshMs) return { ...feed, status: 'stale', entries: [], previousEntries: [...feed.entries, ...(feed.previousEntries ?? [])].slice(0, 10) };
+  return { ...feed, previousEntries: [...feed.entries.filter(item => Date.parse(item.validTo) <= now), ...(feed.previousEntries ?? [])].slice(0, 10), entries: feed.entries.filter(item => Date.parse(item.validFrom) <= now && now < Date.parse(item.validTo)) };
 }
 
 export async function loadOfficialWeatherWarnings(area: HomeArea, signal: AbortSignal, now = Date.now()): Promise<OfficialWarningFeed> {

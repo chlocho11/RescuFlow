@@ -5,8 +5,8 @@ Eight fixes approved in chat on22November2026. Local commits only, no push/deplo
 | Step | State | Commit / evidence |
 | --- | --- | --- |
 | 1 SOS contact | Implemented, reviewed, focused tests/live fallback verified | 67c6336 |
-| 2 Home restoration/order | Verified: 26 scroll/origin tests; 15 layout tests; browser Back and 375 px layout | 80b8532 layout; scroll commit follows |
-| 3 Refresh/last-known nearby | Waiting | — |
+| 2 Home restoration/order | Verified: 26 scroll/origin tests; 15 layout tests; browser Back and 375 px layout | 80b8532 layout; 7489c72 scroll |
+| 3 Refresh/last-known nearby | Verified focused tests and live public refresh; dated JPS retained | Feature commit follows |
 | 4 In-app rescue events/badges | Waiting | — |
 | 5 Direct approved Volunteer login | Waiting | — |
 | 6 Canonical Missions | Waiting | — |

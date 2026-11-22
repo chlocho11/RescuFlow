@@ -57,12 +57,36 @@ it('does not show a late response for the previous town', async () => {
   expect(screen.queryByText('TEST ONLY river')).toBeNull();
   expect(screen.getByText(/Within 30 km of Kajang town centre/)).toBeVisible();
 });
-it('removes readings exactly when they become 30 minutes old', async () => {
+it('retains dated observations neutrally when they become 30 minutes old', async () => {
   vi.useFakeTimers(); vi.setSystemTime(now);
   loaders.water.mockResolvedValue({ status: 'ready', records: [{ ...record, waterLevel: { ...record.waterLevel!, observedAt: new Date(now - 30 * 60000 + 1000).toISOString() } }] });
   await act(async () => { render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>); });
   expect(screen.getByRole('link', { name: /Water level · warning/ })).toBeVisible();
   await act(async () => { await vi.advanceTimersByTimeAsync(1001); });
-  expect(screen.queryByText('TEST ONLY river')).toBeNull();
-  expect(screen.getByText(/No fresh station readings available/)).toBeVisible();
+  expect(screen.getByText('TEST ONLY river')).toBeVisible();
+  expect(screen.getByText('Previous observation')).toBeVisible();
+});
+
+it('retains old zero rainfall without presenting a current alert', async () => {
+  loaders.water.mockResolvedValue({ status: 'ready', records: [] });
+  loaders.rain.mockResolvedValue({ status: 'ready', records: [{ ...record, id: 'old-zero', kind: 'rainfall', waterLevel: undefined, rainfall: { state: 'Selangor', district: 'Klang', oneHourMm: 0, observedAt: new Date(now - 86400000).toISOString(), retrievedAt: null } }] });
+  render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
+  expect(await screen.findByText('Previous observation')).toBeVisible();
+  expect(screen.getByText(/0.0 mm in the last hour/)).toBeVisible();
+  expect(screen.getByText(/Yesterday/)).toBeVisible();
+});
+
+it('keeps the numeric observation, actual date and JPS source during manual refresh failure', async () => {
+  render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
+  await screen.findByRole('link', { name: /Water level · warning/ });
+  const observed = screen.getByText(/JPS · Observed/).textContent;
+  loaders.water.mockRejectedValue(new Error('TEST ONLY offline'));
+  loaders.rain.mockRejectedValue(new Error('TEST ONLY offline'));
+  vi.stubGlobal('fetch', vi.fn(async () => { throw Error('TEST ONLY provider offline'); }));
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh latest' }));
+  await screen.findByText('Water-level and rainfall data are unavailable.');
+  expect(screen.getByText(/4.20 m at station datum/)).toBeVisible();
+  expect(screen.getByText(/JPS · Observed/).textContent).toBe(observed);
+  expect(screen.getByText(/Latest official weather check failed/)).toBeVisible();
+  vi.unstubAllGlobals();
 });

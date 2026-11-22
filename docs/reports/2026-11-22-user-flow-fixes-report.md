@@ -59,3 +59,25 @@ and browser history were checked. No SOS was saved and no alarm sounded.
 **Where to check:** scroll down Citizen or Volunteer Home, open a shortcut, then
 use Back. It should return to the same part of Home. In Volunteer Home, Dashboard
 and Available cases appear above Quick Actions and Forecast.
+
+## 3. Refresh latest and dated Nearby updates
+
+Both Home variants have Refresh latest controls for official warnings and Nearby.
+Official warnings use the existing public MET/data.gov.my feed on explicit click,
+with an eight-second timeout, shared request and one-minute throttle. This does
+not alter the hosted cache or notification subscription. Nearby reloads the saved
+manual JPS files; it does not start a scraper or schedule. Previous readings keep
+their actual value, source and observation date, including zero rainfall. Older
+warnings are labelled Previous updates, never active alerts. Failures retain
+last-known observations; account/town navigation remains unchanged.
+
+Lead focused run: 30 tests in five files passed; extra cache-to-manual history
+regression passed after review. Browser verified Refresh latest on Klang Home,
+new warning check time, and dated 20 November JPS readings. No provider key or
+hosted write was added. TypeScript/focused lint passed before the next feature's
+in-progress tests changed shared files.
+
+**Where to check:** Citizen or Volunteer Home → Official weather warnings or
+Nearby updates → Refresh latest. Older station readings remain visible with their
+real dates. View all expands within the same list. Current alerts still require
+fresh data; a refresh does not turn an old observation into a new one.

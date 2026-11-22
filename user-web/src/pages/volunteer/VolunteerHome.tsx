@@ -1,3 +1,4 @@
+import { NearbyTownReadings } from '../citizen/NearbyTownReadings';
 import { missionStatusLabel } from "../../components/missionStatusLabel";
 import { ArrowRight, ChevronRight, CircleAlert, Map } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -84,7 +85,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     {availability}
   </section>;
   return <>
-    <FloodHome variant="volunteer" dataSource={awarenessSource} beforeForecast={dashboard} afterForecast={<></>} showLocationForecast />
+    <FloodHome variant="volunteer" dataSource={awarenessSource} beforeForecast={dashboard} afterForecast={<section className="home-nearby" aria-labelledby="volunteer-nearby-title"><div className="home-section-heading"><h2 id="volunteer-nearby-title">Nearby updates</h2><Link state={navigationOrigin(location)} to={`/volunteer/alerts?area=${encodeURIComponent(area)}`}>All alerts <ChevronRight size={15} /></Link></div><NearbyTownReadings area={area} /></section>} showLocationForecast />
     {panel && ready && <VolunteerMissionPanel mission={ready.activeMission} openerRef={opener} onClose={() => setPanel(false)} />}
   </>;
 }

@@ -10,6 +10,7 @@ vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: ident
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Shared map</div> }));
 vi.mock("../../components/maps/MapView", () => ({ MapView: () => <div>Old map</div> }));
 vi.mock('../citizen/LocationForecast', () => ({ LocationForecast: () => <section aria-label="Rainfall forecast"><h2>Rainfall forecast</h2></section> }));
+vi.mock('../citizen/NearbyTownReadings', () => ({ NearbyTownReadings: () => <div>Nearby station updates</div> }));
 const weather = { load: async () => ({ awareness: { status: "unavailable" as const }, request: { status: "unavailable" as const } }) };
 it('orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts', async () => {
   const source = { load: async () => ({ status: 'ready' as const, available: true, activeMission: null,
@@ -24,6 +25,8 @@ it('orders dashboard, available cases and quick actions before forecast without 
     expect(earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   }
   expect(screen.queryByRole('link', { name: 'Request rescue' })).toBeNull();
+  expect(screen.getByRole('heading', { name: 'Nearby updates' })).toBeInTheDocument();
+  expect(screen.getByText('Nearby station updates')).toBeInTheDocument();
   expect(screen.getByRole('switch', { name: 'Available for missions' })).toBeEnabled();
 });
 it("does not change availability when the service rejects the command", async () => {

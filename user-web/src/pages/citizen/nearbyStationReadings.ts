@@ -38,3 +38,26 @@ export function nearbyTownReadings(records: CitizenMapRecord[], area: HomeArea, 
   entries.sort((a, b) => a.distanceKm - b.distanceKm || a.record.title.localeCompare(b.record.title));
   return { entries, freshReadings };
 }
+
+// Historical observations never enter the current alert selector above.
+export function lastKnownTownReadings(records: CitizenMapRecord[], area: HomeArea, now: number): NearbyTownReading[] {
+  const entries: NearbyTownReading[] = [];
+  const seen = new Set<string>();
+  for (const record of records) {
+    if (record.sample || seen.has(record.id)) continue;
+    seen.add(record.id);
+    const distanceKm = townDistanceKm(homeAreas[area], record.position);
+    const observation = record.kind === 'station' ? record.waterLevel : record.kind === 'rainfall' ? record.rainfall : undefined;
+    const observedAt = observation?.observedAt;
+    if (distanceKm > nearbyRadiusKm || !observedAt || !Number.isFinite(Date.parse(observedAt)) || Date.parse(observedAt) > now) continue;
+    const value = record.kind === 'station' ? record.waterLevel?.levelM : record.rainfall?.oneHourMm;
+    if (value == null || !Number.isFinite(value) || record.kind === 'rainfall' && value < 0) continue;
+    entries.push({ record, distanceKm, label: 'Previous observation', observedAt, value: record.kind === 'station' ? `${value.toFixed(2)} m at station datum` : `${value.toFixed(1)} mm in the last hour` });
+  }
+  return entries.sort((a, b) => a.distanceKm - b.distanceKm || a.record.title.localeCompare(b.record.title));
+}
+export function observationDate(value: string, now: number): string {
+  const day = (time: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur', year: 'numeric', month: '2-digit', day: '2-digit' }).format(time);
+  const age = day(Date.parse(value)) === day(now - 86400000) ? 'Yesterday · ' : '';
+  return age + new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(Date.parse(value)) + ' MYT';
+}

@@ -7,7 +7,7 @@ import { weatherWarningConditions } from './weatherWarningSummary';
 export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeArea; feed: OfficialWarningFeed | null; onRetry(): void }) {
   const district = area === 'Kuala Lumpur' ? 'Kuala Lumpur' : homeAreas[area].district;
   return <section className="official-weather-section" aria-label="Official weather warnings">
-    <h2>Official weather warnings</h2><p className="official-weather-location">{area}{area !== district ? ` · ${district} district` : ''}</p>
+    <h2>Official weather warnings</h2><button type="button" onClick={onRetry} disabled={feed?.refreshing}>{feed?.refreshing ? 'Refreshing…' : 'Refresh latest'}</button>{feed?.refreshError && <p role="status">{feed.refreshError}</p>}<p className="official-weather-location">{area}{area !== district ? ` · ${district} district` : ''}</p>
     {!feed ? <p role="status">Checking official weather warnings…</p>
       : feed.status !== 'ready' ? <div className="official-weather-status"><p role="status">{feed.status === 'stale' ? 'Weather warning data is out of date. Stale warnings are not shown.' : 'The official weather warning check is unavailable.'}</p>
         <button type="button" onClick={onRetry} aria-label="Retry official warnings">Try again</button></div>
@@ -22,6 +22,7 @@ export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeAre
           <time dateTime={warning.issuedAt}>Issued {notificationTime(warning.issuedAt)}</time>
         </div>
       </li>)}</ul>}
+    {!!feed?.previousEntries?.length && <details><summary>Previous updates · not active warnings</summary>{feed.previousEntries.map(warning => <article key={warning.id}><strong>{warning.title}</strong><p>{warning.detail}</p><p>Issued {notificationTime(warning.issuedAt)} · Valid until {notificationTime(warning.validTo)}</p></article>)}</details>}
     <small className="official-weather-source"><a href="https://www.met.gov.my/" target="_blank" rel="noreferrer">MET Malaysia via data.gov.my</a>{feed?.fetchedAt && ` · Checked ${notificationTime(feed.fetchedAt)}`}</small>
   </section>;
 }

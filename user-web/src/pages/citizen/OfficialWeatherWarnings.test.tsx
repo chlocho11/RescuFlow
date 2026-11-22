@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { OfficialWeatherWarnings } from './OfficialWarningAlerts';
@@ -82,4 +82,38 @@ it('ignores a late response for the previous town after switching districts', as
   await screen.findByText(/No matching warnings in the latest cached feed/);
   await act(async () => { resolveFirst(Response.json([{ warnings_fetched_at: new Date(now).toISOString(), selangor_warnings: [warning] }])); });
   expect(screen.queryByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeNull();
+});
+
+it('refreshes all mounted warning consumers from one public provider request without clearing the current card', async () => {
+  const fetcher = setup();
+  render(<><Feed area="Subang Jaya" /><Feed area="Klang" /></>);
+  expect(await screen.findByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeVisible();
+  let resolve!: (value: Response) => void;
+  fetcher.mockImplementationOnce(() => new Promise<Response>(done => { resolve = done; }));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Refresh latest' })[0]);
+  expect(screen.getByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeVisible();
+  expect(screen.getAllByRole('button', { name: 'Refreshing…' })).toHaveLength(2);
+  await act(async () => resolve(Response.json([{ warning_issue: { title_en: 'Thunderstorms Warning', issued: '2026-11-21T14:30:00' }, text_en: 'TEST ONLY Selangor (Klang)', valid_from: '2026-11-21T14:00:00', valid_to: '2026-11-21T18:00:00' }])));
+  expect(fetcher).toHaveBeenCalledWith('https://api.data.gov.my/weather/warning/?limit=100', expect.objectContaining({ cache: 'no-store' }));
+  expect(await screen.findByRole('heading', { name: 'Thunderstorms Warning' })).toBeVisible();
+  expect(screen.getAllByRole('button', { name: 'Refresh latest' })).toHaveLength(2);
+});
+
+it('retains a cached warning as dated history after expiry and the first empty manual refresh', async () => {
+  const fetcher = setup();
+  const initial = now + 86400000;
+  vi.setSystemTime(initial);
+  const cachedWarning = { ...warning, title: 'THUNDERSTORMS WARNING · TEST ONLY cached', validTo: new Date(initial + 1000).toISOString() };
+  fetcher.mockResolvedValueOnce(Response.json([{ warnings_fetched_at: new Date(initial).toISOString(), selangor_warnings: [cachedWarning, cachedWarning] }]));
+  render(<Feed area="Subang Jaya" />);
+  expect(await screen.findByRole('heading', { name: cachedWarning.title })).toBeVisible();
+  vi.setSystemTime(initial + 61000);
+  fetcher.mockResolvedValueOnce(Response.json([]));
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh latest' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh latest' })).toBeEnabled());
+  expect(screen.queryByRole('heading', { name: cachedWarning.title })).toBeNull();
+  expect(screen.getByText('Previous updates · not active warnings')).toBeVisible();
+  expect(screen.getAllByText(cachedWarning.title)).toHaveLength(1);
+  expect(screen.getByText(cachedWarning.title).closest('article')).toHaveTextContent('Issued');
+  expect(screen.getByText(cachedWarning.title).closest('article')).toHaveTextContent('Valid until');
 });
