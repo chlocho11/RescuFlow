@@ -1,0 +1,14 @@
+.rescue-communication { min-width:0; padding:14px; background:#fff; border:1px solid #e2e5e9; border-radius:16px; }
+.rescue-communication h3 { margin:0 0 10px; overflow-wrap:anywhere; }
+.rescue-communication-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.rescue-communication button,.rescue-communication-actions a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:10px 14px; border:1px solid #d6dbe1; border-radius:10px; color:#1c1c1e; background:#fff; text-decoration:none; font:inherit; }
+.rescue-communication button:disabled { opacity:.55; }
+.rescue-communication form { display:grid; gap:8px; }
+.rescue-communication label { display:grid; gap:6px; }
+.rescue-communication textarea { box-sizing:border-box; width:100%; min-width:0; min-height:80px; padding:10px; border:1px solid #ccd3dd; border-radius:10px; font:inherit; resize:vertical; }
+.rescue-message-list { display:grid; gap:8px; max-height:280px; overflow-y:auto; margin:12px 0; }
+.rescue-message-list article { min-width:0; padding:10px; border-radius:12px; background:#f2f4f7; overflow-wrap:anywhere; white-space:pre-wrap; }
+.rescue-message-list article.is-own { background:#e8f1f8; }
+.rescue-message-list p { margin:4px 0; }
+.rescue-message-list time { font-size:12px; color:#52616e; }
+.rescue-communication :focus-visible { outline:3px solid #365f7d; outline-offset:2px; }

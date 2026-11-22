@@ -4,6 +4,7 @@ import { MemoryRouter, Routes, Route, useLocation } from "react-router";
 import { expect, it, vi } from "vitest";
 import { LegacyMissionRedirect, LiveMissions } from "./LiveMissions";
 
+vi.mock('../../features/rescue-communication/RescueCommunication', () => ({ RescueCommunication: ({reference,completed}:{reference:string;completed?:boolean}) => <section aria-label="Assigned communication" data-reference={reference}>{completed ? 'Read-only conversation' : 'Message and phone'}</section> }));
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: "volunteer" } }) }));
 vi.mock("../../lib/firebase", () => ({ auth: { currentUser: { uid: "volunteer" } } }));
@@ -33,6 +34,7 @@ it("keeps the case sheet open after acceptance and routes to the assigned rescue
   expect(directions.origin + directions.pathname).toBe("https://www.google.com/maps/dir/");
   expect(directions.searchParams.get("destination")).toBe("3.04,101.58");
   expect(within(sheet).getByRole("button", { name: "Mark on the way" })).toBeVisible();
+  expect(within(sheet).getByRole('region', {name: 'Assigned communication'})).toHaveAttribute('data-reference','case-1');
 });
 
 it('uses one Missions workspace with Available, Active and Completed views', async () => {

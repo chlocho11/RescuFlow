@@ -9,8 +9,8 @@ Eight fixes approved in chat on22November2026. Local commits only, no push/deplo
 | 3 Refresh/last-known nearby | Verified focused tests and live public refresh; dated JPS retained | a92a082 |
 | 4 In-app rescue events/badges | Focused shell/provider tests and live stored Alerts/badges verified | 4716374 |
 | 5 Direct approved Volunteer login | 43 tests and live approved entry verified | 8f93aa4 |
-| 6 Canonical Missions | 26 lead tests, live tabs/sheet/legacy route verified | Local feature commit |
-| 7 Private assigned communication | Waiting; migration220001 reserved | — |
+| 6 Canonical Missions | 26 lead tests, live tabs/sheet/legacy route verified | 9b5bda7 |
+| 7 Private assigned communication | 21 focused tests; local SQL verified; hosted/phone pending | Local feature commit; migration220001 local only |
 | 8 Case-map summaries | Waiting; migration220002 reserved | — |
 
 ## Rulings / baseline

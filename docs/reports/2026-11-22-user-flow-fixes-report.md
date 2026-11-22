@@ -136,3 +136,30 @@ normal-component tests. Existing maps/navigation remain separate from route safe
 
 **Where to check:** Volunteer Home → My Missions, or bottom Missions → Available,
 Active, Completed. Home Available Cases uses the same workspace and sheet.
+
+## 7. Private assigned chat and phone
+
+Added trusted private conversation commands and a shared communication component
+in Citizen Track and Volunteer mission details. Only the Citizen and assigned,
+currently approved Volunteer can read it. Messages are validated, bounded to 2,000
+characters, and use retry-safe IDs; failed text remains available. Phone links are
+sanitized and active-assignment only. Completed conversations are read-only. The
+real Chat route no longer uses scenario messages. Review caught a stuck-send retry
+race; its regression now passes.
+
+Lead four-file UI/service run: 21 tests passed. Both new SQL suites passed against
+local Supabase and rolled back synthetic fixtures; no hosted records changed.
+Build/type/lint exit 0 (existing advisory warnings retained). Independent SQL/UI
+review found no further issue after the retry correction.
+
+**Deployment boundary:** migration 202611220001 is prepared and applied to local
+PostgreSQL only, not hosted. Therefore hosted two-account chat and actual phone
+handoff are not verified. Current Citizen browser account also lacks its saved
+Citizen Profile, so the normal Chat route correctly stops at profile completion.
+No real message or phone call was sent. Local raw SQL application did not add a
+Supabase migration-history entry; reconcile that before later CLI migration work.
+
+**Where to check after an authorised hosted migration:** Citizen Track → assigned
+request → Message/Call; Volunteer Missions → Active → open mission → Message/Call.
+After Completed, only conversation history remains. Until migration deployment,
+communication is unavailable rather than simulated.
