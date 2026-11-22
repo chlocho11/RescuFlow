@@ -12,6 +12,12 @@
 
 **Spec:** Owner's overnight request and 07:00 MYT deadline in this chat; AGENTS.md; current source. Existing requirements and historical evidence remain in docs/RESCUE_FLOW_CHECKLIST.md.
 
+## Execution outcome
+
+All six features were implemented, reviewed and committed separately. Feature-focused checks passed; full regression remained incomplete after runner stalls. The report deadline was missed during a tool/runtime interruption; see the dated report and ledger for actual results. No push or deployment.
+
+[Morning report](../../reports/2026-11-22-morning-report.md) · [Execution ledger](../../reports/2026-11-22-overnight-ledger.md)
+
 ## 1. Inspected baseline
 
 - Branch: `sos-tracking-ui`; latest inspected commit: `9af31a8`.
@@ -67,13 +73,13 @@ Each task follows: inspect current file → add a meaningful failing behavior te
 
 **Contract:** `useHomeRequest(uid?: string, source?: TrackingSource): HomeRequest | null`. Null means loading; HomeRequest preserves distinct ready/empty/unavailable states. Reuse `trackingSource.load({ actorUid, signal })`; never trust a client UID as authorization or download other users' requests.
 
-- [ ] Test latest active owned request, terminal fallback, empty, failed load, confirmed progress update, account switch and late previous-account response.
-- [ ] Select the newest nonterminal request; if none, select newest terminal history. Display reference, confirmed status and submission time only in the Home summary; raw facts/photos stay in Track.
-- [ ] Use one visibility-aware authorized read cycle (existing five-second tracking interval), with abort cleanup and resume/reconnect recovery. No duplicate polling plus subscription loop.
-- [ ] Preserve custom data-source/preview tests and guest sign-in state.
-- [ ] Run `npx vitest run src/pages/citizen/useHomeRequest.test.tsx src/pages/citizen/CitizenHome.test.tsx src/pages/citizen/Track.test.tsx` from user-web.
-- [ ] Where a Citizen session exists, compare Home and Track for the same existing owned reference without changing it.
-- [ ] Commit the complete Home-summary increment.
+- [x] Test latest active owned request, terminal fallback, empty, failed load, confirmed progress update, account switch and late previous-account response.
+- [x] Select the newest nonterminal request; if none, select newest terminal history. Display reference, confirmed status and submission time only in the Home summary; raw facts/photos stay in Track.
+- [x] Use one visibility-aware authorized read cycle (existing five-second tracking interval), with abort cleanup and resume/reconnect recovery. No duplicate polling plus subscription loop.
+- [x] Preserve custom data-source/preview tests and guest sign-in state.
+- [x] Run `npx vitest run src/pages/citizen/useHomeRequest.test.tsx src/pages/citizen/CitizenHome.test.tsx src/pages/citizen/Track.test.tsx` from user-web.
+- [x] Where a Citizen session exists, compare Home and Track for the same existing owned reference without changing it.
+- [x] Commit the complete Home-summary increment.
 
 **Done:** Home shows the same confirmed owned reference/status as Track and changes automatically; private data never flashes after account changes; empty and failed reads are distinguishable.
 
@@ -83,13 +89,13 @@ Each task follows: inspect current file → add a meaningful failing behavior te
 
 **Ownership:** Forecast agent owns pages/citizen/LocationForecast.tsx, optional new useLocationForecast.ts, their tests and openMeteoForecast.ts only if response validation requires it. Do not change external provider contracts or the national spatial layer.
 
-- [ ] Add fake-clock tests for a 15-minute visible refresh, elapsed hourly entries, stale retained data, failed refresh, hidden/resume/online behavior, overlapping requests and obsolete-town responses.
-- [ ] Read through the existing location-forecast endpoint, preserving server caching/locking; no direct browser Open-Meteo fetch or provider schedule.
-- [ ] Use existing `rainForecastFreshMs = 15 minutes`. Re-evaluate time locally; suppress elapsed hourly entries. If a provider failure leaves fewer than 24 valid future hours, show the actual count and stale state rather than filling it.
-- [ ] Refresh when visible at the existing 15-minute target and on resume/reconnect when due; stop hidden polling and cancel unmounted/old-town requests.
-- [ ] Run `npx vitest run src/pages/citizen/LocationForecast.test.tsx src/pages/citizen/RainAdvisories.test.tsx` plus new forecast hook tests.
-- [ ] Browser-check a real town response and unchanged hourly/daily layout; failure/clock-boundary evidence may be controlled.
-- [ ] Commit the complete forecast lifecycle increment.
+- [x] Add fake-clock tests for a 15-minute visible refresh, elapsed hourly entries, stale retained data, failed refresh, hidden/resume/online behavior, overlapping requests and obsolete-town responses.
+- [x] Read through the existing location-forecast endpoint, preserving server caching/locking; no direct browser Open-Meteo fetch or provider schedule.
+- [x] Use existing `rainForecastFreshMs = 15 minutes`. Re-evaluate time locally; suppress elapsed hourly entries. If a provider failure leaves fewer than 24 valid future hours, show the actual count and stale state rather than filling it.
+- [x] Refresh when visible at the existing 15-minute target and on resume/reconnect when due; stop hidden polling and cancel unmounted/old-town requests.
+- [x] Run `npx vitest run src/pages/citizen/LocationForecast.test.tsx src/pages/citizen/RainAdvisories.test.tsx` plus new forecast hook tests.
+- [x] Browser-check a real town response and unchanged hourly/daily layout; failure/clock-boundary evidence may be controlled.
+- [x] Commit the complete forecast lifecycle increment.
 
 **Done:** The open Home no longer claims old hours/cache as current; selected-town changes stay race-safe and the 80% advisory rule is unchanged.
 
@@ -99,13 +105,13 @@ Each task follows: inspect current file → add a meaningful failing behavior te
 
 **Ownership:** Admin agent owns admin-web/src/pages/LiveSos.tsx and user-web/src/test/LiveOpsUpdates.test.tsx plus a new AdminQueueUpdates.test.tsx if useful. No other agent edits LiveSos concurrently.
 
-- [ ] Add cases for incoming SOS, mission progress, removed/completed cases, filters, draft review notes, hidden/resume/online, failed reads/recovery and unmount cleanup in every mode.
-- [ ] Reuse the existing protected `admin:live-ops` broadcast and 15-second fallback. Preserve reviewer checks and RLS; no new public channel or duplicate parent/drawer subscriptions.
-- [ ] Keep user-entered review notes/filter selection stable during passive refresh. Make failures explicit; do not fabricate zero cases.
-- [ ] Preserve the existing label that dashboard counts cover the latest returned requests. It already exists; this task does not invent global totals or add an unnecessary count service.
-- [ ] Run `npx vitest run src/test/LiveOpsUpdates.test.tsx src/test/AdminQueueUpdates.test.tsx src/test/AdminApp.test.tsx` and admin build/lint.
-- [ ] Check read-only views in an existing Admin session if available. Actual new-status transitions use controlled fixtures, not real rescue actions.
-- [ ] Commit the complete Admin live-view increment.
+- [x] Add cases for incoming SOS, mission progress, removed/completed cases, filters, draft review notes, hidden/resume/online, failed reads/recovery and unmount cleanup in every mode.
+- [x] Reuse the existing protected `admin:live-ops` broadcast and 15-second fallback. Preserve reviewer checks and RLS; no new public channel or duplicate parent/drawer subscriptions.
+- [x] Keep user-entered review notes/filter selection stable during passive refresh. Make failures explicit; do not fabricate zero cases.
+- [x] Preserve the existing label that dashboard counts cover the latest returned requests. It already exists; this task does not invent global totals or add an unnecessary count service.
+- [x] Run `npx vitest run src/test/LiveOpsUpdates.test.tsx src/test/AdminQueueUpdates.test.tsx src/test/AdminApp.test.tsx` and admin build/lint.
+- [x] Check read-only views in an existing Admin session if available. Actual new-status transitions use controlled fixtures, not real rescue actions.
+- [x] Commit the complete Admin live-view increment.
 
 **Done:** All four Admin views refresh confirmed authorized state automatically while preserving user work and current data scope.
 
@@ -115,13 +121,13 @@ Each task follows: inspect current file → add a meaningful failing behavior te
 
 **Ownership:** Same Admin agent, after Task 3, owns admin-web/src/pages/AdminAlerts.tsx, AdminAlerts.css only if needed, and user-web/src/test/AdminWeatherWarnings.test.tsx. Existing Citizen warning selector/parser remain read-only unless lead approves a shared change.
 
-- [ ] Test the exact 30-minute cache boundary, expired/future/malformed timestamps, KL, no matching warning versus unavailable source, duplicates and obsolete responses.
-- [ ] Reuse existing validated cached-warning logic; do not add a second source/provider.
-- [ ] Add explicit Kuala Lumpur coverage/filtering and correct territory labels. Refresh cached reads every minute while visible, on resume/reconnect, and remove expired cards at their boundaries without a successful new fetch.
-- [ ] Suppress stale warning cards; show source/time and honest stale/unavailable states. Keep the original bulletin available separately from concise local facts.
-- [ ] Run the new Admin weather tests plus existing officialWeatherWarnings/selangorWarnings tests; build both apps if shared imports changed.
-- [ ] Check Admin → Weather & Alerts against current real cached content if access exists; a no-match result is valid evidence, not permission to fabricate a positive warning.
-- [ ] Commit the complete Admin weather increment.
+- [x] Test the exact 30-minute cache boundary, expired/future/malformed timestamps, KL, no matching warning versus unavailable source, duplicates and obsolete responses.
+- [x] Reuse existing validated cached-warning logic; do not add a second source/provider.
+- [x] Add explicit Kuala Lumpur coverage/filtering and correct territory labels. Refresh cached reads every minute while visible, on resume/reconnect, and remove expired cards at their boundaries without a successful new fetch.
+- [x] Suppress stale warning cards; show source/time and honest stale/unavailable states. Keep the original bulletin available separately from concise local facts.
+- [x] Run the new Admin weather tests plus existing officialWeatherWarnings/selangorWarnings tests; build both apps if shared imports changed.
+- [x] Check Admin → Weather & Alerts against current real cached content if access exists; a no-match result is valid evidence, not permission to fabricate a positive warning.
+- [x] Commit the complete Admin weather increment.
 
 **Done:** Admin cannot present stale/expired warnings as current, and Selangor/KL coverage agrees with the existing official warning rules.
 
@@ -133,13 +139,13 @@ Each task follows: inspect current file → add a meaningful failing behavior te
 
 **Status contract:** `WeatherSyncState = { uid: string; area: HomeArea; status: 'saving' | 'saved' | 'failed' | 'disabled'; confirmedArea?: HomeArea }`. UI consumers must filter by the current UID/town. Use the existing authenticated `syncCitizenWeatherArea` command/serialization; no new database schema.
 
-- [ ] Test deferred/superseded requests, failure/timeout, offline/reconnect, retry, disabled permission/device, sign-out/account change and successful recovery.
-- [ ] Show selected town and confirmed/pending/failed notification sync state in Settings. Show a concise nonmodal failure/pending indicator where needed; don't clutter the app with routine success popups.
-- [ ] Retry using the existing minute/resume mechanism; add online recovery and an explicit retry. Never prompt for notification permission during passive sync or label a failed/off device as synced.
-- [ ] Keep SOS queue/sender behavior and warning deduplication unchanged. No forced test push or receipt reset.
-- [ ] Run current weatherPush/citizenWeatherPreference/WeatherNoticeScope tests plus new status tests.
-- [ ] If the enabled Citizen browser is available, temporarily select a town, verify server preference read-back, then restore the initial selection. Do not claim physical OS delivery from an RPC success.
-- [ ] Commit the complete notification-status increment.
+- [x] Test deferred/superseded requests, failure/timeout, offline/reconnect, retry, disabled permission/device, sign-out/account change and successful recovery.
+- [x] Show selected town and confirmed/pending/failed notification sync state in Settings. Show a concise nonmodal failure/pending indicator where needed; don't clutter the app with routine success popups.
+- [x] Retry using the existing minute/resume mechanism; add online recovery and an explicit retry. Never prompt for notification permission during passive sync or label a failed/off device as synced.
+- [x] Keep SOS queue/sender behavior and warning deduplication unchanged. No forced test push or receipt reset.
+- [x] Run current weatherPush/citizenWeatherPreference/WeatherNoticeScope tests plus new status tests.
+- [x] If the enabled Citizen browser is available, temporarily select a town, verify server preference read-back, then restore the initial selection. Do not claim physical OS delivery from an RPC success.
+- [x] Commit the complete notification-status increment.
 
 **Done:** A user can distinguish local selection from successful server notification targeting; recovery works and stale account/town callbacks cannot overwrite it.
 
@@ -149,12 +155,12 @@ Each task follows: inspect current file → add a meaningful failing behavior te
 
 **Ownership:** Lead owns pages/common/About.tsx, pages/volunteer/VolunteerHome.tsx, related tests, and the separate small FloodHome.tsx label change after Task 1 is committed. Keep shared stylesheet edits with the lead.
 
-- [ ] Test About copy for real Firebase/Supabase rescue functionality, manual observation timestamps, supplementary browser push and AI not yet connected.
-- [ ] Test Volunteer live-map shortcut after saved-town change despite an old area query; use `useSelectedForecastArea`/existing mapDestination contract.
-- [ ] Test Kuala Lumpur is labelled its federal territory, not Selangor.
-- [ ] Preserve current frames, navigation, mission acceptance/progress and external saved-location navigation. No new prototype extras or availability policy.
-- [ ] Run focused About/VolunteerHome/CitizenHome/navigation tests and phone-width browser checks where the normal role route is accessible.
-- [ ] Commit this bounded consistency increment, separately from unrelated features.
+- [x] Test About copy for real Firebase/Supabase rescue functionality, manual observation timestamps, supplementary browser push and AI not yet connected.
+- [x] Test Volunteer live-map shortcut after saved-town change despite an old area query; use `useSelectedForecastArea`/existing mapDestination contract.
+- [x] Test Kuala Lumpur is labelled its federal territory, not Selangor.
+- [x] Preserve current frames, navigation, mission acceptance/progress and external saved-location navigation. No new prototype extras or availability policy.
+- [x] Run focused About/VolunteerHome/CitizenHome/navigation tests and phone-width browser checks where the normal role route is accessible.
+- [x] Commit this bounded consistency increment, separately from unrelated features.
 
 **Done:** The app's explanation matches the actual implementation and the remaining Home/map shortcuts use the shared selected town correctly.
 

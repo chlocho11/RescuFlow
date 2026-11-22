@@ -21,16 +21,71 @@ Local commits only. No push/deployment/hosted rescue mutations.
 
 | Task | Owner | State | Commit |
 | --- | --- | --- | --- |
-| 1 Home owned request | night_home hook/tests; lead shared page | In progress | — |
-| 2 Forecast lifecycle | night_forecast | In progress | — |
-| 3 Admin live views | night_admin_live | In progress | — |
-| 4 Admin weather | New worker after Task 3 | Queued | — |
-| 5 Notification sync status | New worker after Task 1 | Queued | — |
-| 6 UI truthfulness/location consistency | Lead | In progress | — |
-| Regression/catalogue/report | Lead | Queued | — |
+| 1 Home owned request | night_home hook/tests; lead shared page | Verified and committed | 3e1570e |
+| 2 Forecast lifecycle | night_forecast | Verified and committed | d8c00bb |
+| 3 Admin live views | night_admin_live; night_forecast recovery fixes | Verified and committed | 0cd4913 |
+| 4 Admin weather | night_admin_live | Verified and committed | fa4e5a7 |
+| 5 Notification sync status | night_home; lead shell | Verified and committed | e7407e9 |
+| 6 UI truthfulness/location consistency | Lead | Verified and committed | 4cb56a8 |
+| Regression/catalogue/report | Lead | Full regression incomplete; report finalized late after tool interruption | Documentation commit follows |
 
 ## Evidence and rulings
 
 Implementer reports, lead verification, review findings and blockers are appended
 here as work completes. Current implementation/deployment/live/phone status is
 reported separately in the final morning report.
+
+### Completed feature checks and review
+
+- Task6 committed first, before shared Home request integration, to keep the small
+  KL label change separate. About/VolunteerHome/CitizenHome/navigation:18 tests
+  passed; type/lint clean. Reviewer found no actionable issue. Live About, KL
+  caption and saved-town Volunteer map links checked.
+- Task1: hook/Track9 tests and integrated Home regression4files 17 tests passed.
+  Reviewer confirmed UID isolation, timeout/recovery and summary-only shape.
+  Live Home reference/status matched existing Citizen Track; no record changed.
+- Task2: review caught14-minute cache expiry delay; corrected with red/green
+  boundary regression. Forecast/advisory11 tests passed. Existing loader15s
+  timeout preserved. Live real Klang24-hour forecast and fetch timestamp checked.
+- Task3: new automatic views first passed12 tests. Review caught stale drawer on
+  parent failure and again during deferred recovery. Both regressions failed
+  before fixes. Final focused3files15 tests passed; Admin build/lint passed.
+- Task4: warning/parser checks4files 32 passed; both builds and Admin lint passed.
+  Shared selector reused. Live reviewer Weather & Alerts showed a fresh no-match
+  feed; Kuala Lumpur filter narrowed town list to KL. No fake positive warning.
+- Task5: review caught disable-during-pending false success and hung serialized
+  browser preflight. Both fixed with regressions. Owner-agent5files 21 tests,
+  lead integrated4files 18 tests, independent review6files 34 tests passed; counts
+  overlap. Shell scope test2 passed; copy corrected after review to avoid implying
+  browsed Alerts always uses the saved town. Type/lint clean.
+- Live preference: temporary KL selection confirmed in Settings; restored Klang.
+  Approved read-only hosted SQL returned only town/district/count: Klang/Klang/1.
+  No endpoints, keys, raw identity records or rescue facts were saved to reports.
+- Existing dev servers were reachable on 5173/5174 (HTTP 200); initial startup
+  attempts found occupied ports, so existing processes were retained.
+- Full thread-pool test attempt stalled without assertion results and was stopped.
+  Fresh fork-pool full run started around 05:08 MYT. Preserve both logs and report
+  only its eventual actual result. No test config/application change for this.
+- Docker recheck remained unavailable; Deno absent. No local SQL/Edge suites run;
+  no production rollback-test substitute. Manual collector fixtures21/21 passed.
+- Both production builds passed; existing >500kB chunk advisories. User lint exit0
+  retained3 existing warnings (radar/FloodHub effects, advisory fast-refresh export).
+- Browser interruptions recovered through fresh connected Chrome tabs. Final
+  Volunteer375×812 read: document360/frame360, no horizontal document overflow.
+  Full-page screenshot timed out; only successful Settings screenshot retained.
+  Temporary viewport override reset. No real-phone test or new OS push receipt.
+
+### Final verification/report outcome
+
+- Reporting deadline07:00 MYT was missed. A tool call stalled and the exec runtime
+  was replaced; the next reliable clock read was09:48 MYT. This is a missed
+  deadline, not successful scheduled delivery. All six implementation commits
+  already existed before the interruption; no new app implementation followed.
+- Full regression remains unfinished. Thread run recorded no assertion results.
+  Fork retry recorded254 passing assertions in 53 files but never a final summary;
+  its identified Vitest process tree was stopped after checking its command line.
+  The preserved logs are partial evidence only, not a full-suite pass.
+- Feature-focused tests/build/lint and21 manual fixture tests remain the actual
+  verified results. Local SQL/Edge/physical-device acceptance is still pending.
+- Docs now contain a current matrix, historical evidence, test catalogue, report,
+  viewing links and the successful Settings screenshot. No push/deployment.

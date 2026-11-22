@@ -1,3 +1,48 @@
+# RescuFlow current status — 22 November 2026
+
+This matrix supersedes the historical status sections below. Inspect source and the
+[overnight report](reports/2026-11-22-morning-report.md) for the latest checks.
+Implementation, hosted deployment, controlled tests and physical-device evidence
+are separate. Local feature baseline: `e7407e9` on `sos-tracking-ui`.
+
+## Current implementation and verification matrix
+
+| Feature | Current position | Evidence / remaining acceptance | Where to view |
+| --- | --- | --- | --- |
+| Identity / onboarding | Firebase Google and email/password identity; private Supabase profiles; contact phone is deliberately unverified | Existing implementation retained. Both-method verification/reset email delivery and physical-phone regression not repeated overnight | Citizen / Volunteer sign-in and Profile |
+| Volunteer approval | Trusted Admin approval; approval acknowledged once; later approved login goes Home; four-digit ID is operational only | Existing flow retained. Approval-email provider/delivery remains unconfigured; pending/revoked/rejected integrated regression pending | Admin Volunteers; Volunteer sign-in |
+| SOS / photos / Track | Original SOS saved through trusted commands; private uploads; automatic Track | Historical live submission/progress evidence retained. Overnight Home summary matches an existing owned Track reference/status. No new SOS or mission writes. Concurrent retry/private-photo cross-account acceptance still pending | Citizen SOS, Home → Your rescue request, Track |
+| Admin rescue views | SOS Queue, Live Ops, Missions and Dashboard now receive protected broadcasts + visible 15s fallback; recovery preserves drafts/filters | New controlled tests cover arrival/change/removal, hidden/resume/reconnect, denial/failure and deferred drawer recovery. Read-only browser entry checks; no live incoming status event generated overnight. Local change only | Admin SOS Queue / Live Ops / Missions / Dashboard |
+| Volunteer acceptance / progress | Atomic server acceptance and ownership/transition commands; Google Maps uses assigned saved destination | Historical same-request En route → Assistance in progress → Completed and automatic Citizen Track/Alerts evidence below. True simultaneous two-Volunteer claim and current hosted denial/privacy acceptance remain pending | Volunteer Map → Cases; Track; Navigate |
+| Home forecast | 92 towns on demand; existing four-town scheduled cache path; up to 24 upcoming hours (actual retained count shown) and seven daily forecasts | New visible refresh at fetched-time expiry, stale/failed retention/retry, hourly clock and area-race tests. Live Klang data loaded. No schedule/deployment changed or current scheduler log audit performed | Citizen / Volunteer Home |
+| Official warnings | Selected town/district, Selangor statewide and KL matching; validated cached feed | Admin now removes stale/expired cards on time, refreshes each visible minute, includes KL. Controlled positive/negative cases; live cached feed had no active warnings. Admin hourly forecast remains one-shot, separate from warning refresh | Home / Alerts; Admin Weather & Alerts |
+| Nearby updates / shared town | 30 km nearest-five + View all, official warnings and fresh station observations; browse town separate from saved notification town | Prior GPS/shared-town evidence retained. Overnight KL label and Volunteer map link verified; selected town restored to Klang | Home picker / Nearby updates / Map / Alerts |
+| Rain advisory | Fresh selected-town forecast ≥80% within next two hours; grouped and deduplicated | Existing controlled tests; qualifying scheduled live event and exact deployed advisory coverage still pending. Not a measured-rain alert | Citizen Alerts |
+| Notification town sync | Settings and passive Citizen indicator distinguish saving/confirmed/failed/off; bounded preflight, retry and account/town guards | New race/timeout/recovery tests; live KL confirmed then restored Klang; read-only hosted preference matched Klang. No forced push or receipt resets | Citizen Settings; passive pending/failure notice |
+| In-app SOS Alerts / web push | Existing SOS history events and browser opt-in/sender path | Historical open Alerts sequence verified. Prior owner-confirmed Windows receipts retained as historical evidence; no new closed-tab or real-phone delivery check overnight | Citizen Alerts / Settings |
+| Water level / measured rainfall | Manual JPS files and shared station pins/cards; missing observations remain unavailable, source timestamps shown | Collector fixtures passed overnight; no live scrape/file refresh, import or recurring retrieval. Source dates govern freshness; old data is not live | Citizen / Volunteer Map → Water level / Rainfall |
+| Shelters | JKM flood-only manual PPS file, counts/source times/map focus/directions | Fixture checks passed; no new collection or deployment. Real-phone checks pending | Map → Shelters / PPS |
+| Radar / rain forecast map | RainViewer observations and separate experimental Open-Meteo spatial forecast playback, within frame | Prior browser evidence retained; no new provider integration. Spatial numerical quota and renderer distribution/licence obligations remain unresolved; no flood-safe route guarantee | Map → Radar / Forecast |
+| AI assistance / priority | Approved FastAPI/Pydantic/Gemini boundary; not connected | Contracts, deterministic priority policy, implementation and multilingual evaluation still required; not part of this run | About; future Admin enrichment |
+| Release / infrastructure | Six separate verified local feature commits; no push or deployment | Full regression results in report/catalogue. Docker engine and Deno unavailable: local SQL/RLS/Edge tests not executed. Production-bundle advisories retained | Git log; report; test catalogue |
+
+## Next acceptance work (requires its own approved increment where applicable)
+
+- [ ] Physical-phone sign-in, permissions, upload, layout, resume and Google Maps handoff.
+- [ ] Local database security/transaction suites when Docker is available; Edge tests when Deno is available.
+- [ ] Documented simultaneous Volunteer claim, pending/revoked denial and unrelated-Citizen/photo access checks.
+- [ ] Authorised deployment and qualifying live rain-advisory/scheduler checks.
+- [ ] Distinct closed-tab SOS/weather push and real-phone delivery checks.
+- [ ] Resolve spatial-provider quotas and renderer distribution terms before release.
+- [ ] Approval email configuration and delivery, AI contract/policy/evaluation when approved.
+
+[Test catalogue](RESCUE_FLOW_TEST_CATALOGUE.md) maps reproducible checks to features.
+The sections below preserve dated evidence and former status claims; they are not
+an alternative current matrix. In particular, old 10 km, FloodHub, unconnected
+rescue, old commit, and pending-progress descriptions are superseded above.
+
+# Historical evidence and former status (preserved)
+
 # RescuFlow status and verification checklist
 
 ## Shared selected town and current location — 21 November 2026

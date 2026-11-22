@@ -3,6 +3,41 @@
 Mobile-first Citizen and Volunteer application using React, Vite and TypeScript.
 The approved product guidance is in ../AGENTS.md, ../DESIGN.md and the v3 handover.
 
+## Current application guide — 22 November 2026
+
+Firebase Authentication supplies identity; Supabase stores profiles, original SOS,
+private photos, review decisions and Volunteer missions. Current Home uses the
+owned Track source for request summaries. Home forecasts refresh at cache expiry
+while visible and recover on resume. Citizen Settings shows the selected town and
+whether its notification target is confirmed, pending, failed or off.
+
+| Entry point | Current behavior |
+| --- | --- |
+| `/`, `/map`, `/alerts` | Citizen Home, shared flood layers and town-aware Alerts |
+| `/access`, `/login`, `/signup`, `/reset-password` | Firebase Citizen identity |
+| `/sos`, `/track`, `/requests/:id` | Protected saved SOS and server-confirmed tracking |
+| `/profile`, `/settings`, `/about` | Profile, browser notification settings and current implementation explanation |
+| `/volunteer/login`, `/volunteer/signup`, `/volunteer/account` | Firebase identity, application and approval status |
+| `/volunteer/home`, `/volunteer/map`, `/volunteer/activity` | Approved Volunteer Home, cases/layers and mission progress |
+| `/volunteer/missions`, `/volunteer/missions/:id` | Protected approved mission list/details |
+| `/admin/` on port 5174 | Separate reviewer-protected Admin application |
+
+Use the same existing host (`localhost` or `127.0.0.1`) as your signed-in browser;
+these are different browser origins and may have different saved sessions/towns.
+Start from `npm run dev` in this directory; start Admin separately in `admin-web`.
+The six overnight features are **local commits only**, not a new hosted release.
+No JPS/JKM refresh, database migration, push or deployment occurred in that run.
+
+AI analysis and approval email delivery are not connected. Browser push depends
+on permission and device support; foreground location and external navigation do
+not guarantee background tracking or flood-safe routing. Manual observations keep
+their actual source times. Admin warning cards auto-refresh; its separate hourly
+forecast panel retains its existing town/manual-refresh behavior.
+
+- [Current status and remaining acceptance](../docs/RESCUE_FLOW_CHECKLIST.md)
+- [Reproducible test catalogue](../docs/RESCUE_FLOW_TEST_CATALOGUE.md)
+- [Overnight report and viewing guide](../docs/reports/2026-11-22-morning-report.md)
+
 ## Rain forecast map layer — 21 November 2026
 
 Citizen **Map → Forecast** and approved Volunteer **Map → Flood → Forecast**
@@ -67,7 +102,10 @@ once, then reload the map. See [manual update guide](../docs/JPS_MANUAL_UPDATES.
 This uses `public/data/jps-water-levels.json`; no Docker, database write, JPS
 schedule, or hosted deployment is added. Rainfall and official warnings stay separate.
 
-## Confirmed migration direction — 4 November 2026
+## Historical migration milestone — 4 November 2026
+
+This dated milestone is retained for history. Its then-future rescue/Realtime
+increments are now implemented; the current application guide above supersedes it.
 
 Firebase Authentication stays. The active registration adapter now uses Supabase
 PostgreSQL, private Storage and Edge Functions/database transactions. Existing
@@ -374,7 +412,10 @@ Build includes TypeScript project checks. Vitest uses one thread worker because
 fork workers timed out in the development environment. Fonts are served locally
 from public/fonts with their SIL OFL licence.
 
-## Implemented routes
+## Historical prototype routes and boundaries — October 2026
+
+The remainder of this section documents the retired design preview. It does not
+describe current product routes or connected services; use the current guide above.
 
 | Route | Purpose |
 | --- | --- |
