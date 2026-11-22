@@ -31,22 +31,10 @@ Use the same browser origin and Citizen account as your saved Profile.
 
 ![Labelled request-only contact edit test](evidence/2026-11-22-flow-fixes/fix1-contact-edit-test.jpg)
 
-## Remaining approved steps
-
-2. Home scroll restoration and Volunteer Home order.
-3. Manual refresh and dated last-known nearby updates.
-4. Citizen in-app rescue events and navigation badges.
-5. Direct approved Volunteer login.
-6. One canonical Missions page.
-7. Private assigned chat/phone.
-8. Safe available/ongoing case-map summaries.
-
-Backend changes will be prepared/tested locally where possible, not deployed.
-
 ## 2. Home order and Back position
 
 Volunteer Home now orders Dashboard, Available cases, Quick Actions, then Forecast.
-Layout commit: 80b8532. Fifteen focused tests passed; normal Volunteer Home at
+Layout commit: 80b8532; Back-restoration commit: 7489c72. Fifteen focused tests passed; normal Volunteer Home at
 375 x 812 stayed within the frame with no horizontal overflow.
 
 Home remembers each history entry's scroll position, scoped to the account and
@@ -191,3 +179,42 @@ live check. No precise locations of other Volunteers are exposed.
 **Where to check:** Volunteer Map → Cases. After migration deployment, open a pin
 or listed case; available/own cases link to Missions. Other ongoing cases show a
 read-only summary. Flood layers remain under Flood.
+
+## Verification follow-up and remaining acceptance
+
+The first complete sweep exposed an outdated Track test mock missing the real
+SessionContext export. Its partial mock now preserves that export; the four-file
+Track/communication/shell recovery run passed all 11 tests. A fresh full run is
+being recorded separately, preserving the first run's diagnostic evidence.
+
+No new hosted SOS, approval, mission, chat, role or notification preference writes
+were made. The one live Alerts read receipt is browser-local. No pushes or
+deployments, no new schedules, and no JPS/JKM scraping or file refresh occurred.
+Local SQL synthetic fixtures were rolled back. Existing labelled hosted records
+remain untouched. Unrelated workspace edits were preserved.
+
+Still separate from this implementation:
+
+- Authorised hosted migrations 202611220001/220002 and reconciliation of their
+  raw-applied local migration history before future CLI migration work.
+- Two-account real chat, actual phone/Google Maps handoff and coloured case pins
+  after those migrations; no messages or calls have been sent in this run.
+- Fresh both-method physical sign-in; real populated Citizen Profile autofill;
+  pending/revoked/other-account hosted acceptance and concurrent Volunteer claims.
+- Exact narrow-phone/large-text/keyboard layout and physical-device regression.
+- Approval-email delivery, closed-tab/real-phone push, AI and unrelated external
+  integration acceptance remain outside these eight fixes.
+
+### Linked Volunteer warning destination follow-up
+
+Final route inspection found Volunteer Nearby linked to Alerts while its official
+feed was disabled there. Enabled that same real feed and suppressed Citizen /
+scenario SOS records on the normal Volunteer warning page. Browsing another town
+continues to leave selected Klang unchanged. RED reproduced the missing warning;
+17 focused warning/Alerts/scope tests passed after correction. Live Volunteer
+Alerts showed Subang Jaya/Petaling, real MET cache time, no active matching warning,
+and selected Klang unchanged. This follow-up was verified separately after the
+81-file / 418-test clean regression; it adds one focused regression test.
+
+**Where to check:** Volunteer Home → Nearby updates → a weather warning, or
+Volunteer Alerts with a viewing town. Refresh latest uses the same real feed.

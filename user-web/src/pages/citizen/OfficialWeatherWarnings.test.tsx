@@ -17,6 +17,12 @@ vi.mock('./notificationData', async original => ({
 }));
 const now = Date.parse('2026-11-21T15:00:00+08:00');
 const warning = { title: 'THUNDERSTORMS WARNING', detail: 'TEST ONLY: Selangor (Petaling)', issuedAt: '2026-11-21T14:30:00+08:00', validFrom: '2026-11-21T14:00:00+08:00', validTo: '2026-11-21T18:00:00+08:00' };
+it('opens real warnings from Volunteer Nearby without loading Citizen or scenario SOS updates', async () => {
+  setup(); render(<MemoryRouter initialEntries={['/volunteer/alerts?area=Subang%20Jaya']}><Alerts /></MemoryRouter>);
+  expect(await screen.findByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeVisible();
+  expect(screen.queryByText('Old sample weather')).toBeNull();
+  expect(screen.queryByText('TEST ONLY SOS approved')).toBeNull();
+});
 function setup() {
   vi.setSystemTime(now);
   vi.stubEnv('VITE_SUPABASE_URL', 'https://weather.example.test'); vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'public-test-key');
