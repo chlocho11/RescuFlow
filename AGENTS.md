@@ -26,7 +26,9 @@ for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coord
 - Supabase PostgreSQL is the application database. Supabase private Storage,
   trusted Edge Functions/database commands, and authorised Realtime updates
   provide application persistence, uploads, commands, and live updates.
-- Python, FastAPI, Pydantic, and Gemini are the approved dedicated AI boundary.
+- Python, FastAPI, Pydantic, and OpenAI are the approved dedicated AI boundary
+  (owner-approved provider change, 24 November 2026). The current AI increment is
+  local only; provider spending and hosted deployment are not authorised.
   Implementation and evaluation status belongs in the checklist.
 - Google Maps JavaScript API supplies maps. Browser geolocation is foreground.
   Volunteer navigation hands off to Google Maps using the assigned rescue location.
@@ -81,7 +83,7 @@ for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coord
    decline, release, and reassignment policies require a separate decision.
 
 Trusted Supabase application commands orchestrate authenticated server-to-server
-AI processing. Browsers must not call Gemini or FastAPI directly. FastAPI handles
+AI processing. Browsers must not call OpenAI or FastAPI directly. FastAPI handles
 AI processing rather than application CRUD, authentication, approvals, or missions.
 
 Preserve original facts separately from enrichment. Validate output with Pydantic
