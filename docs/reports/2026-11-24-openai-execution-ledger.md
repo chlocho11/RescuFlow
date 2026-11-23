@@ -67,14 +67,14 @@ RPC contracts: `get_sos_ai_assessment(p_reference)`,
 | Task | Status | Actual evidence / commit |
 | --- | --- | --- |
 | 0 Baseline/access/contracts | Complete (initial baseline) | 38 focused tests / 5 files passed; package and local DB access verified |
-| 1 Assessment service | In progress | Service agent |
-| 2 Evidence selection | Pending | Depends on service contract |
-| 3 Local storage/worker | In progress | Persistence agent |
-| 4 Admin assessment/review | In progress | Frontend component work; integration pending |
-| 5 Volunteer resources | Pending | Reviewed projection |
-| 6 Area briefings | Pending | Separate privacy projection |
-| 7 Evaluation/integrated flow | Pending | Synthetic local data only |
-| 8 Regression/report | Pending | Reserved 04:30–05:30 MYT |
+| 1 Assessment service | Implemented locally / controlled checks passed | `f2e3e83`; real provider check excluded |
+| 2 Evidence selection | Implemented locally / partial source wiring | `761578f`; forecast/warning local-cache adapter not wired |
+| 3 Local storage/worker | Implemented locally / targeted checks passed | `a5285fd`; no full HTTP/DB or concurrent-session acceptance |
+| 4 Admin assessment/review | Implemented locally / controlled route checked | `d5c67d7`; real generated result/review acceptance pending |
+| 5 Volunteer resources | RPC foundation only | UI deferred at final-hour boundary |
+| 6 Area briefings | Persistence/RPC foundation only | Generator, projections, counts and UI deferred |
+| 7 Evaluation/integrated flow | Incomplete | No provider calls or 60-report evaluation; full local AI workflow not run |
+| 8 Regression/report | Complete for the delivered partial scope | 84 files / 444 frontend tests; 49 Python + 7 adapter + 14 Admin; SQL rollback suites; both builds/lint; morning report |
 
 ## Access blockers and boundaries
 
@@ -96,3 +96,42 @@ RPC contracts: `get_sos_ai_assessment(p_reference)`,
   output parsing, refusal handling, explicit timeouts and `max_retries=0` are
   supported. Model configuration remains explicit; no model/provider call ran.
 - No synthetic records have been created by this run at this baseline checkpoint.
+
+## Final verification window
+
+- Environment clock advanced during tool waits: observed at 04:20 and 05:08 MYT.
+  The cutoff was not extended. Agents were told to stop new features and stabilise
+  the started slices; remaining scope is explicitly incomplete.
+- Lead Python run after initial review repairs: **47 passed** (39 service/selector,
+  8 worker), exit 0, 9.43 seconds; one upstream Starlette HTTP client deprecation.
+- Lead manual-file adapter run: **7 passed**, including actual selector integration
+  with synthetic temporary files. Source timestamps and historical labels retained.
+- Lead Admin component run: **14 passed**, exit 0, 12.08 seconds.
+- Both frontend builds and lint checks exited 0. Existing chunk warnings and three
+  shared lint warnings remain. Normal-route test passed in the running regression.
+- Lead actual local PostgreSQL jobs/security suites both exited 0 with ROLLBACK.
+  Final local counts: jobs **0**, assessments **0**, briefings **0**, reports owned
+  by synthetic `ai-test-*` identities **0**. Existing input-version metadata and
+  unrelated local records were preserved.
+- Independent read-only review reproduced and rechecked fixes for station-derived
+  household depth, context numbers citing the wrong evidence, libpq environment
+  loopback bypass, and forecast/warning freshness. Broader semantic truth remains
+  a human-review/model-evaluation concern, not a proven guarantee.
+- At 05:18 MYT, read-only Chrome inspection of the existing Admin request showed
+  the AI panel, honest unavailable state, original Citizen report and no horizontal
+  document overflow. No review action was clicked or hosted record changed.
+- Redacted excerpt persistence mismatch was repaired in `1606bd0`: markers cannot
+  be accepted as original report evidence. Prompt and regression enforce citing
+  unchanged non-redacted fragments. Final Python run: **49 passed**, exit 0,
+  10.04 seconds, with actual official SDK mock-transport serialization/parsing
+  verification and no provider/network request.
+- Full frontend regression completed **05:22:07 MYT**, exit 0: **84 files / 444
+  tests passed**. Run started 05:12:26; temporary keep-awake request released.
+  Evidence is in `evidence/2026-11-24-openai/full-regression/{console.txt,run.json}`.
+- 05:23 MYT provider-disabled real localhost HTTP smoke: health 200 with explicit
+  unavailable/false configuration; unauthenticated assessment POST 401. Temporary
+  Uvicorn process stopped after checks. No OpenAI call or server left running.
+- Feature commits: `f2e3e83`, `761578f`, `a5285fd`, `d5c67d7`; final validation/SDK
+  regression repair: `1606bd0`. Documentation is a separate closing local commit.
+- Unfinished Task 5/6/7 scope remains listed above; local verification does not
+  grant deployment or spending approval. No future run was scheduled.

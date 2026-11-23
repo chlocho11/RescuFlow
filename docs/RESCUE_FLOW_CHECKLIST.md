@@ -1,3 +1,23 @@
+# AI increment — 24 November 2026 (local only, partial)
+
+The owner approved OpenAI in place of Gemini for the five-function local pilot.
+See the [morning report](reports/2026-11-24-openai-morning-report.md) and
+[execution ledger](reports/2026-11-24-openai-execution-ledger.md).
+
+| Slice | Implementation / verification | Remaining acceptance |
+| --- | --- | --- |
+| SOS understanding, conflicts/unknowns | Authenticated FastAPI/Pydantic service and real SDK adapter; synthetic controlled checks | No real OpenAI calls or multilingual quality evaluation |
+| Flood evidence | Timestamped, nearest-five/30 km selection and manual-file normalization; historical/freshness checks | Worker forecast/official-warning cache wiring incomplete |
+| Persistence/worker | New migration applied locally only; jobs, leases, version guards, resource review and private reads; rollback SQL tests pass | No full local worker HTTP/DB or concurrent-session acceptance; no hosted deployment |
+| Admin assessment | Normal SOS detail route contains the separate advisory panel; controlled tests/build/lint pass | No generated real AI result or live resource-review mutation tested |
+| Volunteer preparation | Protected reviewed-resource RPC only | UI and normal-route integration not implemented |
+| Area briefing | Private separate-audience storage/read RPC only | Generator, trusted aggregate builder, UI, caching and evaluation not implemented |
+
+Provider calls: **0**. Hosted mutations, push and deployment: **none**. The full
+regression result, exact counts and viewing steps are in the morning report.
+These AI-specific rows supersede the older unimplemented-AI row below; other
+features retain their dated verification boundaries.
+
 # RescuFlow current status — 23 November 2026
 
 This matrix supersedes the historical status sections below. Inspect source and the

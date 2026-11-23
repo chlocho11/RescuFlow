@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-24T05:11:13.5099391+08:00",
+  "finishedAt": "2026-11-24T05:11:26.4349868+08:00",
+  "exitCode": 1,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/test/AdminAiRoute.test.tsx"
+  ]
+}

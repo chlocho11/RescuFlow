@@ -1,0 +1,62 @@
+{
+  "adminComponents": {
+    "command": "node user-web/node_modules/vitest/vitest.mjs run --config admin-web/src/features/ai/vitest.config.ts",
+    "passed": 14,
+    "exitCode": 0
+  },
+  "buildsAndLint": {
+    "adminBuildExit": 0,
+    "userBuildExit": 0,
+    "userLintExit": 0,
+    "adminLintExit": 0,
+    "remainingWarnings": "Existing shared three lint warnings and bundle size advisories"
+  },
+  "database": {
+    "retainedJobs": 0,
+    "notes": "Both suites rollback; no multi-session concurrency or full HTTP/DB worker smoke",
+    "retainedBriefings": 0,
+    "securitySuiteExit": 0,
+    "retainedAssessments": 0,
+    "retainedSyntheticReports": 0,
+    "jobsSuiteExit": 0
+  },
+  "scope": "Synthetic controlled tests; no provider calls or hosted writes",
+  "recordedAtMYT": "2026-11-24T05:20:00+08:00",
+  "fullFrontendRegression": {
+    "startedAt": "2026-11-24T05:12:26+08:00",
+    "passedFiles": 84,
+    "powerRequestReleased": true,
+    "exitCode": 0,
+    "passedTests": 444,
+    "finishedAt": "2026-11-24T05:22:07+08:00"
+  },
+  "manualAdapter": {
+    "command": "service Python -m unittest discover -s scripts/tests -p test_ai_local_evidence.py -v",
+    "passed": 7,
+    "exitCode": 0
+  },
+  "browser": {
+    "horizontalOverflow": false,
+    "originalReportPresent": true,
+    "aiPanelPresent": true,
+    "unavailableState": true,
+    "hostedMutation": false,
+    "mode": "Read-only existing Admin page",
+    "reviewClicked": false
+  },
+  "python": {
+    "warning": "Upstream Starlette httpx deprecation",
+    "command": "./ai-service/.venv/Scripts/python.exe -m pytest ai-service/tests -q",
+    "durationSeconds": 10.04,
+    "passed": 49,
+    "exitCode": 0
+  },
+  "localHttp": {
+    "openaiRequestMade": false,
+    "providerConfigured": false,
+    "healthStatus": 200,
+    "serviceStatus": "unavailable",
+    "temporaryServiceStopped": true,
+    "unauthenticatedAssessmentStatus": 401
+  }
+}
