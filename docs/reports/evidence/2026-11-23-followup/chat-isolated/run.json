@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-23T12:07:28.5866579+08:00",
+  "finishedAt": "2026-11-23T12:08:00.9254100+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/features/rescue-communication/RescueCommunication.test.tsx"
+  ]
+}

@@ -1,0 +1,137 @@
+Rollback-only local Supabase checks, 23 November 2026
+CHECK citizen_sos_review
+BEGIN
+INSERT 0 1
+INSERT 0 2
+SET
+                                                         set_config
+----------------------------------------------------------------------------------------------------------------------------
+ {"sub":"sos-review-test-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                        set_config
+--------------------------------------------------------------------------------------------------------------------------
+ {"sub":"sos-review-test-admin","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                         set_config
+----------------------------------------------------------------------------------------------------------------------------
+ {"sub":"sos-review-test-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+ROLLBACK
+CHECK citizen_sos_missions
+BEGIN
+INSERT 0 3
+INSERT 0 1
+SET
+                                                       set_config
+-------------------------------------------------------------------------------------------------------------------------
+ {"sub":"mission-test-pending","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"mission-test-a","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"mission-test-b","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                       set_config
+-------------------------------------------------------------------------------------------------------------------------
+ {"sub":"mission-test-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+ROLLBACK
+CHECK citizen_sos_progress
+BEGIN
+INSERT 0 2
+INSERT 0 1
+SET
+                                                      set_config
+----------------------------------------------------------------------------------------------------------------------
+ {"sub":"progress-assignee","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+ accept_sos_mission
+--------------------
+
+(1 row)
+
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"progress-other","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                      set_config
+----------------------------------------------------------------------------------------------------------------------
+ {"sub":"progress-assignee","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                     set_config
+---------------------------------------------------------------------------------------------------------------------
+ {"sub":"progress-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+ROLLBACK
+CHECK sos_communication
+BEGIN
+DO
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+SET
+                                                   set_config
+-----------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+DO
+RESET
+INSERT 0 1
+SET
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-volunteer","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                    set_config
+------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-citizen","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":false}
+(1 row)
+
+DO
+RESET
+UPDATE 1
+SET
+                                                    set_config
+-------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-volunteer","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+                                                     set_config
+--------------------------------------------------------------------------------------------------------------------
+ {"sub":"chat-no-contact","aud":"rescuflow","iss":"https://securetoken.google.com/rescuflow","email_verified":true}
+(1 row)
+
+DO
+SET
+DO
+ROLLBACK

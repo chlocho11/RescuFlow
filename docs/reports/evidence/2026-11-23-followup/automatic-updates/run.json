@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-23T12:10:32.2524288+08:00",
+  "finishedAt": "2026-11-23T12:11:15.2488453+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/citizen/Track.test.tsx",
+    "src/pages/citizen/CitizenRescueEventsProvider.test.tsx",
+    "src/app/layouts/UserShellRescueEvents.test.tsx"
+  ]
+}

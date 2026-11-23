@@ -1,0 +1,24 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/citizen/Track.test.tsx > clears the previous person's records as soon as the UID changes 147ms
+ ✓ src/pages/citizen/Track.test.tsx > shows new requests and each stored mission stage automatically 788ms
+ ✓ src/app/layouts/UserShellRescueEvents.test.tsx > announces a new SOS event and updates both navigation counts while Track is absent 511ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > populates unread history without a notice then announces later generic events while Track is absent 58ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > projects rejection, persists receipts and synchronises storage changes 9ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > bounds hung reads, prevents overlap and recovers without a late overwrite 7ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > pauses hidden reads and clears data immediately on UID change 7ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > hides confirmed records on a failed refresh and restores them on reconnect 7ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > reports receipt failures without clearing unread events 9ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > shares one owned query with Home and Alerts default hooks 12ms
+ ✓ src/pages/citizen/CitizenRescueEventsProvider.test.tsx > projects only timed rescue transitions with one reference and no private facts 3ms
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  12:10:33
+   Duration  41.61s (environment 68%, setup 19%, import 6%, tests 4%, transform 2%, worker 1%)
+
+    Isolate  3 workers spawned · ~9.56s startup each (spawn + environment, per file)
+             at least ~19.13s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-followup/automatic-updates/results.json

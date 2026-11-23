@@ -1,0 +1,21 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps the case sheet open after acceptance and routes to the assigned rescue coordinates 864ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > uses one Missions workspace with Available, Active and Completed views 217ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > opens a selected case inside the canonical workspace and keeps it open after accepting 284ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/activity with return context preserved 27ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/missions/legacy-ref with return context preserved 15ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > leaves an unowned or missing selected case unavailable instead of exposing another mission 63ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not rewrite navigation when an accepted command finishes after leaving Missions 100ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > loads an older selected mission independently of the latest 100 missions 87ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not expose an unrelated row returned by a selected mission lookup 42ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > clears the previous selection and ignores its late result after changing cases 122ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps targeted denial private even if the capped list contains a matching mission 56ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  05:24:30
+   Duration  10.72s (environment 58%, tests 18%, import 11%, setup 10%, transform 3%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-followup/older-lookup-lead/results.json

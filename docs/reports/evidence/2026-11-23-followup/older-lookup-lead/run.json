@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-23T05:24:28.7238430+08:00",
+  "finishedAt": "2026-11-23T05:24:41.0508666+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/volunteer/LiveMissions.test.tsx"
+  ]
+}

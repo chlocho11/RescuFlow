@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-11-23T12:08:25.4522039+08:00",
+  "finishedAt": "2026-11-23T12:10:48.0500408+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/features/rescue-communication",
+    "src/pages/citizen/SosForm.test.tsx",
+    "src/pages/citizen/SosContactIntegration.test.tsx",
+    "src/pages/citizen/TrackingDetail.test.tsx",
+    "src/pages/volunteer/LiveMissions.test.tsx"
+  ]
+}
