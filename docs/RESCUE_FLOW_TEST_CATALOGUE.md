@@ -16,6 +16,8 @@ below was executed against the hosted app. See the dated
 
 **23 November redesigned-chat live UX pass:** new TEST ONLY assigned reference 68d0a97c-6539-4582-a609-3763d73bb45f has five genuine messages (three Citizen/two Volunteer), automatic arrival, Back-to-same-case, long multilingual wrapping, scroll preservation and outage/draft recovery. Two P2 UX issues remain: focus after send and faint input boundary. [Evidence, limits and viewing guide](reports/2026-11-23-redesigned-chat-live-ux.md).
 
+**23 November small chat fixes:** send-focus regressions reproduced first; 25 focused chat/access checks passed after the fix. Live Volunteer pointer and Citizen keyboard sends retained composer focus; stronger border computed correctly on both roles at 3.62:1 against white, with 375px frame bounds retained. Build/lint passed with existing unrelated warnings. [Viewing guide and exact limits](reports/2026-11-23-chat-small-fixes.md).
+
 ## Eight approved follow-up fixes — 22 November afternoon
 
 See the [implementation/viewing report](reports/2026-11-22-user-flow-fixes-report.md)

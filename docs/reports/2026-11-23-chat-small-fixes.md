@@ -1,6 +1,6 @@
 # Small chat fixes — 23 November 2026
 
-## 1. Composer focus
+## 1. Composer focus — committed as `1ed426b`
 
 The textarea remains focusable and temporarily read-only while sending. Pointer activation of Send preserves an already-focused composer; keyboard sends return focus after acknowledgement or failure if focus is still within the composer or on the page body. Moving to another control is respected. Hidden, unavailable/completed and unmounted chats are not deliberately refocused.
 
@@ -14,7 +14,7 @@ Where to check: Citizen → Track → **TEST ONLY — redesigned chat live check
 
 ## 2. Input boundary
 
-Pending in the next small local commit: strengthen the approved-palette input border from `#a8b5bf` (~2.09:1 against white) to `#768997` (~3.62:1).
+Changed the input border from `#a8b5bf` (~2.09:1 against white) to `#768997` (~3.62:1). Both live roles returned computed idle border `rgb(118, 137, 151)` on white. Focus styling remains visible. At 375 × 812 the frame and composer stayed within x=0/right=375/bottom=812, the 46 × 46 Send control stayed inside, and there was no horizontal overflow. Production build passed after the CSS change; temporary mobile emulation was reset.
 
 ## Limits
 

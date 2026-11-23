@@ -1,0 +1,30 @@
+{
+  "dateMYT": "2026-11-23",
+  "visibleMessageCount": 7,
+  "volunteerPointerSend": {
+    "draft": "",
+    "disabled": false,
+    "readOnlyAfterAcknowledgement": false,
+    "inputFocused": true
+  },
+  "phoneViewport": {
+    "horizontalOverflow": false,
+    "width": 375,
+    "height": 812,
+    "sendWidth": 46,
+    "sendHeight": 46,
+    "composerBottom": 812,
+    "frameRight": 375
+  },
+  "reference": "68d0a97c-6539-4582-a609-3763d73bb45f",
+  "citizenKeyboardSend": {
+    "draft": "",
+    "disabled": false,
+    "readOnlyAfterAcknowledgement": false,
+    "inputFocused": true
+  },
+  "whiteBackgroundContrast": 3.62,
+  "mobileEmulationReset": true,
+  "physicalPhoneKeyboardVerified": false,
+  "idleBorderBothRoles": "rgb(118, 137, 151)"
+}
