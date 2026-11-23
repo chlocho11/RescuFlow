@@ -1,6 +1,6 @@
 # RescuFlow test catalogue
 
-Updated 22 November 2026. This is the test index, not a claim that every test
+Updated 23 November 2026. This is the test index, not a claim that every test
 below was executed against the hosted app. See the dated
 [morning report](reports/2026-11-22-morning-report.md) for actual results and blockers.
 
@@ -9,6 +9,8 @@ below was executed against the hosted app. See the dated
 **Later Profile/Nearby/map follow-up:** 38 Profile/auth/SOS, 28 Nearby/Home and 24 map checks passed in focused runs; build/lint passed. Only the hosted map migration is applied. Three live ongoing pins and an accepted-case summary were verified. [Follow-up evidence and viewing guide](reports/2026-11-22-profile-nearby-map-followup.md).
 
 **23 November overnight partial result:** 13 chat tests, local security SQL and four concurrent transaction scenarios passed. Chat backend now hosted; no two-account browser exchange or full-suite rerun completed. Existing418-test result remains22November evidence. [Actual results and blockers](reports/2026-11-23-0500-report.md).
+
+**23 November live acceptance, 12:26–12:30 MYT:** a new labelled hosted SOS passed Citizen submission → Admin approval → Volunteer acceptance → En route → Assistance in progress → Completed. Citizen Track updated without refresh, both accounts exchanged messages automatically, and completed chat was read-only. Hosted read-only SQL corroborated completed status and exactly two messages/two sender roles. Navigate opened the saved point in Google Maps. No push/deployment. Full reload/screenshot tooling stalled; physical-phone and adversarial live checks remain separate. [Reference, results and viewing guide](reports/2026-11-23-live-chat-sos-report.md).
 
 ## Eight approved follow-up fixes — 22 November afternoon
 
