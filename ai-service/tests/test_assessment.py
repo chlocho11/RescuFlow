@@ -127,3 +127,13 @@ def test_bm_word_count_conflict_is_exposed():
     with pytest.raises(AssessmentError,match="invalid_output"):
         run(FixtureProvider(result),data)
 
+
+def test_redaction_placeholder_cannot_be_saved_as_original_report_excerpt():
+    data = request_data()
+    data["report"]["description"] += " Phone 012-3456789."
+    result = assessment_data()
+    result["resource_recommendations"][0]["excerpts"] = ["Phone [contact removed]."]
+    result["resource_recommendations"][0]["reason"] = "Contact needs confirmation."
+    with pytest.raises(AssessmentError,match="invalid_output"):
+        run(FixtureProvider(result),data)
+

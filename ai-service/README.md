@@ -10,6 +10,8 @@ From the repository root, create `ai-service/.venv` with Python 3.11+ and instal
 Run `ai-service/.venv/Scripts/python -m pytest ai-service/tests -q`.
 Tests inject a controlled provider at the external boundary; their results are not
 evidence of model quality, API latency, token billing or hosted operation.
+An in-memory HTTP transport check also exercises the installed official SDK's
+strict-schema serialization and Pydantic response parsing without external calls.
 
 Set server environment variables from `.env.example`; `.env` is not auto-loaded.
 Run `ai-service/.venv/Scripts/python -m uvicorn app.main:app --app-dir ai-service --host 127.0.0.1 --port 8010`.
@@ -33,6 +35,10 @@ Context numbers must come from the specifically cited evidence values. Bounded
 English/Malay subject checks reject monitoring-based household-depth claims;
 known resource quantity phrases are rejected even when that number appears in
 the people count. These checks cover documented patterns, not all paraphrases.
+Excerpts containing redaction placeholders are rejected because placeholders are
+not literal fragments of the durably saved original report. The prompt asks for
+unchanged non-redacted fragments; if none support a claim, generation may fail
+validation and remain unavailable rather than save a fictitious excerpt.
 These deterministic checks do not prove factual correctness or defeat all prompt
 injection. Human review remains mandatory. Names and arbitrary identifiers cannot
 be reliably removed with patterns: only synthetic inputs are approved for this pilot.
