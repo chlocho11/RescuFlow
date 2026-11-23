@@ -12,6 +12,8 @@ below was executed against the hosted app. See the dated
 
 **23 November live acceptance, 12:26–12:30 MYT:** a new labelled hosted SOS passed Citizen submission → Admin approval → Volunteer acceptance → En route → Assistance in progress → Completed. Citizen Track updated without refresh, both accounts exchanged messages automatically, and completed chat was read-only. Hosted read-only SQL corroborated completed status and exactly two messages/two sender roles. Navigate opened the saved point in Google Maps. No push/deployment. Full reload/screenshot tooling stalled; physical-phone and adversarial live checks remain separate. [Reference, results and viewing guide](reports/2026-11-23-live-chat-sos-report.md).
 
+**23 November chat redesign:** 60 focused tests passed (chat, adapter, protected routes/Back, auth, missions and Track); build/lint passed. Live existing completed history opened for both roles, Back restored the selected case, desktop/375px bounds and a 700-character unsent composer draft fit the frame. No new hosted messages, push or deployment. Screenshot/pixel inspection and physical-phone keyboard remain unverified. [Detailed evidence and viewing guide](reports/2026-11-23-chat-redesign.md).
+
 ## Eight approved follow-up fixes — 22 November afternoon
 
 See the [implementation/viewing report](reports/2026-11-22-user-flow-fixes-report.md)

@@ -1,0 +1,73 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/app/AccessFlow.test.tsx > asks guests to sign in for Track and returns Home when dismissed 1330ms
+ ✓ src/app/AccessFlow.test.tsx > preserves the protected intent through role selection 381ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase email sign-in with the entered credentials 1015ms
+ ✓ src/app/AccessFlow.test.tsx > does not create an account when passwords differ 1407ms
+ ✓ src/app/AccessFlow.test.tsx > collects Citizen IC without inheriting a sample profile or storing it locally 356ms
+ ✓ src/app/AccessFlow.test.tsx > uses Firebase password recovery without exposing the account existence 461ms
+ ✓ src/app/AccessFlow.test.tsx > requires email verification before collecting profile information 117ms
+ ✓ src/app/AccessFlow.test.tsx > does not report an unconnected profile as saved 992ms
+ ✓ src/app/AccessFlow.test.tsx > refreshes verified Firebase identity before showing the IC form 129ms
+ ✓ src/app/AccessFlow.test.tsx > opens /sos for a signed-in Citizen without phone verification 707ms
+ ✓ src/app/AccessFlow.test.tsx > opens /track for a signed-in Citizen without phone verification 410ms
+ ✓ src/app/AccessFlow.test.tsx > continues from the saved Citizen profile to the requested screen 339ms
+ ✓ src/app/AccessFlow.test.tsx > collects Volunteer IC and actual document selections without granting mission access 58ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending blocked then opens Home immediately when approval is refreshed 374ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved Google sign-ins without acknowledgement 1083ms
+ ✓ src/app/AccessFlow.test.tsx > opens Home on first and later approved email/password sign-ins without acknowledgement 2449ms
+ ✓ src/app/AccessFlow.test.tsx > offers a development preview without creating a Firebase session 492ms
+ ✓ src/app/AccessFlow.test.tsx > uses contact saved in the Citizen profile preview without saving IC or creating an identity 1308ms
+ ✓ src/app/AccessFlow.test.tsx > opens the alarm as a guest without asking for sign-in or playing audio 123ms
+ ✓ src/app/AccessFlow.test.tsx > preserves Profile through guest role selection 186ms
+ ✓ src/app/AccessFlow.test.tsx > keeps Volunteer navigation on shared information destinations 286ms
+ ✓ src/app/AccessFlow.test.tsx > keeps pending Volunteers out of Home after sign-in 67ms
+ ✓ src/app/AccessFlow.test.tsx > keeps rejected Volunteers out of Home after sign-in 56ms
+ ✓ src/app/AccessFlow.test.tsx > shows a recoverable error rather than Home when application loading fails 79ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination /volunteer/missions 143ms
+ ✓ src/app/AccessFlow.test.tsx > preserves only safe approved Volunteer destination https://example.test/steal 193ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps the case sheet open after acceptance and routes to the assigned rescue coordinates 1132ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > uses one Missions workspace with Available, Active and Completed views 446ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > opens a selected case inside the canonical workspace and keeps it open after accepting 395ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/activity with return context preserved 28ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > redirects legacy /volunteer/missions/legacy-ref with return context preserved 17ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > leaves an unowned or missing selected case unavailable instead of exposing another mission 130ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not rewrite navigation when an accepted command finishes after leaving Missions 304ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > loads an older selected mission independently of the latest 100 missions 154ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > does not expose an unrelated row returned by a selected mission lookup 91ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > clears the previous selection and ignores its late result after changing cases 202ms
+ ✓ src/pages/volunteer/LiveMissions.test.tsx > keeps targeted denial private even if the capped list contains a matching mission 106ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 1375ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 70ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 53ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 42ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 188ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps an acknowledged message when an older in-flight poll finishes afterwards 131ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not overlap slow polls on reconnect and ignores late data from a previous account 59ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens the dedicated Citizen chat from an assigned request without an inline conversation 47ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > routes Volunteer chat separately and keeps completed history accessible 30ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows bubbles with Malaysia date separators and compact times without repeated sender labels 74ms
+ ✓ src/app/ChatAccess.test.tsx > opens a signed-in Citizen chat and returns to the selected request 724ms
+ ✓ src/app/ChatAccess.test.tsx > opens approved Volunteer chat and returns to its selected mission and filter 295ms
+ ✓ src/app/ChatAccess.test.tsx > keeps unapproved Volunteers out of the dedicated chat 46ms
+ ✓ src/app/ChatAccess.test.tsx > allows approved Volunteers to open a direct chat URL through the eligibility gate 94ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > keeps the request unchanged if cancellation is rejected by the service 993ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > never offers cancellation after assignment and keeps completed conversation read-only 121ms
+ ✓ src/pages/citizen/TrackingDetail.test.tsx > connects assigned communication without requiring a legacy Volunteer projection 60ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > loads only a validated private conversation through the trusted RPC 13ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > rejects wrong references, oversized or malformed messages and inconsistent completed permissions 10ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > requires the verified same Firebase owner before and after the command 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > passes the unchanged idempotency key and validates send acknowledgement 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > provides only a safe telephone handoff, never URL/control-code input 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > bounds a hung transport and cancels on caller abort 11ms
+
+ Test Files  6 passed (6)
+      Tests  60 passed (60)
+   Start at  14:16:07
+   Duration  103.05s (environment 53%, tests 22%, import 12%, setup 11%, transform 2%)
+
+    Isolate  6 workers spawned · ~9.41s startup each (spawn + environment, per file)
+             at least ~47.06s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-chat-redesign/final/results.json

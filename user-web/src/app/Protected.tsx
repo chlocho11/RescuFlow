@@ -55,7 +55,7 @@ export function Protected({
   if (session.requiresVerification) return <Navigate to={`${volunteer ? "/volunteer" : ""}/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
   if (session.uid && volunteer && location.pathname === "/volunteer/application-status") return <Outlet />;
   if (session.uid && volunteer && isVolunteerWorkspacePath(location.pathname)) return <VolunteerWorkspace key={session.uid} uid={session.uid} />;
-  if (session.uid && !volunteer && (location.pathname === "/sos" || location.pathname === "/track")) return <Outlet />;
+  if (session.uid && !volunteer && (location.pathname === "/sos" || location.pathname === "/track" || /^\/chat\/[\w-]+$/.test(location.pathname))) return <Outlet />;
   if (session.uid && !volunteer) return <Navigate to={`/account?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state} replace />;
   if (session.uid) return <Restricted><p>This Volunteer page is not available for signed-in accounts yet.</p>
     <Link to="/volunteer/home">Open Volunteer Home</Link></Restricted>;

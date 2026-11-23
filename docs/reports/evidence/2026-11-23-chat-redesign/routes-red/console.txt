@@ -1,0 +1,1269 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+stderr | src/app/ChatAccess.test.tsx > opens a signed-in Citizen chat and returns to the selected request
+No routes matched location "/account?returnTo=%2Fchat%2F00000000-0000-4000-8000-000000000001"
+
+ × src/app/ChatAccess.test.tsx > opens a signed-in Citizen chat and returns to the selected request 1619ms
+   → Unable to find role="heading" and name "TEST partner"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ × src/app/ChatAccess.test.tsx > opens approved Volunteer chat and returns to its selected mission and filter 1209ms
+   → Unable to find role="heading" and name "TEST partner"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ios-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"ios-navigation"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Back to Home"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-left"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"25"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"25"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m15 18-6-6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mHome[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"ios-navigation-title"[39m
+        [36m>[39m
+          [0mVolunteer access[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ios-navigation-balance"[39m
+        [36m/>[39m
+      [36m</header>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"ios-visually-hidden"[39m
+      [36m>[39m
+        [0mVolunteer access[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rf-restricted ios-restricted"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-shield-check"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m9 12 2 2 4-4"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<h2>[39m
+          [0mRestricted operational access[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0mThis Volunteer page is not available for signed-in accounts yet.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/home"[39m
+        [36m>[39m
+          [0mOpen Volunteer Home[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"rf-button"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/account"[39m
+        [36m>[39m
+          [0mReview application details[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ios-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"ios-navigation"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Back to Home"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-left"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"25"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"25"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m15 18-6-6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mHome[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"ios-navigation-title"[39m
+        [36m>[39m
+          [0mVolunteer access[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ios-navigation-balance"[39m
+        [36m/>[39m
+      [36m</header>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"ios-visually-hidden"[39m
+      [36m>[39m
+        [0mVolunteer access[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rf-restricted ios-restricted"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-shield-check"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m9 12 2 2 4-4"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<h2>[39m
+          [0mRestricted operational access[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0mThis Volunteer page is not available for signed-in accounts yet.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/home"[39m
+        [36m>[39m
+          [0mOpen Volunteer Home[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"rf-button"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/account"[39m
+        [36m>[39m
+          [0mReview application details[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/app/ChatAccess.test.tsx > keeps unapproved Volunteers out of the dedicated chat 1022ms
+   → Unable to find an element with the text: Pending approval. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ios-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"ios-navigation"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Back to Home"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-left"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"25"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"25"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m15 18-6-6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mHome[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"ios-navigation-title"[39m
+        [36m>[39m
+          [0mVolunteer access[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ios-navigation-balance"[39m
+        [36m/>[39m
+      [36m</header>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"ios-visually-hidden"[39m
+      [36m>[39m
+        [0mVolunteer access[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rf-restricted ios-restricted"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-shield-check"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m9 12 2 2 4-4"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<h2>[39m
+          [0mRestricted operational access[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0mThis Volunteer page is not available for signed-in accounts yet.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/home"[39m
+        [36m>[39m
+          [0mOpen Volunteer Home[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"rf-button"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/account"[39m
+        [36m>[39m
+          [0mReview application details[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ios-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"ios-navigation"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Back to Home"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-left"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"25"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"25"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m15 18-6-6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mHome[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"ios-navigation-title"[39m
+        [36m>[39m
+          [0mVolunteer access[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ios-navigation-balance"[39m
+        [36m/>[39m
+      [36m</header>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"ios-visually-hidden"[39m
+      [36m>[39m
+        [0mVolunteer access[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rf-restricted ios-restricted"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-shield-check"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m9 12 2 2 4-4"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<h2>[39m
+          [0mRestricted operational access[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0mThis Volunteer page is not available for signed-in accounts yet.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/home"[39m
+        [36m>[39m
+          [0mOpen Volunteer Home[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"rf-button"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/account"[39m
+        [36m>[39m
+          [0mReview application details[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/app/ChatAccess.test.tsx > allows approved Volunteers to open a direct chat URL through the eligibility gate 1049ms
+   → Unable to find role="heading" and name "TEST partner"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ios-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"ios-navigation"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Back to Home"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-left"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"25"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"25"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m15 18-6-6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mHome[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"ios-navigation-title"[39m
+        [36m>[39m
+          [0mVolunteer access[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ios-navigation-balance"[39m
+        [36m/>[39m
+      [36m</header>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"ios-visually-hidden"[39m
+      [36m>[39m
+        [0mVolunteer access[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rf-restricted ios-restricted"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-shield-check"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m9 12 2 2 4-4"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<h2>[39m
+          [0mRestricted operational access[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0mThis Volunteer page is not available for signed-in accounts yet.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/home"[39m
+        [36m>[39m
+          [0mOpen Volunteer Home[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"rf-button"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/volunteer/account"[39m
+        [36m>[39m
+          [0mReview application details[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ios-page"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ios-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33maria-label[39m=[32m"Back to Home"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-chevron-left"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"25"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"25"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m15 18-6-6 6-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0mHome[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"ios-navigation-title"[39m
+          [36m>[39m
+            [0mVolunteer access[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ios-navigation-balance"[39m
+          [36m/>[39m
+        [36m</header>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"ios-visually-hidden"[39m
+        [36m>[39m
+          [0mVolunteer access[0m
+        [36m</h1>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rf-restricted ios-restricted"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-shield-check"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 12 2 2 4-4"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<h2>[39m
+            [0mRestricted operational access[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0mThis Volunteer page is not available for signed-in accounts yet.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/volunteer/home"[39m
+          [36m>[39m
+            [0mOpen Volunteer Home[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"rf-button"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/volunteer/account"[39m
+          [36m>[39m
+            [0mReview application details[0m
+          [36m</a>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/ChatAccess.test.tsx > opens a signed-in Citizen chat and returns to the selected request
+TestingLibraryElementError: Unable to find role="heading" and name "TEST partner"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/app/ChatAccess.test.tsx:33:22
+     31|  open('/track');
+     32|  await userEvent.click(await screen.findByRole('link',{name:'Message'}…
+     33|  expect(await screen.findByRole('heading',{name:'TEST partner'})).toBe…
+       |                      ^
+     34|  await userEvent.click(screen.getByRole('link',{name:'Back to Track'})…
+     35|  expect(await screen.findByText('Returned to rescue')).toBeInTheDocume…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/app/ChatAccess.test.tsx > opens approved Volunteer chat and returns to its selected mission and filter
+TestingLibraryElementError: Unable to find role="heading" and name "TEST partner"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="ios-page"
+    >
+      <header
+        class="ios-navigation"
+      >
+        <a
+          aria-label="Back to Home"
+          data-discover="true"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-left"
+            fill="none"
+            height="25"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="25"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m15 18-6-6 6-6"
+            />
+          </svg>
+          <span>
+            Home
+          </span>
+        </a>
+        <span
+          class="ios-navigation-title"
+        >
+          Volunteer access
+        </span>
+        <span
+          aria-hidden="true"
+          class="ios-navigation-balance"
+        />
+      </header>
+      <h1
+        class="ios-visually-hidden"
+      >
+        Volunteer access
+      </h1>
+      <div
+        class="rf-restricted ios-restricted"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-shield-check"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+          />
+          <path
+            d="m9 12 2 2 4-4"
+          />
+        </svg>
+        <h2>
+          Restricted operational access
+        </h2>
+        <p>
+          This Volunteer page is not available for signed-in accounts yet.
+        </p>
+        <a
+          data-discover="true"
+          href="/volunteer/home"
+        >
+          Open Volunteer Home
+        </a>
+        <a
+          class="rf-button"
+          data-discover="true"
+          href="/volunteer/account"
+        >
+          Review application details
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="ios-page"
+    >
+      <header
+        class="ios-navigation"
+      >
+        <a
+          aria-label="Back to Home"
+          data-discover="true"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-left"
+            fill="none"
+            height="25"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="25"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m15 18-6-6 6-6"
+            />
+          </svg>
+          <span>
+            Home
+          </span>
+        </a>
+        <span
+          class="ios-navigation-title"
+        >
+          Volunteer access
+        </span>
+        <span
+          aria-hidden="true"
+          class="ios-navigation-balance"
+        />
+      </header>
+      <h1
+        class="ios-visually-hidden"
+      >
+        Volunteer access
+      </h1>
+      <div
+        class="rf-restricted ios-restricted"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-shield-check"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+          />
+          <path
+            d="m9 12 2 2 4-4"
+          />
+        </svg>
+        <h2>
+          Restricted operational access
+        </h2>
+        <p>
+          This Volunteer page is not available for signed-in accounts yet.
+        </p>
+        <a
+          data-discover="true"
+          href="/volunteer/home"
+        >
+          Open Volunteer Home
+        </a>
+        <a
+          class="rf-button"
+          data-discover="true"
+          href="/volunteer/account"
+        >
+          Review application details
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/app/ChatAccess.test.tsx:41:22
+     39|  state.role='volunteer'; open(`/volunteer/missions?tab=completed&case=…
+     40|  await userEvent.click(await screen.findByRole('link',{name:'Message'}…
+     41|  expect(await screen.findByRole('heading',{name:'TEST partner'})).toBe…
+       |                      ^
+     42|  await userEvent.click(screen.getByRole('link',{name:'Back to Missions…
+     43|  expect(await screen.findByText('Returned to rescue')).toBeInTheDocume…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/app/ChatAccess.test.tsx > keeps unapproved Volunteers out of the dedicated chat
+TestingLibraryElementError: Unable to find an element with the text: Pending approval. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="ios-page"
+    >
+      <header
+        class="ios-navigation"
+      >
+        <a
+          aria-label="Back to Home"
+          data-discover="true"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-left"
+            fill="none"
+            height="25"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="25"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m15 18-6-6 6-6"
+            />
+          </svg>
+          <span>
+            Home
+          </span>
+        </a>
+        <span
+          class="ios-navigation-title"
+        >
+          Volunteer access
+        </span>
+        <span
+          aria-hidden="true"
+          class="ios-navigation-balance"
+        />
+      </header>
+      <h1
+        class="ios-visually-hidden"
+      >
+        Volunteer access
+      </h1>
+      <div
+        class="rf-restricted ios-restricted"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-shield-check"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+          />
+          <path
+            d="m9 12 2 2 4-4"
+          />
+        </svg>
+        <h2>
+          Restricted operational access
+        </h2>
+        <p>
+          This Volunteer page is not available for signed-in accounts yet.
+        </p>
+        <a
+          data-discover="true"
+          href="/volunteer/home"
+        >
+          Open Volunteer Home
+        </a>
+        <a
+          class="rf-button"
+          data-discover="true"
+          href="/volunteer/account"
+        >
+          Review application details
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="ios-page"
+    >
+      <header
+        class="ios-navigation"
+      >
+        <a
+          aria-label="Back to Home"
+          data-discover="true"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-left"
+            fill="none"
+            height="25"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="25"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m15 18-6-6 6-6"
+            />
+          </svg>
+          <span>
+            Home
+          </span>
+        </a>
+        <span
+          class="ios-navigation-title"
+        >
+          Volunteer access
+        </span>
+        <span
+          aria-hidden="true"
+          class="ios-navigation-balance"
+        />
+      </header>
+      <h1
+        class="ios-visually-hidden"
+      >
+        Volunteer access
+      </h1>
+      <div
+        class="rf-restricted ios-restricted"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-shield-check"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+          />
+          <path
+            d="m9 12 2 2 4-4"
+          />
+        </svg>
+        <h2>
+          Restricted operational access
+        </h2>
+        <p>
+          This Volunteer page is not available for signed-in accounts yet.
+        </p>
+        <a
+          data-discover="true"
+          href="/volunteer/home"
+        >
+          Open Volunteer Home
+        </a>
+        <a
+          class="rf-button"
+          data-discover="true"
+          href="/volunteer/account"
+        >
+          Review application details
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/app/ChatAccess.test.tsx:48:22
+     46| it('keeps unapproved Volunteers out of the dedicated chat', async () =…
+     47|  state.role='volunteer'; state.approved=false; open(`/volunteer/chat/$…
+     48|  expect(await screen.findByText('Pending approval')).toBeInTheDocument…
+       |                      ^
+     49|  expect(load).not.toHaveBeenCalled();
+     50| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/app/ChatAccess.test.tsx > allows approved Volunteers to open a direct chat URL through the eligibility gate
+TestingLibraryElementError: Unable to find role="heading" and name "TEST partner"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="ios-page"
+    >
+      <header
+        class="ios-navigation"
+      >
+        <a
+          aria-label="Back to Home"
+          data-discover="true"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-left"
+            fill="none"
+            height="25"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="25"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m15 18-6-6 6-6"
+            />
+          </svg>
+          <span>
+            Home
+          </span>
+        </a>
+        <span
+          class="ios-navigation-title"
+        >
+          Volunteer access
+        </span>
+        <span
+          aria-hidden="true"
+          class="ios-navigation-balance"
+        />
+      </header>
+      <h1
+        class="ios-visually-hidden"
+      >
+        Volunteer access
+      </h1>
+      <div
+        class="rf-restricted ios-restricted"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-shield-check"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+          />
+          <path
+            d="m9 12 2 2 4-4"
+          />
+        </svg>
+        <h2>
+          Restricted operational access
+        </h2>
+        <p>
+          This Volunteer page is not available for signed-in accounts yet.
+        </p>
+        <a
+          data-discover="true"
+          href="/volunteer/home"
+        >
+          Open Volunteer Home
+        </a>
+        <a
+          class="rf-button"
+          data-discover="true"
+          href="/volunteer/account"
+        >
+          Review application details
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <div
+        class="ios-page"
+      >
+        <header
+          class="ios-navigation"
+        >
+          <a
+            aria-label="Back to Home"
+            data-discover="true"
+            href="/"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-chevron-left"
+              fill="none"
+              height="25"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="25"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m15 18-6-6 6-6"
+              />
+            </svg>
+            <span>
+              Home
+            </span>
+          </a>
+          <span
+            class="ios-navigation-title"
+          >
+            Volunteer access
+          </span>
+          <span
+            aria-hidden="true"
+            class="ios-navigation-balance"
+          />
+        </header>
+        <h1
+          class="ios-visually-hidden"
+        >
+          Volunteer access
+        </h1>
+        <div
+          class="rf-restricted ios-restricted"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-shield-check"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+            />
+            <path
+              d="m9 12 2 2 4-4"
+            />
+          </svg>
+          <h2>
+            Restricted operational access
+          </h2>
+          <p>
+            This Volunteer page is not available for signed-in accounts yet.
+          </p>
+          <a
+            data-discover="true"
+            href="/volunteer/home"
+          >
+            Open Volunteer Home
+          </a>
+          <a
+            class="rf-button"
+            data-discover="true"
+            href="/volunteer/account"
+          >
+            Review application details
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/app/ChatAccess.test.tsx:53:8
+     51| it('allows approved Volunteers to open a direct chat URL through the e…
+     52|  state.role='volunteer'; open(`/volunteer/chat/${ref}`,true);
+     53|  await waitFor(()=>expect(screen.getByRole('heading',{name:'TEST partn…
+       |        ^
+     54| });
+     55|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  14:09:23
+   Duration  16.88s (environment 43%, tests 30%, import 12%, setup 9%, transform 5%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-chat-redesign/routes-red/results.json

@@ -1,8 +1,11 @@
-import { useParams } from 'react-router';
-import { MobilePage } from '../../app/layouts/MobilePage';
+import { useLocation, useParams } from 'react-router';
+import { appBackState, pageReturn } from '../../app/navigation';
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
 export function Chat({ role = 'citizen' }: { role?: 'citizen' | 'volunteer' | 'admin' }) {
  const { id } = useParams();
+ const location = useLocation();
  if (role === 'admin' || !id) return <p role="status">Conversation unavailable. Citizen and assigned Volunteer only.</p>;
- return <MobilePage title="Messages" back={role === 'volunteer' ? `/volunteer/missions?tab=active&case=${encodeURIComponent(id)}` : '/track'} backLabel="Rescue"><RescueCommunication reference={id} initiallyOpen /></MobilePage>;
+ const fallback = role === 'volunteer' ? `/volunteer/missions?tab=active&case=${encodeURIComponent(id)}` : '/track';
+ const destination = pageReturn(location.state, fallback, role === 'volunteer' ? 'Missions' : 'Track');
+ return <RescueCommunication reference={id} mode="chat" back={{ ...destination, state: appBackState(location.state) }} />;
 }
