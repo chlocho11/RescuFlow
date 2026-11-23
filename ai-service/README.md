@@ -1,0 +1,55 @@
+# Local RescuFlow AI service
+
+This private FastAPI service implements validated SOS assessment using the official
+OpenAI Python SDK. It does not change SOS approval, priority, assignment or missions.
+No real provider request was made during the 24 November 2026 controlled tests.
+Area briefings and provider-quality evaluation remain unimplemented in this slice.
+
+From the repository root, create `ai-service/.venv` with Python 3.11+ and install
+`ai-service/.venv/Scripts/python -m pip install -e './ai-service[test,worker]'`.
+Run `ai-service/.venv/Scripts/python -m pytest ai-service/tests -q`.
+Tests inject a controlled provider at the external boundary; their results are not
+evidence of model quality, API latency, token billing or hosted operation.
+
+Set server environment variables from `.env.example`; `.env` is not auto-loaded.
+Run `ai-service/.venv/Scripts/python -m uvicorn app.main:app --app-dir ai-service --host 127.0.0.1 --port 8010`.
+`GET /health` honestly reports unavailable when the provider is absent.
+`POST /v1/assess-sos` requires `Authorization: Bearer <AI_SERVICE_TOKEN>` and a
+future UTC `AI_SERVICE_TOKEN_EXPIRES_AT`. No public browser CORS is enabled.
+Request/response contracts are in `app/contracts.py`; the complete synthetic
+HTTP example lives in `tests/test_service_auth.py` and `tests/helpers.py`.
+
+`OPENAI_MODEL` has no default. `AI_PROVIDER_ENABLED=false` is the safe local
+default; changing it requires a separately approved numeric provider-call budget.
+Finding a key does not grant spending approval. SDK retries are disabled, provider
+timeout is 30 seconds, total service deadline 45 seconds and concurrency is one.
+Worker attempts are independently bounded at two. Lost acknowledgements can still
+duplicate external charges; this service does not promise exactly-once billing.
+
+The service rejects invalid schemas, unknown references, non-source excerpts,
+unsupported numeric output, missing/conflicting submitted counts, unconfirmed
+resources and some unsafe operational claims. Resource categories are bounded.
+Context numbers must come from the specifically cited evidence values. Bounded
+English/Malay subject checks reject monitoring-based household-depth claims;
+known resource quantity phrases are rejected even when that number appears in
+the people count. These checks cover documented patterns, not all paraphrases.
+These deterministic checks do not prove factual correctness or defeat all prompt
+injection. Human review remains mandatory. Names and arbitrary identifiers cannot
+be reliably removed with patterns: only synthetic inputs are approved for this pilot.
+Common contact/identifier/coordinate patterns are minimized before provider input;
+exact coordinates, identity fields and request references are absent from the model
+contract. Prompts, report bodies and credentials are not logged by application code.
+Avoid enabling SDK/transport debug logging.
+
+Evidence selection uses trusted coordinates only, nearest five per type within
+30 km, station freshness strictly below 30 minutes, two-minute future clock
+tolerance, forecast fetch freshness below 15 minutes and warnings below 30 minutes.
+Older station readings are explicitly historical. Exact canonical scope matching
+retains broad warning labels. Selection never establishes household depth or route
+safety and never fetches a new external source. Lead-owned local adapters normalize
+existing approved cached/manual files before selection.
+
+SDK structured-output and timeout/retry references verified read-only:
+[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs),
+[official Python SDK](https://github.com/openai/openai-python).
+Installed model compatibility has not been checked through a paid request.
