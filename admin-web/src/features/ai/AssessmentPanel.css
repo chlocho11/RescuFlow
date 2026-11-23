@@ -1,0 +1,19 @@
+.ai-assessment { min-width: 0; display: grid; gap: 16px; padding: 18px; border: 1px solid var(--admin-line, #dedfdf); border-radius: 10px; background: white; overflow-wrap: anywhere; color: var(--admin-ink, #171a19); }
+.ai-assessment header { display: grid; gap: 5px; }
+.ai-assessment h3 { margin: 0 0 6px; font-size: 1rem; }
+.ai-assessment h4 { margin: 8px 0 4px; font-size: .94rem; }
+.ai-assessment p, .ai-assessment ul { margin: 5px 0; }
+.ai-assessment ul { padding-inline-start: 20px; }
+.ai-assessment summary { font-weight: 600; cursor: pointer; min-height: 36px; }
+.ai-assessment details { border-block-start: 1px solid var(--admin-line, #dedfdf); padding-block-start: 10px; min-width: 0; }
+.ai-assessment .ai-muted, .ai-assessment header p, .ai-assessment small { color: var(--admin-muted, #5e6562); font-size: .9rem; }
+.ai-assessment .ai-entry { border-inline-start: 2px solid #dbe6df; padding-inline-start: 12px; margin-block: 10px; }
+.ai-assessment blockquote { margin: 8px 0; padding-inline-start: 10px; border-inline-start: 2px solid #d5d8d6; color: #4a534e; white-space: pre-wrap; }
+.ai-assessment .ai-caution { background: #fff1cf; color: #754800; padding: 10px; border-radius: 6px; }
+.ai-assessment .ai-review { display: grid; gap: 6px; margin-block-start: 12px; }
+.ai-assessment textarea { width: 100%; min-width: 0; resize: vertical; border: 1px solid #9ba59e; border-radius: 6px; padding: 8px; }
+.ai-assessment button { min-height: 44px; border: 1px solid #b7c5bc; border-radius: 7px; padding: 8px 12px; background: #f3f7f4; color: #103e31; font: inherit; cursor: pointer; }
+.ai-assessment .ai-review button { justify-self: start; background: #103e31; color: white; }
+.ai-assessment .ai-refresh { justify-self: start; }
+.ai-assessment :focus-visible { outline: 2px solid #103e31; outline-offset: 3px; }
+@media (max-width: 380px) { .ai-assessment { padding: 12px; } .ai-assessment button { width: 100%; } }

@@ -1,0 +1,84 @@
+import { supabase } from '../../../../user-web/src/lib/supabase';
+
+export function object(value: unknown): Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw Error('Invalid AI response');
+  return Object.fromEntries(Object.entries(value));
+}
+export function text(value: unknown, max = 4000): string {
+  if (typeof value !== 'string' || value.length > max) throw Error('Invalid AI text');
+  return value;
+}
+export function list<T>(value: unknown, parse: (item: unknown) => T, max = 50): T[] {
+  if (!Array.isArray(value) || value.length > max) throw Error('Invalid AI list');
+  return value.map(parse);
+}
+export const texts = (value: unknown) => list(value, item => text(item));
+export function flag(value: unknown): boolean {
+  if (typeof value !== 'boolean') throw Error('Invalid AI flag');
+  return value;
+}
+export function count(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) throw Error('Invalid AI count');
+  return value;
+}
+export function timestamp(value: unknown): string {
+  const result = text(value, 100);
+  if (!Number.isFinite(Date.parse(result))) throw Error('Invalid AI timestamp');
+  return result;
+}
+const nullableText = (value: unknown) => value === null ? null : text(value);
+const nullableTime = (value: unknown) => value === null ? null : timestamp(value);
+const citations = (row: Record<string, unknown>) => ({ evidence_ids: texts(row.evidence_ids), excerpts: texts(row.excerpts) });
+export function resource(value: unknown) {
+  const row = object(value);
+  return { resource: text(row.resource), reason: text(row.reason), ...citations(row), confirmation_needed: flag(row.confirmation_needed) };
+}
+function evidenceItem(value: unknown) {
+  const row = object(value), kind = text(row.kind, 30);
+  if (!['rainfall', 'river_level', 'forecast', 'warning'].includes(kind)) throw Error('Invalid evidence kind');
+  if (!(row.value === null || typeof row.value === 'string' || (typeof row.value === 'number' && Number.isFinite(row.value)))) throw Error('Invalid evidence value');
+  return { id: text(row.id, 200), kind, source: text(row.source), observed_at: nullableTime(row.observed_at), issued_at: nullableTime(row.issued_at), fetched_at: timestamp(row.fetched_at), valid_until: nullableTime(row.valid_until), value: typeof row.value === 'string' ? text(row.value) : row.value, unit: nullableText(row.unit), scope: nullableText(row.scope), historical: row.historical === undefined ? false : flag(row.historical) };
+}
+function completed(row: Record<string, unknown>) {
+  const ai = object(row.assessment), provenance = object(row.provenance), usage = object(provenance.token_usage), bundle = object(row.evidence_bundle);
+  const result = {
+    assessment_id: text(row.assessment_id, 100), input_version: count(row.input_version),
+    assessment: {
+      summary: text(ai.summary),
+      reported_facts: list(ai.reported_facts, value => { const item = object(value); return { field: text(item.field), value: text(item.value), ...citations(item) }; }),
+      conflicts: list(ai.conflicts, value => { const item = object(value); return { field: text(item.field), description: text(item.description), ...citations(item) }; }),
+      unknowns: texts(ai.unknowns), clarification_questions: texts(ai.clarification_questions),
+      context_assessment: list(ai.context_assessment, value => { const item = object(value); return { statement: text(item.statement), evidence_ids: texts(item.evidence_ids) }; }),
+      resource_recommendations: list(ai.resource_recommendations, resource), limitations: texts(ai.limitations),
+    },
+    provenance: {
+      provider: text(provenance.provider, 100), model: text(provenance.model, 200), schema_version: text(provenance.schema_version, 100), prompt_version: text(provenance.prompt_version, 100), input_hash: text(provenance.input_hash, 200), evidence_ids: texts(provenance.evidence_ids), generated_at: timestamp(provenance.generated_at), duration_ms: count(provenance.duration_ms),
+      token_usage: { input_tokens: usage.input_tokens === null ? null : count(usage.input_tokens), output_tokens: usage.output_tokens === null ? null : count(usage.output_tokens), total_tokens: usage.total_tokens === null ? null : count(usage.total_tokens) },
+    },
+    evidence_bundle: { items: list(bundle.items, evidenceItem), limitations: texts(bundle.limitations) },
+    resources_reviewed: flag(row.resources_reviewed), evidence_stale: flag(row.evidence_stale),
+  };
+  const evidenceIds = new Set(['report:description', ...result.evidence_bundle.items.map(item => item.id)]);
+  const cited = [...result.assessment.reported_facts, ...result.assessment.conflicts, ...result.assessment.context_assessment, ...result.assessment.resource_recommendations];
+  if (cited.some(item => item.evidence_ids.some(id => !evidenceIds.has(id)))) throw Error('Unknown AI evidence');
+  return result;
+}
+export type Assessment = { state: 'queued' | 'processing' | 'failed' | 'unavailable' } | ({ state: 'succeeded' } & ReturnType<typeof completed>);
+export function parseAssessment(value: unknown): Assessment {
+  const row = object(value);
+  if (row.state === 'succeeded') return { state: 'succeeded', ...completed(row) };
+  if (row.state === 'queued' || row.state === 'processing' || row.state === 'failed' || row.state === 'unavailable') return { state: row.state };
+  throw Error('Unknown AI state');
+}
+export async function loadAssessment(reference: string, signal: AbortSignal) {
+  const response = await supabase.rpc('get_sos_ai_assessment', { p_reference: reference }).abortSignal(signal);
+  if (response.error) throw Error('AI assessment unavailable');
+  return parseAssessment(response.data);
+}
+export async function reviewResources(id: string, note: string, signal: AbortSignal) {
+  const response = await supabase.rpc('review_sos_ai_resources', { p_assessment_id: id, p_review_note: note.trim() }).abortSignal(signal);
+  if (response.error) throw Error('Review unavailable');
+  const row = object(response.data);
+  if (row.assessment_id !== id || row.resources_reviewed !== true) throw Error('Review not confirmed');
+  timestamp(row.reviewed_at);
+}

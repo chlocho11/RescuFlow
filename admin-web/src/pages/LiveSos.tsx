@@ -8,6 +8,7 @@ import { supabase } from "../../../user-web/src/lib/supabase";
 import { Section } from "../../../user-web/src/components/ui";
 import { ReportPhotos } from "../../../user-web/src/pages/citizen/ReportPhotos";
 import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
+import { AssessmentPanel } from "../features/ai/AssessmentPanel";
 
 type Row = {
   reference: string; received_at: string; status: keyof typeof labels;
@@ -269,6 +270,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
         </div>
         {facts.description && <p className="admin-report-text">{facts.description}</p>}
       </Section>
+      <AssessmentPanel reference={row.reference} revision={revision} />
       <Section title="Case details">
         <dl className="rf-facts">
           <div><dt>Water level</dt><dd>{facts.waterLevel}</dd></div>

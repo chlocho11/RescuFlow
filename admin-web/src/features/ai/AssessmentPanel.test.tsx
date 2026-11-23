@@ -1,0 +1,143 @@
+import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { AssessmentPanel } from './AssessmentPanel';
+import { StrictMode } from 'react';
+
+const rpc = vi.hoisted(() => vi.fn());
+vi.mock('../../../../user-web/src/lib/supabase', () => ({ supabase: { rpc } }));
+const assessmentId = '00000000-0000-4000-8000-000000000001';
+function result(overrides: Record<string, unknown> = {}) {
+  return {
+    state: 'succeeded', assessment_id: assessmentId, input_version: 1,
+    assessment: {
+      summary: 'TEST ONLY household requests assistance.',
+      reported_facts: [{ field: 'Reported need', value: 'Evacuation', evidence_ids: ['report:description'], excerpts: ['TEST ONLY need evacuation'] }],
+      conflicts: [{ field: 'People', description: 'Form and description disagree.', evidence_ids: ['report:description'], excerpts: ['TEST ONLY three people'] }],
+      unknowns: ['Water depth is unknown.'], clarification_questions: ['How many people need help?'],
+      context_assessment: [{ statement: 'No measured depth at the reported address.', evidence_ids: [] }],
+      resource_recommendations: [{ resource: 'Flotation equipment', reason: 'Reported evacuation need.', evidence_ids: ['report:description'], excerpts: ['TEST ONLY need evacuation'], confirmation_needed: true }],
+      limitations: ['TEST ONLY controlled output; no operational clearance.'],
+    },
+    provenance: { provider: 'openai', model: 'TEST-model', schema_version: '1', prompt_version: '1', input_hash: 'a'.repeat(64), evidence_ids: ['report:description'], generated_at: '2026-11-23T18:00:00Z', duration_ms: 15, token_usage: { input_tokens: 1, output_tokens: 1, total_tokens: 2 } },
+    evidence_bundle: { items: [], limitations: [] }, resources_reviewed: false, evidence_stale: false, error_code: null,
+    ...overrides,
+  };
+}
+beforeEach(() => { rpc.mockReset(); rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result(), error: null }) })); });
+afterEach(() => vi.useRealTimers());
+
+it('shows separately labelled interpretations, source excerpts, conflicts, unknowns and provenance', async () => {
+  render(<AssessmentPanel reference="TEST-case" />);
+  expect(await screen.findByText('TEST ONLY household requests assistance.')).toBeVisible();
+  expect(screen.getByText('Form and description disagree.')).toBeVisible();
+  expect(screen.getByText('Water depth is unknown.')).toBeVisible();
+  expect(screen.getByText('How many people need help?')).toBeVisible();
+  expect(screen.getAllByText('TEST ONLY need evacuation').length).toBeGreaterThan(0);
+  await userEvent.click(screen.getByText('Generation details'));
+  expect(screen.getByText(/TEST-model/)).toBeVisible();
+  expect(screen.getByText(/Original Citizen report remains/)).toBeVisible();
+  expect(rpc).toHaveBeenCalledWith('get_sos_ai_assessment', { p_reference: 'TEST-case' });
+});
+
+it('requires explicit review acknowledgement and never treats SOS approval as review', async () => {
+  let reviewed = false;
+  rpc.mockImplementation((command: string) => ({ abortSignal: async () => {
+    if (command === 'review_sos_ai_resources') { reviewed = true; return { data: { assessment_id: assessmentId, resources_reviewed: true, reviewed_at: '2026-11-23T18:01:00Z' }, error: null }; }
+    return { data: result({ resources_reviewed: reviewed }), error: null };
+  } }));
+  render(<AssessmentPanel reference="TEST-case" />);
+  const button = await screen.findByRole('button', { name: 'Confirm resource review' });
+  await userEvent.type(screen.getByRole('textbox', { name: 'Resource review note' }), 'TEST ONLY reviewed suitability');
+  await userEvent.click(button);
+  expect(await screen.findByText('Resources reviewed for this assessment.')).toBeVisible();
+  expect(rpc).toHaveBeenCalledWith('review_sos_ai_resources', { p_assessment_id: assessmentId, p_review_note: 'TEST ONLY reviewed suitability' });
+  expect(rpc.mock.calls.some(([command]) => /approve/.test(command))).toBe(false);
+});
+
+it('does not confirm review after a mismatched server acknowledgement', async () => {
+  rpc.mockImplementation((command: string) => ({ abortSignal: async () => command === 'review_sos_ai_resources'
+    ? { data: { assessment_id: 'different', resources_reviewed: true, reviewed_at: '2026-11-23T18:01:00Z' }, error: null }
+    : { data: result(), error: null } }));
+  render(<AssessmentPanel reference="TEST-case" />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Confirm resource review' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Resource review could not be confirmed');
+  expect(screen.queryByText('Resources reviewed for this assessment.')).toBeNull();
+});
+
+it.each(['queued', 'processing', 'failed', 'unavailable'])('renders %s honestly without sample recommendations', async state => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: { state }, error: null }) }));
+  render(<AssessmentPanel reference="TEST-case" />);
+  expect(await screen.findByText(state === 'queued' ? /Assessment queued/ : state === 'processing' ? /Assessment processing/ : /AI assessment unavailable/)).toBeVisible();
+  expect(screen.queryByText('Flotation equipment')).toBeNull();
+});
+
+it('blocks stale recommendations from review and clears prior case data when reference changes', async () => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result({ evidence_stale: true }), error: null }) }));
+  const { rerender } = render(<AssessmentPanel reference="TEST-case" />);
+  expect(await screen.findByText(/Evidence is outdated/)).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Confirm resource review' })).toBeNull();
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: null, error: { code: '42501' } }) }));
+  rerender(<AssessmentPanel reference="TEST-denied" />);
+  expect(screen.queryByText('TEST ONLY household requests assistance.')).toBeNull();
+  expect(await screen.findByText(/AI assessment unavailable/)).toBeVisible();
+});
+
+it('rejects malformed recommendation data instead of crashing or fabricating interpretation', async () => {
+  const data = result(); data.assessment.resource_recommendations[0].confirmation_needed = [42] as never;
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data, error: null }) }));
+  render(<AssessmentPanel reference="TEST-case" />);
+  expect(await screen.findByText(/AI assessment unavailable/)).toBeVisible();
+  expect(screen.queryByText('Flotation equipment')).toBeNull();
+});
+
+it('refreshes a revised assessment without carrying forward its old review', async () => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result({ resources_reviewed: true }), error: null }) }));
+  const { rerender } = render(<AssessmentPanel reference="TEST-case" revision={1} />);
+  await screen.findByText('Resources reviewed for this assessment.');
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result({ assessment_id: '00000000-0000-4000-8000-000000000002', input_version: 2 }), error: null }) }));
+  rerender(<AssessmentPanel reference="TEST-case" revision={2} />);
+  expect(screen.queryByText('Resources reviewed for this assessment.')).toBeNull();
+  expect(await screen.findByRole('button', { name: 'Confirm resource review' })).toBeVisible();
+});
+
+it('ignores late private data from a previous case', async () => {
+  let finish!: (value: unknown) => void;
+  rpc.mockImplementationOnce(() => ({ abortSignal: () => new Promise(resolve => { finish = resolve; }) }));
+  const { rerender } = render(<AssessmentPanel reference="TEST-old" />);
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: { state: 'queued' }, error: null }) }));
+  rerender(<AssessmentPanel reference="TEST-new" />);
+  await screen.findByText(/Assessment queued/);
+  await act(async () => finish({ data: result(), error: null }));
+  expect(screen.queryByText('TEST ONLY household requests assistance.')).toBeNull();
+});
+
+it('keeps explicit resource review available after React StrictMode effect recovery', async () => {
+  let reviewed = false;
+  rpc.mockImplementation((command: string) => ({ abortSignal: async (signal: AbortSignal) => {
+    if (signal.aborted) throw Error('aborted');
+    if (command === 'review_sos_ai_resources') { reviewed = true; return { data: { assessment_id: assessmentId, resources_reviewed: true, reviewed_at: '2026-11-23T18:01:00Z' }, error: null }; }
+    return { data: result({ resources_reviewed: reviewed }), error: null };
+  } }));
+  render(<StrictMode><AssessmentPanel reference="TEST-case" /></StrictMode>);
+  await userEvent.click(await screen.findByRole('button', { name: 'Confirm resource review' }));
+  expect(await screen.findByText('Resources reviewed for this assessment.')).toBeVisible();
+});
+
+it('labels older source readings as historical separately from the generation time', async () => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result({ evidence_bundle: { items: [{ id: 'TEST-river', kind: 'river_level', source: 'TEST ONLY station', observed_at: '2026-11-23T16:00:00Z', issued_at: null, fetched_at: '2026-11-23T17:00:00Z', valid_until: '2026-11-23T20:00:00Z', value: 2, unit: 'm', scope: 'TEST ONLY catchment', historical: true }], limitations: [] } }), error: null }) }));
+  render(<AssessmentPanel reference="TEST-case" />);
+  await screen.findByText('TEST ONLY household requests assistance.');
+  await userEvent.click(screen.getByText('Flood context and sources'));
+  expect(screen.getByText('Historical reading')).toBeVisible();
+  expect(screen.getByText(/Observed: 2026-11-23T16:00:00Z/)).toBeVisible();
+});
+
+it('rejects fabricated evidence identifiers before showing interpretations', async () => {
+  const data = result(); data.assessment.reported_facts[0].evidence_ids = ['unknown-source'];
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data, error: null }) }));
+  render(<AssessmentPanel reference="TEST-case" />);
+  expect(await screen.findByText(/AI assessment unavailable/)).toBeVisible();
+  expect(screen.queryByText('TEST ONLY household requests assistance.')).toBeNull();
+});
+
