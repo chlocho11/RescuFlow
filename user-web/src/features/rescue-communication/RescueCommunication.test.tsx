@@ -130,3 +130,59 @@ it('shows bubbles with Malaysia date separators and compact times without repeat
  expect(screen.getByRole('log')).toHaveTextContent('TEST first');
  expect(screen.getByRole('link',{name:'Call Volunteer'})).toBeInTheDocument();
 });
+
+it.each(['citizen','volunteer'] as const)('keeps the %s composer focused during sending and ready afterwards', async actorRole => {
+ let acknowledge!: (message: Awaited<ReturnType<ConversationSource['send']>>) => void;
+ const source = {load:async()=>({...current(),actorRole}),send:vi.fn<ConversationSource['send']>().mockImplementation(()=>new Promise(resolve=>{acknowledge=resolve;}))};
+ renderChat(<RescueCommunication reference={reference} actorUid={actorRole} source={source} mode="chat" />);
+ const input=await screen.findByRole('textbox',{name:'Message'});
+ await userEvent.type(input,'TEST focus');
+ await userEvent.click(screen.getByRole('button',{name:'Send message'}));
+ expect(input).toHaveFocus();
+ expect(input).not.toBeDisabled();
+ expect(input).toHaveAttribute('readonly');
+ expect(screen.getByRole('button',{name:'Sending message'})).toBeDisabled();
+ expect(source.send).toHaveBeenCalledTimes(1);
+ await act(async()=>acknowledge({id:'TEST-focus',senderRole:actorRole,text:'TEST focus',at:'2026-11-23T00:00:00Z'}));
+ expect(input).toHaveFocus();
+ expect(input).not.toHaveAttribute('readonly');
+ expect(input).toHaveValue('');
+});
+
+it('returns keyboard send focus to the composer after acknowledgement', async () => {
+ let acknowledge!: (message: Awaited<ReturnType<ConversationSource['send']>>) => void;
+ const source={load:async()=>current(),send:vi.fn<ConversationSource['send']>().mockImplementation(()=>new Promise(resolve=>{acknowledge=resolve;}))};
+ renderChat(<RescueCommunication reference={reference} actorUid="citizen" source={source} mode="chat" />);
+ const input=await screen.findByRole('textbox',{name:'Message'});
+ await userEvent.type(input,'TEST keyboard');
+ await userEvent.tab();
+ expect(screen.getByRole('button',{name:'Send message'})).toHaveFocus();
+ await userEvent.keyboard('{Enter}');
+ await act(async()=>acknowledge({id:'TEST-keyboard',senderRole:'citizen',text:'TEST keyboard',at:'2026-11-23T00:00:00Z'}));
+ expect(input).toHaveFocus();
+});
+
+it('does not steal focus when the user moves elsewhere during a send', async () => {
+ let acknowledge!: (message: Awaited<ReturnType<ConversationSource['send']>>) => void;
+ const source={load:async()=>current(),send:vi.fn<ConversationSource['send']>().mockImplementation(()=>new Promise(resolve=>{acknowledge=resolve;}))};
+ renderChat(<><RescueCommunication reference={reference} actorUid="citizen" source={source} mode="chat" /><button>Another control</button></>);
+ const input=await screen.findByRole('textbox',{name:'Message'});
+ await userEvent.type(input,'TEST pending');
+ await userEvent.click(screen.getByRole('button',{name:'Send message'}));
+ const other=screen.getByRole('button',{name:'Another control'});
+ await userEvent.click(other);
+ await act(async()=>acknowledge({id:'TEST-pending',senderRole:'citizen',text:'TEST pending',at:'2026-11-23T00:00:00Z'}));
+ expect(other).toHaveFocus();
+});
+
+it('retains text and composer focus when sending fails', async () => {
+ const source={load:async()=>current(),send:vi.fn<ConversationSource['send']>().mockRejectedValue(Error('offline'))};
+ renderChat(<RescueCommunication reference={reference} actorUid="citizen" source={source} mode="chat" />);
+ const input=await screen.findByRole('textbox',{name:'Message'});
+ await userEvent.type(input,'TEST retry focus');
+ await userEvent.click(screen.getByRole('button',{name:'Send message'}));
+ expect(await screen.findByRole('alert')).toHaveTextContent('could not be confirmed');
+ expect(input).toHaveValue('TEST retry focus');
+ expect(input).toHaveFocus();
+ expect(input).not.toHaveAttribute('readonly');
+});

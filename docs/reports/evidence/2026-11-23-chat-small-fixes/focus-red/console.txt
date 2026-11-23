@@ -1,0 +1,332 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 764ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 31ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 24ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 18ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 94ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps an acknowledged message when an older in-flight poll finishes afterwards 75ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not overlap slow polls on reconnect and ignores late data from a previous account 23ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens the dedicated Citizen chat from an assigned request without an inline conversation 37ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > routes Volunteer chat separately and keeps completed history accessible 35ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows bubbles with Malaysia date separators and compact times without repeated sender labels 41ms
+ × src/features/rescue-communication/RescueCommunication.test.tsx > keeps the citizen composer focused during sending and ready afterwards 293ms
+   → expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  disabled=""
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+>
+  TEST focus
+</textarea>
+Received element with focus:
+  <button
+  aria-label="Sending message"
+  disabled=""
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+ × src/features/rescue-communication/RescueCommunication.test.tsx > keeps the volunteer composer focused during sending and ready afterwards 319ms
+   → expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  disabled=""
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+>
+  TEST focus
+</textarea>
+Received element with focus:
+  <button
+  aria-label="Sending message"
+  disabled=""
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+ × src/features/rescue-communication/RescueCommunication.test.tsx > returns keyboard send focus to the composer after acknowledgement 389ms
+   → expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+/>
+Received element with focus:
+  <button
+  aria-label="Send message"
+  disabled=""
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not steal focus when the user moves elsewhere during a send 396ms
+ × src/features/rescue-communication/RescueCommunication.test.tsx > retains text and composer focus when sending fails 385ms
+   → expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+>
+  TEST retry focus
+</textarea>
+Received element with focus:
+  <button
+  aria-label="Send message"
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/rescue-communication/RescueCommunication.test.tsx > keeps the citizen composer focused during sending and ready afterwards
+ FAIL  src/features/rescue-communication/RescueCommunication.test.tsx > keeps the volunteer composer focused during sending and ready afterwards
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  disabled=""
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+>
+  TEST focus
+</textarea>
+Received element with focus:
+  <button
+  aria-label="Sending message"
+  disabled=""
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+ ❯ src/features/rescue-communication/RescueCommunication.test.tsx:141:16
+    139|  await userEvent.type(input,'TEST focus');
+    140|  await userEvent.click(screen.getByRole('button',{name:'Send message'}…
+    141|  expect(input).toHaveFocus();
+       |                ^
+    142|  expect(input).not.toBeDisabled();
+    143|  expect(input).toHaveAttribute('readonly');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/rescue-communication/RescueCommunication.test.tsx > returns keyboard send focus to the composer after acknowledgement
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+/>
+Received element with focus:
+  <button
+  aria-label="Send message"
+  disabled=""
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+ ❯ src/features/rescue-communication/RescueCommunication.test.tsx:162:16
+    160|  await userEvent.keyboard('{Enter}');
+    161|  await act(async()=>acknowledge({id:'TEST-keyboard',senderRole:'citize…
+    162|  expect(input).toHaveFocus();
+       |                ^
+    163| });
+    164|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/rescue-communication/RescueCommunication.test.tsx > retains text and composer focus when sending fails
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <textarea
+  id="rescue-chat-input"
+  maxlength="2000"
+  placeholder="Message…"
+  required=""
+  rows="1"
+>
+  TEST retry focus
+</textarea>
+Received element with focus:
+  <button
+  aria-label="Send message"
+  type="submit"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-send"
+    fill="none"
+    height="20"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path
+      d="m21.854 2.147-10.94 10.939"
+    />
+  </svg>
+</button>
+ ❯ src/features/rescue-communication/RescueCommunication.test.tsx:186:16
+    184|  expect(await screen.findByRole('alert')).toHaveTextContent('could not…
+    185|  expect(input).toHaveValue('TEST retry focus');
+    186|  expect(input).toHaveFocus();
+       |                ^
+    187|  expect(input).not.toHaveAttribute('readonly');
+    188| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+   Start at  23:48:07
+   Duration  15.08s (environment 50%, tests 20%, setup 14%, import 12%, transform 3%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-chat-small-fixes/focus-red/results.json

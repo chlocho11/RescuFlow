@@ -1,0 +1,38 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 883ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 30ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 23ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 19ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 70ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps an acknowledged message when an older in-flight poll finishes afterwards 77ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not overlap slow polls on reconnect and ignores late data from a previous account 19ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens the dedicated Citizen chat from an assigned request without an inline conversation 21ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > routes Volunteer chat separately and keeps completed history accessible 30ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows bubbles with Malaysia date separators and compact times without repeated sender labels 51ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps the citizen composer focused during sending and ready afterwards 381ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps the volunteer composer focused during sending and ready afterwards 330ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > returns keyboard send focus to the composer after acknowledgement 444ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not steal focus when the user moves elsewhere during a send 403ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > retains text and composer focus when sending fails 408ms
+ ✓ src/app/ChatAccess.test.tsx > opens a signed-in Citizen chat and returns to the selected request 412ms
+ ✓ src/app/ChatAccess.test.tsx > opens approved Volunteer chat and returns to its selected mission and filter 113ms
+ ✓ src/app/ChatAccess.test.tsx > keeps unapproved Volunteers out of the dedicated chat 14ms
+ ✓ src/app/ChatAccess.test.tsx > allows approved Volunteers to open a direct chat URL through the eligibility gate 35ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > loads only a validated private conversation through the trusted RPC 12ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > rejects wrong references, oversized or malformed messages and inconsistent completed permissions 4ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > requires the verified same Firebase owner before and after the command 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > passes the unchanged idempotency key and validates send acknowledgement 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > provides only a safe telephone handoff, never URL/control-code input 1ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > bounds a hung transport and cancels on caller abort 7ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  23:49:12
+   Duration  24.57s (environment 60%, tests 16%, setup 11%, import 10%, transform 3%)
+
+    Isolate  3 workers spawned · ~4.98s startup each (spawn + environment, per file)
+             at least ~9.96s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-chat-small-fixes/focus-green/results.json

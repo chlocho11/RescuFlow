@@ -19,6 +19,7 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
  const location = useLocation();
  const [snapshot,setSnapshot] = useState<Conversation>(), [text,setText] = useState(''), [busy,setBusy] = useState(false), [error,setError] = useState(''), [loadError,setLoadError] = useState(false), [attempt,setAttempt] = useState(0);
  const list = useRef<HTMLDivElement | null>(null), followLatest = useRef(true);
+ const composer = useRef<HTMLFormElement | null>(null), input = useRef<HTMLTextAreaElement | null>(null), restoreComposerFocus = useRef(false);
  const lastMessage = snapshot?.messages.at(-1)?.id;
  useEffect(() => {
   const element = list.current;
@@ -51,6 +52,7 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
   const controller = lifetime.current, clean = text.trim();
   if (!uid || !snapshot?.canSend || completed || busy || !clean || [...clean].length > 2000 || !controller || controller.signal.aborted) return;
   if (!pending.current || pending.current.text !== clean) pending.current = { text: clean, id: crypto.randomUUID() };
+  restoreComposerFocus.current = !!composer.current?.contains(document.activeElement);
   setBusy(true); setError('');
   try {
    const saved = await source.send(reference,pending.current.id,clean,{ actorUid: uid, signal: controller.signal });
@@ -62,6 +64,16 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
   finally { if (!controller.signal.aborted) setBusy(false); }
  }
  const canSend = !completed && !!snapshot?.canSend && !loadError;
+ useEffect(() => {
+  if (busy || !restoreComposerFocus.current) return;
+  restoreComposerFocus.current = false;
+  // A keyboard send may leave focus on the disabled button/body. Respect a
+  // deliberate move to another control, navigation, or a hidden/completed chat.
+  if (canSend && document.visibilityState === 'visible' &&
+      (document.activeElement === document.body || composer.current?.contains(document.activeElement))) {
+   input.current?.focus({ preventScroll: true });
+  }
+ }, [busy, canSend]);
  const phone = canSend ? phoneHref(snapshot?.partner.phone ?? null) : null;
  const partnerRole = snapshot?.actorRole === 'volunteer' ? 'Citizen' : 'Volunteer';
  const finished = completed || snapshot?.status === 'completed';
@@ -95,9 +107,9 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
      </div>;
     })}
    </div>
-   {!canSend ? <p className="rescue-chat-readonly">{finished ? 'Mission completed · Read-only' : 'This conversation is read-only.'}</p> : <form className="rescue-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
+   {!canSend ? <p className="rescue-chat-readonly">{finished ? 'Mission completed · Read-only' : 'This conversation is read-only.'}</p> : <form ref={composer} className="rescue-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
     {error && <p className="rescue-chat-error" role="alert">{error}</p>}
-    <div className="rescue-chat-compose-row"><label className="rescue-chat-sr" htmlFor="rescue-chat-input">Message</label><textarea id="rescue-chat-input" placeholder="Message…" rows={1} maxLength={2000} required value={text} disabled={busy} onChange={event => setText(event.target.value)} /><button type="submit" aria-label={busy ? 'Sending message' : 'Send message'} disabled={busy || !text.trim()}><Send size={20} aria-hidden="true" /></button></div>
+    <div className="rescue-chat-compose-row"><label className="rescue-chat-sr" htmlFor="rescue-chat-input">Message</label><textarea ref={input} id="rescue-chat-input" placeholder="Message…" rows={1} maxLength={2000} required value={text} readOnly={busy} aria-busy={busy} onChange={event => setText(event.target.value)} /><button type="submit" aria-label={busy ? 'Sending message' : 'Send message'} disabled={busy || !text.trim()} onPointerDown={event => { if (event.button === 0 && document.activeElement === input.current) event.preventDefault(); }}><Send size={20} aria-hidden="true" /></button></div>
    </form>}
   </>}
  </section>;
