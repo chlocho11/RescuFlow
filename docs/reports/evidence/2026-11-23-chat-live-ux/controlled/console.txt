@@ -1,0 +1,33 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 4286ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 100ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 68ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 42ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 392ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps an acknowledged message when an older in-flight poll finishes afterwards 176ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not overlap slow polls on reconnect and ignores late data from a previous account 58ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens the dedicated Citizen chat from an assigned request without an inline conversation 82ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > routes Volunteer chat separately and keeps completed history accessible 62ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows bubbles with Malaysia date separators and compact times without repeated sender labels 158ms
+ ✓ src/app/ChatAccess.test.tsx > opens a signed-in Citizen chat and returns to the selected request 1693ms
+ ✓ src/app/ChatAccess.test.tsx > opens approved Volunteer chat and returns to its selected mission and filter 331ms
+ ✓ src/app/ChatAccess.test.tsx > keeps unapproved Volunteers out of the dedicated chat 20ms
+ ✓ src/app/ChatAccess.test.tsx > allows approved Volunteers to open a direct chat URL through the eligibility gate 105ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > loads only a validated private conversation through the trusted RPC 18ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > rejects wrong references, oversized or malformed messages and inconsistent completed permissions 8ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > requires the verified same Firebase owner before and after the command 3ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > passes the unchanged idempotency key and validates send acknowledgement 4ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > provides only a safe telephone handoff, never URL/control-code input 2ms
+ ✓ src/features/rescue-communication/conversationData.test.ts > bounds a hung transport and cancels on caller abort 10ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  16:49:38
+   Duration  85.11s (environment 55%, import 16%, setup 12%, tests 10%, transform 6%)
+
+    Isolate  3 workers spawned · ~16.67s startup each (spawn + environment, per file)
+             at least ~33.33s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-23-chat-live-ux/controlled/results.json

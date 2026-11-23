@@ -14,6 +14,8 @@ below was executed against the hosted app. See the dated
 
 **23 November chat redesign:** 60 focused tests passed (chat, adapter, protected routes/Back, auth, missions and Track); build/lint passed. Live existing completed history opened for both roles, Back restored the selected case, desktop/375px bounds and a 700-character unsent composer draft fit the frame. No new hosted messages, push or deployment. Screenshot/pixel inspection and physical-phone keyboard remain unverified. [Detailed evidence and viewing guide](reports/2026-11-23-chat-redesign.md).
 
+**23 November redesigned-chat live UX pass:** new TEST ONLY assigned reference 68d0a97c-6539-4582-a609-3763d73bb45f has five genuine messages (three Citizen/two Volunteer), automatic arrival, Back-to-same-case, long multilingual wrapping, scroll preservation and outage/draft recovery. Two P2 UX issues remain: focus after send and faint input boundary. [Evidence, limits and viewing guide](reports/2026-11-23-redesigned-chat-live-ux.md).
+
 ## Eight approved follow-up fixes — 22 November afternoon
 
 See the [implementation/viewing report](reports/2026-11-22-user-flow-fixes-report.md)

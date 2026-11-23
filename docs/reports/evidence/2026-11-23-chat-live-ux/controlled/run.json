@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-11-23T16:49:24.9581235+08:00",
+  "finishedAt": "2026-11-23T16:51:04.3301712+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/features/rescue-communication",
+    "src/app/ChatAccess.test.tsx"
+  ]
+}
