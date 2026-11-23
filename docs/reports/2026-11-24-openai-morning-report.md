@@ -155,5 +155,8 @@ Code work ended with the verified excerpt repair (`1606bd0`). Final documentatio
 and evidence are a separate local commit. No synthetic records remain from the SQL
 checks, and no real OpenAI response is claimed. All five approved functions are
 **not** complete: the table above is the handoff boundary for the next increment.
-The final-hour checks/report finished before the agreed 05:30 MYT cutoff; no
-deadline extension or future automatic continuation was created.
+The feature commits, regression and initial report commit (`55da552`) completed
+before the agreed 05:30 MYT cutoff. The final read-only audit returned at **06:18
+MYT** after another environment clock jump, so the chat handoff is late. No feature
+work continued after the cutoff; this timing correction only records the delayed
+audit. No deadline extension or future automatic continuation was created.

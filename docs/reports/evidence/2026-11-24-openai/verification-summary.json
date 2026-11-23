@@ -21,7 +21,7 @@
     "jobsSuiteExit": 0
   },
   "scope": "Synthetic controlled tests; no provider calls or hosted writes",
-  "recordedAtMYT": "2026-11-24T05:20:00+08:00",
+  "recordedAtMYT": "2026-11-24T06:18:58+08:00",
   "fullFrontendRegression": {
     "startedAt": "2026-11-24T05:12:26+08:00",
     "passedFiles": 84,
@@ -58,5 +58,11 @@
     "serviceStatus": "unavailable",
     "temporaryServiceStopped": true,
     "unauthenticatedAssessmentStatus": 401
+  },
+  "closingAudit": {
+    "lateHandoff": true,
+    "returnedAtMYT": "2026-11-24T06:18:58+08:00",
+    "reportCommitBeforeCutoff": "55da552",
+    "featureWorkAfterCutoff": false
   }
 }
