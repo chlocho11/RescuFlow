@@ -1,6 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter, Routes, Route, useLocation } from "react-router";
+import { MemoryRouter, Routes, Route, useLocation, Link } from "react-router";
 import { expect, it, vi } from "vitest";
 import { LegacyMissionRedirect, LiveMissions } from "./LiveMissions";
 
@@ -105,4 +105,48 @@ it('does not rewrite navigation when an accepted command finishes after leaving 
  view.rerender(<MemoryRouter initialEntries={['/volunteer/missions?tab=available&case=late']}><Workspace show={false} /></MemoryRouter>);
  await act(async()=>finish({error:null}));
  expect(screen.getByLabelText('Current URL')).toHaveTextContent('/volunteer/missions?tab=available&case=late');
+});
+
+it('loads an older selected mission independently of the latest 100 missions', async () => {
+  rpc.mockImplementation((_command: string, args: { p_reference: string | null }) => ({ abortSignal: async () => ({
+    data: args.p_reference === 'older' ? [{ reference: 'older', emergency: 'Older assigned rescue', people: 1, status: 'assigned', location: { point: { lat: 3.04, lng: 101.44 } } }]
+      : Array.from({ length: 100 }, (_, index) => ({ reference: `new-${index}`, emergency: `New rescue ${index}`, people: 1, status: 'approved' })), error: null,
+  }) }));
+  render(<MemoryRouter initialEntries={['/volunteer/missions?tab=active&case=older']}><LiveMissions /></MemoryRouter>);
+  const sheet = await screen.findByRole('dialog', { name: 'Older assigned rescue' });
+  expect(within(sheet).getByRole('button', { name: 'Mark on the way' })).toBeVisible();
+  expect(within(sheet).getByRole('link', { name: /Navigate/ })).toHaveAttribute('href', expect.stringContaining('destination=3.04%2C101.44'));
+  expect(rpc).toHaveBeenCalledWith('volunteer_sos_missions', { p_reference: 'older' });
+});
+
+it('does not expose an unrelated row returned by a selected mission lookup', async () => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: [{ reference: 'other', emergency: 'Private unrelated rescue', people: 1, status: 'assigned' }], error: null }) }));
+  render(<MemoryRouter initialEntries={['/volunteer/missions?tab=completed&case=missing']}><LiveMissions /></MemoryRouter>);
+  expect(await screen.findByText('This mission is no longer available.')).toBeVisible();
+  expect(within(screen.getByRole('dialog')).queryByText('Private unrelated rescue')).toBeNull();
+});
+
+
+it('clears the previous selection and ignores its late result after changing cases', async () => {
+  let finishOld!: (result: unknown) => void;
+  rpc.mockImplementation((_command: string, args: { p_reference: string | null }) => ({ abortSignal: () => args.p_reference === 'old'
+    ? new Promise(resolve => { finishOld = resolve; })
+    : Promise.resolve({ data: args.p_reference === 'new' ? [{ reference: 'new', emergency: 'Current rescue', people: 1, status: 'assigned' }] : [], error: null }) }));
+  render(<MemoryRouter initialEntries={['/volunteer/missions?case=old']}><Link to="/volunteer/missions?case=new">Change case</Link><LiveMissions /></MemoryRouter>);
+  await userEvent.click(screen.getByRole('link', { name: 'Change case' }));
+  expect(await screen.findByRole('dialog', { name: 'Current rescue' })).toBeVisible();
+  await act(async () => finishOld({ data: [{ reference: 'old', emergency: 'Late private rescue', people: 1, status: 'assigned' }], error: null }));
+  expect(screen.getByRole('dialog', { name: 'Current rescue' })).toBeVisible();
+  expect(screen.queryByText('Late private rescue')).toBeNull();
+});
+
+it('keeps targeted denial private even if the capped list contains a matching mission', async () => {
+  rpc.mockImplementation((_command: string, args: { p_reference: string | null }) => ({ abortSignal: async () => args.p_reference
+    ? { data: null, error: { code: '42501' } }
+    : { data: [{ reference: 'denied', emergency: 'Previously visible rescue', people: 1, status: 'assigned' }], error: null } }));
+  render(<MemoryRouter initialEntries={['/volunteer/missions?tab=active&case=denied']}><LiveMissions /></MemoryRouter>);
+  const sheet = screen.getByRole('dialog');
+  expect(await within(sheet).findByRole('alert')).toHaveTextContent('An approved Volunteer application is required.');
+  expect(within(sheet).queryByRole('button', { name: 'Mark on the way' })).toBeNull();
+  expect(within(sheet).queryByRole('region', { name: 'Assigned communication' })).toBeNull();
 });

@@ -131,6 +131,33 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
     return () => controller.abort();
   }, [uid, revision]);
 
+  // A detail link can refer to an owned mission outside the newest 100 rows.
+  // Never use the capped list as proof that the selected mission is unavailable.
+  const [detail, setDetail] = useState<{ reference: string; revision: number; mission?: Mission; error?: string }>();
+  useEffect(() => {
+    if (!selected) return;
+    const controller = new AbortController();
+    async function loadSelected() {
+      if (!uid || auth.currentUser?.uid !== uid) throw new Error("Sign in as a Volunteer to view this mission.");
+      const result = await supabase.rpc("volunteer_sos_missions", { p_reference: selected }).abortSignal(controller.signal);
+      if (controller.signal.aborted || auth.currentUser?.uid !== uid) return;
+      if (result.error?.code === "42501") {
+        setDetail({ reference: selected!, revision, error: "An approved Volunteer application is required." });
+        return;
+      }
+      if (result.error || !Array.isArray(result.data)) throw new Error("This mission could not be loaded. Refresh to try again.");
+      const rows = result.data as Mission[];
+      // Fail closed if the targeted response is malformed or refers to another case.
+      setDetail({ reference: selected!, revision, mission: rows.length === 1 && rows[0].reference === selected ? rows[0] : undefined });
+    }
+    void loadSelected().catch((issue: unknown) => {
+      if (!controller.signal.aborted && auth.currentUser?.uid === uid) {
+        setDetail({ reference: selected, revision, error: issue instanceof Error ? issue.message : "This mission could not be loaded." });
+      }
+    });
+    return () => controller.abort();
+  }, [uid, selected, revision]);
+
   async function saveMission(reference: string, stage?: Progress) {
     const controller = lifetime.current;
     if (!uid || auth.currentUser?.uid !== uid || busy || !controller || controller.signal.aborted) return;
@@ -156,7 +183,8 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
     if (declined.includes(mission.reference)) return false;
     return tab === "available" ? mission.status === "approved" : tab === "completed" ? mission.status === "completed" : mission.status !== "approved" && mission.status !== "completed";
   });
-  const selectedMission = missions?.find(mission => mission.reference === selected);
+  const currentDetail = detail && detail.reference === selected && detail.revision === revision ? detail : undefined;
+  const selectedMission = approvalRequired ? undefined : currentDetail?.mission;
   function dismiss() { selectCase(undefined); setError(""); }
   function decline(reference: string) {
     setDeclined(previous => [...previous, reference]);
@@ -183,8 +211,9 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
       {selected && <Dialog title={selectedMission?.emergency ?? "Mission details"} onClose={dismiss}>
         <div className="volunteer-case-sheet">
           {error && <p role="alert">{error}</p>}
+          {currentDetail?.error && <p role="alert">{currentDetail.error}</p>}
           {selectedMission ? <MissionDetails mission={selectedMission} busy={busy} save={stage => void saveMission(selected, stage)} decline={() => decline(selected)} />
-            : !missions ? <p role="status">Loading mission…</p> : <p>This mission is no longer available.</p>}
+            : !currentDetail && !approvalRequired ? <p role="status">Loading mission…</p> : <p>This mission is no longer available.</p>}
         </div>
       </Dialog>}
     </div>;
