@@ -1,0 +1,79 @@
+{
+  "focused": {
+    "exitCode": 0,
+    "path": "final-green/run.json",
+    "passedTests": 46,
+    "passedFiles": 5
+  },
+  "scope": "Local Volunteer preparation UI; synthetic controlled results only",
+  "build": {
+    "exitCode": 0,
+    "lintExitCode": 0,
+    "warnings": "Three existing shared lint warnings and existing bundle-size advisory"
+  },
+  "sql": {
+    "exitCode": 0,
+    "retainedReports": 0,
+    "retainedAssessments": 0,
+    "rolledBack": true,
+    "retainedJobs": 0,
+    "file": "supabase/tests/sos_ai_preparation.sql"
+  },
+  "browser": {
+    "temporaryAppEntriesRemoved": true,
+    "mode": "Actual component and Dialog with clearly labelled synthetic source",
+    "isolatedTabClosed": true,
+    "screenshot": "Path rejected; inline capture stalled and stopped; no screenshot proof",
+    "viewportReset": true,
+    "desktop": {
+      "sheetRight": 1040,
+      "frameRight": 1040,
+      "sheetLeft": 400,
+      "sheetScrollWidth": 640,
+      "bodyWidth": 1440,
+      "viewport": 1440,
+      "sheetClientWidth": 640,
+      "frameLeft": 400
+    },
+    "enlarged": {
+      "bodyWidth": 320,
+      "rootTextSize": "200%",
+      "h4FontPixels": 32,
+      "sheetClientWidth": 320,
+      "sheetScrollWidth": 320,
+      "verticalScroll": true
+    },
+    "mobile": {
+      "viewport": 320,
+      "bodyWidth": 320,
+      "sheetRight": 320,
+      "preparationRight": 300,
+      "sheetLeft": 0,
+      "preparationLeft": 20
+    }
+  },
+  "exclusions": {
+    "newSchedule": false,
+    "push": false,
+    "paidCalls": 0,
+    "hostedChanges": 0,
+    "realPhoneTest": false,
+    "deployment": false,
+    "realGeneratedTwoAccountAcceptance": false
+  },
+  "chat": {
+    "exitCode": 0,
+    "path": "chat-recheck/run.json",
+    "passedTests": 15,
+    "initialCombinedTimeout": "One existing chat test exceeded 5 seconds; unchanged isolated rerun passed"
+  },
+  "signedInRoute": {
+    "navigatePresent": true,
+    "preparationPresent": true,
+    "missionProgressPresent": true,
+    "hostedMutation": false,
+    "state": "unavailable",
+    "mode": "Read-only existing assigned Volunteer mission",
+    "bodyOverflow": false
+  }
+}

@@ -1,4 +1,5 @@
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
+import { MissionResources } from '../../features/mission-resources/MissionResources';
 import { useEffect, useRef, useState } from "react";
 import { Navigation } from "lucide-react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
@@ -67,6 +68,7 @@ function MissionDetails({ mission, busy, save, decline }: {
       </section>
       {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><Navigation size={17} aria-hidden="true" /> Navigate with Google Maps</a>}
     </>}
+    {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} />}
     {status !== "approved" && <RescueCommunication reference={mission.reference} completed={status === "completed"} />}
     <small className="volunteer-mission-reference">Reference {mission.reference}</small>
   </>;

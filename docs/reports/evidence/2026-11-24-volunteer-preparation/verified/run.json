@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-24T10:58:57.7686706+08:00",
+  "finishedAt": "2026-11-24T11:01:59.1553151+08:00",
+  "exitCode": 1,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/features/mission-resources",
+    "src/pages/volunteer/MissionPreparation.test.tsx",
+    "src/pages/volunteer/LiveMissions.test.tsx",
+    "src/features/rescue-communication"
+  ]
+}

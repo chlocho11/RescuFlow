@@ -1,0 +1,25 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens real messages and safe phone link, preserving text and idempotency on uncertain retry 2053ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > becomes read-only on completion and removes phone actions 212ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > polls only while visible and never shows prior account data after an identity change 218ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows an honest unavailable state rather than a fabricated chat on denial 202ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > recovers a pending send after polling failure and retry without changing its message key 737ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps an acknowledged message when an older in-flight poll finishes afterwards 241ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not overlap slow polls on reconnect and ignores late data from a previous account 107ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > opens the dedicated Citizen chat from an assigned request without an inline conversation 82ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > routes Volunteer chat separately and keeps completed history accessible 75ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > shows bubbles with Malaysia date separators and compact times without repeated sender labels 204ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps the citizen composer focused during sending and ready afterwards 475ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > keeps the volunteer composer focused during sending and ready afterwards 486ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > returns keyboard send focus to the composer after acknowledgement 524ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > does not steal focus when the user moves elsewhere during a send 808ms
+ ✓ src/features/rescue-communication/RescueCommunication.test.tsx > retains text and composer focus when sending fails 3675ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  11:03:05
+   Duration  34.96s (environment 39%, tests 30%, import 19%, setup 7%, transform 4%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-volunteer-preparation/chat-recheck/results.json

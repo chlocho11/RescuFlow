@@ -1,5 +1,22 @@
 # RescuFlow test catalogue
 
+## Volunteer preparation — 24 November 2026
+
+Local Task 5 implementation: **46 focused tests + 15 existing chat tests passed**,
+shared app build/lint passed, and the new local SQL suite rolled back its fixtures.
+See the [viewing guide, actual checks and remaining acceptance](reports/2026-11-24-volunteer-preparation.md).
+
+| Boundary | Checks |
+| --- | --- |
+| Reviewed projection / identity | `features/mission-resources/resourceData.test.ts`: verified UID before/after read, missing/denied/malformed data, bounded categories/times, timeout/cancellation, no private Admin projection |
+| Preparation UI | `features/mission-resources/MissionResources.test.tsx`: review/empty/stale/history, polling/reconnect, account/version change, failed-read withdrawal, StrictMode/unmount |
+| Existing mission route | `pages/volunteer/MissionPreparation.test.tsx`: hidden before acceptance, same-sheet display after acceptance, completed record, navigation/progress/chat retained |
+| Trusted local command | `supabase/tests/sos_ai_preparation.sql`: explicit Admin review, canonical resource contract, assigned/approved access, completed record, input-version review invalidation; ROLLBACK |
+| Layout | Labelled synthetic browser fixture; 320 px, 200% text, desktop 640 px frame. Physical-phone acceptance remains pending. |
+
+The dated catalogue below is historical; these new checks do not establish hosted
+deployment or live AI output.
+
 Updated 23 November 2026. This is the test index, not a claim that every test
 below was executed against the hosted app. See the dated
 [morning report](reports/2026-11-22-morning-report.md) for actual results and blockers.

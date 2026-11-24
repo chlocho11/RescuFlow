@@ -10,7 +10,7 @@ See the [morning report](reports/2026-11-24-openai-morning-report.md) and
 | Flood evidence | Timestamped, nearest-five/30 km selection and manual-file normalization; historical/freshness checks | Worker forecast/official-warning cache wiring incomplete |
 | Persistence/worker | New migration applied locally only; jobs, leases, version guards, resource review and private reads; rollback SQL tests pass | No full local worker HTTP/DB or concurrent-session acceptance; no hosted deployment |
 | Admin assessment | Normal SOS detail route contains the separate advisory panel; controlled tests/build/lint pass | No generated real AI result or live resource-review mutation tested |
-| Volunteer preparation | Protected reviewed-resource RPC only | UI and normal-route integration not implemented |
+| Volunteer preparation | Local assigned-mission UI and protected reviewed-resource adapter; 46 focused + 15 chat tests, local SQL role/version checks, controlled browser frame checks passed | No hosted deployment or live generated-resource/physical-phone acceptance; [viewing guide](reports/2026-11-24-volunteer-preparation.md) |
 | Area briefing | Private separate-audience storage/read RPC only | Generator, trusted aggregate builder, UI, caching and evaluation not implemented |
 
 Provider calls: **0**. Hosted mutations, push and deployment: **none**. The full
