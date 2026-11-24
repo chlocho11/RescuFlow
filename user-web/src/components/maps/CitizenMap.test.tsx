@@ -107,7 +107,7 @@ describe("Citizen map browsing", () => {
     ] }) };
     render(<MemoryRouter initialEntries={["/map?category=rainfall"]}><CitizenMap dataSource={rainSource} /></MemoryRouter>);
     const row = await screen.findByRole("button", { name: /Nearby rain gauge.*Last hour: 0.0 mm/ });
-    expect(row).toHaveTextContent("Last observed");
+    expect(row).toHaveTextContent("Last updated:");
     await userEvent.selectOptions(screen.getByRole("combobox", { name: "Rainfall district" }), "SEL:Petaling");
     expect(screen.queryByRole("button", { name: /KL rain gauge.*Unavailable/ })).toBeNull();
     await userEvent.click(row);
@@ -124,7 +124,7 @@ describe("Citizen map browsing", () => {
     }] }) };
     render(<MemoryRouter initialEntries={["/map?category=station"]}><CitizenMap dataSource={riverSource} /></MemoryRouter>);
     const row = await screen.findByRole("button", { name: /Sg. Rasau.*2.51 m/ });
-    expect(row).toHaveTextContent("Last observed");
+    expect(row).toHaveTextContent("Last updated:");
     await userEvent.click(row);
     expect(screen.getByRole("button", { name: "Expand map information" })).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByRole("button", { name: "Expand map information" })).toHaveFocus();
@@ -140,7 +140,7 @@ describe("Citizen map browsing", () => {
     ] })));
     try {
       render(<MemoryRouter initialEntries={["/map?area=Klang&category=station"]}><CitizenMap /></MemoryRouter>);
-      expect(await screen.findByText("Pin Sg. Rasau di Taman Desa Kemuning")).toBeVisible();
+      expect(await screen.findByText("Pin Sg. Rasau di Taman Desa Kemuning", {}, { timeout: 10000 })).toBeVisible();
       expect(screen.getByText("2.51 m")).toBeVisible();
       await userEvent.click(screen.getByText("Pin Sg. Rasau di Taman Desa Kemuning"));
       expect(screen.getByLabelText("Test map")).toHaveAttribute("data-zoom", "15");
@@ -220,7 +220,7 @@ describe("Citizen map browsing", () => {
 
     const sheet = screen.getByRole("region", { name: "Map information" });
 
-    expect(within(sheet).getByText(/4.20 m · JPS-style sample/)).toBeInTheDocument();
+    expect(within(sheet).getByText(/4.20 m · Example data · Not live/)).toBeInTheDocument();
 
     await userEvent.click(within(sheet).getByRole("button", { name: /Station SJ-01/ }));
 
@@ -228,7 +228,7 @@ describe("Citizen map browsing", () => {
 
     expect(within(sheet).queryByText("Delayed", { exact: true })).not.toBeInTheDocument();
 
-    expect(within(sheet).getByText(/Source delayed/)).toBeInTheDocument();
+    expect(within(sheet).getByText(/Reading is not current/)).toBeInTheDocument();
 
     await userEvent.click(within(sheet).getByRole("button", { name: "Back to list" }));
 

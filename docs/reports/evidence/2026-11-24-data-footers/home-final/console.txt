@@ -1,0 +1,17 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > keeps the original content in the requested order without the slogan 3530ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not present sample weather or someone else's request as real data 788ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > retries a failed adapter without claiming successful conditions or a saved request 750ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > accepts real-shaped data and shows its actual update time without a source paragraph 481ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > discards a previous account's delayed response after an identity change 378ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not display a returned request without a signed-in UID 1352ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > labels Kuala Lumpur as its federal territory instead of Selangor 147ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:22:33
+   Duration  27.77s (environment 40%, tests 27%, import 17%, setup 9%, transform 5%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-data-footers/home-final/results.json

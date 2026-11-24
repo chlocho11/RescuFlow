@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-11-24T11:19:30.3015425+08:00",
+  "finishedAt": "2026-11-24T11:21:27.6256310+08:00",
+  "exitCode": 1,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/components/data/UpdatedAt.test.tsx",
+    "src/pages/citizen/LocationForecast.test.tsx",
+    "src/components/maps/ForecastPlayback.test.tsx",
+    "src/pages/citizen/OfficialWeatherWarnings.test.tsx",
+    "src/pages/citizen/NearbyTownReadings.test.tsx",
+    "src/pages/common/About.test.tsx",
+    "src/components/maps/CitizenMap.test.tsx",
+    "src/pages/citizen/CitizenHome.test.tsx",
+    "--testTimeout=20000"
+  ]
+}

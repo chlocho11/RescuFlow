@@ -5,7 +5,8 @@ import type { CitizenMapRecord } from '../../components/maps/citizenMapData';
 import { mapDestination, navigationOrigin } from '../../app/navigation';
 import type { HomeArea } from './homeAreas';
 import { manualWeatherEvent, manualWeatherSnapshot, refreshManualWeather } from './manualWeatherRefresh';
-import { lastKnownTownReadings, observationDate, nearbyTownReadings, type NearbyTownReading } from './nearbyStationReadings';
+import { lastKnownTownReadings, nearbyTownReadings, type NearbyTownReading } from './nearbyStationReadings';
+import { UpdatedAt } from '../../components/data/UpdatedAt';
 import { notificationTime } from './notificationData';
 import { loadOfficialWarningCache } from './officialWeatherWarnings';
 import { nearbyWeatherWarnings } from './nearbyWeatherWarnings';
@@ -94,7 +95,7 @@ function TownReadings({ area }: { area: HomeArea }) {
   function stationRow(item: NearbyTownReading) {
     return <Link state={navigationOrigin(location)} className="home-nearby-row" key={item.record.id} to={`${volunteer ? '/volunteer' : ''}${mapDestination(area, item.record.kind, item.record.id)}`}>
       <span className="home-row-icon">{item.record.kind === 'station' ? <Waves size={21} aria-hidden="true" /> : <CloudRain size={21} aria-hidden="true" />}</span>
-      <span className="home-row-copy"><strong>{item.label}</strong><span>{item.record.title}</span><small>{item.value} · {item.distanceKm.toFixed(1)} km</small><small>JPS · Observed {observationDate(item.observedAt, clock)}</small></span>
+      <span className="home-row-copy"><strong>{item.label}</strong><span>{item.record.title}</span><small>{item.value} · {item.distanceKm.toFixed(1)} km</small><UpdatedAt value={item.observedAt} /></span>
       <ChevronRight size={17} aria-hidden="true" />
     </Link>;
   }
@@ -126,6 +127,6 @@ function TownReadings({ area }: { area: HomeArea }) {
         {previous.length > 3 && <button type="button" className="nearby-view-all" aria-expanded={previousAll} onClick={() => setPreviousAll(value => !value)}>{previousAll ? 'Show three previous readings' : `View all previous readings (${previous.length})`}</button>}
       </>}</div>
     </section>}
-    {current && <p className="home-observation-note">{combined.length > 3 ? `${expanded ? 'Showing all' : 'Priority 3 of'} ${combined.length} current updates. ` : ''}Checked {notificationTime(new Date(current.checkedAt).toISOString())}. Current alerts use observations less than 30 minutes old.</p>}
+    {current && <UpdatedAt value={current.checkedAt} />}
   </div>;
 }

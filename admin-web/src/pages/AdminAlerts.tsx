@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { UpdatedAt } from '../../../user-web/src/components/data/UpdatedAt';
 import { selangorDistricts, warningAreas } from "../../../supabase/functions/weather-refresh/petaling-warnings";
 import { loadOfficialWarningCache, selectOfficialWeatherWarnings, officialWarningFreshMs } from "../../../user-web/src/pages/citizen/officialWeatherWarnings";
 import { homeAreas, type HomeArea } from "../../../user-web/src/pages/citizen/homeAreas";
@@ -90,9 +91,7 @@ export function AdminAlerts() {
       </div>
       <section className="admin-weather-panel" aria-labelledby="admin-warnings">
         <h2 id="admin-warnings">Official weather warnings</h2>
-        <p className="admin-weather-source"><a href="https://developer.data.gov.my/realtime-api/weather">MET Malaysia via data.gov.my</a>
-          {checkedAt && <> · Checked {formatAdminDateTime(checkedAt)} MYT</>}
-        </p>
+        <UpdatedAt value={checkedAt} />
         {stale && <p className="admin-weather-stale" role="status">The last successful warning check is stale.</p>}
         {snapshot === undefined ? <p role="status">Loading warnings…</p> : unavailable ? <p role="status">Warning feed unavailable.</p> :
           !visible.length ? <p role="status">{stale ? "Warning information is stale. Check MET Malaysia for current information." :
@@ -130,9 +129,7 @@ function TownForecast({ town }: { town: HomeArea }) {
 
   return <section className="admin-weather-panel" aria-labelledby="admin-forecast">
     <h2 id="admin-forecast">Hourly forecast · {town}</h2>
-    <p className="admin-weather-source"><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-      {forecast && <> · Fetched {formatAdminDateTime(new Date(forecast.fetchedAt).toISOString())} MYT</>}
-    </p>
+    <UpdatedAt value={forecast?.fetchedAt} forecastCredit />
     {forecast ? <>
       {forecast.stale && <p className="admin-weather-stale" role="status">Showing the last available forecast. It may be stale.</p>}
       <div className="admin-forecast-hours" tabIndex={0} role="region" aria-label="Scrollable hourly forecast">

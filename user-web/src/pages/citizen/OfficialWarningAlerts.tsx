@@ -3,6 +3,7 @@ import type { OfficialWarningFeed } from './officialWeatherWarnings';
 import { homeAreas, type HomeArea } from './homeAreas';
 import { notificationTime } from './notificationData';
 import { weatherWarningConditions } from './weatherWarningSummary';
+import { UpdatedAt } from '../../components/data/UpdatedAt';
 
 export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeArea; feed: OfficialWarningFeed | null; onRetry(): void }) {
   const district = area === 'Kuala Lumpur' ? 'Kuala Lumpur' : homeAreas[area].district;
@@ -23,6 +24,6 @@ export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeAre
         </div>
       </li>)}</ul>}
     {!!feed?.previousEntries?.length && <details><summary>Previous updates · not active warnings</summary>{feed.previousEntries.map(warning => <article key={warning.id}><strong>{warning.title}</strong><p>{warning.detail}</p><p>Issued {notificationTime(warning.issuedAt)} · Valid until {notificationTime(warning.validTo)}</p></article>)}</details>}
-    <small className="official-weather-source"><a href="https://www.met.gov.my/" target="_blank" rel="noreferrer">MET Malaysia via data.gov.my</a>{feed?.fetchedAt && ` · Checked ${notificationTime(feed.fetchedAt)}`}</small>
+    <UpdatedAt value={feed?.fetchedAt} />
   </section>;
 }

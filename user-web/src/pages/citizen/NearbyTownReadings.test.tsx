@@ -98,20 +98,20 @@ it('retains old zero rainfall without presenting a current alert', async () => {
   fireEvent.click(previous);
   expect(screen.getByText('Previous observation')).toBeVisible();
   expect(screen.getByText(/0.0 mm in the last hour/)).toBeVisible();
-  expect(screen.getByText(/Yesterday/)).toBeVisible();
+  expect(screen.getByRole('link', { name: /Previous observation/ }).querySelector('time')).toHaveAttribute('dateTime', new Date(now - 86400000).toISOString());
 });
 
-it('keeps the numeric observation, actual date and JPS source during manual refresh failure', async () => {
+it('keeps the numeric observation and actual update timestamp during manual refresh failure', async () => {
   render(<MemoryRouter><NearbyTownReadings area="Klang" /></MemoryRouter>);
   await screen.findByRole('link', { name: /Water level · warning/ });
-  const observed = screen.getByText(/JPS · Observed/).textContent;
+  const observed = screen.getByRole('link', { name: /Water level · warning/ }).querySelector('time')?.dateTime;
   loaders.water.mockRejectedValue(new Error('TEST ONLY offline'));
   loaders.rain.mockRejectedValue(new Error('TEST ONLY offline'));
   vi.stubGlobal('fetch', vi.fn(async () => { throw Error('TEST ONLY provider offline'); }));
   fireEvent.click(screen.getByRole('button', { name: 'Refresh latest' }));
   await screen.findByText('Water-level and rainfall data are unavailable.');
   expect(screen.getByText(/4.20 m at station datum/)).toBeVisible();
-  expect(screen.getByText(/JPS · Observed/).textContent).toBe(observed);
+  expect(screen.getByRole('link', { name: /Water level · warning/ }).querySelector('time')?.dateTime).toBe(observed);
   expect(screen.getByText(/Latest official weather check failed/)).toBeVisible();
   vi.unstubAllGlobals();
 });

@@ -38,7 +38,7 @@ describe("Citizen Home integration boundary", () => {
     expect(screen.getByRole("link", { name: /Shelters 2 locations/ })).toHaveAttribute("href", expect.stringContaining("category=shelter"));
     expect(screen.queryByRole("heading", { name: "Nearby shelters" })).not.toBeInTheDocument();
     expect(screen.queryByText("Sample data")).not.toBeInTheDocument();
-    expect(screen.getByText(/JPS-style sample/)).toBeInTheDocument();
+    expect(screen.getByText('Example data · Not live')).toBeInTheDocument();
     const river = screen.getByRole("link", { name: /River level/ });
     expect(forecast.compareDocumentPosition(river) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(river.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -66,7 +66,7 @@ describe("Citizen Home integration boundary", () => {
     expect(load.mock.calls[0][0]).toMatchObject({ area: "Subang Jaya", uid: "firebase-user" });
   });
 
-  it("accepts real-shaped data through the interface and retains source provenance", async () => {
+  it("accepts real-shaped data and shows its actual update time without a source paragraph", async () => {
     const dataSource: HomeDataSource = { load: async () => ({
       awareness: { status: "ready", advisory: null, rainfall: {
         label: "Moderate rain", detail: "2.6 mm over the past hour", source: "Test source",
@@ -76,7 +76,8 @@ describe("Citizen Home integration boundary", () => {
     }) };
     render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>);
     expect(await screen.findByText("Moderate rain")).toBeInTheDocument();
-    expect(screen.getByText(/Test source/)).toBeInTheDocument();
+    expect(screen.getByText(/25 Oct 2026.*9:00 am MYT/)).toHaveAttribute('dateTime', '2026-10-25T01:00:00.000Z');
+    expect(screen.queryByText('Test source')).toBeNull();
     expect(screen.getByRole("link", { name: /RF-0248/ })).toHaveAttribute("href", "/track");
   });
 

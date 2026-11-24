@@ -16,6 +16,7 @@ import { JkmShelterCard } from "./JkmShelterCard";
 import { citizenMapSource } from "./citizenMapData";
 
 import type { CitizenMapKind, CitizenMapRecord, CitizenMapSnapshot, CitizenMapSource } from "./citizenMapData";
+import { UpdatedAt } from '../data/UpdatedAt';
 import { radarZoom } from "./rainViewer";
 import { useRainRadar } from "./useRainRadar";
 import { ForecastPlayback } from './ForecastPlayback';
@@ -61,7 +62,7 @@ function listSummary(record: CitizenMapRecord) {
 
   const reading = record.fields?.find(field => ["Level", "Rainfall", "Opening"].includes(field.label))?.value;
 
-  return reading ? `${reading} · ${record.meta}` : record.meta;
+  return `${reading || record.summary}${record.sample ? ' · Example data · Not live' : ''}`;
 
 }
 
@@ -352,7 +353,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
         {["All", "High", "Medium", "Low", "Unassessed"].map(value => <label key={value}><input type="radio" name="case-priority" checked={priority === value} onChange={() => { setPriority(value); }} /><span>{value}</span></label>)}
 
-        {data?.records.some(record => record.sample) && <small>Source examples · Not live</small>}
+        {data?.records.some(record => record.sample) && <small>Example data · Not live</small>}
 
       </div>}
 
@@ -477,12 +478,12 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
             : record.waterLevel
             ? <button className="citizen-map-list-row citizen-water-row" key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <Waves className={`citizen-water-icon is-${record.waterLevel.condition}`} size={25} aria-hidden="true" />
-                <span><strong>{record.title}</strong><small>{record.waterLevel.district} · {record.meta}</small></span>
+                <span><strong>{record.title}</strong><small>{record.waterLevel.district}</small><UpdatedAt value={record.waterLevel.observedAt} /></span>
                 <b className="citizen-water-number">{record.waterLevel.levelM === null ? "Unavailable" : `${record.waterLevel.levelM.toFixed(2)} m`}</b>
               </button>
             : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <CloudRain className="citizen-rain-icon" size={25} aria-hidden="true" />
-                <span><strong>{record.title}</strong><small>{record.rainfall.district} · {record.meta}</small></span>
+                <span><strong>{record.title}</strong><small>{record.rainfall.district}</small><UpdatedAt value={record.rainfall.observedAt} /></span>
                 <b className="citizen-water-number"><small>Last hour:</small>{" "}{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b>
               </button>
             : <button className="citizen-map-list-row" key={record.id} type="button" onClick={() => pickRecord(record)}><span><strong>{record.title}</strong><small>{listSummary(record)}</small></span><ChevronRight size={18} /></button>)}
@@ -493,9 +494,12 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
         <p>{selected.summary}</p>
 
-        {selected.fields && <dl>{selected.fields.map(field => <div key={field.label}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl>}
+        {selected.fields && <dl>{selected.fields.filter(field => field.label !== 'Source').map(field => <div key={field.label}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl>}
 
-        <small className="citizen-map-provenance">{selected.meta}</small>
+        {selected.kind === 'case' ? <small className="citizen-map-provenance">{selected.meta}</small>
+          : <UpdatedAt value={selected.waterLevel?.observedAt ?? selected.rainfall?.observedAt ?? selected.shelter?.sourceUpdatedAt} />}
+        {selected.sample && <small>Example data · Not live</small>}
+        {selected.status === 'Stale' && <small role="status">Reading is not current. Check the update time.</small>}
 
         {selected.kind === "shelter" ? <a className="citizen-map-action" href={`https://www.google.com/maps/dir/?api=1&destination=${selected.position.lat},${selected.position.lng}`} target="_blank" rel="noreferrer">Open Google Maps</a> : selected.detailPath ? <Link className={`citizen-map-action${selected.kind === "warning" ? " is-warning" : ""}`} to={`${routePrefix}${selected.detailPath}`} state={{ returnTo: routePrefix + mapDestination(resolveHomeArea(params.get("area")), selected.kind, selected.id), returnLabel: "Map" }}>{selected.kind === "warning" ? "View alert" : "View details"}</Link> : null}
 

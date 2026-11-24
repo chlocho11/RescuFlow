@@ -14,6 +14,7 @@ import { OfficialWeatherWarnings } from '../citizen/OfficialWarningAlerts';
 import { useOfficialWeatherWarnings } from '../citizen/useOfficialWeatherWarnings';
 import { NearbyTownReadings } from '../citizen/NearbyTownReadings';
 import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
+import { UpdatedAt } from '../../components/data/UpdatedAt';
 
 const noMarkers: [] = [];
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
@@ -79,10 +80,9 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         </div>)}
       </div> : <p className="home-forecast-empty">{!result ? "Loading forecast…" : "Forecast unavailable"}</p>}
       <div className="home-weather-source">
-        {rainfall && <small>{rainfall.source} · {rainfall.timeLabel || <>Observed <SourceTime value={rainfall.observedAt} /></>}</small>}
-        {rainfall?.fetchedAt && <small>Fetched <SourceTime value={rainfall.fetchedAt} /></small>}
-        {content?.forecast && <small>{content.forecast.source} · {content.forecast.timeLabel}</small>}
-        {content?.forecast?.fetchedAt && <small>Forecast fetched <SourceTime value={content.forecast.fetchedAt} /></small>}
+        {(rainfall || content?.forecast) && <UpdatedAt value={rainfall?.observedAt ?? rainfall?.fetchedAt ?? content?.forecast?.fetchedAt} />}
+        {!rainfall && content?.forecast && <small>Forecast context</small>}
+        {/sample|example/i.test(rainfall?.source ?? content?.forecast?.source ?? '') && <small>Example data · Not live</small>}
         {!rainfall && <small>{!result ? "Checking local observations" : "No current rainfall measurements"}</small>}
       </div>
     </section>}
@@ -105,7 +105,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
             <p>{weatherWarningConditions(warning.detail)}</p>
             <p>Issued <SourceTime value={warning.issuedAt} /> · Valid until <SourceTime value={warning.validTo} /></p>
           </div>)}
-          <small>MET Malaysia via data.gov.my · Fetched <SourceTime value={warnings.fetchedAt} /></small>
+          <UpdatedAt value={warnings.fetchedAt} />
       </div>
     </section> : warnings.status !== "ready" &&
       <p className="home-observation-note">{warnings.status === "stale" ? "Weather warning feed is out of date." : "Weather warnings are unavailable for this location."}</p>
@@ -116,7 +116,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         <h2 id="home-advisory-title">{!result ? "Checking alerts…" : result.status === "error" ? "Alerts could not load" : advisory ? advisory.title : awareness?.status === "unavailable" ? "Current conditions are unavailable" : "No advisory in the latest update"}</h2>
         <p>{advisory ? advisory.detail : "Check official guidance and local conditions."}</p>
         {advisory ? <>
-          <small>{advisory.source} · {advisory.timeLabel || <>Issued <SourceTime value={advisory.observedAt} /></>}</small>
+          <UpdatedAt value={advisory.observedAt} />
           <Link className="home-alert-button" to={awarenessPath(`/alerts/${encodeURIComponent(advisory.alertId)}`)} state={navigationOrigin(location)}>View alert <ChevronRight size={15} /></Link>
         </> : result?.status === "error" ? <button type="button" onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button> : null}
       </div>

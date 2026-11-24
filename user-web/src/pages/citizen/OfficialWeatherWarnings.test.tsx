@@ -34,12 +34,13 @@ function Feed({ area }: { area: HomeArea }) {
   const result = useOfficialWeatherWarnings(area);
   return <OfficialWeatherWarnings area={area} feed={result.feed} onRetry={result.retry} />;
 }
-it('shows one official card with source and MYT validity, then removes it on district change', async () => {
+it('shows one official card with a compact update time and MYT validity, then removes it on district change', async () => {
   setup(); const { rerender } = render(<Feed area="Subang Jaya" />);
   expect(await screen.findByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeVisible();
   expect(screen.getAllByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toHaveLength(1);
   expect(screen.getByText(/Valid until.*6:00 pm/)).toBeVisible();
-  expect(screen.getByRole('link', { name: /MET Malaysia/ })).toHaveAttribute('href', 'https://www.met.gov.my/');
+  expect(screen.getByText(/Last updated:/)).toBeVisible();
+  expect(screen.queryByRole('link', { name: /MET Malaysia/ })).toBeNull();
   rerender(<Feed area="Kajang" />);
   expect(screen.queryByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeNull();
   expect(await screen.findByText(/No matching warnings in the latest cached feed/)).toBeVisible();

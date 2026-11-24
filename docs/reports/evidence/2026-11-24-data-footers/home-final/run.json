@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-11-24T11:22:31.9705135+08:00",
+  "finishedAt": "2026-11-24T11:23:01.3020942+08:00",
+  "exitCode": 0,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/pages/citizen/CitizenHome.test.tsx",
+    "--testTimeout=20000"
+  ]
+}

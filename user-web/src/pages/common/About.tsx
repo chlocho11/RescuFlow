@@ -12,5 +12,12 @@ export function About() {
     <div className="ios-inset-group ios-about-copy"><p>AI-assisted analysis is not connected. Administrators review the original reports; rescue decisions remain human-led.</p></div>
     <h2 className="ios-section-caption">Data and device support</h2>
     <div className="ios-inset-group ios-about-copy"><p>River levels, measured rainfall and shelters use manual updates with source timestamps. Forecasts, radar and official weather warnings are shown separately.</p><p>Browser notifications depend on permission and device support. Browser location is foreground only. Google Maps navigation does not guarantee a flood-safe route.</p></div>
+    <h2 className="ios-section-caption">Data credits</h2>
+    <div className="ios-inset-group ios-about-copy">
+      <p>Weather forecasts: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>, including ECMWF map forecasts, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Temperatures are rounded and forecast data are visualised for display.</p>
+      <p>Official weather warnings: <a href="https://www.met.gov.my/" target="_blank" rel="noreferrer">MET Malaysia</a> via <a href="https://developer.data.gov.my/realtime-api/weather" target="_blank" rel="noreferrer">data.gov.my</a>.</p>
+      <p>Station observations: <a href="https://publicinfobanjir.water.gov.my/" target="_blank" rel="noreferrer">JPS Public Infobanjir</a>. Shelter information: <a href="https://infobencanajkmv2.jkm.gov.my/" target="_blank" rel="noreferrer">JKM Info Bencana</a>.</p>
+      <p>Rain radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">RainViewer</a>. Basemaps and external navigation: Google Maps.</p>
+    </div>
   </MobilePage>;
 }

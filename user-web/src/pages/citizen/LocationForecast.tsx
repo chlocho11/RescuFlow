@@ -2,11 +2,11 @@ import { CalendarDays, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightni
 import { type CSSProperties } from "react";
 import type { HomeArea } from "./homeAreas";
 import { useLocationForecast } from "./useLocationForecast";
+import { UpdatedAt } from "../../components/data/UpdatedAt";
 
 const zone = "Asia/Kuala_Lumpur";
 const hourFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, hour: "numeric", hour12: true });
 const dayFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, weekday: "short", day: "numeric", month: "short" });
-const fetchFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const columnWidth = 78;
 const celsius = (value: number) => `${Math.round(value)}°C`;
 const rainAmount = new Intl.NumberFormat("en-MY", { maximumFractionDigits: 2 });
@@ -70,8 +70,7 @@ export function LocationForecast({ area }: { area: HomeArea }) {
           {data.stale && <small role="status">Showing the last available forecast. It may be out of date.</small>}
           {failed && <small role="status">Forecast refresh failed. Showing retained data.</small>}
           {data.stale && <button type="button" onClick={retry} disabled={loading}>Try forecast again</button>}
-          <small><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Temperatures rounded</small>
-          <small>Fetched <time dateTime={new Date(data.fetchedAt).toISOString()}>{fetchFormat.format(data.fetchedAt)} MYT</time></small>
+          <UpdatedAt value={data.fetchedAt} forecastCredit />
         </div>
       </> : <div role="status">
         <p>{loading ? "Loading forecast…" : "Forecast unavailable for this location."}</p>

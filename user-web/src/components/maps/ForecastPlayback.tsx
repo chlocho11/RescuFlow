@@ -1,6 +1,7 @@
 import { Pause, Play, X } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { RainForecastState } from './rainForecast';
+import { UpdatedAt } from '../data/UpdatedAt';
 
 const stamp = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
 function time(value: string | undefined) { return value && Number.isFinite(Date.parse(value)) ? `${stamp.format(new Date(value))} MYT` : ''; }
@@ -33,9 +34,8 @@ export function ForecastPlayback({ state, onHour, onPlaying, onRetry, onClose }:
     {state?.status === 'error' ? <div className="forecast-player-error"><p role="alert">{state.error || 'Rain forecast is unavailable.'}</p><button type="button" onClick={onRetry}>Retry forecast</button></div>
       : !available ? <p role="status">Loading rain forecast…</p>
       : <p role="status">{state.loadingTiles ? 'Loading this hour…' : state.reading ? state.reading.value === null ? 'Rainfall unavailable at this point.' : `${state.reading.value.toFixed(2)} mm/h · hour ending ${time(active)}` : 'Tap the map for rainfall at a point.'}</p>}
-    {state?.stale && <p className="forecast-player-stale">Forecast source is out of date. Check its update time.</p>}
+    {state?.stale && <p className="forecast-player-stale">Forecast is out of date. Check its update time.</p>}
     {state?.legend && <div className="forecast-player-legend" aria-label="Rainfall rate legend">{state.legend.map(item => <span key={item.value}><i style={{ backgroundColor: item.color }} />{item.value}</span>)}<span>mm/h</span></div>}
-    <small className="forecast-player-source"><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo / ECMWF</a> · Model forecast</small>
-    {state?.updatedAt && <small className="forecast-player-source">Updated {time(state.updatedAt)} · Run {time(state.runAt)}</small>}
+    <UpdatedAt value={state?.updatedAt} forecastCredit />
   </section>;
 }
