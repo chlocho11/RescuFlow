@@ -1,0 +1,51 @@
+{
+  "scope": "Shared Citizen/Volunteer chat foreground; no message or hosted data writes",
+  "mobile": {
+    "viewportReset": true,
+    "physicalPhoneChecked": false,
+    "result": "Emulation navigation timed out; no message samples; not a mobile pass"
+  },
+  "after": {
+    "hasReceived": true,
+    "horizontalOverflow": false,
+    "hasSent": true,
+    "receivedTextContrast": 17.01,
+    "samples": 8,
+    "receivedTimeContrast": 6.38,
+    "sentTextContrast": 6.8,
+    "sentTimeContrast": 6.8,
+    "roleFrames": [
+      "citizen",
+      "volunteer"
+    ],
+    "pass": true,
+    "originalFrameClassRestored": true
+  },
+  "before": {
+    "samples": 8,
+    "paragraphColor": "rgb(98, 107, 120)",
+    "pass": false,
+    "hasReceived": true,
+    "sentTextContrast": 1.26,
+    "sourceRule": "p { color: var(--rf-muted) }",
+    "hasSent": true
+  },
+  "build": {
+    "warnings": "Existing bundle-size advisory and three shared lint warnings",
+    "lintExitCode": 0,
+    "exitCode": 0
+  },
+  "sideEffects": {
+    "deployment": false,
+    "sentMessages": 0,
+    "push": false,
+    "paidCalls": 0,
+    "hostedWrites": 0
+  },
+  "frontend": {
+    "exitCode": 0,
+    "passedFiles": 3,
+    "passedTests": 25,
+    "run": "verified/run.json"
+  }
+}

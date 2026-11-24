@@ -21,7 +21,8 @@
 .rescue-chat-date,.rescue-chat-history-note { clear:both; margin:16px 0 20px; color:#52616e; text-align:center; font-size:12px; line-height:1.5; }
 .rescue-message { width:fit-content; max-width:85%; min-width:62px; margin:0; padding:10px 13px 7px; border-radius:16px 16px 16px 4px; background:#fff; color:#1c1c1e; }
 .rescue-message.is-own { margin-left:auto; border-radius:16px 16px 4px 16px; background:#365f7d; color:#fff; }
-.rescue-message p { margin:0; font-size:16px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+/* Override the global muted paragraph colour inside both message variants. */
+.rescue-message p { margin:0; color:inherit; font-size:16px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
 .rescue-message time { display:block; margin-top:5px; text-align:right; font-size:11px; line-height:1.4; color:#52616e; font-variant-numeric:tabular-nums; }
 .rescue-message.is-own time { color:#fff; }
 .rescue-chat-composer { margin:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #e1e7eb; flex-shrink:0; }

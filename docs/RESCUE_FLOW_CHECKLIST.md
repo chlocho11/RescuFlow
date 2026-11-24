@@ -20,6 +20,11 @@ features retain their dated verification boundaries.
 
 # RescuFlow current status — 23 November 2026
 
+**24 November chat contrast follow-up:** shared Citizen/Volunteer message text now
+inherits each bubble's foreground. Live computed-style checks passed for both role
+frames; 25 focused chat/access tests and shared app build/lint passed. Mobile
+emulation timed out; phone acceptance remains separate. [Viewing guide and evidence](reports/2026-11-24-chat-contrast.md).
+
 This matrix supersedes the historical status sections below. Inspect source and the
 [user-flow fixes report](reports/2026-11-22-user-flow-fixes-report.md) for the latest checks.
 Implementation, hosted deployment, controlled tests and physical-device evidence
