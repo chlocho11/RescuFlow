@@ -10,7 +10,7 @@
 .volunteer-availability-error { color: #a5363f; }
 .rf-home-screen button.home-shortcut { width: 100%; text-align: left; font: inherit; cursor: pointer; color: inherit; }
 .rf-home-screen button.home-shortcut:disabled { cursor: default; }
-.volunteer-dashboard { display: grid; gap: 18px; --dashboard-blue: #31528e; }
+.volunteer-dashboard { display: grid; gap: 18px; padding-top: 16px; --dashboard-blue: #31528e; }
 .volunteer-dashboard h2 { margin: 0; color: var(--dashboard-blue); font-size: 1.08rem; }
 .volunteer-dashboard-summary { padding: 16px; background: #fff; border: 1px solid #ced8ec; border-radius: 18px; box-shadow: 0 2px 4px #23345419; }
 .volunteer-dashboard dl { display: grid; margin: 0; text-align: center; }
