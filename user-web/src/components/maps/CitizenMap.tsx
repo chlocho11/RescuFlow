@@ -190,7 +190,24 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     void dataSource.load({ signal: controller.signal, includeLocalRiver }).then(snapshot => {
 
       if (!controller.signal.aborted) {
-        setData(snapshot); setError(false);
+        const failedKinds = new Set<CitizenMapKind>();
+        if (snapshot.riverUnavailable) failedKinds.add("station");
+        if (snapshot.rainfallUnavailable) failedKinds.add("rainfall");
+        if (snapshot.sheltersUnavailable) failedKinds.add("shelter");
+        const refreshFailed = retry > 0 && (snapshot.status === "unavailable" || failedKinds.size > 0);
+        setData(previous => {
+          if (!previous) return snapshot;
+          if (refreshFailed && snapshot.status === "unavailable" && !snapshot.records.length) return previous;
+          const currentIds = new Set(snapshot.records.map(record => record.id));
+          const retained = refreshFailed
+            ? previous.records.filter(record => failedKinds.has(record.kind) && !currentIds.has(record.id))
+            : [];
+          const nextRecords = retained.length ? [...snapshot.records, ...retained] : snapshot.records;
+          // Keep the marker inputs stable when reload returns the same public records.
+          const records = JSON.stringify(previous.records) === JSON.stringify(nextRecords) ? previous.records : nextRecords;
+          return { ...snapshot, records };
+        });
+        setError(refreshFailed);
         const requestedStation = snapshot.records.find(record => record.id === requestedRecord && (record.waterLevel || record.rainfall || record.shelter));
         if (requestedStation && !openedRecord.current) { openedRecord.current = true; pickRecord(requestedStation); }
       }
@@ -206,11 +223,12 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     const timer = window.setInterval(() => setDisplayTime(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
-  const records = useMemo(() => (data?.records ?? []).filter(record => record.kind !== 'forecast').map(record => {
+  const snapshotRecords = data?.records;
+  const records = useMemo(() => (snapshotRecords ?? []).filter(record => record.kind !== 'forecast').map(record => {
     const reading = record.waterLevel;
     if (!reading || reading.condition === "unknown" || (reading.observedAt && displayTime - Date.parse(reading.observedAt) < 30 * 60_000)) return record;
     return { ...record, waterLevel: { ...reading, condition: "unknown" as const } };
-  }), [data, displayTime]);
+  }), [snapshotRecords, displayTime]);
 
   const items = useMemo(() => records.filter(item => {
     if (mode === "Cases") return !!session && item.kind === "case" && (priority === "All" || item.status === priority);
@@ -418,9 +436,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     {!forecastActive && (error || data?.status === "unavailable" || locationMessage || locating || data?.snapshotLabel) && <div className="citizen-map-notice" role="status">
 
-      <span>{locating ? "Finding your location…" : locationMessage || (error ? "Map information could not load." : data?.snapshotLabel || "Flood information unavailable.")}</span>
+      <span>{error ? (data?.records.length ? "Couldn’t refresh map information. Showing the last available data." : "Map information could not load.") : locating ? "Finding your location…" : locationMessage || data?.snapshotLabel || "Flood information unavailable."}</span>
 
-      {error && <button type="button" onClick={() => { setError(false); setRetry(value => value + 1); }}>Retry</button>}
+      {error && <button type="button" disabled={refreshing} onClick={() => { setError(false); setRetry(value => value + 1); }}>Retry</button>}
 
       {locationMessage && <button type="button" aria-label="Dismiss location message" onClick={() => setLocationMessage("")}><X size={16} /></button>}
 
@@ -439,8 +457,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
-        <button className="map-panel-reload" type="button" aria-label="Reload map information" disabled={refreshing} onClick={() => setRetry(value => value + 1)}><RefreshCw size={18} /></button>
+        <button className="map-panel-reload" type="button" aria-label="Reload map information" aria-busy={refreshing} disabled={refreshing} onClick={() => { setError(false); setRetry(value => value + 1); }}><RefreshCw size={18} aria-hidden="true" /></button>
       </div>
+      <span className="ios-visually-hidden" role="status">{refreshing && retry > 0 ? "Refreshing map information…" : ""}</span>
 
       {sheet.type === "list" ? <>
         {category === "shelter" && <div className="shelter-area-options" role="group" aria-label="Shelter area">

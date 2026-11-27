@@ -212,6 +212,27 @@ describe("Citizen map browsing", () => {
     expect(screen.queryByRole("button", { name: "Cases" })).toBeNull();
   });
 
+  it("keeps the map and pins while reloading and offers a retry after failure", async () => {
+    type Snapshot = Awaited<ReturnType<CitizenMapSource["load"]>>;
+    let finishReload!: (snapshot: Snapshot) => void;
+    const load = vi.fn<CitizenMapSource["load"]>()
+      .mockResolvedValueOnce({ records, status: "ready" })
+      .mockImplementationOnce(() => new Promise(resolve => { finishReload = resolve; }))
+      .mockResolvedValueOnce({ records, status: "ready" });
+    render(<MemoryRouter><CitizenMap dataSource={{ load }} /></MemoryRouter>);
+    await userEvent.click(screen.getByRole("button", { name: "Water level" }));
+    const pin = await screen.findByRole("button", { name: "Pin Station SJ-01" });
+    const reload = screen.getByRole("button", { name: "Reload map information" });
+    await userEvent.click(reload);
+    expect(reload).toHaveAttribute("aria-busy", "true");
+    expect(pin).toBeVisible();
+    await act(async () => finishReload({ records: [], status: "ready", riverUnavailable: true }));
+    expect(screen.getByText("Couldn’t refresh map information. Showing the last available data.")).toBeVisible();
+    expect(pin).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(load).toHaveBeenCalledTimes(3);
+  });
+
   it("opens grouped list details and returns to the list without a delayed badge", async () => {
 
     await open();
