@@ -1,12 +1,13 @@
-import { Check, ChevronDown, MapPin, Menu } from "lucide-react";
+import { Bell, Check, ChevronDown, MapPin, Menu } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
 import { forecastAreaRevision, saveForecastArea, useSelectedForecastArea } from "../../pages/citizen/selectedForecastArea";
 import { locateForecastTown } from '../../pages/citizen/locateForecastTown';
 import { Dialog } from "../ui";
 
-export function HomeHeader({ onMenu, expanded, menuRef }: {
+export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: {
+  alertsTo?: string; unread?: number;
   onMenu(): void; expanded: boolean; menuRef: RefObject<HTMLButtonElement | null>;
 }) {
   const [params, setParams] = useSearchParams();
@@ -48,12 +49,13 @@ export function HomeHeader({ onMenu, expanded, menuRef }: {
     <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog">
       <Menu size={24} aria-hidden="true" />
     </button>
-    <button type="button" className="home-area-control" onClick={() => setQuery("")}
+    <button type="button" className="home-area-control" data-guide="location" onClick={() => setQuery("")}
       aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
       <MapPin size={16} aria-hidden="true" />
       <span>{selected}</span>
       <ChevronDown size={16} aria-hidden="true" />
     </button>
+    {alertsTo && <Link className="rf-icon home-alerts-link" to={alertsTo} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>}
     {query !== null && <Dialog title="Select location" onClose={closePicker} initialFocus={searchInput}>
       <div className="home-location-picker">
         <button type="button" className="nearby-view-all" onClick={() => void locateCurrentTown()} disabled={locating}>{locating ? 'Finding your town…' : 'Use current location'}</button>

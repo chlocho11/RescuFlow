@@ -13,3 +13,20 @@
 .rf-app.rf-volunteer .rf-bottom.rf-bottom-shared { border-radius:26px 26px 0 0; }
 .rf-nav-icon { position:relative; display:inline-flex; }
 .rf-nav-badge { position:absolute; top:-7px; left:15px; min-width:17px; height:17px; padding:0 4px; border-radius:10px; background:var(--rf-blue-strong); color:white; font-size:10px; line-height:17px; text-align:center; font-weight:700; }
+
+.home-alerts-link { position:relative; margin-inline-start:auto; }
+.home-alerts-link .rf-nav-badge { left:auto; right:0; top:0; }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link { font-size:.875rem; }
+:where(.rf-app,.access-page,.rf-dialog) :is(button,a,input,summary):focus-visible {
+  outline:3px solid var(--rf-blue-strong);
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rf-home-screen > .rf-main, .rf-citizen-map-screen > .rf-main { animation:rf-content-fade 160ms ease-out; }
+  :where(.rf-app,.access-page,.rf-dialog) :where(button:not(:disabled),.home-shortcut,.rf-button,.access-primary) { transition:scale 100ms ease,background-color 140ms ease; }
+  :where(.rf-app,.access-page,.rf-dialog) :where(button:not(:disabled),.home-shortcut,.rf-button,.access-primary):active { scale:.98; }
+}
+@media (hover:hover) and (pointer:fine) {
+  :where(.rf-app,.access-page,.rf-dialog) :where(button:not(:disabled),.home-shortcut,.rf-button,.access-primary):hover { filter:brightness(.96); }
+}
+@keyframes rf-content-fade { from { opacity:0; } to { opacity:1; } }

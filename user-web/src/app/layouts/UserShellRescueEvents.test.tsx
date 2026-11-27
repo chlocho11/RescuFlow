@@ -7,7 +7,7 @@ vi.mock('../context', () => ({ useSession: () => ({ session: { uid: 'citizen' },
 vi.mock('../homeScroll', () => ({ useHomeScroll: () => {} }));
 vi.mock('../../lib/firebase', () => ({ auth: { currentUser: { uid: 'citizen' } } }));
 vi.mock('../../pages/citizen/trackingData', () => ({ trackingSource: { load: vi.fn() }, trackingUpdateIntervalMs: 5000 }));
-vi.mock('../../components/navigation/HomeHeader', () => ({ HomeHeader: () => <header>Home header</header> }));
+
 vi.mock('../../components/navigation/SideNavigation', () => ({ SideNavigation: () => null }));
 vi.mock('../../pages/citizen/WeatherWarningNotice', () => ({ WeatherWarningNotice: () => null }));
 vi.mock('../../lib/WeatherPushPreferenceSync', () => ({ WeatherPushPreferenceSync: () => null }));

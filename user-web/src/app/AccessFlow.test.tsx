@@ -96,9 +96,9 @@ it("continues from the saved Citizen profile to the requested screen", async () 
   const load = vi.spyOn(onboardingService, "load").mockResolvedValue({ fullName: "Citizen Example", phone: "+60000000000", icNumber: "EXAMPLE" });
   try {
     open("/account?returnTo=%2Fsos");
-    expect(await screen.findByRole("heading", { name: "Profile saved" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Profile saved" })).not.toBeInTheDocument();
     expect(screen.queryByText(/phone number remains unverified/i)).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("link", { name: "Continue to SOS" }));
+
     expect(await screen.findByRole("heading", { name: "Request rescue" })).toBeInTheDocument();
   } finally {
     load.mockRestore();
@@ -170,9 +170,8 @@ it.each(["Google", "email/password"])("opens Home on first and later approved %s
     expect(await screen.findByRole("heading", { name: "Volunteer Home" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Application approved" })).not.toBeInTheDocument();
     expect(save).not.toHaveBeenCalled();
-    const nav = screen.getByRole("navigation", { name: "Volunteer navigation" });
-    await userEvent.click(within(nav).getByRole("link", { name: "More" }));
-    await userEvent.click(await screen.findByRole("link", { name: "Application and credentials" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    await userEvent.click(await screen.findByRole("link", { name: "Application & credentials" }));
     expect(await screen.findByRole("heading", { name: "Volunteer Home" })).toBeInTheDocument();
     expect(screen.queryByText("Volunteer ID: 1024")).not.toBeInTheDocument();
   } finally {

@@ -55,7 +55,7 @@ function UserShellContent({ role }: { role: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
+      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={session ? volunteer ? "/volunteer/alerts" : "/alerts" : undefined} unread={unread.length} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
         <button
           type="button"
           className="rf-icon"
@@ -77,6 +77,7 @@ function UserShellContent({ role }: { role: Role }) {
         </Link>
       </header>}
       <main
+        key={mapScreen ? "map" : homeScreen ? "home" : "page"}
         id="rf-main"
         tabIndex={-1}
         className={path.endsWith("/map") ? "rf-main map-page" : "rf-main"}
@@ -91,7 +92,7 @@ function UserShellContent({ role }: { role: Role }) {
         {!volunteer && rescueEvents?.notice && <aside className="weather-notice" role="status" aria-label="New SOS update"><strong>{rescueEvents.notice.title}</strong><Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link><button type="button" onClick={rescueEvents.dismissNotice} aria-label="Dismiss SOS update">Dismiss</button></aside>}
         <Outlet />
       </main>
-      <BottomNavigation volunteer={volunteer} guest={!volunteer && !session} unreadAlerts={unread.length} unreadRequests={unreadRequests} />
+      <BottomNavigation volunteer={volunteer} guest={!volunteer && !session} unreadRequests={unreadRequests} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
     </div>
   );
