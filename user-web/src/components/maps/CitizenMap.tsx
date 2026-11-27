@@ -1,3 +1,4 @@
+import "./WaterLevelCard.css";
 import { TownFilter } from "./TownFilter";
 import { MapPuller } from "./MapPuller";
 import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
@@ -226,7 +227,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const snapshotRecords = data?.records;
   const records = useMemo(() => (snapshotRecords ?? []).filter(record => record.kind !== 'forecast').map(record => {
     const reading = record.waterLevel;
-    if (!reading || reading.condition === "unknown" || (reading.observedAt && displayTime - Date.parse(reading.observedAt) < 30 * 60_000)) return record;
+    if (!reading || reading.condition === "unknown" || stationReadingStatus(record, displayTime) === "Recent") return record;
     return { ...record, waterLevel: { ...reading, condition: "unknown" as const } };
   }), [snapshotRecords, displayTime]);
 
@@ -467,7 +468,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
             <button key={key} type="button" aria-pressed={shelterArea === key} onClick={() => setShelterArea(key)}>{label}</button>)}
         </div>}
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
-          {category === "station" && <small>High water appears red at or above each station’s JPS Warning level. Only recent readings are classified.</small>}
+          {category === "station" && <small>Colours follow each station’s JPS thresholds. Readings older than 30 minutes appear gray.</small>}
           <TownFilter allowAll={category === "station"} value={category === "station" && allWater ? "All stations" : stationArea} onChange={town => {
             if (category === "station") setAllWater(town === "All stations");
             if (town === "All stations") { setCenter(selangorForecastCenter); setZoom(8); setActiveStationId(null); return; }
@@ -489,10 +490,12 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
           {listItems.map(record => record.shelter
             ? <JkmShelterCard key={record.id} record={record} onViewMap={() => pickRecord(record)} />
             : record.waterLevel
-            ? <button className="citizen-map-list-row citizen-water-row" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
-                <Waves className={`citizen-water-icon is-${record.waterLevel.condition}`} size={25} aria-hidden="true" />
-                <span><strong>{record.title}</strong><small>{record.waterLevel.district} · {stationReadingStatus(record, displayTime)} · {record.waterLevel.condition}</small>{record.waterLevel.thresholds && <small>Warning ≥ {record.waterLevel.thresholds.warningM.toFixed(2)} m · Danger ≥ {record.waterLevel.thresholds.dangerM.toFixed(2)} m</small>}<UpdatedAt value={record.waterLevel.observedAt} /></span>
-                <b className={`citizen-water-number is-${record.waterLevel.condition}`}>{record.waterLevel.levelM === null ? "Unavailable" : `${record.waterLevel.levelM.toFixed(2)} m`}</b>
+            ? <button className={`water-level-card citizen-water-row is-${record.waterLevel.condition}`} aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
+                <span className="wl-heading"><Waves size={38} aria-hidden="true" /><span><strong>{record.title}</strong><small>{record.waterLevel.district}</small></span></span>
+                <span className="wl-reading"><span className="wl-badge">{record.waterLevel.levelM === null ? "No reading" : stationReadingStatus(record, displayTime) === "Stale" ? "Out of date" : record.waterLevel.condition === "unknown" ? "Unclassified" : record.waterLevel.condition}</span>
+                  <b>{record.waterLevel.levelM === null ? "—" : `${record.waterLevel.levelM.toFixed(2)} m`}</b></span>
+                {record.waterLevel.thresholds && <span className="wl-limits"><span>Warning <b>{record.waterLevel.thresholds.warningM.toFixed(2)} m</b></span><span>Danger <b>{record.waterLevel.thresholds.dangerM.toFixed(2)} m</b></span></span>}
+                <UpdatedAt value={record.waterLevel.observedAt} />
               </button>
             : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <CloudRain className="citizen-rain-icon" size={25} aria-hidden="true" />
