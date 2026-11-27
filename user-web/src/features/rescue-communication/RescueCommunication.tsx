@@ -7,7 +7,7 @@ import { conversationSource, phoneHref, type Conversation, type ConversationSour
 import './RescueCommunication.css';
 
 type Back = { to: string; label: string; state?: unknown };
-type Props = { reference: string; source?: ConversationSource; actorUid?: string; mode?: 'summary' | 'chat'; completed?: boolean; back?: Back };
+type Props = { reference: string; source?: ConversationSource; actorUid?: string; mode?: 'summary' | 'actions' | 'chat'; completed?: boolean; back?: Back };
 const malaysiaDay = new Intl.DateTimeFormat('en-MY', { day:'numeric', month:'short', year:'numeric', timeZone:'Asia/Kuala_Lumpur' });
 const malaysiaTime = new Intl.DateTimeFormat('en-MY', { hour:'numeric', minute:'2-digit', timeZone:'Asia/Kuala_Lumpur' });
 export function RescueCommunication({ reference, source = conversationSource, actorUid, mode = 'summary', completed = false, back }: Props) {
@@ -15,7 +15,7 @@ export function RescueCommunication({ reference, source = conversationSource, ac
  const uid = actorUid ?? session?.session?.uid;
  return <CommunicationWorkspace key={JSON.stringify([reference,uid])} reference={reference} source={source} uid={uid} mode={mode} completed={completed} back={back} />;
 }
-function CommunicationWorkspace({ reference, source, uid, mode, completed, back }: { reference: string; source: ConversationSource; uid?: string; mode: 'summary' | 'chat'; completed: boolean; back?: Back }) {
+function CommunicationWorkspace({ reference, source, uid, mode, completed, back }: { reference: string; source: ConversationSource; uid?: string; mode: 'summary' | 'actions' | 'chat'; completed: boolean; back?: Back }) {
  const location = useLocation();
  const [snapshot,setSnapshot] = useState<Conversation>(), [text,setText] = useState(''), [busy,setBusy] = useState(false), [error,setError] = useState(''), [loadError,setLoadError] = useState(false), [attempt,setAttempt] = useState(0);
  const list = useRef<HTMLDivElement | null>(null), followLatest = useRef(true);
@@ -85,8 +85,8 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
  const call = phone && <a className="rescue-chat-icon" href={phone} aria-label={`Call ${partnerRole}`} title={`Call ${partnerRole}`}><Phone size={21} aria-hidden="true" /></a>;
  const unavailable = !uid || loadError;
  const recovery = unavailable ? <div className="rescue-chat-state" role="status"><p>Conversation unavailable.</p>{uid && <button type="button" onClick={() => { setAttempt(value => value + 1); setLoadError(false); setBusy(false); }}>Retry conversation</button>}</div> : !snapshot ? <p className="rescue-chat-state" role="status">Loading conversation…</p> : null;
- if (mode === 'summary') return <section className="rescue-contact-entry" aria-label="Rescue communication">
-  {recovery || <><div className="rescue-contact-person"><strong>{partnerName}</strong><span>{partnerRole}</span></div><div className="rescue-contact-actions"><Link className="rescue-contact-message" to={`${snapshot?.actorRole === 'volunteer' ? '/volunteer' : ''}/chat/${encodeURIComponent(reference)}`} state={chatState}><MessageCircle size={19} aria-hidden="true" />{finished ? 'View conversation' : 'Message'}</Link>{call}</div></>}
+ if (mode !== 'chat') return <section className="rescue-contact-entry" aria-label="Rescue communication">
+  {recovery || <>{mode === "summary" && <div className="rescue-contact-person"><strong>{partnerName}</strong><span>{partnerRole}</span></div>}<div className="rescue-contact-actions"><Link className="rescue-contact-message" to={`${snapshot?.actorRole === 'volunteer' ? '/volunteer' : ''}/chat/${encodeURIComponent(reference)}`} state={chatState}><MessageCircle size={19} aria-hidden="true" />{finished ? 'View conversation' : 'Message'}</Link>{call}</div></>}
  </section>;
  return <section className="rescue-chat-page" aria-label="Rescue communication">
   <header className="rescue-chat-header">

@@ -52,7 +52,7 @@ function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: strin
   return <section className="track-page">
     <header className="track-page-heading"><h1 ref={heading} tabIndex={-1}>Track</h1></header>
       {error || snapshot?.status === "unavailable" || (!actorUid && !preview) ? <div className="track-empty" role="status"><p>Request information is unavailable.</p><button className="sos-secondary" type="button" onClick={() => useShared ? shared.retry() : setRetry(value => value + 1)}>Try again</button></div> : !snapshot ? <p role="status">Loading your requests…</p> : <TrackList records={records} rescuePath={preview ? "/dev/preview/sos" : "/sos"} onOpen={value => { listScroll.current = window.scrollY; opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSelected(value.reference); }} />}
-      {record && <Dialog title={record.status === "Completed" ? "Rescue details" : "Rescue progress"} onClose={close}><TrackingDetail record={record} onCancel={dataSource.cancel ? cancel : undefined} /></Dialog>}
+      {record && <Dialog title="Track" onClose={close}><TrackingDetail record={record} onCancel={dataSource.cancel ? cancel : undefined} /></Dialog>}
 
   </section>;
 }

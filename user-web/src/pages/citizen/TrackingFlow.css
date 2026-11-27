@@ -89,3 +89,19 @@
 .track-volunteer-person > span { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; background:var(--rf-blue-soft); color:var(--rf-blue-strong); font-weight:700; }
 .track-volunteer-person p { margin:2px 0 0; }
 .tracking-detail .tracking-timeline-box li:not(:last-child) { padding-bottom:12px; }
+
+:is(.tracking-detail,.sos-receipt) .tracking-timeline-box { background:transparent; padding:0; box-shadow:none; text-align:start; }
+:is(.tracking-detail,.sos-receipt) .tracking-timeline-box h3, .track-volunteer h3 { margin:0 0 8px; font-size:1rem; }
+:is(.tracking-detail,.sos-receipt) .tracking-timeline-box ol { padding:16px; border-radius:16px; background:#f1f1f1; }
+:is(.tracking-detail,.sos-receipt) .tracking-timeline-box li:not(:last-child) { border-color:#242424; padding-bottom:10px; }
+:is(.tracking-detail,.sos-receipt) .tracking-timeline-box li.is-confirmed::before { box-sizing:border-box; width:16px; height:16px; left:-9px; border:5px solid #222; background:white; outline:none; }
+.track-status.is-completed { color:#146036; background:#def3e5; }
+.track-volunteer { margin:18px 0; }
+.track-volunteer-person { padding:10px 12px; border:1px solid #d9dcdf; border-radius:24px; flex-wrap:wrap; }
+.track-volunteer-person > span { color:#222; background:#eceeef; }
+.track-volunteer-person .rescue-contact-entry { flex:1 1 auto; padding:0; margin:0; border:0; box-shadow:none; }
+.track-volunteer-person .rescue-contact-actions { justify-content:flex-end; flex-wrap:wrap; }
+.track-volunteer-person .rescue-contact-message { width:44px; height:44px; padding:0; display:inline-flex; justify-content:center; align-items:center; gap:0; font-size:0; border-radius:50%; }
+.track-volunteer-person .rescue-chat-state p { font-size:.875rem; }
+.track-volunteer-person .rescue-chat-state { margin:0; padding:0; text-align:start; }
+.track-volunteer-person .rescue-chat-state p { margin:0; }
