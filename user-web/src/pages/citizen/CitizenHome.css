@@ -161,10 +161,11 @@
 .home-hero-summary { grid-column:1/-1; display:grid; gap:4px; margin-top:15px; padding-top:12px; border-top:1px solid #c8d8e5; text-align:center; }
 .rf-home-screen .home-quick-panel { padding:12px 6px; }
 .rf-home-screen .home-quick-panel h2 { margin-left:8px; }
-.rf-home-screen .home-shortcuts { grid-template-columns:minmax(48px,1fr) max-content minmax(48px,1fr) minmax(48px,1fr); gap:2px; overflow-x:auto; }
-.rf-home-screen .home-shortcut { padding:5px 0; }
+.rf-home-screen .home-shortcuts { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(64px,1fr); gap:8px; overflow-x:auto; padding:2px 0 5px; scroll-snap-type:x proximity; }
+.rf-home-screen .home-shortcut { padding:5px 0; scroll-snap-align:start; }
 .rf-home-screen .home-shortcut-icon { background:#eceef0; color:#191b20; }
-.rf-home-screen .home-shortcut strong { white-space:nowrap; font-size:clamp(.875rem,3.4vw,1rem); }
+.rf-home-screen .home-shortcut strong { overflow-wrap:anywhere; font-size:.8125rem; }
+.home-quick-scroll-hint { display:flex; align-items:center; justify-content:flex-end; gap:3px; margin-top:5px; color:var(--home-muted); }
 .rf-home-screen .home-map-expand { display:grid; place-items:center; width:44px; height:44px; color:inherit; }
 @media (prefers-reduced-motion:no-preference) {
   .home-hero-weather { animation:forecast-cloud 4s ease-out both; }

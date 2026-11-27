@@ -1,6 +1,6 @@
-import { Maximize2, ChevronRight, ClipboardList, CloudRain, Info, Map, MapPin, Megaphone, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
+import { Maximize2, ChevronRight, ClipboardList, CloudRain, Info, Map, MapPin, Megaphone, ShieldCheck, Star, TriangleAlert, Waves } from "lucide-react";
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { mapDestination, navigationOrigin } from "../../app/navigation";
 import { HomeWarnings } from "../citizen/HomeWarnings";
@@ -17,6 +17,7 @@ import { LocationForecastPanel } from "../citizen/LocationForecast";
 import { useTownObservations } from "../citizen/NearbyTownReadings";
 import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
 import { UpdatedAt } from '../../components/data/UpdatedAt';
+import { accessQuery } from "../auth/accessFlow";
 
 const noMarkers: [] = [];
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
@@ -139,16 +140,18 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
 
     </>}
-    {(!volunteer || primaryShortcut) && <section className="home-quick-panel" aria-labelledby="home-quick-title">
+    {showShortcuts && <section className="home-quick-panel" aria-labelledby="home-quick-title">
       <h2 id="home-quick-title">Quick access</h2>
-    <nav className="home-shortcuts" aria-label="Quick actions">
+    <nav ref={shortcuts} className="home-shortcuts" aria-label="Quick actions" aria-describedby={shortcutsOverflow ? "home-quick-scroll-hint" : undefined}>
       {primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to={activeRequest ? "/track" : "/sos"} aria-label={activeRequest ? "SOS · Track active SOS" : "SOS"}>
         <span className="home-shortcut-icon">{activeRequest ? <ClipboardList /> : <TriangleAlert />}</span><strong>SOS</strong>
       </Link>}
       <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><ShieldCheck /></span><strong>Preparedness</strong></Link>
       <Link className="home-shortcut" to={awarenessPath(mapDestination(area))} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Map /></span><strong>Map</strong></Link>
       <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Megaphone /></span><strong>Alarm</strong></Link>
+      <Link className="home-shortcut" to={favouriteDestination} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Star aria-hidden="true" /></span><strong>Favourite places</strong></Link>
     </nav>
+    {shortcutsOverflow && <small id="home-quick-scroll-hint" className="home-quick-scroll-hint">Scroll sideways for more <ChevronRight size={14} aria-hidden="true" /></small>}
     </section>}
     {showLocationForecast ? <LocationForecastPanel area={area} forecast={forecast} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
       <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>

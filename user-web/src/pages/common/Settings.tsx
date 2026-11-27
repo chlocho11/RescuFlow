@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import { useEffect } from "react";
 import { useSession } from "../../app/context";
 import { MobilePage } from "../../app/layouts/MobilePage";
 import { CitizenPushSettings } from "./CitizenPushSettings";
@@ -6,7 +7,11 @@ import { TownPreferences } from "./TownPreferences";
 
 export function Settings() {
   const { session } = useSession();
-  const volunteer = useLocation().pathname.startsWith("/volunteer");
+  const { pathname, hash } = useLocation();
+  const volunteer = pathname.startsWith("/volunteer");
+  useEffect(() => {
+    if (hash === "#town-preferences") document.getElementById("town-preferences")?.focus();
+  }, [hash]);
   return (
     <MobilePage title="Settings" large back={volunteer?"/volunteer/home":"/"} backLabel="Home">
       {!volunteer && <>

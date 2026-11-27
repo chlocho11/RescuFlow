@@ -1,5 +1,5 @@
 import { missionStatusLabel } from "../../components/missionStatusLabel";
-import { ArrowRight, ChevronRight, CircleAlert, Map, ShieldCheck, ClipboardList } from "lucide-react";
+import { ArrowRight, ChevronRight, CircleAlert, Map, ShieldCheck, ClipboardList, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
 import { Link, useLocation } from "react-router";
@@ -75,6 +75,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
       <div className="volunteer-dashboard-actions">
         <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><ShieldCheck size={24} /></span><span>Safety Guide</span></Link>
         <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><ClipboardList size={24} /></span><span>My Missions</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/settings#town-preferences"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><Star size={24} /></span><span>Favourite places</span></Link>
       </div>
 
     </section>

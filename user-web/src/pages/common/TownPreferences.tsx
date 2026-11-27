@@ -6,7 +6,7 @@ import "./TownPreferences.css";
 
 export function TownPreferences({ uid }: { uid?: string }) {
   const town = useSelectedForecastArea();
-  return <section className="town-preferences" id="town-preferences" aria-labelledby="town-title">
+  return <section className="town-preferences" id="town-preferences" aria-labelledby="town-title" tabIndex={-1}>
     <h2 id="town-title">Town preferences</h2>
     <label htmlFor="settings-town">Default forecast town</label>
     <select id="settings-town" value={town} onChange={event => saveForecastArea(event.target.value as HomeArea)}>

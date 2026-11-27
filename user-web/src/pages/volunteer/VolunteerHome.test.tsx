@@ -9,7 +9,7 @@ const identity = vi.hoisted(() => ({ uid: "user-a" }));
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: identity.uid } }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Shared map</div> }));
 vi.mock("../../components/maps/MapView", () => ({ MapView: () => <div>Old map</div> }));
-vi.mock('../citizen/LocationForecast', () => ({ LocationForecast: () => <section aria-label="Rainfall forecast"><h2>Rainfall forecast</h2></section> }));
+vi.mock('../citizen/LocationForecast', () => ({ LocationForecastPanel: () => <section aria-label="Rainfall forecast"><h2>Rainfall forecast</h2></section> }));
 vi.mock('../citizen/NearbyTownReadings', () => ({ useTownObservations: () => undefined }));
 const weather = { load: async () => ({ awareness: { status: "unavailable" as const }, request: { status: "unavailable" as const } }) };
 it('orders dashboard, available cases and quick actions before forecast without Citizen SOS shortcuts', async () => {
@@ -27,6 +27,7 @@ it('orders dashboard, available cases and quick actions before forecast without 
   expect(screen.queryByRole('link', { name: 'Request rescue' })).toBeNull();
   expect(screen.getByRole('link', { name: /Evacuation help/ })).toHaveAttribute('href', '/volunteer/missions?tab=available&case=TEST-CASE');
   expect(screen.getByRole('link', { name: /My Missions/ })).toHaveAttribute('href', '/volunteer/missions?tab=active');
+  expect(screen.getByRole('link', { name: 'Favourite places' })).toHaveAttribute('href', '/volunteer/settings#town-preferences');
   expect(screen.queryByRole('heading', { name: 'Nearby updates' })).toBeNull();
   expect(screen.getByRole('switch', { name: 'Available for missions' })).toBeEnabled();
 });
