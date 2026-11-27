@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router";
 
 import { describe, expect, it, vi } from "vitest";
 
+import { SessionContext, type SessionValue } from "../../app/context";
 import { CitizenMap } from "./CitizenMap";
 
 import type { CitizenMapSource, CitizenMapRecord } from "./citizenMapData";
@@ -106,6 +107,7 @@ describe("Citizen map browsing", () => {
         meta: "JPS · Last observed 20 Nov 2026, 10:00 am MYT", rainfall: { state: "WLH", district: "Kuala Lumpur", oneHourMm: null, observedAt: null, retrievedAt: null } },
     ] }) };
     render(<MemoryRouter initialEntries={["/map?category=rainfall"]}><CitizenMap dataSource={rainSource} /></MemoryRouter>);
+    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Station coverage" }), "all");
     const row = await screen.findByRole("button", { name: /Nearby rain gauge.*Last hour: 0.0 mm/ });
     expect(row).toHaveTextContent("Last updated:");
     await userEvent.selectOptions(screen.getByRole("combobox", { name: "Rainfall district" }), "SEL:Petaling");
@@ -123,6 +125,7 @@ describe("Citizen map browsing", () => {
       fields: [{ label: "Level", value: "2.51 m" }],
     }] }) };
     render(<MemoryRouter initialEntries={["/map?category=station"]}><CitizenMap dataSource={riverSource} /></MemoryRouter>);
+    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Station coverage" }), "all");
     const row = await screen.findByRole("button", { name: /Sg. Rasau.*2.51 m/ });
     expect(row).toHaveTextContent("Last updated:");
     await userEvent.click(row);
@@ -140,10 +143,12 @@ describe("Citizen map browsing", () => {
     ] })));
     try {
       render(<MemoryRouter initialEntries={["/map?area=Klang&category=station"]}><CitizenMap /></MemoryRouter>);
+    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Station coverage" }), "all");
       expect(await screen.findByText("Pin Sg. Rasau di Taman Desa Kemuning", {}, { timeout: 10000 })).toBeVisible();
       expect(screen.getByText("2.51 m")).toBeVisible();
       await userEvent.click(screen.getByText("Pin Sg. Rasau di Taman Desa Kemuning"));
       expect(screen.getByLabelText("Test map")).toHaveAttribute("data-zoom", "15");
+      expect(screen.getByRole("button", { name: /Sg. Rasau.*2.51 m/ })).toHaveAttribute("data-selected-station", "true");
     } finally {
       vi.unstubAllEnvs();
       vi.unstubAllGlobals();
@@ -191,32 +196,22 @@ describe("Citizen map browsing", () => {
     expect(screen.getByLabelText("Test map")).not.toHaveAttribute("data-radar-time");
   });
 
-  it("keeps its sheet collapsed while multiple map layers change", async () => {
-
+  it("uses one selector for layer pins and details", async () => {
     await open();
-
-    expect(screen.getByRole("region", { name: "Map information" })).toBeInTheDocument();
-
     const layers = screen.getByRole("group", { name: "Flood map layers" });
+    await userEvent.click(within(layers).getByRole("button", { name: "Water level" }));
     expect(within(layers).getByRole("button", { name: "Water level" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.queryByRole("button", { name: "Layers" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "View list" })).not.toBeInTheDocument();
-
-    await userEvent.click(within(layers).getByRole("button", { name: "Flood warnings" }));
-
-    expect(screen.queryByRole("button", { name: "Pin Heavy rain warning" })).not.toBeInTheDocument();
-
-    expect(screen.getByRole("button", { name: "Pin Station SJ-01" })).toBeInTheDocument();
-
-    expect(screen.getByRole("region", { name: "Map information" })).toBeInTheDocument();
-
+    expect(screen.getByRole("button", { name: "Pin Station SJ-01" })).toBeVisible();
+    expect(screen.queryByRole("group", { name: "Information categories" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Flood warnings" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Cases" })).toBeNull();
   });
 
   it("opens grouped list details and returns to the list without a delayed badge", async () => {
 
     await open();
 
-    await userEvent.click(within(screen.getByRole("group", { name: "Information categories" })).getByRole("button", { name: "Water level" }));
+    await userEvent.click(within(screen.getByRole("group", { name: "Flood map layers" })).getByRole("button", { name: "Water level" }));
 
     const sheet = screen.getByRole("region", { name: "Map information" });
 
@@ -250,37 +245,16 @@ describe("Citizen map browsing", () => {
 
   });
 
-  it("retains category lists after clearing layers and collapses through Escape", async () => {
-
-    await open();
-
-    const layers = screen.getByRole("group", { name: "Flood map layers" });
-    for (const layer of within(layers).getAllByRole("button", { pressed: true })) await userEvent.click(layer);
-
-    expect(screen.queryByRole("button", { name: /Pin / })).not.toBeInTheDocument();
-
-    await userEvent.click(within(screen.getByRole("group", { name: "Information categories" })).getByRole("button", { name: "Flood warnings" }));
-
-    expect(within(screen.getByRole("region", { name: "Map information" })).getByRole("button", { name: /Heavy rain warning/ })).toBeInTheDocument();
-
-    await userEvent.keyboard("{Escape}");
-
-    expect(screen.getByRole("button", { name: "Expand map information" })).toHaveAttribute("aria-expanded", "false");
-
-  });
-
-  it("shows public case cards with status and opens details without leaving the map", async () => {
-    await open();
+  it("opens a compact case preview from its pin", async () => {
+    const session = { session: { uid: "citizen" } } as SessionValue;
+    render(<SessionContext.Provider value={session}><MemoryRouter><CitizenMap dataSource={source} /></MemoryRouter></SessionContext.Provider>);
     await userEvent.click(screen.getByRole("button", { name: "Cases" }));
-    const cards = screen.getByRole("region", { name: "Browse approved cases" });
-    expect(within(cards).getByRole("heading", { name: "USJ 4" })).toBeInTheDocument();
-    expect(within(cards).getByText("Approved", { exact: true })).toBeInTheDocument();
-    expect(within(cards).getByText("Assigned", { exact: true })).toBeInTheDocument();
-    expect(within(cards).getByText("High urgency")).toBeInTheDocument();
-    await userEvent.click(within(cards).getByRole("button", { name: "View case in USJ 4" }));
-    expect(screen.getByRole("button", { name: "Back to list" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Back to list" }));
-    expect(screen.getByRole("region", { name: "Browse approved cases" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Browse approved cases" })).toBeNull();
+    await userEvent.click(await screen.findByRole("button", { name: "Pin USJ 4" }));
+    expect(screen.getByRole("heading", { name: "USJ 4" })).toBeVisible();
+    expect(screen.getByText("High urgency")).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Close case preview" }));
+    expect(screen.queryByRole("region", { name: "Map information" })).toBeNull();
   });
 
 });

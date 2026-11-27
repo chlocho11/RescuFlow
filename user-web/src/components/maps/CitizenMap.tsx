@@ -1,8 +1,10 @@
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, Crosshair, House, Layers, Minus, Pause, Play, Plus, TriangleAlert, Waves, X } from "lucide-react";
+import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, Crosshair, House, Layers, Minus, Pause, Play, Plus, Waves, X } from "lucide-react";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { Link, useLocation, useSearchParams } from "react-router";
+import { SessionContext } from "../../app/context";
 import { mapDestination } from "../../app/navigation";
 import { homeAreas, resolveHomeArea } from "../../pages/citizen/homeData";
 import type { HomeArea } from '../../pages/citizen/homeAreas';
@@ -40,7 +42,7 @@ function radarDuration(seconds: number) {
 
 const layerOptions = [
 
-  { kind: "warning", label: "Flood warnings", buttonLabel: "Warnings", icon: TriangleAlert },
+
 
   { kind: "station", label: "Water level", buttonLabel: "Water level", icon: Waves },
 
@@ -55,6 +57,13 @@ const layerOptions = [
 const groupLabels: Record<CitizenMapKind, string> = { warning: "Flood warnings", station: "Water level", rainfall: "Rainfall", shelter: "Shelters / PPS", forecast: "Forecast", case: "Approved cases" };
 
 type Sheet = { type: "list" } | { type: "details"; id: string; fromList: boolean };
+
+function stationReadingStatus(record: CitizenMapRecord, now: number) {
+  const value = record.waterLevel?.levelM ?? record.rainfall?.oneHourMm;
+  const at = Date.parse(record.waterLevel?.observedAt ?? record.rainfall?.observedAt ?? "");
+  if (value == null || !Number.isFinite(at) || at > now) return "No recent data";
+  return now - at < 30 * 60_000 ? "Recent" : "Stale";
+}
 
 function listSummary(record: CitizenMapRecord) {
 
@@ -99,11 +108,12 @@ export function CitizenMap({ dataSource = citizenMapSource }: { dataSource?: Cit
 }
 function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocation, onLocationSelected }: { dataSource: CitizenMapSource; params: URLSearchParams; area: HomeArea; jpsPilot: boolean; initialLocation?: LocatedForecastTown; onLocationSelected(value: LocatedForecastTown): void }) {
   const path = useLocation().pathname;
+  const session = useContext(SessionContext)?.session;
   const routePrefix = path.startsWith("/volunteer/") ? "/volunteer" : "";
   const includeLocalRiver = path === "/map" || path === "/volunteer/map";
 
   const requestedCategory = params.get("category");
-  const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : jpsPilot ? "station" : "warning";
+  const initialCategory: CitizenMapKind = layerOptions.some(option => option.kind === requestedCategory) ? requestedCategory as CitizenMapKind : requestedCategory === "warning" ? "warning" : "station";
   const requestedRecord = params.get("record");
 
   const [data, setData] = useState<CitizenMapSnapshot | null>(null);
@@ -115,8 +125,6 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
   const [mode, setMode] = useState<"Flood" | "Cases">("Flood");
 
-  const [layers, setLayers] = useState<Set<CitizenMapKind>>(() => new Set(["warning", "station", "rainfall", "shelter"]));
-
   const [priority, setPriority] = useState("All");
 
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -127,6 +135,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
   const [category, setCategory] = useState<CitizenMapKind>(initialCategory);
   const [activeStationId, setActiveStationId] = useState<string | null>(null);
+  const [stationScope, setStationScope] = useState<"nearby" | "all">(requestedRecord || jpsPilot ? "all" : "nearby");
   const [rainDistrict, setRainDistrict] = useState("all");
   const [shelterArea, setShelterArea] = useState("all");
 
@@ -198,27 +207,30 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     return { ...record, waterLevel: { ...reading, condition: "unknown" as const } };
   }), [data, displayTime]);
 
-  const items = useMemo(() => records.filter(item => mode === "Cases"
+  const items = useMemo(() => records.filter(item => {
+    if (mode === "Cases") return !!session && item.kind === "case" && (priority === "All" || item.status === priority);
+    if (item.kind === "case" || item.kind !== category) return false;
+    if (item.rainfall && rainDistrict !== "all" && rainDistrict !== `${item.rainfall.state}:${item.rainfall.district}`) return false;
+    if (item.shelter && shelterArea !== "all" && item.shelter.state !== shelterArea) return false;
+    if ((item.waterLevel || item.rainfall) && stationScope === "nearby") {
+      return stationReadingStatus(item, displayTime) === "Recent" && townDistanceKm(homeAreas[area], item.position) <= nearbyRadiusKm;
+    }
+    return true;
+  }), [records, mode, session, category, priority, rainDistrict, shelterArea, stationScope, area, displayTime]);
 
-    ? item.kind === "case" && (priority === "All" || item.status === priority)
-
-    : item.kind !== "case" && layers.has(item.kind) && (!item.rainfall || rainDistrict === "all" || `${item.rainfall.state}:${item.rainfall.district}` === rainDistrict) &&
-      (!item.shelter || shelterArea === "all" || item.shelter.state === shelterArea)), [records, mode, layers, priority, rainDistrict, shelterArea]);
-
-  const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id) : undefined;
+  const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id && (item.kind !== "case" || !!session)) : undefined;
 
   const rainDistricts = [...new Map(records.filter(item => item.rainfall).map(item => {
     const rain = item.rainfall!;
     return [`${rain.state}:${rain.district}`, `${rain.state === "SEL" ? "Selangor" : "KL listing"} · ${rain.district}`];
   })).entries()].sort((a, b) => a[1].localeCompare(b[1]));
-  const listItems = records.filter(item => item.kind === category && (category !== "case" || priority === "All" || item.status === priority) &&
-    (!item.rainfall || rainDistrict === "all" || `${item.rainfall.state}:${item.rainfall.district}` === rainDistrict) &&
-    (!item.shelter || shelterArea === "all" || item.shelter.state === shelterArea));
-  if (category === "rainfall" || category === "shelter") {
-    const distance = (record: CitizenMapRecord) => (record.position.lat - center.lat) ** 2 +
-      ((record.position.lng - center.lng) * Math.cos(center.lat * Math.PI / 180)) ** 2;
-    listItems.sort((a, b) => distance(a) - distance(b) || a.title.localeCompare(b.title));
-  }
+  const listItems = [...items].sort((a, b) => townDistanceKm(homeAreas[area], a.position) - townDistanceKm(homeAreas[area], b.position) || a.title.localeCompare(b.title));
+
+  useLayoutEffect(() => {
+    if (!expanded || !activeStationId || sheet.type !== "list") return;
+    const row = sheetRef.current?.querySelector<HTMLElement>('[data-selected-station="true"]');
+    row?.scrollIntoView?.({ block: "nearest", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }, [expanded, activeStationId, sheet]);
 
   function openSheet(next: Sheet) {
 
@@ -228,9 +240,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
   useLayoutEffect(() => {
 
-    if (sheet.type === "list" && sheetRef.current) sheetRef.current.scrollTop = listScroll.current;
+    if (!activeStationId && sheet.type === "list" && sheetRef.current) sheetRef.current.scrollTop = listScroll.current;
 
-  }, [sheet]);
+  }, [sheet, activeStationId]);
 
   useEffect(() => {
 
@@ -258,27 +270,15 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       setForecastEnabled(value => !value);
       setForecastZoom(4);
       setForecastState(null);
-      if (category === 'forecast') setCategory('warning');
+      if (category === 'forecast') setCategory('station');
       return;
     }
     setForecastEnabled(false);
-    if (forecastActive) {
-      setLayers(previous => new Set([...previous, kind]));
-      setCategory(kind);
-      openSheet({ type: 'list' });
-      return;
-    }
-
-    setLayers(previous => {
-
-      const next = new Set(previous);
-
-      if (next.has(kind)) next.delete(kind); else next.add(kind);
-
-      return next;
-
-    });
-
+    setRadarEnabled(false);
+    setCategory(kind);
+    setActiveStationId(null);
+    listScroll.current = 0;
+    openSheet({ type: "list" });
   }
 
   function locate() {
@@ -295,7 +295,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     }).finally(() => { if (current()) setLocating(false); });
   }
 
-  function pickRecord(record: CitizenMapRecord) {
+  function pickRecord(record: CitizenMapRecord, fromPin = false) {
 
     listScroll.current = sheetRef.current?.scrollTop || 0;
     if (record.waterLevel || record.rainfall || record.shelter) {
@@ -303,11 +303,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       setCenter(record.position);
       setZoom(15);
       setCategory(record.kind);
-      setLayers(previous => new Set([...previous, record.kind]));
+
       setSheet({ type: "list" });
-      setExpanded(false);
+      setExpanded(fromPin);
       setFiltersOpen(false);
-      toggleRef.current?.focus({ preventScroll: true });
+      if (!fromPin) toggleRef.current?.focus({ preventScroll: true });
       return;
     }
 
@@ -319,11 +319,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={forecastActive ? [] : items} activeStationId={radarActive || forecastActive ? null : activeStationId} onSelect={id => { if (radarActive || forecastActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={forecastActive ? forecastZoom : radarActive ? radarZoom : zoom} center={forecastActive ? malaysiaForecastCenter : center} publicMarkers radarMode={radarActive} radarFrame={radarActive ? radar.frame : undefined} forecastMode={forecastActive} mapLabel={forecastActive ? "Google map of Malaysia rain forecast" : "Google map of Selangor"} onForecastState={setForecastState} forecastControllerRef={forecastController} onForecastZoom={forecastActive ? setForecastZoom : undefined} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={forecastActive ? [] : items} activeStationId={radarActive || forecastActive ? null : activeStationId} onSelect={id => { if (radarActive || forecastActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record, true); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={forecastActive ? forecastZoom : radarActive ? radarZoom : zoom} center={forecastActive ? malaysiaForecastCenter : center} publicMarkers radarMode={radarActive} radarFrame={radarActive ? radar.frame : undefined} forecastMode={forecastActive} mapLabel={forecastActive ? "Google map of Malaysia rain forecast" : "Google map of Selangor"} onForecastState={setForecastState} forecastControllerRef={forecastController} onForecastZoom={forecastActive ? setForecastZoom : undefined} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
 
-    {!routePrefix && <div className="citizen-map-modes" role="group" aria-label="Map mode">
+    {!routePrefix && session && <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
-      {(["Flood", "Cases"] as const).map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => { setMode(value); setForecastEnabled(false); setRadarEnabled(false); setCategory(value === "Cases" ? "case" : "warning"); setSheet({ type: "list" }); setExpanded(value === "Cases"); listScroll.current = 0; }}>{value}</button>)}
+      {(["Flood", "Cases"] as const).map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => { setMode(value); setForecastEnabled(false); setRadarEnabled(false); setCategory(value === "Cases" ? "case" : "station"); setSheet({ type: "list" }); setExpanded(false); listScroll.current = 0; }}>{value}</button>)}
 
     </div>}
 
@@ -337,12 +337,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
           setRadarEnabled(value => !value);
         }}><CloudRain size={20} aria-hidden="true" /><span>Radar</span></button>}
       {layerOptions.map(({ kind, label, buttonLabel, icon: Icon }) => <button key={kind} type="button" ref={kind === 'forecast' ? forecastToggleRef : undefined}
-        className="citizen-map-tool citizen-map-layer-button" aria-label={label} aria-pressed={kind === 'forecast' ? forecastActive : !forecastActive && layers.has(kind)}
+        className="citizen-map-tool citizen-map-layer-button" aria-label={label} aria-pressed={kind === 'forecast' ? forecastActive : !radarActive && !forecastActive && category === kind}
         onClick={() => toggleLayer(kind)}>
         <Icon size={20} aria-hidden="true" /><span>{buttonLabel}</span>
       </button>)}
-      {!forecastActive && data?.records.some(record => record.sample && layers.has(record.kind)) &&
-        <small>Sample layers</small>}
+
     </div> : <aside className="citizen-map-filters">
 
       <button className="citizen-map-tool citizen-map-layer-toggle" type="button" aria-label="Layers" aria-expanded={filtersOpen} aria-controls="citizen-map-layer-panel" onClick={() => setFiltersOpen(value => !value)}><Layers size={21} />{filtersOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</button>
@@ -361,6 +360,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
 
 
+    {mode === "Cases" && <aside className="citizen-priority-legend" aria-label="Case urgency">
+      {["High","Medium","Low","Unassessed"].map(label => <span className={`citizen-map-urgency is-${label.toLowerCase()}`} key={label}><span aria-hidden="true" />{label}</span>)}
+      {data && !items.length && <small>No matching cases</small>}
+    </aside>}
+
     <div className="citizen-map-controls" aria-label="Map controls">
 
       <div className="citizen-map-zoom"><button className="citizen-map-tool" type="button" aria-label="Zoom in" disabled={radarActive || (forecastActive && forecastZoom >= 10)} onClick={() => forecastActive ? setForecastZoom(value => Math.min(10, value + 1)) : setZoom(value => Math.min(20, value + 1))}><Plus /></button><button className="citizen-map-tool" type="button" aria-label="Zoom out" disabled={radarActive || (forecastActive && forecastZoom <= 4)} onClick={() => forecastActive ? setForecastZoom(value => Math.max(4, value - 1)) : setZoom(value => Math.max(3, value - 1))}><Minus /></button></div>
@@ -373,7 +377,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       onHour={index => forecastController.current?.setHour(index)}
       onPlaying={playing => forecastController.current?.setPlaying(playing)}
       onRetry={() => forecastController.current?.retry()}
-      onClose={() => { setForecastEnabled(false); if (category === 'forecast') setCategory('warning'); setExpanded(false); forecastToggleRef.current?.focus(); }} />}
+      onClose={() => { setForecastEnabled(false); if (category === 'forecast') setCategory('station'); setExpanded(false); forecastToggleRef.current?.focus(); }} />}
 
     {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
       {radar.status && <p role="status">{radar.status}</p>}
@@ -416,7 +420,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
 
 
-    {!radarActive && !forecastActive && <section className={`citizen-map-sheet${expanded ? " is-expanded" : ""}`} aria-label="Map information">
+    {!radarActive && !forecastActive && (mode === "Flood" || sheet.type === "details") && <section className={`citizen-map-sheet${expanded ? " is-expanded" : ""}`} aria-label="Map information">
 
       <button ref={toggleRef} className="citizen-map-sheet-toggle" type="button" aria-label={expanded ? "Collapse map information" : "Expand map information"} aria-expanded={expanded} aria-controls="citizen-map-sheet-content" onClick={() => setExpanded(value => !value)}>
 
@@ -424,17 +428,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
       </button>
 
-      {mode === "Flood" && <div className="citizen-map-categories" role="group" aria-label="Information categories">
-
-        {(mode === "Flood" ? layerOptions : [{ kind: "case" as const, label: "Approved cases" }]).map(({ kind, label }) => <button key={kind} type="button" aria-pressed={category === kind} onClick={() => { if (kind === 'forecast') { setForecastState(null); setForecastEnabled(true); setRadarEnabled(false); return; } setCategory(kind); listScroll.current = 0; openSheet({ type: "list" }); }}>{label}</button>)}
-
-      </div>}
-
       <div ref={sheetRef} className="citizen-map-sheet-content" id="citizen-map-sheet-content" aria-hidden={!expanded} inert={!expanded}>
 
       <div className={`citizen-map-sheet-header${mode === "Cases" && sheet.type === "list" ? " citizen-map-sr" : ""}`}>
 
-        {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label="Back to list" onClick={() => openSheet({ type: "list" })}><ArrowLeft size={20} /></button>}
+        {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
         {category === "shelter" && sheet.type === "list" && <label className="citizen-shelter-area">
@@ -446,6 +444,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       </div>
 
       {sheet.type === "list" ? <>
+        {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
+          <label>Station coverage<select value={stationScope} onChange={event => setStationScope(event.target.value === "all" ? "all" : "nearby")}>
+            <option value="nearby">Recent readings within {nearbyRadiusKm} km</option><option value="all">All stations</option>
+          </select></label>
+        </div>}
         {category === "rainfall" && rainDistricts.length > 0 && <div className="citizen-rain-filter">
           <label>Rainfall district<select value={rainDistrict} onChange={event => setRainDistrict(event.target.value)}>
             <option value="all">All districts</option>
@@ -464,37 +467,30 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
               : category === "shelter" && data?.sheltersUnavailable
                 ? <p>Shelter information could not be verified. <a href="https://infobencanajkmv2.jkm.gov.my/landing/index.php" target="_blank" rel="noreferrer">Check JKM</a></p>
                 : !listItems.length && <p>{error ? "Map information could not load." : data ? category === "shelter" ? "No active shelters reported in this area." : "No information available in this category." : "Loading map information…"}</p>}
-        {mode === "Cases" ? <div className="citizen-map-case-carousel" role="region" aria-label="Browse approved cases" tabIndex={0}>
-          {listItems.map(record => <article className="citizen-map-case-card" key={record.id}>
-            <div className="citizen-map-case-labels"><strong className={`citizen-map-urgency is-${record.status.toLowerCase()}`}><span aria-hidden="true" />{record.status === "Unassessed" ? "Urgency unassessed" : `${record.status} urgency`}</strong><span className="citizen-map-case-status">{record.fields?.find(field => field.label === "Status")?.value || "Status unavailable"}</span></div>
-            <h3>{record.title}</h3>
-            <p>{record.summary}</p>
-            <small>Approximate area{record.sample ? " · Sample case" : ""}</small>
-            <button type="button" aria-label={`View case in ${record.title}`} onClick={() => pickRecord(record)}>View <ChevronRight size={15} /></button>
-          </article>)}
-        </div> : <div className="citizen-map-list-group">
+        <div className="citizen-map-list-group">
           {listItems.map(record => record.shelter
             ? <JkmShelterCard key={record.id} record={record} onViewMap={() => pickRecord(record)} />
             : record.waterLevel
-            ? <button className="citizen-map-list-row citizen-water-row" key={record.id} type="button" onClick={() => pickRecord(record)}>
+            ? <button className="citizen-map-list-row citizen-water-row" data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <Waves className={`citizen-water-icon is-${record.waterLevel.condition}`} size={25} aria-hidden="true" />
-                <span><strong>{record.title}</strong><small>{record.waterLevel.district}</small><UpdatedAt value={record.waterLevel.observedAt} /></span>
+                <span><strong>{record.title}</strong><small>{record.waterLevel.district} · {stationReadingStatus(record, displayTime)} · {record.waterLevel.condition}</small><UpdatedAt value={record.waterLevel.observedAt} /></span>
                 <b className="citizen-water-number">{record.waterLevel.levelM === null ? "Unavailable" : `${record.waterLevel.levelM.toFixed(2)} m`}</b>
               </button>
-            : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" key={record.id} type="button" onClick={() => pickRecord(record)}>
+            : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <CloudRain className="citizen-rain-icon" size={25} aria-hidden="true" />
-                <span><strong>{record.title}</strong><small>{record.rainfall.district}</small><UpdatedAt value={record.rainfall.observedAt} /></span>
+                <span><strong>{record.title}</strong><small>{record.rainfall.district} · {stationReadingStatus(record, displayTime)}</small><UpdatedAt value={record.rainfall.observedAt} /></span>
                 <b className="citizen-water-number"><small>Last hour:</small>{" "}{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b>
               </button>
             : <button className="citizen-map-list-row" key={record.id} type="button" onClick={() => pickRecord(record)}><span><strong>{record.title}</strong><small>{listSummary(record)}</small></span><ChevronRight size={18} /></button>)}
-        </div>}
+        </div>
       </> : selected ? <div className="citizen-map-details">
 
         <h3>{selected.title}</h3>
 
         <p>{selected.summary}</p>
 
-        {selected.fields && <dl>{selected.fields.filter(field => field.label !== 'Source').map(field => <div key={field.label}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl>}
+        {selected.kind === 'case' && <strong>{selected.status === 'Unassessed' ? 'Urgency unassessed' : selected.status + ' urgency'}</strong>}
+        {selected.kind !== 'case' && selected.fields && <dl>{selected.fields.filter(field => field.label !== 'Source').map(field => <div key={field.label}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl>}
 
         {selected.kind === 'case' ? <small className="citizen-map-provenance">{selected.meta}</small>
           : <UpdatedAt value={selected.waterLevel?.observedAt ?? selected.rainfall?.observedAt ?? selected.shelter?.sourceUpdatedAt} />}

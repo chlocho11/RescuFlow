@@ -63,7 +63,8 @@ export const citizenMapSource: CitizenMapSource = {
       ...measured[0], rainfallUnavailable: measured[1].rainfallUnavailable, sheltersUnavailable: measured[2].sheltersUnavailable,
       records: [...measured[0].records, ...measured[1].records, ...measured[2].records],
     } : null;
-    if (!import.meta.env.DEV) return observations ?? { records: [], status: "unavailable" };
+    if (observations) return observations;
+    if (!import.meta.env.DEV) return { records: [], status: "unavailable" };
     const [{ awareness }, { publicCases, seed }] = await Promise.all([
       import("../../../../dev-mocks/awareness"), import("../../../../dev-mocks/scenario"),
     ]);
@@ -105,9 +106,6 @@ export const citizenMapSource: CitizenMapSource = {
         fields: [{ label: "Area", value: item.area }, { label: "People reported", value: String(item.people) },
           { label: "Situation", value: item.emergency }, { label: "Status", value: item.status }],
       });
-    }
-    if (observations) {
-      return { ...observations, records: [...records, ...observations.records] };
     }
     return { records, status: "ready" };
   },

@@ -5,3 +5,9 @@
 Citizen and Guest Home place current warnings, measured conditions and Quick access before the hourly forecast. Citizen Home reuses the current request to offer Track active SOS. Seven-day forecast expands in place. The reveal respects reduced motion.
 
 Controlled local tests on 27 November 2026 passed for Citizen Home, LocationForecast and Volunteer Home (16 tests). They exercise unavailable data, the retained forecast, town changes and the seven-day disclosure. Physical phone checks are pending.
+
+## Single map selector and station links
+
+Water level, rainfall and shelters use the same selected layer for pins and rows. Recent, nearby station coverage defaults to 30 km and 30 minutes. All stations exposes older and missing readings. A selected water pin expands the sheet and selects the corresponding row. A row centres and emphasises its marker.
+
+Controlled map, radar, station, shelter, forecast, Home and Volunteer preview checks passed (99 tests across 16 files). Manual JPS files provide timestamped observations. Live Google tile delivery and physical devices remain separate checks.
