@@ -35,3 +35,51 @@
 @import "../components/Overlays.css";
 @import "../components/navigation/SideNavigation.css";
 @import "../pages/common/EmergencyAlarm.css";
+
+/* Shared appearance for mutually exclusive filters and map views. */
+:root body :is(.notification-filters, .track-filters, .citizen-map-modes, .volunteer-map-tabs, .shelter-area-options, .rf-segments) {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 3px;
+  border: 1px solid #c8cdd2;
+  border-radius: 999px;
+  background: linear-gradient(#fff, #edf0f2);
+  box-shadow: inset 0 1px 0 white;
+}
+
+:root body :is(.notification-filters, .track-filters, .citizen-map-modes, .volunteer-map-tabs, .shelter-area-options, .rf-segments) > :is(button, a) {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: #222;
+  font: inherit;
+  font-size: .9375rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+:root body :is(.notification-filters, .track-filters, .citizen-map-modes, .volunteer-map-tabs, .shelter-area-options, .rf-segments) > :is([aria-pressed=true], [aria-current=page]) {
+  background: #dce2e8;
+  color: var(--rf-blue-strong);
+  font-weight: 700;
+}
+
+:is(.notification-filters, .track-filters, .citizen-map-modes, .volunteer-map-tabs, .shelter-area-options, .rf-segments) > :is(button, a):not([aria-pressed=true], [aria-current=page]) + :is(button, a):not([aria-pressed=true], [aria-current=page])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 28%;
+  bottom: 28%;
+  border-inline-start: 1px solid #adb4bb;
+}
+
+:is(.notification-filters, .track-filters, .citizen-map-modes, .volunteer-map-tabs, .shelter-area-options, .rf-segments) > :focus-visible {
+  outline: 2px solid var(--rf-blue-strong);
+  outline-offset: -3px;
+}

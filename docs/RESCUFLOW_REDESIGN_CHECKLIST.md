@@ -212,3 +212,5 @@ Open-source repositories for the references above are [Motion](https://github.co
 - At 375 px the rainfall row displayed 0.0 mm without the Last hour prefix, and Radar playback had 12 px additional bottom padding. All 16 map tests and the production build passed.
 
 28 November 2026 — Home warning cards use an orange edge, weather icon, yellow Warning badge and official expiry for current and favourite locations. Both HomeWarnings component tests passed. Live active-warning appearance awaits a matching feed.
+
+Shared segmented controls — Verified Alerts at 375 px in Chrome touch emulation. Switching to Warnings selected the gray pill with blue text, all controls measured 44 px high, and the row fit its container. User web production build passed.
