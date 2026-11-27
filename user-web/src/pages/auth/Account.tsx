@@ -9,6 +9,7 @@ import type { ProfileContact } from "../common/profileContact";
 import { onboardingService } from "./onboardingService";
 import type { OnboardingService, RegistrationRecord } from "./onboardingService";
 import { ProfileSaved } from './ProfileSaved';
+import { VolunteerAccessLoader } from "./VolunteerAccessLoader";
 export function Account({ volunteer = false, preview = false, profileService = onboardingService, previewContact, onPreviewContactSave }: { volunteer?: boolean; preview?: boolean; profileService?: OnboardingService; previewContact?: ProfileContact; onPreviewContactSave?(contact: ProfileContact): void }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -54,7 +55,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   if (!authReady) return <p role="status">Checking sign-in…</p>;
   if (!session && !preview) return <Navigate to={`/access${accessQuery(safeReturnTo(params.get("returnTo") || (volunteer ? "/volunteer/profile" : "/profile")))}`} state={location.state} replace />;
   const requiresVerification = session?.requiresVerification;
-  if (!preview && !requiresVerification && loading) return <section className="access-page"><p role="status">Loading your saved registration…</p></section>;
+  if (!preview && !requiresVerification && loading) return volunteer ? <VolunteerAccessLoader /> : <section className="access-page"><p role="status">Loading your saved registration…</p></section>;
   if (!preview && loadError) return <section className="access-page"><p role="alert">{error}</p><button className="access-primary" onClick={() => setLoadVersion(value => value + 1)}>Retry loading</button><button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button></section>;
   if (!volunteer && !requiresVerification && ((saved && (location.pathname === '/account' || notice === 'Your profile was saved.')) || (preview && notice === 'Contact details saved for this preview only.'))) return <ProfileSaved to={preview ? '/dev/preview/sos' : nextScreen} label={preview ? 'SOS preview' : nextLabel} state={location.state} preview={preview} onEdit={() => { setNotice(''); if (!preview) navigate(`/profile${location.search}`, { state: location.state, replace: true }); }} />;
   if (!preview && volunteer && saved?.status === "approved" && openingWorkspace) {

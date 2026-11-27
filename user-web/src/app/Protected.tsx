@@ -7,6 +7,7 @@ import { Link } from "react-router";
 import { Restricted } from "./layouts/UserShell";
 import { accessQuery, isVolunteerWorkspacePath } from "../pages/auth/accessFlow";
 import { hasVolunteerWorkspaceAccess } from "../pages/auth/onboardingService";
+import { VolunteerAccessLoader } from "../pages/auth/VolunteerAccessLoader";
 
 function VolunteerWorkspace({ uid }: { uid: string }) {
   const location = useLocation();
@@ -25,7 +26,7 @@ function VolunteerWorkspace({ uid }: { uid: string }) {
   if (result === "application") return <Navigate to={`/volunteer/application-status${accessQuery(location.pathname)}`} state={location.state} replace />;
   if (result === "error") return <div className="access-page"><p role="alert">Volunteer access could not be checked.</p>
     <button className="access-primary" onClick={() => { setResult("checking"); setAttempt(value => value + 1); }}>Retry</button></div>;
-  return <p role="status">Checking Volunteer access…</p>;
+  return <VolunteerAccessLoader />;
 }
 
 export function Protected({

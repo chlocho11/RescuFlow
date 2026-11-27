@@ -6,3 +6,10 @@
 .rf-account-details dd { margin: 4px 0 16px; overflow-wrap: anywhere; }
 .rf-account-details dd:last-child { margin-bottom: 0; }
 .rf-auth-test { max-width: 480px; padding: 16px 16px 80px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+.volunteer-access-loader { display:grid; align-content:center; justify-items:center; gap:1rem; text-align:center; }
+.volunteer-access-loader .role-art { width:min(55vw,200px); margin:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .volunteer-access-loader .role-art { animation:volunteer-access-appear 200ms ease-out; }
+  @keyframes volunteer-access-appear { from { opacity:0; transform:translateY(5px); } }
+}
