@@ -13,6 +13,7 @@ export type CitizenMapRecord = {
   detailPath?: string;
   waterLevel?: {
     levelM: number | null;
+    thresholds?: { alertM: number; warningM: number; dangerM: number };
     observedAt: string | null;
     retrievedAt: string | null;
     district: string;

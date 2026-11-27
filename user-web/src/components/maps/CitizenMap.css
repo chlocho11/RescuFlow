@@ -171,8 +171,10 @@
 .citizen-shelter-pin .citizen-water-pin-label { width:max-content; max-width:240px; white-space:normal; text-align:center; overflow-wrap:anywhere; }
 .citizen-map .citizen-water-pin.is-normal { background:#28734b; }
 .citizen-map .citizen-water-pin.is-alert { background:#91650d; }
-.citizen-map .citizen-water-pin.is-warning { background:#ba5918; }
-.citizen-map .citizen-water-pin.is-danger { background:#b5323b; }
+.citizen-map .citizen-water-pin:is(.is-warning,.is-danger) { background:#ac2333; }
+.citizen-map .citizen-water-pin:is(.is-warning,.is-danger) .citizen-water-pin-label,
+.citizen-map .citizen-water-number:is(.is-warning,.is-danger),
+.citizen-map .citizen-water-icon:is(.is-warning,.is-danger) { color:#ac2333; }
 .citizen-water-pin-label { display:none; position:absolute; bottom:calc(100% + 7px); left:50%; transform:translateX(-50%); padding:7px 10px; border-radius:9px; background:#fff; color:#243441; border:1px solid #dce5eb; box-shadow:0 2px 8px #20282d26; white-space:nowrap; font-size:13px; font-weight:650; pointer-events:none; }
 .citizen-reading-pin:hover .citizen-water-pin-label,
 .citizen-reading-pin:focus-within .citizen-water-pin-label,
@@ -223,7 +225,7 @@
 
 .rf-app.rf-citizen.rf-citizen-map-screen { padding-bottom:0; height:100dvh; min-height:0; }
 
-.citizen-map::before { content:""; position:absolute; z-index:2; inset:0 0 auto; height:92px; background:linear-gradient(#ffffffd9,transparent); pointer-events:none; }
+.citizen-map::before { content:""; position:absolute; z-index:2; inset:0 0 auto; height:92px; background:linear-gradient(to bottom,rgba(58,62,67,.62),rgba(95,99,104,.26) 55%,transparent); pointer-events:none; }
 .citizen-map-modes button { min-height:44px; }
 .citizen-water-row[data-selected-station="true"] { background:var(--rf-blue-soft); box-shadow:inset 3px 0 var(--rf-blue-strong); }
 @media (prefers-reduced-motion:no-preference) {

@@ -13,10 +13,14 @@ type Row = {
 function validTime(value: unknown): value is string {
   return typeof value === "string" && Number.isFinite(Date.parse(value)) && Date.parse(value) <= Date.now();
 }
+function validThresholds(t: Row["thresholds"]) {
+  return t && [t.alertM, t.warningM, t.dangerM].every(Number.isFinite) &&
+    t.alertM < t.warningM && t.warningM < t.dangerM ? t : undefined;
+}
 export function waterLevelCondition(row: Row): NonNullable<CitizenMapRecord["waterLevel"]>["condition"] {
-  const t = row.thresholds;
+  const t = validThresholds(row.thresholds);
   if (row.levelM === null || !validTime(row.observedAt) || Date.now() - Date.parse(row.observedAt) >= 30 * 60_000 ||
-    !t || ![t.alertM, t.warningM, t.dangerM].every(Number.isFinite) || !(t.alertM < t.warningM && t.warningM < t.dangerM)) return "unknown";
+    !t) return "unknown";
   return row.levelM >= t.dangerM ? "danger" : row.levelM >= t.warningM ? "warning" : row.levelM >= t.alertM ? "alert" : "normal";
 }
 export async function loadSelangorWaterLevels(signal: AbortSignal): Promise<CitizenMapSnapshot> {
@@ -51,7 +55,7 @@ export async function loadSelangorWaterLevels(signal: AbortSignal): Promise<Citi
         id: `jps-${station.historyKey}`, kind: "station", title: station.name,
         position: { lat: station.lat, lng: station.lng }, summary: "Water level at station datum", meta,
         status: "Observation", sample: false,
-        waterLevel: { levelM, observedAt, retrievedAt: row && validTime(row.retrievedAt) ? row.retrievedAt : null,
+        waterLevel: { levelM, observedAt, thresholds: validThresholds(row?.thresholds), retrievedAt: row && validTime(row.retrievedAt) ? row.retrievedAt : null,
           district: station.district, condition: row ? waterLevelCondition({ ...row, levelM, observedAt }) : "unknown" },
         fields: [{ label: "Level", value }, { label: "District", value: station.district },
           { label: "River gauge ID", value: station.gaugeId }, { label: "Source", value: "JPS Public Infobanjir" }],
