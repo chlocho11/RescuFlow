@@ -59,6 +59,7 @@
 .citizen-map-radar p { margin:0 0 4px; }
 .citizen-map-radar a { display:inline-block; margin-top:3px; color:var(--rf-blue-strong); font-size:12px; }
 .citizen-map-radar-playback { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:end; gap:12px; margin-top:6px; }
+.citizen-map-radar .citizen-map-radar-playback { padding-bottom:12px; }
 .citizen-map-radar-playback button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#eaf0f4; color:var(--rf-blue-strong); }
 .citizen-map-radar-playback button svg { fill:currentColor; }
 .citizen-map-radar-endpoints { display:flex; justify-content:space-between; gap:8px; color:#536571; font-size:12px; }

@@ -110,7 +110,7 @@ describe("Citizen map browsing", () => {
     render(<MemoryRouter initialEntries={["/map?category=rainfall"]}><CitizenMap dataSource={rainSource} /></MemoryRouter>);
     await userEvent.click(await screen.findByRole("combobox", { name: "Filter by" }));
     await userEvent.click(screen.getByRole("option", { name: "Subang Jaya" }));
-    const row = await screen.findByRole("button", { name: /Nearby rain gauge.*Last hour: 0.0 mm/ });
+    const row = await screen.findByRole("button", { name: /Nearby rain gauge.*0\.0 mm/ });
     expect(row).toHaveTextContent("Last updated:");
     await userEvent.click(screen.getByRole("combobox", { name: "Filter by" }));
     await userEvent.click(screen.getByRole("option", { name: "Subang Jaya" }));

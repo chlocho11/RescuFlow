@@ -503,7 +503,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
             : record.rainfall ? <button className="water-level-card citizen-water-row rain-station-card" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <span className="wl-heading"><CloudRain size={32} aria-hidden="true" /><span><strong>{record.title}</strong><small>{record.rainfall.district}</small></span></span>
                 <span className="wl-reading"><span className="wl-badge">{stationReadingStatus(record, displayTime) === "Stale" ? "Out of date" : stationReadingStatus(record, displayTime)}</span>
-                  <span className="rain-hour-value"><small>Last hour:</small>{" "}<b>{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b></span></span>
+                  <span className="rain-hour-value"><b>{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b></span></span>
                 <UpdatedAt value={record.rainfall.observedAt} />
               </button>
             : <button className="citizen-map-list-row" key={record.id} type="button" onClick={() => pickRecord(record)}><span><strong>{record.title}</strong><small>{listSummary(record)}</small></span><ChevronRight size={18} /></button>)}
