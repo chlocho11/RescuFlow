@@ -19,11 +19,11 @@
 .sos-details-form legend { margin-bottom:12px; }
 .sos-choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .sos-choice-grid label { position:relative; display:flex; align-items:center; justify-content:center; min-height:50px; border:1px solid #d4dbe1; border-radius:14px; padding:10px; background:white; text-align:center; font-size:14px; font-weight:400; cursor:pointer; }
-.sos-choice-grid label.is-selected { border-color:#b95159; background:#fcf1f2; color:#8b3038; }
+.sos-choice-grid label.is-selected { border-color:var(--rf-blue-strong); background:var(--rf-blue-soft); color:var(--rf-blue-strong); font-weight:600; }
 .sos-choice-grid input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
 .sos-choice-grid label:has(input:focus-visible) { outline:3px solid var(--rf-blue-strong); outline-offset:3px; }
 .sos-people-count { display:flex; width:190px; align-items:center; border:1px solid #cbd3da; border-radius:16px; background:white; margin-top:12px; }
-.sos-people-count button { display:flex; justify-content:center; align-items:center; border:0; width:48px; min-height:48px; background:transparent; color:#253b4b; }
+.sos-people-count button { display:flex; justify-content:center; align-items:center; border:0; width:48px; min-height:48px; background:transparent; color:var(--rf-blue-strong); }
 .sos-people-count input { min-width:0; width:90px; min-height:48px; border:0; padding:8px; text-align:center; background:transparent; font-size:18px; color:#1c1c1e; }
 .sos-field-hint { margin-top:-18px; color:#46535d; font-size:13px; line-height:1.5; }
 .sos-description { display:flex; flex-direction:column; gap:10px; }
@@ -39,11 +39,11 @@
 .sos-photo-list button { min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center; background:white; border:1px solid #d4dbe1; border-radius:12px; }
 .sos-contact-group { padding:18px; background:white; border-radius:20px; box-shadow:0 2px 9px #20282d08; }
 .sos-contact-group p { margin:0; font-size:14px; line-height:1.5; color:#46535d; }
-.sos-submit { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 16px; border:0; border-radius:16px; background:#b95159; color:white; font-size:18px; font-weight:650; line-height:1.4; }
+.sos-submit { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 16px; border:0; border-radius:16px; background:var(--rf-blue-strong); color:white; font-size:18px; font-weight:650; line-height:1.4; }
 .sos-submit:disabled { opacity:.5; cursor:not-allowed; }
-.sos-error { border-radius:14px; background:#fcedee; padding:14px; color:#8b3038; font-size:14px; line-height:1.5; }
+.sos-error { border-radius:14px; background:#ededed; border-inline-start:3px solid #454545; padding:14px; color:#252525; font-size:14px; line-height:1.5; }
 .sos-page button:focus-visible,.sos-page input:focus-visible,.sos-page textarea:focus-visible,.sos-page a:focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:3px; }
-.sos-location-map .citizen-map-marker { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; border:2px solid white; background:#b95159; color:white; box-shadow:0 2px 6px #20282d33; }
+.sos-location-map .citizen-map-marker { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; border:2px solid white; background:var(--rf-blue-strong); color:white; box-shadow:0 2px 6px #20282d33; }
 
 .sos-back { width:44px; height:44px; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:0; background:transparent; color:#1c1c1e; border-radius:12px; }
 .sos-progress { list-style:none; display:flex; margin:0 0 28px; padding:0; }
@@ -60,7 +60,7 @@
 .sos-review-box { padding:18px; background:white; border-radius:20px; box-shadow:0 2px 10px #20282d08; }
 .sos-review-box h2 { font-size:16px; margin:0 0 12px; }
 .sos-box-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.sos-box-heading button { min-height:44px; padding:8px; border:0; background:transparent; color:#9d3f47; font-size:14px; }
+.sos-box-heading button { min-height:44px; padding:8px; border:0; background:transparent; color:var(--rf-blue-strong); font-size:14px; }
 .sos-review-box p { margin:12px 0 0; font-size:15px; line-height:1.5; overflow-wrap:anywhere; }
 .sos-review-box small { display:block; font-size:12px; line-height:1.5; color:#46535d; margin-top:6px; overflow-wrap:anywhere; }
 .sos-review-box dl { margin:0; }
@@ -72,7 +72,7 @@
 .sos-secondary { display:flex; justify-content:center; align-items:center; width:100%; min-height:50px; padding:12px; margin-top:12px; border:1px solid #c5cfd7; border-radius:16px; color:#1c1c1e; background:white; font-size:16px; text-decoration:none; }
 .sos-page a.sos-submit { text-decoration:none; }
 .sos-receipt { text-align:center; }
-.sos-receipt-icon { display:flex; align-items:center; justify-content:center; width:58px; height:58px; margin:12px auto 22px; border-radius:50%; color:var(--rf-blue-strong); background:#e7eef4; }
+.sos-receipt-icon { display:flex; align-items:center; justify-content:center; width:58px; height:58px; margin:12px auto 22px; border-radius:50%; color:var(--rf-blue-strong); background:var(--rf-blue-soft); }
 .sos-receipt > small,.sos-receipt > strong { display:block; margin:8px 0; overflow-wrap:anywhere; }
 .sos-receipt h2 { margin-top:22px; font-size:21px; }
 .sos-receipt p { font-size:15px; color:#46535d; line-height:1.5; }
@@ -97,12 +97,12 @@
 .sos-map-picker-canvas .rf-google-map-status { top:140px; left:16px; right:16px; font-size:13px; padding:12px; }
 .sos-map-picker-canvas > header { position:absolute; z-index:3; inset:0 0 auto; padding:10px 16px; min-height:64px; display:flex; align-items:center; gap:8px; background:#fffffff0; }
 .sos-map-picker-canvas h2 { flex:1; text-align:center; margin:0; font-size:19px; line-height:1.3; }
-.sos-map-picker-canvas > header button,.sos-map-search button { min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center; border:0; background:white; color:#253e51; border-radius:12px; }
+.sos-map-picker-canvas > header button,.sos-map-search button { min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center; border:0; background:white; color:var(--rf-blue-strong); border-radius:12px; }
 .sos-map-search { position:absolute; z-index:3; top:78px; left:20px; right:20px; display:flex; align-items:center; padding:3px 6px 3px 14px; background:white; border:1px solid #dce3e8; border-radius:16px; box-shadow:0 3px 12px #20282d16; }
 .sos-map-search input { width:0; min-width:0; flex:1; min-height:44px; border:0; outline-offset:-2px; padding:8px 4px; background:white; color:#1c1c1e; font-size:16px; }
 .sos-map-center-pin { position:absolute; z-index:2; top:50%; left:50%; transform:translate(-50%,-100%); filter:drop-shadow(0 2px 3px #20282d40); pointer-events:none; opacity:.55; }
 .sos-map-center-pin.is-selected { opacity:1; }
-.sos-map-locate { position:absolute; z-index:3; right:18px; bottom:34px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; border:0; border-radius:14px; background:white; box-shadow:0 2px 9px #20282d24; color:#253e51; }
+.sos-map-locate { position:absolute; z-index:3; right:18px; bottom:34px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; border:0; border-radius:14px; background:white; box-shadow:0 2px 9px #20282d24; color:var(--rf-blue-strong); }
 .sos-map-selection { padding:12px 22px max(22px,env(safe-area-inset-bottom)); background:white; border-radius:24px 24px 0 0; box-shadow:0 -2px 10px #20282d12; max-height:42dvh; overflow:auto; }
 .sos-map-handle { display:block; height:4px; width:38px; margin:0 auto 18px; border-radius:4px; background:#cbd3da; }
 .sos-map-selection h3 { font-size:17px; line-height:1.4; margin:0 0 10px; }
@@ -111,7 +111,7 @@
 .sos-map-selection .sos-submit { margin-top:12px; }
 .sos-map-results { position:absolute; z-index:4; top:134px; left:20px; right:20px; max-height:160px; overflow:auto; margin:0; padding:4px; list-style:none; background:white; border-radius:14px; box-shadow:0 3px 12px #20282d16; }
 .sos-map-results button { width:100%; text-align:left; min-height:44px; padding:10px 12px; border:0; background:white; font-size:14px; line-height:1.4; color:#1c1c1e; }
-.sos-map-error { position:absolute; bottom:88px; left:16px; right:16px; z-index:3; padding:12px; background:white; border-radius:12px; font-size:13px; line-height:1.5; color:#8b3038; box-shadow:0 2px 8px #20282d14; }
+.sos-map-error { position:absolute; bottom:88px; left:16px; right:16px; z-index:3; padding:12px; background:white; border-radius:12px; font-size:13px; line-height:1.5; color:#252525; box-shadow:0 2px 8px #20282d14; }
 .sos-map-page button:focus-visible,.sos-map-page input:focus-visible,.sos-map-page a:focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:2px; }
 
 .sos-map-error a { display:block; color:var(--rf-blue-strong); min-height:36px; align-content:center; }
@@ -129,7 +129,7 @@
 .report-contact dd { margin:0; overflow-wrap:anywhere; color:#1c1c1e; }
 .report-contact dt { color:#46535d; }
 .report-contact > small { display:block; margin-top:10px; color:#46535d; font-size:12px; line-height:1.5; }
-.report-contact .sos-box-heading button { display:flex; align-items:center; gap:4px; min-height:44px; border:0; background:transparent; color:#9d3f47; font-size:14px; }
+.report-contact .sos-box-heading button { display:flex; align-items:center; gap:4px; min-height:44px; border:0; background:transparent; color:var(--rf-blue-strong); font-size:14px; }
 .sos-contact-editor { display:flex; flex-direction:column; gap:18px; }
 .sos-contact-editor label { display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:600; }
 .sos-contact-editor input { width:100%; padding:14px; min-height:52px; border:1px solid #cbd3da; border-radius:16px; font-size:16px; background:white; color:#1c1c1e; }

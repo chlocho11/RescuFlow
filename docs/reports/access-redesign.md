@@ -25,3 +25,5 @@ Local verification on 27 November 2026.
 - The Volunteer application preview displayed both document instructions and a 56 px submit button. The actual file inputs fit within the form.
 - In the Track preview, selecting an existing sample case opened its sheet at the bottom edge of the viewport. Reduced motion disabled the entrance animation. Pressing Enter on a focused case moved focus to Close. Escape closed the sheet and restored focus to that case.
 - Remote provider delivery, real document submission, real rescue dispatch and physical-device behaviour require separate evidence. These checks used local routes, controlled services and existing labelled preview records.
+
+The SOS palette follow-up was checked in the same 320 px Chrome preview. The primary action, selected SOS option text and border, and Track cancellation control resolved to RGB 32, 93, 168. The selected SOS option and Track filter used the shared pale blue RGB 237, 244, 253. Track had no horizontal overflow.
