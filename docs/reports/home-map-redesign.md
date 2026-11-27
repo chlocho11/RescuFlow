@@ -31,3 +31,7 @@ Local Citizen Home, Volunteer Home and LocationForecast tests passed (16 tests).
 ## Phone-width browser checks
 
 On 27 November 2026, an isolated local Edge session exercised Guest Home, public Map and the Volunteer Home preview at 320 × 640 and 375 × 812 with touch emulation and reduced motion. All three routes fit without page-width overflow. The Water level control measured 48 px high. Tapping the layer, choosing All stations and tapping a row selected its marker and collapsed the sheet. Keyboard Space reopened the panel with the selected row visible. The manual file showed 67 stations and an explicitly stale 20 November observation. Google tile access failed in this environment and the app displayed its retry state. Live pin activation is covered by the controlled map test. The Volunteer preview displayed the waiting, ongoing and completed links and forecast.
+
+## Official warnings
+
+The official warning card names MET Malaysia and data.gov.my, displays the fetch time and uses rain or thunderstorm artwork according to the provider title. The feed sorts matching active entries by issue time. Its contract supplies no separate severity ranking. Eighteen controlled warning and forecast tests passed. At 320 px the live local Home displayed the source, last update, 24-hour forecast, and zero rainfall and a water level as explicitly stale manual observations.

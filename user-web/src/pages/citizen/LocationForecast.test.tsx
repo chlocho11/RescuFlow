@@ -71,6 +71,7 @@ it("shows 24 hours, rain chances and seven days for each location selected on Ci
   expect(within(await screen.findByRole("list", { name: "Hourly forecast" })).getAllByRole("listitem")).toHaveLength(24);
   expect(within(screen.getByRole("list", { name: "Hourly forecast" })).getAllByText("1.5 mm")).toHaveLength(24);
   expect(await screen.findByRole("heading", { name: "Official weather warnings" })).toBeVisible();
+  expect(within(screen.getByRole("region", {name:"Official weather warnings"})).getByText("MET Malaysia · data.gov.my")).toBeVisible();
   expect(within(screen.getByRole("list", { name: "Chance of rain by hour" })).getAllByText("45%")).toHaveLength(24);
   await user.click(screen.getByText("7-day forecast"));
   expect(within(screen.getByRole("list", { name: "Daily forecast" })).getAllByRole("listitem")).toHaveLength(7);

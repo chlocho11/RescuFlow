@@ -24,6 +24,7 @@ export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeAre
         </div>
       </li>)}</ul>}
     {!!feed?.previousEntries?.length && <details><summary>Previous updates · not active warnings</summary>{feed.previousEntries.map(warning => <article key={warning.id}><strong>{warning.title}</strong><p>{warning.detail}</p><p>Issued {notificationTime(warning.issuedAt)} · Valid until {notificationTime(warning.validTo)}</p></article>)}</details>}
+    <small>MET Malaysia · data.gov.my</small>
     <UpdatedAt value={feed?.fetchedAt} />
   </section>;
 }
