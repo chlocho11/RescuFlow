@@ -4,7 +4,7 @@ import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
 import type { CitizenMapRecord } from './citizenMapData';
 
-import { configureMaps } from "./mapsLoader";
+import { configureMaps, listenForMapAuthFailure } from "./mapsLoader";
 import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
 import { createRainForecast, type RainForecastController, type RainForecastState } from './rainForecast';
 const unavailable = "Google Maps could not load. Map layers and available records can still be opened from the list.";
@@ -79,6 +79,14 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
     const timeout = window.setTimeout(() => {
       if (!disposed) setStatus(unavailable);
     }, 20000);
+    let failedAuth = false;
+    function reportFailure() {
+      if (disposed) return;
+      setReady(false);
+      setStatus(unavailable);
+    }
+    const stopListening = listenForMapAuthFailure(() => { failedAuth = true; reportFailure(); });
+    window.addEventListener("offline", reportFailure);
     async function load(retried = false) {
       try {
         configureMaps();
@@ -93,7 +101,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         });
         // The SDK may construct a Map even when the tile service has rejected the request.
         firstTiles = google.maps.event.addListenerOnce(map.current, 'tilesloaded', () => {
-          if (disposed) return;
+          if (disposed || failedAuth) return;
           window.clearTimeout(timeout);
           setReady(true);
           setStatus('');
@@ -108,9 +116,12 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         }
       }
     }
-    void load();
+    if (navigator.onLine === false) reportFailure();
+    else void load();
     return () => {
       disposed = true;
+      stopListening();
+      window.removeEventListener("offline", reportFailure);
       window.clearTimeout(timeout);
       window.clearTimeout(retryTimer);
       firstTiles?.remove();
@@ -147,7 +158,10 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
     }
     map.current.setZoom(zoom);
   }, [zoom, ready, radarMode, forecastMode]);
-  useEffect(() => { if (ready && center) map.current?.panTo(center); }, [center, ready]);
+  useEffect(() => { if (ready && center) {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) map.current?.setCenter(center);
+    else map.current?.panTo(center);
+  } }, [center, ready]);
   useEffect(() => {
     if (!fitItems || !ready || !map.current || radarMode || forecastMode) return;
     const points = items.map(item => item.position).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
@@ -221,6 +235,10 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
           case: '<path d="M12 4v16M4 12h16"/>',
         };
         content.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[item.kind] || shapes.case}</svg>`;
+        if (item.kind === "case" && !item.caseStatus) {
+          const urgency = ["High","Medium","Low"].includes(item.status) ? item.status.toLowerCase() : "unassessed";
+          content.classList.add(`urgency-${urgency}`);
+        }
         if (item.shelter) {
           content.classList.add('citizen-reading-pin', 'citizen-shelter-pin');
           content.classList.toggle('is-selected', activeStationId === item.id);
@@ -231,6 +249,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         }
         if (item.waterLevel || item.rainfall) {
           content.classList.add('citizen-reading-pin', item.waterLevel ? 'citizen-water-pin' : 'citizen-rain-pin');
+          if (item.rainfall) content.classList.add(item.rainfall.oneHourMm == null ? "has-no-reading" : item.rainfall.oneHourMm > 0 ? "has-rain" : "is-dry");
           if (item.waterLevel) content.classList.add(`is-${item.waterLevel.condition}`);
           content.classList.toggle('is-selected', activeStationId === item.id);
           const label = document.createElement('span');

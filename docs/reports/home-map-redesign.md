@@ -11,3 +11,7 @@ Controlled local tests on 27 November 2026 passed for Citizen Home, LocationFore
 Water level, rainfall and shelters use the same selected layer for pins and rows. Recent, nearby station coverage defaults to 30 km and 30 minutes. All stations exposes older and missing readings. A selected water pin expands the sheet and selects the corresponding row. A row centres and emphasises its marker.
 
 Controlled map, radar, station, shelter, forecast, Home and Volunteer preview checks passed (99 tests across 16 files). Manual JPS files provide timestamped observations. Live Google tile delivery and physical devices remain separate checks.
+
+## Basemap feedback
+
+Confirmed SDK authentication-failure handling with a controlled callback and late tile event. GoogleBasemap and shared Home regression checks passed (13 tests). On unavailable maps users can retry or inspect stations through the layer list.

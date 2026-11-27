@@ -7,3 +7,26 @@ export function configureMaps() {
   setOptions({ key, v: "weekly" });
   configured = true;
 }
+
+const authListeners = new Set<() => void>();
+type MapsWindow = Window & { gm_authFailure?: () => void };
+let previousHandler: (() => void) | undefined;
+function handleAuthFailure() {
+  for (const listener of authListeners) listener();
+  previousHandler?.();
+}
+export function listenForMapAuthFailure(listener: () => void) {
+  const host = window as MapsWindow;
+  if (!authListeners.size) {
+    previousHandler = host.gm_authFailure;
+    host.gm_authFailure = handleAuthFailure;
+  }
+  authListeners.add(listener);
+  return () => {
+    authListeners.delete(listener);
+    if (!authListeners.size && host.gm_authFailure === handleAuthFailure) {
+      host.gm_authFailure = previousHandler;
+      previousHandler = undefined;
+    }
+  };
+}

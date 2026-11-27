@@ -181,3 +181,12 @@ it('fits loaded cases once and does not reset a manually panned map on identical
  view.rerender(<GoogleBasemap {...props} fitItems items={[{...item,position:{lat:4,lng:102}}]}/>);
  expect(fitBounds).toHaveBeenCalledTimes(2);
 });
+it("replaces the loading message on SDK authentication failure", async () => {
+  vi.stubEnv("VITE_GOOGLE_MAPS_API_KEY", "test-key");
+  render(<GoogleBasemap {...props} />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+  act(() => (window as Window & {gm_authFailure?: () => void}).gm_authFailure?.());
+  expect(screen.getByRole("button", {name:"Retry map"})).toBeVisible();
+  act(() => tilesLoaded());
+  expect(screen.getByRole("status")).toHaveTextContent("Google Maps could not load");
+});
