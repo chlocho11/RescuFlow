@@ -1,0 +1,4 @@
+.town-preferences { display:grid; gap:.75rem; margin-block:1rem; padding:1rem; border:1px solid #ddd; border-radius:1rem; background:white; }
+.town-preferences :is(h2,h3,p) { margin:0; }
+.town-preferences :is(button,select) { min-height:44px; min-width:0; padding:.5rem .75rem; font:inherit; border:1px solid var(--rf-blue-border); border-radius:.75rem; background:white; color:var(--rf-blue-strong); }
+.town-preference-row { display:flex; justify-content:space-between; align-items:center; gap:.75rem; }
