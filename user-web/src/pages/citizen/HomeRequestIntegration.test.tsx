@@ -6,7 +6,7 @@ const identity = vi.hoisted(() => ({ uid: 'owner' as string | null }));
 const load = vi.hoisted(() => vi.fn());
 vi.mock('../../app/context', () => ({ useSession: () => ({ session: identity.uid ? { uid: identity.uid } : null }) }));
 vi.mock('./trackingData', () => ({ trackingUpdateIntervalMs: 5000, trackingSource: { load } }));
-vi.mock('./LocationForecast', () => ({ LocationForecast: () => <div>Forecast</div> }));
+vi.mock('./LocationForecast', () => ({ LocationForecastPanel: () => <div>Forecast</div> }));
 vi.mock('./useOfficialWeatherWarnings', () => ({ useOfficialWeatherWarnings: () => ({ feed: null, retry: vi.fn() }) }));
 vi.mock('./OfficialWarningAlerts', () => ({ OfficialWeatherWarnings: () => null }));
 vi.mock('./NearbyTownReadings', () => ({ useTownObservations: () => undefined }));
@@ -22,6 +22,7 @@ it('connects the default Home to confirmed owned Track state independently of aw
   load.mockResolvedValue({ status: 'ready', records: [{ reference: 'TEST-OWNED', status: 'En route', submittedAt: '2026-11-21T12:00:00Z' }] });
   const view = render(<MemoryRouter><CitizenHome /></MemoryRouter>);
   await act(async () => {});
+  expect(screen.getByRole('link', {name:'SOS'})).toHaveAttribute('href','/sos');
   expect(screen.getByRole('link', {name: /Track active SOS/})).toHaveAttribute('href','/track');
   load.mockResolvedValue({ status: 'ready', records: [{ reference: 'TEST-OWNED', status: 'Completed', submittedAt: '2026-11-21T12:00:00Z' }] });
   await act(async () => { await vi.advanceTimersByTimeAsync(5000); });

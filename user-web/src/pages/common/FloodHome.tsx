@@ -150,13 +150,14 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     {showShortcuts && <section className="home-quick-panel" aria-labelledby="home-quick-title">
       <h2 id="home-quick-title">Quick access</h2>
     <nav ref={shortcuts} className="home-shortcuts" aria-label="Quick actions" aria-describedby={shortcutsOverflow ? "home-quick-scroll-hint" : undefined}>
-      {primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to={activeRequest ? "/track" : "/sos"} aria-label={activeRequest ? "SOS · Track active SOS" : "SOS"}>
-        <span className="home-shortcut-icon">{activeRequest ? <ClipboardList /> : <TriangleAlert />}</span><strong>SOS</strong>
+      {primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos" aria-label="SOS">
+        <span className="home-shortcut-icon"><TriangleAlert /></span><strong>SOS</strong>
       </Link>}
       <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><ShieldCheck /></span><strong>Preparedness</strong></Link>
       <Link className="home-shortcut" to={awarenessPath(mapDestination(area))} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Map /></span><strong>Map</strong></Link>
       <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Megaphone /></span><strong>Alarm</strong></Link>
       <Link className="home-shortcut" to={favouriteDestination} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Star aria-hidden="true" /></span><strong>Favourite places</strong></Link>
+      {activeRequest && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><ClipboardList /></span><strong>Track active SOS</strong></Link>}
     </nav>
     {shortcutsOverflow && <small id="home-quick-scroll-hint" className="home-quick-scroll-hint">Scroll sideways for more <ChevronRight size={14} aria-hidden="true" /></small>}
     </section>}
