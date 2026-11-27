@@ -199,3 +199,4 @@ Open-source repositories for the references above are [Motion](https://github.co
 - `6078165` Scope public Home subscriptions to the signed-in role
 - `122ebcf` Identify the official warning source and weather type
 - `83bd1c1` Align Home guide actions and enlarge the warning refresh target
+- 28 Nov 2026 Guest Map recheck: 375 x 812 Chrome at localhost:5173, icon-only side layers. All stations displayed 67 markers for Klang. Row selection highlighted the matching marker; dispatching its Google Maps selection event opened the sheet and selected the matching row. Port 5188 was rejected by Maps referrer restrictions.

@@ -1,5 +1,5 @@
 import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, Crosshair, House, Layers, Minus, Pause, Play, Plus, Waves, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, CloudSun, Radar, Crosshair, House, Layers, Minus, Pause, Play, Plus, Waves, X } from "lucide-react";
 
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
@@ -50,7 +50,7 @@ const layerOptions = [
 
   { kind: "shelter", label: "Shelters / PPS", buttonLabel: "Shelters", icon: House },
 
-  { kind: "forecast", label: "Forecast", buttonLabel: "Forecast", icon: CloudRain },
+  { kind: "forecast", label: "Forecast", buttonLabel: "Forecast", icon: CloudSun },
 
 ] as const;
 
@@ -300,7 +300,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     listScroll.current = sheetRef.current?.scrollTop || 0;
     if (record.waterLevel || record.rainfall || record.shelter) {
       setActiveStationId(record.id);
-      setCenter(record.position);
+      setCenter({ ...record.position });
       setZoom(15);
       setCategory(record.kind);
 
@@ -331,15 +331,15 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     {mode === "Flood" ? <div className="citizen-map-flood-layers" role="group" aria-label="Flood map layers">
       {radarAvailable && <button className="citizen-map-tool citizen-map-layer-button" type="button"
-        aria-label="Rain radar" aria-pressed={radarActive} onClick={() => {
+        title="Rain radar" aria-label="Rain radar" aria-pressed={radarActive} onClick={() => {
           setRadarCenter(null);
           setForecastEnabled(false);
           setRadarEnabled(value => !value);
-        }}><CloudRain size={20} aria-hidden="true" /><span>Radar</span></button>}
+        }}><Radar size={22} aria-hidden="true" /></button>}
       {layerOptions.map(({ kind, label, buttonLabel, icon: Icon }) => <button key={kind} type="button" ref={kind === 'forecast' ? forecastToggleRef : undefined}
-        className="citizen-map-tool citizen-map-layer-button" aria-label={label} aria-pressed={kind === 'forecast' ? forecastActive : !radarActive && !forecastActive && category === kind}
+        className="citizen-map-tool citizen-map-layer-button" title={buttonLabel} aria-label={label} aria-pressed={kind === 'forecast' ? forecastActive : !radarActive && !forecastActive && category === kind}
         onClick={() => toggleLayer(kind)}>
-        <Icon size={20} aria-hidden="true" /><span>{buttonLabel}</span>
+        <Icon size={22} aria-hidden="true" />
       </button>)}
 
     </div> : <aside className="citizen-map-filters">
@@ -471,12 +471,12 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
           {listItems.map(record => record.shelter
             ? <JkmShelterCard key={record.id} record={record} onViewMap={() => pickRecord(record)} />
             : record.waterLevel
-            ? <button className="citizen-map-list-row citizen-water-row" data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
+            ? <button className="citizen-map-list-row citizen-water-row" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <Waves className={`citizen-water-icon is-${record.waterLevel.condition}`} size={25} aria-hidden="true" />
                 <span><strong>{record.title}</strong><small>{record.waterLevel.district} · {stationReadingStatus(record, displayTime)} · {record.waterLevel.condition}</small><UpdatedAt value={record.waterLevel.observedAt} /></span>
                 <b className="citizen-water-number">{record.waterLevel.levelM === null ? "Unavailable" : `${record.waterLevel.levelM.toFixed(2)} m`}</b>
               </button>
-            : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
+            : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <CloudRain className="citizen-rain-icon" size={25} aria-hidden="true" />
                 <span><strong>{record.title}</strong><small>{record.rainfall.district} · {stationReadingStatus(record, displayTime)}</small><UpdatedAt value={record.rainfall.observedAt} /></span>
                 <b className="citizen-water-number"><small>Last hour:</small>{" "}{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b>
