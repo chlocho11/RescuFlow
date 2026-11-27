@@ -52,7 +52,6 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const area = useSelectedForecastArea();
   const forecast = useLocationForecast(area, showLocationForecast);
   const observed = useTownObservations(area, showLocationForecast);
-  const gauge = observed?.rainfall;
   const current = forecast.data?.current;
   const scene = currentScene(forecast.failed ? null : current, Date.now());
   const uid = volunteer || session?.role === "volunteer" ? null : session?.uid || null;
@@ -99,19 +98,13 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         return <Link className="home-measured-reading" key={kind} state={navigationOrigin(location)} to={awarenessPath(mapDestination(area, kind === "rainfall" ? "rainfall" : "station", item?.record.id))}>
           <div><h2><Icon size={18} aria-hidden="true" />{kind === "rainfall" ? "Rainfall" : "Water level"}</h2>
             <strong className="home-hero-number">{item?.value.replace(/ (at station datum|in the last hour)$/, "") ?? "—"}</strong>
-            <small>{item ? <SourceTime value={item.observedAt} /> : observed ? "Unavailable" : "Checking…"}</small>
-            {item && <span className="citizen-map-sr">{item.record.title} · JPS{stale ? " · Reading is out of date" : ""}</span>}
+            {!item && <small>{observed ? "Unavailable" : "Checking…"}</small>}
+            {item && <span className="citizen-map-sr">{item.record.title} · JPS · <SourceTime value={item.observedAt} />{stale ? " · Reading is out of date" : ""}</span>}
           </div>
         </Link>;
       })}
       <div className="home-hero-summary"><strong>{summary}</strong>
-        <small>{area} · {scene === "unknown" ? "Weather unconfirmed" : scene.replaceAll("-", " ")}
-          {scene !== "unknown" && current && <> · <time dateTime={current.time + "+08:00"}>{current.time.slice(11)} MYT</time></>}</small>
-        <details className="home-condition-rules">
-          <summary>Weather source</summary>
-          <p>Open-Meteo town estimate. Missing, conflicting or stale data shows a neutral sky.</p>
-          {gauge && <p>JPS rainfall · {gauge.record.title} · <SourceTime value={gauge.observedAt} /></p>}
-        </details>
+        <small>{area} · {scene === "unknown" ? "Weather unconfirmed" : scene.replaceAll("-", " ")}</small>
         {warning && <small>{weatherWarningConditions(warning.detail)}</small>}
       </div>
     </section>}

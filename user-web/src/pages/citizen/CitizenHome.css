@@ -200,5 +200,3 @@
 [data-weather-scene="night-partly-cloudy"] .home-weather-art :is(.wx-ncl-front2,.wx-ncl-front3) { display:none; }
 @media (prefers-reduced-motion:reduce) { .home-weather-art * { animation:none !important; } }
 .home-observed-panel[data-weather-scene] :focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
-.home-condition-rules summary { cursor:pointer; padding:12px 4px; font-size:.875rem; text-decoration:underline; }
-.home-condition-rules p { text-align:start; font-size:.875rem; line-height:1.5; }
