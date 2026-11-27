@@ -25,8 +25,8 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const requestedScreen = params.get("returnTo");
   const volunteerDestination = isVolunteerMissionPath(requestedScreen) ? requestedScreen : "/volunteer/home";
   const openingWorkspace = location.pathname === "/volunteer/account" || location.pathname === "/volunteer/application-status";
-  const nextScreen = requestedScreen === "/sos" || requestedScreen === "/track" ? requestedScreen : "/";
-  const nextLabel = nextScreen === "/sos" ? "SOS" : nextScreen === "/track" ? "Track" : "Home";
+  const nextScreen = requestedScreen === "/sos" || requestedScreen === "/track" || requestedScreen === "/settings#town-preferences" ? requestedScreen : "/";
+  const nextLabel = nextScreen === "/sos" ? "SOS" : nextScreen === "/track" ? "Track" : nextScreen === "/settings#town-preferences" ? "Settings" : "Home";
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
@@ -58,7 +58,10 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const requiresVerification = session?.requiresVerification;
   if (!preview && !requiresVerification && loading) return volunteer ? <VolunteerAccessLoader /> : <section className="access-page"><p role="status">Loading your saved registration…</p></section>;
   if (!preview && loadError) return <section className="access-page"><p role="alert">{error}</p><button className="access-primary" onClick={() => setLoadVersion(value => value + 1)}>Retry loading</button><button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button></section>;
-  if (!volunteer && !requiresVerification && ((saved && (location.pathname === '/account' || notice === 'Your profile was saved.')) || (preview && notice === 'Contact details saved for this preview only.'))) return <ProfileSaved to={preview ? '/dev/preview/sos' : nextScreen} label={preview ? 'SOS preview' : nextLabel} state={location.state} preview={preview} onEdit={() => { setNotice(''); if (!preview) navigate(`/profile${location.search}`, { state: location.state, replace: true }); }} />;
+  if (!volunteer && !preview && !requiresVerification && saved && (location.pathname === "/account" || notice === "Your profile was saved.")) {
+    return <Navigate to={nextScreen} state={location.state} replace />;
+  }
+  if (preview && notice === "Contact details saved for this preview only.") return <ProfileSaved to="/dev/preview/sos" label="SOS preview" state={location.state} preview onEdit={() => setNotice("")} />;
   if (!preview && volunteer && saved?.status === "approved" && openingWorkspace) {
     return <Navigate to={volunteerDestination} state={location.state} replace />;
   }
