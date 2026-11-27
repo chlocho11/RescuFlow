@@ -61,3 +61,14 @@
        radial-gradient(circle at calc(100% - 28px) 28px, transparent 28px, black 29px) right bottom / 28px 28px no-repeat,
        linear-gradient(black,black) top / 100% 52px no-repeat;
 }
+
+.home-search-row { display:flex; align-items:center; gap:8px; padding-block:4px 12px; }
+.home-search-row .home-search-pill { flex:1; width:auto; min-width:0; margin:0; gap:8px; }
+.home-search-pill input { flex:1; width:0; border:0; background:transparent; color:inherit; font:inherit; }
+.home-search-row .home-search-pill:focus-within { outline:2px solid black; outline-offset:-2px; }
+.home-search-pill input:focus-visible { outline:0; }
+.home-locate-button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; color:black; background:white; cursor:pointer; }
+.home-inline-results { position:absolute; inset:100% var(--rf-page-gutter) auto; margin:0; padding:6px; list-style:none; max-height:40dvh; overflow:auto; background:white; border-radius:18px; box-shadow:0 6px 18px #0002; }
+.home-inline-results button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:8px 14px; text-align:left; font:inherit; color:black; background:#f7f7f7; border:1px solid #ddd; border-radius:22px; cursor:pointer; }
+.home-inline-results li + li { margin-top:4px; }
+.home-inline-results svg { flex:none; }

@@ -1,10 +1,9 @@
-import { Bell, Check, Search, Menu, MapPin, ChevronDown } from "lucide-react";
+import { Bell, Check, Search, Menu, MapPin, LocateFixed } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router";
 import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
 import { forecastAreaRevision, saveForecastArea, useSelectedForecastArea } from "../../pages/citizen/selectedForecastArea";
 import { locateForecastTown } from '../../pages/citizen/locateForecastTown';
-import { Dialog } from "../ui";
 
 export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: {
   alertsTo?: string; unread?: number;
@@ -28,7 +27,7 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
     window.addEventListener("scroll", onScroll, { passive:true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const places = query === null ? [] : searchHomeAreas(query);
+  const places = query?.trim() && !compact ? searchHomeAreas(query) : [];
 
   function selectArea(area: HomeArea) {
     locationRequest.current?.abort(); setLocating(false);
@@ -39,7 +38,6 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
     setParams(next, { replace: true });
     setQuery(null);
   }
-  function closePicker() { locationRequest.current?.abort(); setLocating(false); setQuery(null); }
   async function locateCurrentTown() {
     locationRequest.current?.abort();
     const controller = new AbortController(); locationRequest.current = controller;
@@ -55,37 +53,31 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
     } finally { if (locationRequest.current === controller) setLocating(false); }
   }
 
-  return <header className="rf-user-header home-search-header" data-compact={compact}>
+  return <header className="rf-user-header home-search-header" data-compact={compact}
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setQuery(null); }}
+    onKeyDown={event => { if (event.key === "Escape" && query !== null) { setQuery(null); searchInput.current?.focus(); } }}>
     <div className="home-toolbar">
       <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog"><Menu size={22} aria-hidden="true" /></button>
-      <button type="button" className="home-town-button" data-guide="location" onClick={() => setQuery("")}
-        aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
-        <MapPin size={17} aria-hidden="true" /><span>{selected}</span><ChevronDown size={15} aria-hidden="true" />
-      </button>
+      <span className="home-town-button"><MapPin size={17} aria-hidden="true" /><span>{selected}</span></span>
       <Link data-guide="alerts" className="rf-icon home-alerts-link" to={alertsTo ?? "/alerts"} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell size={21} aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>
     </div>
     <div className="home-search-slot" inert={compact}><div>
-      <button type="button" className="home-search-pill" onClick={() => setQuery("")} aria-haspopup="dialog"><span>Search location</span><Search size={18} aria-hidden="true" /></button>
-    </div></div>
-    {query !== null && <Dialog title="Select location" onClose={closePicker} initialFocus={searchInput}>
-      <div className="home-location-picker">
-        <button type="button" className="nearby-view-all" onClick={() => void locateCurrentTown()} disabled={locating}>{locating ? 'Finding your town…' : 'Use current location'}</button>
-        <p className="home-observation-note">Uses your location once to match a supported town. You can choose a town manually instead.</p>
-        {locationMessage && <p role="status">{locationMessage}</p>}
-        <label htmlFor="home-location-search">Search locations</label>
-        <input ref={searchInput} id="home-location-search" type="search" placeholder="City, town or district"
-          value={query} onChange={event => setQuery(event.target.value)} />
-        <p role="status">{places.length === 0 ? "No matching locations." : `${places.length} locations · A–Z`}</p>
-        <ul className="home-location-results" aria-label="Locations">
-          {places.map(area => <li key={area}>
-            <button type="button" onClick={() => selectArea(area)} aria-current={area === selected ? "true" : undefined}>
-              <span><strong>{area}</strong>{" "}<small>{homeAreas[area].district}</small></span>
-              {area === selected && <Check size={18} aria-hidden="true" />}
-            </button>
-          </li>)}
-        </ul>
+      <div className="home-search-row" data-guide="location">
+        <label className="home-search-pill">
+          <input ref={searchInput} type="search" aria-label="Search locations" placeholder="Search location"
+            value={query ?? ""} onChange={event => { setQuery(event.target.value); setLocationMessage(""); }} />
+          <Search size={18} aria-hidden="true" />
+        </label>
+        <button className="home-locate-button" type="button" aria-label="Use current location" disabled={locating}
+          onClick={() => { setQuery(null); void locateCurrentTown(); }}><LocateFixed size={21} aria-hidden="true" /></button>
       </div>
-    </Dialog>}
-    {query === null && locationMessage && <p className="home-location-message" role="status">{locationMessage}</p>}
+    </div></div>
+    {places.length > 0 && <ul className="home-inline-results" aria-label="Matching locations">
+      {places.map(area => <li key={area}><button type="button" onClick={() => { selectArea(area); searchInput.current?.focus(); }}>
+        <MapPin size={18} aria-hidden="true" /><span><strong>{area}</strong> &middot; {homeAreas[area].district}</span>
+        {area === selected && <Check size={16} aria-hidden="true" />}
+      </button></li>)}
+    </ul>}
+    {(locating || locationMessage) && <p className="home-location-message" role="status">{locating ? "Finding your town..." : locationMessage}</p>}
   </header>;
 }
