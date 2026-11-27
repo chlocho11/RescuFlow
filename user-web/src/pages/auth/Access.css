@@ -67,3 +67,21 @@
 .access-spinner { display:inline-block; width:1em; height:1em; flex:none; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:access-spin .8s linear infinite; }
 @keyframes access-spin { to { transform:rotate(1turn); } }
 @media(prefers-reduced-motion:reduce) { .access-spinner { animation:none; } }
+
+.auth-entry, .onboarding-page { background:#f6f6f6; }
+.auth-entry > header, .onboarding-page > header { margin:24px 0; text-align:center; }
+.auth-entry .access-form, .onboarding-page .access-form {
+  padding:clamp(16px,4vw,24px); background:white; border:1px solid #ddd; border-radius:20px;
+}
+.access-form label { font-size:1rem; }
+.access-form > small, .access-error, .access-notice { font-size:.9375rem; }
+.access-page .access-form input[type=file] { font-size:1rem; max-width:100%; }
+.access-form input::file-selector-button { min-height:40px; border:1px solid #ccd3da; border-radius:8px; color:var(--rf-blue-strong); background:var(--rf-blue-soft); }
+@media(prefers-reduced-motion:no-preference) {
+  .auth-entry .access-form, .onboarding-page .access-form { animation:access-form-enter 160ms ease-out; }
+  @keyframes access-form-enter { from { opacity:0; } }
+}
+.application-status-page { display:flex; flex-direction:column; gap:14px; background:#f6f6f6; }
+.application-status-page > header { margin:12px 0 4px; text-align:center; }
+.application-status-page .tracking-timeline-box { padding:20px; margin:0; border:1px solid #ddd; border-radius:18px; background:white; }
+.application-status-page .tracking-timeline-box h2 { font-size:1.25rem; margin:0 0 20px; }

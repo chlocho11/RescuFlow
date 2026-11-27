@@ -65,7 +65,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   if (!preview && volunteer && saved?.status === "approved" && openingWorkspace) {
     return <Navigate to={volunteerDestination} state={location.state} replace />;
   }
-  if (!preview && volunteer && saved) return <section className="access-page">
+  if (!preview && volunteer && saved) return <section className="access-page application-status-page">
     <header><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
     <section className="tracking-timeline-box" aria-label="Application progress">
       <h2>Application progress</h2>
@@ -127,12 +127,12 @@ export function Account({ volunteer = false, preview = false, profileService = o
       } catch (issue) { if (stillCurrent()) setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
       finally { if (stillCurrent()) setBusy(false); }
     }}>
-      <label>Full name<input required autoComplete="name" value={fullName} onChange={e => setName(e.target.value)} /></label>
+      <label>{volunteer ? "Full name as on IC" : "Full name"}<input required autoComplete="name" value={fullName} onChange={e => setName(e.target.value)} /></label>
       <label>Contact phone number<input required type="tel" autoComplete="tel" placeholder="+60" value={phone} onChange={e => setPhone(e.target.value)} /></label>
       <label>IC number<input required autoComplete="off" value={icNumber} onChange={e => setIc(e.target.value)} aria-describedby="ic-privacy" /></label>
       <small id="ic-privacy">Private identity information. This is not shown on public maps or case cards.</small>
       {volunteer && <>
-        <label>Contact email<input type="email" required readOnly autoComplete="email" value={contactEmail} /></label>
+        <label>Contact email<input type="email" required readOnly={!preview} autoComplete="email" value={contactEmail} onChange={event => { if (preview) setEmail(event.target.value); }} /></label>
         <label>Organisation (optional)<input value={organisation} onChange={e => setOrganisation(e.target.value)} /></label>
         <label>Identity document<input type="file" required aria-describedby="identity-file-help" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setIdentity(e.target.files?.[0])} /></label>
         <small id="identity-file-help">Upload a clear copy of your IC. PDF, JPEG or PNG, up to 5 MB.</small>

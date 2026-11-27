@@ -20,7 +20,7 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
     setBusy(source); setError(""); setNotice("");
     try { await action(); } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(null); }
   }
-  return <section className="access-page" key={path}>
+  return <section className="access-page auth-entry" key={path}>
     <Link className="access-back" state={location.state} to={reset ? `${prefix}/login${query}` : `/access${query}${signup ? "&intent=signup" : ""}`}><ArrowLeft size={19} />Back</Link>
     <header><h1>{reset ? "Reset your password" : signup ? "Create your account" : "Welcome back"}</h1><p>{reset ? "Enter your account email to receive a reset link." : `${signup ? "Create an account" : "Sign in"} as a ${volunteer ? "Volunteer" : "Citizen"}.`}</p></header>
     <form className="access-form" onSubmit={event => {
