@@ -6,6 +6,14 @@
 .notification-filters button[aria-pressed=true] { background:var(--rf-blue-strong); color:white; }
 .notification-town { display:grid; gap:6px; padding:12px 16px; margin-bottom:16px; border:1px solid #ddd; border-radius:14px; background:white; }
 .notification-town select { min-width:0; min-height:44px; font:inherit; color:inherit; background:white; border:1px solid #bbb; border-radius:10px; padding:6px; }
+.notification-history { padding:0 16px 8px; }
+.notification-history summary { padding:12px 0; min-height:44px; cursor:pointer; color:var(--rf-blue-strong); }
+.notification-history ul { list-style:none; padding:0; border-top:1px solid #ddd; }
+.volunteer-updates { border:1px solid #ddd; border-radius:16px; padding:16px; margin:12px 0; background:white; }
+.volunteer-updates header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.volunteer-updates h2 { margin:0; font-size:1.2rem; }
+.volunteer-updates button { min-height:44px; border:1px solid var(--rf-blue-border); background:white; border-radius:10px; padding:6px 12px; color:var(--rf-blue-strong); }
+.volunteer-updates a { display:grid; gap:3px; min-height:44px; margin-top:8px; padding:12px; background:var(--rf-blue-soft); border-radius:10px; color:#202124; text-decoration:none; }
 .notification-list { list-style:none; padding:0; margin:0; background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 3px 14px #182b3a0a; }
 .official-weather-section { margin:0 0 24px; min-width:0; }
 .official-weather-section > h2 { margin:0 0 4px; font-size:18px; line-height:1.4; }

@@ -30,6 +30,16 @@ it("shows an unavailable state without manufacturing notifications", async () =>
   expect(screen.queryByText("Volunteer assigned")).not.toBeInTheDocument();
 });
 
+it("groups confirmed changes for one SOS under its latest update", async () => {
+  const records = ["First update","Latest update"].map((title,index) => ({id:String(index),title,kind:"rescue" as const,detail:"Status",reference:"test-case",at:`2026-10-26T0${index}:00:00Z`,read:false}));
+  render(<MemoryRouter><Alerts dataSource={{load:async () => ({status:"ready",records}),markRead:vi.fn()}}/></MemoryRouter>);
+  expect(await screen.findByRole("link",{name:/Latest update/})).toBeVisible();
+  expect(screen.getByText("Earlier updates (1)").closest("details")).not.toHaveAttribute("open");
+  await userEvent.click(screen.getByText("Earlier updates (1)"));
+  expect(screen.getByText("Earlier updates (1)").closest("details")).toHaveAttribute("open");
+  expect(screen.getByRole("link",{name:/First update/})).toBeVisible();
+});
+
 
 
 it("keeps preview read receipts separate for different identities", async () => {
