@@ -1,5 +1,7 @@
 # UI redesign — first local increment
 
+- 27 November 2026: Citizen, Volunteer and Admin controls share a blue palette. Role selection and the user app frame use centred alignment. Removed the visible Skip login links from role selection, authentication and protected-page prompts. Both frontend production builds passed and 38 access-flow tests passed. Physical-device verification is pending.
+
 - Role selection uses side-by-side Citizen and Volunteer cards with existing Lucide icons. The existing radio controls and sign-in destinations are retained.
 - The shared Preparedness page uses Before, During and After cards. The side menu groups destinations by role and offers a direct Call 999 dialler link.
 - Guest bottom navigation shows Home and Map. Public Home provides Request rescue and a sign-in-to-track link that use the existing protected routes.

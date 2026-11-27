@@ -3,7 +3,7 @@
 .mission-preparation h3 { margin: 0; font-size: 1rem; }
 .mission-preparation h4 { margin: 0 0 5px; font-size: 1rem; }
 .mission-preparation p { margin: 10px 0; }
-.mission-preparation-status { color: #365f7d; font-size: .85rem; font-weight: 650; }
+.mission-preparation-status { color: var(--rf-blue-strong); font-size: .85rem; font-weight: 650; }
 .mission-preparation-note, .mission-preparation-times, .mission-preparation details { color: #475a68; font-size: .9rem; }
 .mission-preparation-list { list-style: none; margin: 0; padding: 0; }
 .mission-preparation-list > li { min-width: 0; padding-block: 12px; border-top: 1px solid #dce5eb; }
@@ -16,5 +16,5 @@
 .mission-preparation summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .mission-preparation details ul { padding-inline-start: 20px; margin: 0; }
 .mission-preparation details li + li { margin-top: 6px; }
-.mission-preparation button { min-height: 44px; padding: 8px 14px; border: 1px solid #768997; border-radius: 10px; background: white; color: #365f7d; font: inherit; font-weight: 650; cursor: pointer; }
-.mission-preparation :focus-visible { outline: 2px solid #365f7d; outline-offset: 3px; }
+.mission-preparation button { min-height: 44px; padding: 8px 14px; border: 1px solid #768997; border-radius: 10px; background: white; color: var(--rf-blue-strong); font: inherit; font-weight: 650; cursor: pointer; }
+.mission-preparation :focus-visible { outline: 2px solid var(--rf-blue-strong); outline-offset: 3px; }

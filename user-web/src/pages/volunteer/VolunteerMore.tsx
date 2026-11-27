@@ -9,15 +9,15 @@ export function VolunteerMore() {
   const { signOut } = useSession();
   const groups = [
     { title: "Account", links: [
-      { to: "/volunteer/application-status", text: "Application and credentials", icon: FileCheck, color: "#305b75" },
-      { to: "/", text: "Public flood awareness", icon: Map, color: "#305b75" },
+      { to: "/volunteer/application-status", text: "Application and credentials", icon: FileCheck, color: "var(--rf-blue-strong)" },
+      { to: "/", text: "Public flood awareness", icon: Map, color: "var(--rf-blue-strong)" },
     ] },
     { title: "Emergency", links: [
       { to: "/volunteer/contacts", text: "Emergency contacts", icon: Phone, color: "#a83540" },
       { to: "/volunteer/preparedness", text: "Preparedness guide", icon: BookOpen, color: "#287657" },
     ] },
     { title: "About", links: [
-      { to: "/volunteer/about", text: "About RescuFlow", icon: Info, color: "#305b75" },
+      { to: "/volunteer/about", text: "About RescuFlow", icon: Info, color: "var(--rf-blue-strong)" },
     ] },
   ];
   return <MobilePage title="More" large back="/volunteer/home" backLabel="Home">

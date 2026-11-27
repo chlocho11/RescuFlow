@@ -1,6 +1,6 @@
 /* Shared visual system. Layout and map geometry live in experience.css. */
 :root {
-  --rf-accent: #2563eb;
+  --rf-accent: var(--rf-blue-strong);
   --rf-ink: #1c1c1e;
   --rf-muted: #626b78;
   --rf-line: #e5e7eb;
@@ -9,15 +9,14 @@
   --rf-danger: #d52d3d;
   --rf-success: #248a55;
   --rf-warning: #d97706;
-  --rf-blue-soft: #eff6ff;
   --rf-radius: 16px;
   --rf-shadow: 0 2px 8px #18233606;
   color: var(--rf-ink);
   background: #e9ecf1;
 }
 ::selection {
-  background: #dbeafe;
-  color: #1e3a8a;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
 }
 body {
   min-width: 0;
@@ -221,8 +220,8 @@ small {
   box-shadow: 0 2px 4px #2563eb14;
 }
 .rf-button.secondary {
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: var(--rf-blue-strong);
+  background: var(--rf-blue-soft);
   border: 1px solid #d7e7ff;
 }
 .rf-button.emergency {
@@ -258,8 +257,8 @@ small {
   flex-shrink: 0;
 }
 .rf-badge.info {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
 }
 .rf-badge.success {
   background: #eaf7ef;
@@ -307,7 +306,7 @@ small {
   margin: 0;
 }
 .rf-empty > svg {
-  background: #eff6ff;
+  background: var(--rf-blue-soft);
   color: var(--rf-accent);
   width: 44px;
   height: 44px;
@@ -420,7 +419,7 @@ fieldset {
   border-radius: 8px;
 }
 .rf-segments button[aria-pressed="true"] {
-  color: #1d4ed8;
+  color: var(--rf-blue-strong);
   background: #fff;
   box-shadow: 0 1px 4px #18233612;
 }
@@ -460,11 +459,11 @@ fieldset {
 }
 .rf-timeline li.current .rf-timeline-dot {
   color: #fff;
-  background: #2563eb;
-  box-shadow: 0 0 0 4px #eff6ff;
+  background: var(--rf-blue-strong);
+  box-shadow: 0 0 0 4px var(--rf-blue-soft);
 }
 .rf-timeline li.current strong {
-  color: #1d4ed8;
+  color: var(--rf-blue-strong);
 }
 .rf-timeline li.current:before,
 .rf-timeline li.upcoming:before {
@@ -497,8 +496,8 @@ fieldset {
   margin-top: 3px;
 }
 .rf-stage-now {
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: var(--rf-blue-strong);
+  background: var(--rf-blue-soft);
   border-radius: 5px;
   padding: 2px 6px;
 }
@@ -510,8 +509,8 @@ fieldset {
 .rf-avatar {
   width: 48px;
   height: 48px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
   font-size: 17px;
 }
 .rf-location-status {
@@ -538,8 +537,8 @@ fieldset {
   color: #737b88;
 }
 .rf-bottom > a.active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
 }
 .rf-bottom .rf-call {
   color: var(--rf-danger);
@@ -600,8 +599,8 @@ fieldset {
   width: 21px;
   height: 21px;
   padding: 9px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
   border-radius: 11px;
   margin-top: 0;
 }
@@ -623,7 +622,7 @@ fieldset {
   border-right: 0;
 }
 .rf-forecast svg {
-  color: #2563eb;
+  color: var(--rf-blue-strong);
 }
 .rf-forecast strong {
   font-size: 13px;
@@ -676,11 +675,11 @@ fieldset {
   border-radius: 13px 13px 13px 4px;
 }
 .rf-message.own {
-  background: #2563eb;
+  background: var(--rf-blue-strong);
   border-radius: 13px 13px 4px 13px;
 }
 .rf-message.own small {
-  color: #eff6ff;
+  color: var(--rf-blue-soft);
 }
 .rf-chat-compose {
   position: sticky;
@@ -844,13 +843,13 @@ fieldset {
   margin-bottom: 12px;
 }
 .rf-map-panel .rf-text {
-  color: #2563eb;
+  color: var(--rf-blue-strong);
 }
 .rf-map-controls > button {
   border: 1px solid #e5e7eb;
   border-radius: 50%;
   box-shadow: 0 2px 6px #18233612;
-  color: #2563eb;
+  color: var(--rf-blue-strong);
 }
 .rf-map-toolbar > .rf-segments {
   border: 1px solid #e5e7eb;
@@ -899,8 +898,8 @@ fieldset {
   outline-offset: 3px;
 }
 .rf-map-position > span {
-  background: #2563eb;
-  box-shadow: 0 0 0 4px #dbeafe;
+  background: var(--rf-blue-strong);
+  box-shadow: 0 0 0 4px var(--rf-blue-soft);
 }
 .rf-map-caption {
   color: #495565;
@@ -913,7 +912,7 @@ fieldset {
   border-color: #e5e7eb;
 }
 .rf-map-list > button {
-  color: #1d4ed8;
+  color: var(--rf-blue-strong);
 }
 /* The same grouped system, adapted to desktop density. */
 .rf-admin {
@@ -926,11 +925,11 @@ fieldset {
   border-radius: 9px;
 }
 .rf-admin-rail nav > a.active {
-  background: #2563eb;
+  background: var(--rf-blue-strong);
   color: #fff;
 }
 .rf-admin-rail .rf-brand svg {
-  color: #93bbff;
+  color: var(--rf-blue-border);
 }
 .rf-admin-top {
   border-color: #e5e7eb;
@@ -981,7 +980,7 @@ fieldset {
   border-color: #edf0f4;
 }
 .rf-table td a {
-  color: #2563eb;
+  color: var(--rf-blue-strong);
   text-decoration: none;
 }
 .rf-table tr:hover td {
@@ -1015,20 +1014,20 @@ fieldset {
 }
 .rf-overview-summary strong {
   font-size: 26px;
-  color: #2563eb;
+  color: var(--rf-blue-strong);
 }
 .rf-overview-summary span {
   color: #626b78;
   font-size: 14px;
 }
 .rf-overview-summary svg {
-  color: #2563eb;
+  color: var(--rf-blue-strong);
 }
 .rf-document {
   border-radius: 10px;
   border-color: #dce7f8;
   background: #f6f9ff;
-  color: #1d4ed8;
+  color: var(--rf-blue-strong);
 }
 .rf-document-preview {
   border-radius: 14px;

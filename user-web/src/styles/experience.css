@@ -15,7 +15,7 @@
   font-synthesis: none;
   color: #222a32;
   background: #f0f2f4;
-  --rf-accent: #4b5f73;
+  --rf-accent: var(--rf-blue-strong);
   --rf-ink: #222a32;
   --rf-muted: #596572;
   --rf-line: #d8dee5;

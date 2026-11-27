@@ -12,8 +12,8 @@
 .ai-assessment .ai-caution { background: #fff1cf; color: #754800; padding: 10px; border-radius: 6px; }
 .ai-assessment .ai-review { display: grid; gap: 6px; margin-block-start: 12px; }
 .ai-assessment textarea { width: 100%; min-width: 0; resize: vertical; border: 1px solid #9ba59e; border-radius: 6px; padding: 8px; }
-.ai-assessment button { min-height: 44px; border: 1px solid #b7c5bc; border-radius: 7px; padding: 8px 12px; background: #f3f7f4; color: #103e31; font: inherit; cursor: pointer; }
-.ai-assessment .ai-review button { justify-self: start; background: #103e31; color: white; }
+.ai-assessment button { min-height: 44px; border: 1px solid var(--rf-blue-border); border-radius: 7px; padding: 8px 12px; background: var(--rf-blue-soft); color: var(--rf-blue-strong); font: inherit; cursor: pointer; }
+.ai-assessment .ai-review button { justify-self: start; background: var(--rf-blue-strong); color: white; }
 .ai-assessment .ai-refresh { justify-self: start; }
-.ai-assessment :focus-visible { outline: 2px solid #103e31; outline-offset: 3px; }
+.ai-assessment :focus-visible { outline: 2px solid var(--rf-blue-strong); outline-offset: 3px; }
 @media (max-width: 380px) { .ai-assessment { padding: 12px; } .ai-assessment button { width: 100%; } }

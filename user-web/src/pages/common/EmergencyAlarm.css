@@ -1,13 +1,13 @@
 .emergency-alarm-page { padding:20px 18px 32px; color:#1c1c1e; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; text-align:center; }
 .emergency-alarm-page>header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
 .emergency-alarm-page>header a { display:flex; align-items:center; gap:8px; min-height:44px; color:#1c1c1e; font-size:16px; text-decoration:none; }
-.emergency-alarm-page>header button { width:44px; height:44px; display:grid; place-items:center; border:0; background:transparent; color:#365f7d; border-radius:10px; cursor:pointer; }
+.emergency-alarm-page>header button { width:44px; height:44px; display:grid; place-items:center; border:0; background:transparent; color:var(--rf-blue-strong); border-radius:10px; cursor:pointer; }
 .emergency-alarm-page h1 { font-size:28px; line-height:1.25; margin:0 0 12px; letter-spacing:-.4px; }
 .alarm-intro { font-size:16px; line-height:1.5; margin:0 auto; max-width:290px; }
 .alarm-sound-control { width:min(100%,260px); aspect-ratio:1; border-radius:50%; border:1px solid #e4e8ec; background:white; box-shadow:0 5px 22px #182b3a0b; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; margin:32px auto 20px; color:#a83f49; font-family:inherit; font-size:18px; font-weight:600; cursor:pointer; padding:24px; }
 .alarm-sound-control.is-playing { background:#b95159; color:white; border-color:#b95159; }
 .alarm-sound-control:hover { box-shadow:0 6px 24px #182b3a18; }
-.emergency-alarm-page :is(a,button):focus-visible { outline:3px solid #365f7d; outline-offset:4px; }
+.emergency-alarm-page :is(a,button):focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:4px; }
 .alarm-playback-status { font-size:16px; min-height:24px; line-height:1.5; margin:14px 0 24px; }
 .alarm-guidance { background:white; padding:18px; border-radius:20px; text-align:left; box-shadow:0 3px 14px #182b3a08; }
 .alarm-guidance p,.alarm-information p { font-size:14px; line-height:1.6; color:#3f454a; margin:0; }

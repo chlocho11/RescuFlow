@@ -1,3 +1,4 @@
+@import "../../../shared/ui-palette.css";
 @import "../app/layouts/MobilePage.css";
 @import "../app/layouts/Restricted.css";
 @import "../pages/auth/Auth.css";

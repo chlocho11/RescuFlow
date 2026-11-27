@@ -4,8 +4,8 @@
 .rescue-contact-person strong { font-size:16px; font-weight:600; overflow-wrap:anywhere; }
 .rescue-contact-person span,.rescue-chat-person>span { color:#52616e; font-size:13px; }
 .rescue-contact-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-.rescue-contact-message { display:inline-flex; gap:7px; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; color:#fff; background:#365f7d; font:inherit; font-size:14px; font-weight:600; text-decoration:none; }
-.rescue-chat-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex:0 0 44px; border:0; border-radius:50%; background:transparent; color:#365f7d; text-decoration:none; }
+.rescue-contact-message { display:inline-flex; gap:7px; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; color:#fff; background:var(--rf-blue-strong); font:inherit; font-size:14px; font-weight:600; text-decoration:none; }
+.rescue-chat-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex:0 0 44px; border:0; border-radius:50%; background:transparent; color:var(--rf-blue-strong); text-decoration:none; }
 .rescue-contact-entry .rescue-chat-icon { background:#eaf0f4; }
 /* The chat owns the space inside the shared frame, never the browser window. */
 .rf-app:is(.rf-citizen,.rf-volunteer):has(.rescue-chat-page) { display:flex; flex-direction:column; height:100dvh; min-height:0; padding-bottom:0; overflow:hidden; }
@@ -20,27 +20,27 @@
 .rescue-message-group { display:flow-root; min-width:0; margin:8px 0 0; }
 .rescue-chat-date,.rescue-chat-history-note { clear:both; margin:16px 0 20px; color:#52616e; text-align:center; font-size:12px; line-height:1.5; }
 .rescue-message { width:fit-content; max-width:85%; min-width:62px; margin:0; padding:10px 13px 7px; border-radius:16px 16px 16px 4px; background:#fff; color:#1c1c1e; }
-.rescue-message.is-own { margin-left:auto; border-radius:16px 16px 4px 16px; background:#365f7d; color:#fff; }
+.rescue-message.is-own { margin-left:auto; border-radius:16px 16px 4px 16px; background:var(--rf-blue-strong); color:#fff; }
 /* Override the global muted paragraph colour inside both message variants. */
 .rescue-message p { margin:0; color:inherit; font-size:16px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
 .rescue-message time { display:block; margin-top:5px; text-align:right; font-size:11px; line-height:1.4; color:#52616e; font-variant-numeric:tabular-nums; }
 .rescue-message.is-own time { color:#fff; }
 .rescue-chat-composer { margin:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #e1e7eb; flex-shrink:0; }
 .rescue-chat-compose-row { display:flex; align-items:flex-end; gap:10px; min-width:0; }
-.rescue-chat-compose-row textarea { display:block; box-sizing:border-box; flex:1; width:100%; min-width:0; min-height:46px; max-height:120px; margin:0; padding:12px 14px; field-sizing:content; resize:none; overflow-y:auto; border:1px solid #768997; border-radius:20px; color:#1c1c1e; background:#fff; font:inherit; font-size:16px; line-height:1.35; caret-color:#365f7d; }
+.rescue-chat-compose-row textarea { display:block; box-sizing:border-box; flex:1; width:100%; min-width:0; min-height:46px; max-height:120px; margin:0; padding:12px 14px; field-sizing:content; resize:none; overflow-y:auto; border:1px solid #768997; border-radius:20px; color:#1c1c1e; background:#fff; font:inherit; font-size:16px; line-height:1.35; caret-color:var(--rf-blue-strong); }
 .rescue-chat-compose-row textarea::placeholder { color:#52616e; opacity:1; }
-.rescue-chat-compose-row button { display:flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:46px; padding:0; border:0; border-radius:50%; background:#365f7d; color:#fff; cursor:pointer; }
+.rescue-chat-compose-row button { display:flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:46px; padding:0; border:0; border-radius:50%; background:var(--rf-blue-strong); color:#fff; cursor:pointer; }
 .rescue-chat-compose-row button:disabled { background:#e1e7eb; color:#52616e; cursor:default; }
 .rescue-chat-error { margin:0 0 10px; color:#9f2830; font-size:14px; line-height:1.4; }
 .rescue-chat-readonly { flex-shrink:0; margin:0; padding:16px 20px calc(16px + env(safe-area-inset-bottom)); border-top:1px solid #e1e7eb; background:#fff; color:#52616e; text-align:center; font-size:13px; }
 .rescue-chat-state { margin:auto; padding:24px 20px; color:#52616e; font-size:15px; text-align:center; }
 .rescue-chat-state p { margin:0 0 12px; }
-.rescue-chat-state button { min-height:44px; padding:9px 14px; border:1px solid #365f7d; border-radius:10px; background:#fff; color:#365f7d; font:inherit; cursor:pointer; }
+.rescue-chat-state button { min-height:44px; padding:9px 14px; border:1px solid var(--rf-blue-strong); border-radius:10px; background:#fff; color:var(--rf-blue-strong); font:inherit; cursor:pointer; }
 .rescue-chat-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:70%; padding:28px 0; text-align:center; color:#52616e; }
 .rescue-chat-empty p { margin:4px 0 0; color:#1c1c1e; font-size:17px; font-weight:600; }
 .rescue-chat-empty span { font-size:14px; }
 .rescue-chat-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-:is(.rescue-chat-page,.rescue-contact-entry) :focus-visible { outline:3px solid #365f7d; outline-offset:3px; }
+:is(.rescue-chat-page,.rescue-contact-entry) :focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:3px; }
 .rescue-message::selection,.rescue-message ::selection { background:#c6dcea; color:#1c1c1e; }
-@media (hover:hover) { .rescue-chat-icon:hover { background:#eaf0f4; } .rescue-contact-message:hover,.rescue-chat-compose-row button:not(:disabled):hover { background:#294d66; } }
+@media (hover:hover) { .rescue-chat-icon:hover { background:#eaf0f4; } .rescue-contact-message:hover,.rescue-chat-compose-row button:not(:disabled):hover { background:var(--rf-blue-strong); } }
 @media (max-width:380px) { .rescue-message-list { padding-left:12px; padding-right:12px; } .rescue-chat-composer { padding-left:12px; padding-right:12px; } .rescue-contact-entry { flex-wrap:wrap; } }

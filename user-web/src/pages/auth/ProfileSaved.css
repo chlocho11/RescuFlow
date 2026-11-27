@@ -3,6 +3,6 @@
 .profile-saved-status { display:flex; flex-direction:column; align-items:center; gap:24px; margin-bottom:44px; }
 .profile-saved-icon { width:88px; height:88px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:#166441; background:#e8f5ed; }
 .profile-saved-page .profile-saved-status h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-.5px; }
-.profile-saved-edit { margin-top:16px; min-height:48px; padding:10px 20px; background:transparent; border:0; color:#315d78; font:inherit; font-weight:600; cursor:pointer; }
+.profile-saved-edit { margin-top:16px; min-height:48px; padding:10px 20px; background:transparent; border:0; color:var(--rf-blue-strong); font:inherit; font-weight:600; cursor:pointer; }
 .profile-saved-preview { margin:0 0 20px; color:#52616b; font-size:14px; }
 @media(max-height:500px) { .profile-saved-status { margin-bottom:24px; gap:16px; } .profile-saved-content { padding:16px 0; } }
