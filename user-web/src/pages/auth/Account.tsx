@@ -34,6 +34,18 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState<{ uid: string; record: RegistrationRecord } | null>(null);
   const saved = loaded && loaded.uid === session?.uid ? loaded.record : null;
+  const progressPanel = useRef<HTMLElement>(null);
+  const previousStatus = useRef<{uid:string; status:string} | null>(null);
+  useEffect(() => {
+    if (!volunteer || !session?.uid || !saved?.status) return;
+    const previous = previousStatus.current;
+    previousStatus.current = { uid:session.uid, status:saved.status };
+    if (previous?.uid !== session.uid || previous.status === saved.status || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const effect = progressPanel.current?.animate?.([
+      { boxShadow:"0 0 0 3px var(--rf-blue)" }, { boxShadow:"0 0 0 0 transparent" },
+    ], { duration:500, easing:"ease-out" });
+    return () => effect?.cancel();
+  }, [volunteer, session?.uid, saved?.status]);
   const [loading, setLoading] = useState(true), [loadError, setLoadError] = useState(false);
   const [loadVersion, setLoadVersion] = useState(0);
   useEffect(() => {
@@ -67,7 +79,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   }
   if (!preview && volunteer && saved) return <section className="access-page application-status-page">
     <header><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
-    <section className="tracking-timeline-box" aria-label="Application progress">
+    <section className="tracking-timeline-box" aria-label="Application progress" ref={progressPanel}>
       <h2>Application progress</h2>
       <ol>
         <li className="is-confirmed"><strong>Application submitted</strong><small>Your application and documents were received.</small></li>
