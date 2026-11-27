@@ -22,7 +22,12 @@ export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; o
   const events = [...record.history, ...nextStages.filter(label => !record.history.some(event => event.label === label)).map(label => ({ label, at: undefined }))];
   return <article className="tracking-detail">
     <small className="track-reference">Reference: {record.reference}</small><span className={`track-status is-${record.status.toLowerCase().replaceAll(" ", "-")}`}>{record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : missionStatusLabel(record.status)}</span>
-    <h2>{title}</h2>
+    <h2>{record.title || title}</h2>
+    <p className="track-case-meta">{record.area} · Submitted {requestTime(record.submittedAt)}</p>
+    <StatusTimeline events={events} formatTime={requestTime} />
+    {assigned && record.volunteer && <section className="tracking-white-box"><h3>Your Volunteer</h3>
+      <strong>{record.volunteer.name}</strong>{record.volunteer.operationalId && <p>Volunteer ID: {record.volunteer.operationalId}</p>}
+    </section>}
     {record.status === "Under review" && <p>Your request was received. An Admin will review it.</p>}
     {record.status === "Approved" && <p>An Admin approved your request. A Volunteer has not been assigned yet.</p>}
     {record.status === "Assigned" && <p>A Volunteer accepted your request.</p>}
@@ -31,7 +36,6 @@ export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; o
       {lastPosition ? <><div className="sos-location-map tracking-map"><GoogleBasemap items={mapItems} onSelect={() => {}} zoom={14} center={record.original.point || lastPosition.point} mapLabel="Rescue and last reported Volunteer position" publicMarkers /></div><small className="track-position-freshness">Last position reported {requestTime(lastPosition.observedAt)}{lastPosition.accuracy !== undefined ? ` · Accuracy ±${Math.round(lastPosition.accuracy)} m` : ""}</small></> : <p>No Volunteer position report is available.</p>}
     </section>}
     {assigned && <RescueCommunication reference={record.reference} completed={finished} />}
-    <StatusTimeline events={events} formatTime={requestTime} />
     <details className="tracking-white-box tracking-original"><summary>Your original submission</summary><dl><div><dt>Area</dt><dd>{record.area}</dd></div><div><dt>People reported</dt><dd>{record.original.people}</dd></div><div><dt>Emergency</dt><dd>{record.original.emergency}</dd></div><div><dt>Water level</dt><dd>{record.original.waterLevel}</dd></div><div><dt>Extra help</dt><dd>{record.original.extraHelp.join(", ") || "Not specified"}</dd></div>{record.original.reportedUrgency && <div><dt>Your assessment</dt><dd>{record.original.reportedUrgency} (reported)</dd></div>}</dl><p className="sos-original-description">{record.original.description}</p><h3>Photos</h3><ReportPhotos photos={record.photos} /><ReportContact value={record.contact} headingLevel={3} /></details>
     {onCancel && canRequestCancellation(record.status) && <button className="track-cancel-button" type="button" onClick={() => { setError(""); setCancel(true); }}>Cancel request</button>}
     {onCancel && cancel && <Dialog title="Cancel this request?" onClose={() => { if (!busy) setCancel(false); }}><div className="track-cancel-content"><p>Cancel only if you no longer need help. Cancellation is allowed before assignment.</p>{error && <p className="sos-error" role="alert">{error}</p>}<button type="button" className="sos-submit" disabled={busy} onClick={async () => { setBusy(true); setError(""); try { await onCancel(); setCancel(false); } catch (issue) { setError(issue instanceof Error ? issue.message : "Cancellation could not be confirmed. The request status has not changed."); } finally { setBusy(false); } }}>{busy ? "Cancelling…" : "Confirm cancellation"}</button><button type="button" className="sos-secondary" disabled={busy} onClick={() => setCancel(false)}>Keep request</button></div></Dialog>}

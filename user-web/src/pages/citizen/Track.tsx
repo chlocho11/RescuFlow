@@ -1,13 +1,13 @@
 import { useLocation } from "react-router";
 import { useCitizenRescueEvents } from "./CitizenRescueEventsProvider";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+
 import { useSession } from "../../app/context";
 import { Dialog } from "../../components/ui";
 import { TrackList } from "./TrackList";
 import { TrackingDetail } from "./TrackingDetail";
 import { trackingSource } from "./trackingData";
-import { SosProgress } from "./SosProgress";
+
 import type { TrackingSnapshot, TrackingSource } from "./trackingData";
 export function Track({ preview = false, dataSource = trackingSource }: { preview?: boolean; dataSource?: TrackingSource }) {
   const { session } = useSession();
@@ -49,12 +49,10 @@ function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: strin
     if (updated.reference !== record.reference || updated.status !== "Cancelled") throw new Error("Cancellation has not been confirmed. Refresh the request.");
     setSnapshot(previous => previous && ({ ...previous, records: previous.records.map(item => item.reference === updated.reference ? updated : item) }));
   }
-  const pageDetail = record && ["Assigned", "En route", "Assistance in progress"].includes(record.status);
   return <section className="track-page">
-    <header className="track-page-heading">{pageDetail && <button type="button" className="sos-back" aria-label="Back to Track" onClick={close}><ArrowLeft size={20} /></button>}<h1 ref={heading} tabIndex={-1}>{pageDetail ? "Rescue progress" : "Track"}</h1></header>
-    {pageDetail ? <><SosProgress step={2} labels={["Received", "Reviewed", "Assigned", "Completed"]} ariaLabel="Rescue progress" /><TrackingDetail record={record} onCancel={dataSource.cancel ? cancel : undefined} /></> : <>
-      {error || snapshot?.status === "unavailable" || (!actorUid && !preview) ? <div className="track-empty" role="status"><p>Request information is unavailable.</p><button className="sos-secondary" type="button" onClick={() => useShared ? shared.retry() : setRetry(value => value + 1)}>Try again</button></div> : !snapshot ? <p role="status">Loading your requests…</p> : <TrackList records={records} rescuePath={preview ? "/dev/preview/sos" : "/sos"} onOpen={value => { listScroll.current = window.scrollY; opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSelected(value.reference); if (["Assigned", "En route", "Assistance in progress"].includes(value.status)) requestAnimationFrame(() => { window.scrollTo(0, 0); heading.current?.focus({ preventScroll: true }); }); }} />}
+    <header className="track-page-heading"><h1 ref={heading} tabIndex={-1}>Track</h1></header>
+      {error || snapshot?.status === "unavailable" || (!actorUid && !preview) ? <div className="track-empty" role="status"><p>Request information is unavailable.</p><button className="sos-secondary" type="button" onClick={() => useShared ? shared.retry() : setRetry(value => value + 1)}>Try again</button></div> : !snapshot ? <p role="status">Loading your requests…</p> : <TrackList records={records} rescuePath={preview ? "/dev/preview/sos" : "/sos"} onOpen={value => { listScroll.current = window.scrollY; opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSelected(value.reference); }} />}
       {record && <Dialog title={record.status === "Completed" ? "Rescue details" : "Rescue progress"} onClose={close}><TrackingDetail record={record} onCancel={dataSource.cancel ? cancel : undefined} /></Dialog>}
-    </>}
+
   </section>;
 }
