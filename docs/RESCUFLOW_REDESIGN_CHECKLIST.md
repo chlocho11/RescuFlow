@@ -6,6 +6,10 @@
 
 The remaining sections give the page-by-page implementation brief and acceptance criteria.
 
+- [x] Home guide and Settings replay. At 375 × 812 in Edge, Start guide opened the introduction, Continue and Back changed its step, and the spotlight supported Next, Back and Skip. Settings replay reopened the first spotlight. Computed sheet, backdrop and height durations were 440, 380 and 360 ms. The location selector was at the upper left with a 44 px target.
+- [x] Town preferences. Settings rendered at phone width. A component test verified selecting a supported default town, adding and removing a favourite and keeping saved favourites separate between signed-in accounts on the device.
+- [x] Narrow layouts. Home, Map, role selection, Volunteer sign-in, Settings and the development SOS and Volunteer Home fixtures fit a 320 px viewport. On the 375 px Track fixture, opening a case displayed its timeline sheet and Escape dismissed it.
+
 ## Build order
 
 | Phase | Scope | Completion check |

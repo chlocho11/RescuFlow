@@ -92,7 +92,7 @@ function UserShellContent({ role }: { role: Role }) {
         {!volunteer && rescueEvents?.notice && <aside className="weather-notice" role="status" aria-label="New SOS update"><strong>{rescueEvents.notice.title}</strong><Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link><button type="button" onClick={rescueEvents.dismissNotice} aria-label="Dismiss SOS update">Dismiss</button></aside>}
         <Outlet />
       </main>
-      <BottomNavigation volunteer={volunteer} guest={!volunteer && !session} unreadRequests={unreadRequests} />
+      <BottomNavigation volunteer={volunteer} guest={!volunteer && (!session || session.role === "volunteer")} unreadRequests={unreadRequests} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
     </div>
   );

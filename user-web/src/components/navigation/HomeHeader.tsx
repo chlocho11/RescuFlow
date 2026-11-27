@@ -46,16 +46,16 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
   }
 
   return <header className="rf-user-header">
-    <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog">
-      <Menu size={24} aria-hidden="true" />
-    </button>
     <button type="button" className="home-area-control" data-guide="location" onClick={() => setQuery("")}
       aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
       <MapPin size={16} aria-hidden="true" />
       <span>{selected}</span>
       <ChevronDown size={16} aria-hidden="true" />
     </button>
-    {alertsTo && <Link className="rf-icon home-alerts-link" to={alertsTo} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>}
+    {alertsTo && <Link data-guide="alerts" className="rf-icon home-alerts-link" to={alertsTo} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>}
+    <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog">
+      <Menu size={24} aria-hidden="true" />
+    </button>
     {query !== null && <Dialog title="Select location" onClose={closePicker} initialFocus={searchInput}>
       <div className="home-location-picker">
         <button type="button" className="nearby-view-all" onClick={() => void locateCurrentTown()} disabled={locating}>{locating ? 'Finding your town…' : 'Use current location'}</button>

@@ -1,4 +1,4 @@
-import { Navigate,Route,Routes } from "react-router";
+import { Link, Navigate,Route,Routes } from "react-router";
 import { lazy, Suspense } from "react";
 import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
@@ -18,7 +18,8 @@ import { Settings } from "../pages/common/Settings";
 import { LegacyMissionRedirect, LiveMissions } from "../pages/volunteer/LiveMissions";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
 import { VolunteerMap } from "../pages/volunteer/VolunteerMap";
-import { VolunteerMore } from "../pages/volunteer/VolunteerMore";
+import { HomeGuide } from "../features/guides/HomeGuide";
+import { useSession } from "./context";
 import { Protected } from "./Protected";
 import { GoogleProvider } from "./GoogleProvider";
 import { UserShell } from "./layouts/UserShell";
@@ -47,6 +48,16 @@ const PhoneAuthTest = import.meta.env.DEV
 
 
 
+function GuidedHome({ volunteer = false }: { volunteer?: boolean }) {
+  const { session, authReady } = useSession();
+  const role = volunteer ? "volunteer" : session?.role === "citizen" ? "citizen" : "guest";
+  return <>
+    {!volunteer && session?.role === "volunteer" && <section className="application-home-link"><Link to="/volunteer/application-status">View Volunteer application status</Link></section>}
+    {authReady !== false && <HomeGuide key={role + (session?.uid ?? "")} role={role} uid={session?.uid} />}
+    {volunteer ? <VolunteerHome /> : <CitizenHome />}
+  </>;
+}
+
 export default function UserApp() {
   return (
     <GoogleProvider>
@@ -68,7 +79,7 @@ export default function UserApp() {
         <Route path="volunteer/profile" element={<Account key="volunteer-onboarding" volunteer />} />
         <Route path="volunteer/apply" element={<Account key="volunteer-onboarding" volunteer />} />
         <Route element={<UserShell />}>
-          <Route index element={<CitizenHome />} />
+          <Route index element={<GuidedHome />} />
           <Route path="map" element={<MapView />} />
           <Route path="alerts" element={<Alerts />} />
           <Route path="alerts/:id" element={<AlertDetail />} />
@@ -98,8 +109,8 @@ export default function UserApp() {
           <Route element={<Protected volunteer operational />}>
             <Route path="application-status" element={<Account volunteer />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="more" element={<VolunteerMore />} />
-            <Route path="home" element={<VolunteerHome />} />
+            <Route path="more" element={<Navigate to="/volunteer/settings" replace />} />
+            <Route path="home" element={<GuidedHome volunteer />} />
             <Route path="missions" element={<LiveMissions />} />
             <Route path="missions/:id" element={<LegacyMissionRedirect />} />
             <Route path="map" element={<VolunteerMap />} />
