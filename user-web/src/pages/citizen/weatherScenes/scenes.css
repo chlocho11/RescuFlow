@@ -594,3 +594,9 @@
   0% { transform: translateX(-5%); opacity: 0.65; }
   100% { transform: translateX(5%); opacity: 1; }
 }
+
+/* Cast moonlight behind the foreground artwork in both night scenes. */
+.wx-night-clear::before, .wx-night-cloudy::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 82% 22%,rgba(215,232,255,.34),transparent 56%);
+}

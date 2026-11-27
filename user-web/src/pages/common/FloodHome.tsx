@@ -90,14 +90,12 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         </Link>;
       })}
       <div className="home-hero-summary"><strong>{summary}</strong>
-        <small>Current weather estimate · {area} · {scene === "unknown" ? "Unconfirmed" : scene.replaceAll("-", " ")}
-          {scene !== "unknown" && current && <> · <SourceTime value={current.time + "+08:00"} /></>}</small>
+        <small>{area} · {scene === "unknown" ? "Weather unconfirmed" : scene.replaceAll("-", " ")}
+          {scene !== "unknown" && current && <> · <time dateTime={current.time + "+08:00"}>{current.time.slice(11)} MYT</time></>}</small>
         <details className="home-condition-rules">
-          <summary>How this background is chosen</summary>
-          <p>Home uses the selected town ({area}). The location icon sets it from your device.</p>
-          <p>Open-Meteo estimates conditions for this town. Rain requires a matching current condition and a positive rain or shower amount. Clear and cloudy skies require zero rain. JPS supplies the rainfall and water-level measurements.</p>
-          {gauge && <p>{gauge.record.title} · {gauge.distanceKm.toFixed(1)} km from town centre · <SourceTime value={gauge.observedAt} /></p>}
-          <p>Missing, conflicting, future-dated or 30-minute-old weather estimates use a neutral background. Forecasts and warnings never trigger rain animation here.</p>
+          <summary>Weather source</summary>
+          <p>Open-Meteo town estimate. Missing, conflicting or stale data shows a neutral sky.</p>
+          {gauge && <p>JPS rainfall · {gauge.record.title} · <SourceTime value={gauge.observedAt} /></p>}
         </details>
         {warning && <small>{weatherWarningConditions(warning.detail)}</small>}
       </div>
