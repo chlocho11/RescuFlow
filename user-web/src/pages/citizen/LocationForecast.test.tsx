@@ -76,9 +76,8 @@ it("shows 24 hours, rain chances and seven days for each location selected on Ci
   await user.click(screen.getByText("7-day forecast"));
   expect(within(screen.getByRole("list", { name: "Daily forecast" })).getAllByRole("listitem")).toHaveLength(7);
 
-  await user.click(screen.getByRole("button", { name: /select location.*Subang Jaya/i }));
   await user.type(screen.getByRole("searchbox"), "Kuala Lumpur");
-  await user.click(screen.getByRole("button", { name: /Kuala Lumpur Federal Territory/i }));
+  await user.click(screen.getByRole("button", { name: /Kuala Lumpur.*Federal Territory/i }));
   expect(await screen.findByText(/Next 24 hours.*Kuala Lumpur/)).toBeVisible();
   expect(await screen.findAllByText("26°C")).toHaveLength(24);
   expect(within(screen.getByRole("list", { name: "Chance of rain by hour" })).getAllByText("72%")).toHaveLength(24);

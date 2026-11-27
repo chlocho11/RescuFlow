@@ -11,7 +11,9 @@ import { homeAreas, homeDataSource } from "../citizen/homeData";
 import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
 import { useHomeRequest } from "../citizen/useHomeRequest";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
-import { LocationForecast } from "../citizen/LocationForecast";
+import { useLocationForecast } from "../citizen/useLocationForecast";
+import { forecastScene, WeatherBackdrop } from "../citizen/weatherScenes/WeatherBackdrop";
+import { LocationForecastPanel } from "../citizen/LocationForecast";
 import { useTownObservations } from "../citizen/NearbyTownReadings";
 import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
 import { UpdatedAt } from '../../components/data/UpdatedAt';
@@ -33,6 +35,9 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
   const area = useSelectedForecastArea();
+  const forecast = useLocationForecast(area, showLocationForecast);
+  const hour = forecast.data?.hours[0];
+  const scene = hour && !forecast.data?.stale ? forecastScene(hour.code, hour.at) : undefined;
   const observed = useTownObservations(area, showLocationForecast);
   const uid = volunteer || session?.role === "volunteer" ? null : session?.uid || null;
   const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
@@ -69,8 +74,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
     {controls}
-    {showLocationForecast && <section className="home-observed-panel" aria-label="Measured flood conditions">
-      <CloudRain className="home-hero-weather" aria-hidden="true" />
+    {showLocationForecast && <section className="home-observed-panel" data-scene={scene} aria-label="Measured flood conditions">
+      {scene && <WeatherBackdrop scene={scene} />}
       {(["rainfall", "river"] as const).map(kind => {
         const item = observed?.[kind];
         const Icon = kind === "rainfall" ? CloudRain : Waves;
@@ -84,6 +89,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         </Link>;
       })}
       <div className="home-hero-summary"><strong>{summary}</strong>
+        {scene && <small>Next hour forecast · {scene.replace("night-", "night, ").replaceAll("-", " ")}</small>}
         {warning && <small>{weatherWarningConditions(warning.detail)}</small>}
       </div>
     </section>}
@@ -137,7 +143,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Megaphone /></span><strong>Alarm</strong></Link>
     </nav>
     </section>}
-    {showLocationForecast ? <LocationForecast key={area} area={area} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
+    {showLocationForecast ? <LocationForecastPanel area={area} forecast={forecast} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
       <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
       <div className="home-current-rain">
         <CloudRain size={36} aria-hidden="true" />

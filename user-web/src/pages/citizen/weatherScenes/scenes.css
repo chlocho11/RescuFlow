@@ -1,0 +1,596 @@
+.wx-sunny {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(125deg, #F0675B 0%, #F48554 52%, #F9B256 100%);
+}
+.wx-sun-group {
+  position: absolute;
+  top: -54px;
+  right: -36px;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wx-sun-ring {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 128, 0.24) 0%, rgba(255, 212, 110, 0.12) 100%);
+}
+.wx-sun-ring-1 {
+  width: 142px;
+  height: 142px;
+  animation: wxSunPulse 5.2s ease-in-out infinite;
+}
+.wx-sun-ring-2 {
+  width: 196px;
+  height: 196px;
+  opacity: 0.72;
+  animation: wxSunPulse 5.2s ease-in-out -1.4s infinite;
+}
+.wx-sun-ring-3 {
+  width: 252px;
+  height: 252px;
+  opacity: 0.42;
+  animation: wxSunPulse 5.2s ease-in-out -2.8s infinite;
+}
+.wx-sun-rays {
+  position: absolute;
+  width: 186px;
+  height: 186px;
+  animation: wxSunSpin 36s linear infinite;
+}
+.wx-sun-core {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #FFF3A6 0%, #FFE066 62%, #FFCA4B 100%);
+  box-shadow: 0 0 36px rgba(255, 226, 102, 0.55);
+  animation: wxSunCorePulse 4.6s ease-in-out infinite;
+}
+.wx-sunny-wave {
+  position: absolute;
+  bottom: -6px;
+  left: -8%;
+  width: 116%;
+  height: 44%;
+}
+.wx-sunny-wave-1 {
+  animation: wxSunnyWaveA 9s ease-in-out infinite alternate;
+}
+.wx-sunny-wave-2 {
+  animation: wxSunnyWaveB 12s ease-in-out infinite alternate;
+}
+@keyframes wxSunPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes wxSunCorePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+@keyframes wxSunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wxSunnyWaveA {
+  0% { transform: translateX(-3%) translateY(0); }
+  100% { transform: translateX(3%) translateY(5px); }
+}
+@keyframes wxSunnyWaveB {
+  0% { transform: translateX(3%) translateY(4px); }
+  100% { transform: translateX(-3%) translateY(-2px); }
+}
+
+.wx-partly {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2788EA 0%, #44A5F5 55%, #6EC6FA 100%);
+}
+.wx-pc-sun-wrap {
+  position: absolute;
+  top: 8%;
+  right: 14%;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wx-pc-sun-halo {
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 132, 0.45) 0%, rgba(255, 232, 132, 0) 70%);
+  animation: wxPcGlow 5s ease-in-out infinite;
+}
+.wx-pc-sun {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF4B0 0%, #FFE066 65%, #FFC64A 100%);
+  box-shadow: 0 0 24px rgba(255, 224, 102, 0.55);
+  animation: wxPcGlow 5s ease-in-out infinite;
+}
+.wx-pc-cloud {
+  position: absolute;
+  pointer-events: none;
+}
+.wx-pc-cloud-back {
+  width: 54%;
+  top: 4%;
+  right: -6%;
+  animation: wxPcDriftBack 13s ease-in-out infinite alternate;
+}
+.wx-pc-cloud-front {
+  width: 58%;
+  top: 24%;
+  right: -4%;
+  filter: drop-shadow(0 8px 16px rgba(22, 88, 165, 0.14));
+  animation: wxPcDriftFront 10s ease-in-out infinite alternate;
+}
+.wx-pc-cloud-low {
+  width: 44%;
+  bottom: -10%;
+  left: 16%;
+  animation: wxPcDriftLow 15s ease-in-out infinite alternate;
+}
+@keyframes wxPcGlow {
+  0%, 100% { transform: scale(1); opacity: 0.94; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+@keyframes wxPcDriftFront {
+  0% { transform: translateX(-10px) translateY(0); }
+  100% { transform: translateX(12px) translateY(-3px); }
+}
+@keyframes wxPcDriftBack {
+  0% { transform: translateX(10px); }
+  100% { transform: translateX(-12px); }
+}
+@keyframes wxPcDriftLow {
+  0% { transform: translateX(-14px); }
+  100% { transform: translateX(16px); }
+}
+
+.wx-cloudy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #4B79AD 0%, #6492C2 55%, #84ADD4 100%);
+}
+.wx-cl-layer {
+  position: absolute;
+  pointer-events: none;
+}
+.wx-cl-1 {
+  bottom: -6px;
+  left: -8%;
+  width: 116%;
+  height: 55%;
+  animation: wxCloudDriftA 14s ease-in-out infinite alternate;
+}
+.wx-cl-2 {
+  top: -8%;
+  right: -6%;
+  width: 60%;
+  animation: wxCloudDriftB 11s ease-in-out infinite alternate;
+}
+.wx-cl-3 {
+  top: 28%;
+  left: 34%;
+  width: 48%;
+  animation: wxCloudDriftC 16s ease-in-out infinite alternate;
+}
+.wx-cl-breeze {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wx-breeze-path {
+  stroke-dasharray: 120 260;
+  stroke-dashoffset: 380;
+}
+.wx-breeze-1 {
+  animation: wxBreezeFlow 6.5s linear infinite;
+}
+.wx-breeze-2 {
+  animation: wxBreezeFlow 8s linear -3s infinite;
+}
+@keyframes wxCloudDriftA {
+  0% { transform: translateX(-3%); }
+  100% { transform: translateX(3%); }
+}
+@keyframes wxCloudDriftB {
+  0% { transform: translateX(12px); }
+  100% { transform: translateX(-14px); }
+}
+@keyframes wxCloudDriftC {
+  0% { transform: translateX(-16px) translateY(0); }
+  100% { transform: translateX(16px) translateY(-4px); }
+}
+@keyframes wxBreezeFlow {
+  0% { stroke-dashoffset: 380; opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -140; opacity: 0; }
+}
+
+.wx-rainy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(145deg, #434685 0%, #525596 55%, #6567AA 100%);
+}
+.wx-rn-clouds {
+  position: absolute;
+  top: -2px;
+  left: -6%;
+  width: 112%;
+  height: 44%;
+  z-index: 2;
+  pointer-events: none;
+}
+.wx-rn-clouds-back {
+  animation: wxRnCloudSway 11s ease-in-out infinite alternate;
+}
+.wx-rn-clouds-front {
+  animation: wxRnCloudSway 8.5s ease-in-out infinite alternate-reverse;
+}
+.wx-rn-rain-layer {
+  position: absolute;
+  inset: -20% -10%;
+  transform: rotate(15deg);
+  pointer-events: none;
+  z-index: 1;
+}
+.wx-rn-drop {
+  position: absolute;
+  top: -45px;
+  width: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(226, 232, 255, 0.92));
+  animation: wxRnFall linear infinite;
+}
+@keyframes wxRnFall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(340px); }
+}
+@keyframes wxRnCloudSway {
+  0% { transform: translateX(-2.5%); }
+  100% { transform: translateX(2.5%); }
+}
+
+.wx-storm {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(145deg, #212545 0%, #30335E 56%, #413E73 100%);
+}
+.wx-st-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 72% 28%, rgba(226, 224, 255, 0.36) 0%, rgba(165, 170, 255, 0.08) 55%, transparent 80%);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: wxStormFlash 6.4s ease-out infinite;
+}
+.wx-st-clouds {
+  position: absolute;
+  top: -2px;
+  left: -6%;
+  width: 112%;
+  height: 46%;
+  z-index: 4;
+  pointer-events: none;
+}
+.wx-st-clouds-back {
+  animation: wxStormCloud 9s ease-in-out infinite alternate;
+}
+.wx-st-clouds-front {
+  animation: wxStormCloud 7s ease-in-out infinite alternate-reverse;
+}
+.wx-st-rain-layer {
+  position: absolute;
+  inset: -25% -15%;
+  transform: rotate(18deg);
+  z-index: 1;
+  pointer-events: none;
+}
+.wx-st-drop {
+  position: absolute;
+  top: -55px;
+  width: 1.6px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(212, 220, 255, 0.85));
+  animation: wxStormRain linear infinite;
+}
+.wx-st-bolt {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  filter: drop-shadow(0 0 12px rgba(205, 200, 255, 0.9));
+  pointer-events: none;
+}
+.wx-st-bolt-1 {
+  top: 22%;
+  right: 22%;
+  width: 38px;
+  animation: wxBoltFlash1 6.4s ease-out infinite;
+}
+.wx-st-bolt-2 {
+  top: 20%;
+  right: 44%;
+  width: 28px;
+  animation: wxBoltFlash2 8.2s ease-out -2.4s infinite;
+}
+@keyframes wxStormRain {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(380px); }
+}
+@keyframes wxStormCloud {
+  0% { transform: translateX(-2%); }
+  100% { transform: translateX(2.5%); }
+}
+@keyframes wxStormFlash {
+  0%, 76%, 100% { opacity: 0; }
+  78% { opacity: 0.95; }
+  80% { opacity: 0.15; }
+  82% { opacity: 0.72; }
+  87% { opacity: 0; }
+}
+@keyframes wxBoltFlash1 {
+  0%, 76%, 100% { opacity: 0; transform: scale(0.96); }
+  78% { opacity: 1; transform: scale(1); }
+  80% { opacity: 0.2; }
+  82% { opacity: 0.9; }
+  86% { opacity: 0; }
+}
+@keyframes wxBoltFlash2 {
+  0%, 84%, 100% { opacity: 0; }
+  86% { opacity: 0.85; }
+  89% { opacity: 0; }
+}
+
+.wx-night-clear {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #112042 0%, #1B3363 58%, #264682 100%);
+}
+.wx-nc-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wx-nc-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 6px rgba(214, 232, 255, 0.85);
+  animation: wxStarTwinkle ease-in-out infinite;
+}
+.wx-nc-moon-group {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wx-nc-halo {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(206, 224, 255, 0.22) 0%, rgba(160, 195, 255, 0.04) 70%, transparent 100%);
+}
+.wx-nc-halo-1 {
+  width: 110px;
+  height: 110px;
+  animation: wxMoonPulse 5.6s ease-in-out infinite;
+}
+.wx-nc-halo-2 {
+  width: 168px;
+  height: 168px;
+  opacity: 0.65;
+  animation: wxMoonPulse 5.6s ease-in-out -2.2s infinite;
+}
+.wx-nc-moon {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(0 0 14px rgba(224, 236, 255, 0.55));
+  animation: wxMoonFloat 7s ease-in-out infinite alternate;
+}
+.wx-nc-horizon {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 36%;
+  pointer-events: none;
+}
+@keyframes wxStarTwinkle {
+  0%, 100% { opacity: 0.22; transform: scale(0.82); }
+  50% { opacity: 0.95; transform: scale(1.22); }
+}
+@keyframes wxMoonPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes wxMoonFloat {
+  0% { transform: translateY(0) rotate(-4deg); }
+  100% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.wx-night-cloudy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #162544 0%, #213761 56%, #2C4877 100%);
+}
+.wx-ncl-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wx-ncl-star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(236, 244, 255, 0.85);
+  animation: wxNclTwinkle ease-in-out infinite;
+}
+.wx-ncl-moon-wrap {
+  position: absolute;
+  top: 7%;
+  right: 16%;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wx-ncl-halo {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(206, 224, 255, 0.24) 0%, transparent 70%);
+  animation: wxNclMoonGlow 6s ease-in-out infinite;
+}
+.wx-ncl-moon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 0 12px rgba(216, 232, 255, 0.45));
+}
+.wx-ncl-cloud {
+  position: absolute;
+  pointer-events: none;
+}
+.wx-ncl-cloud-1 {
+  width: 58%;
+  top: 18%;
+  right: -6%;
+  animation: wxNclDrift1 12s ease-in-out infinite alternate;
+}
+.wx-ncl-cloud-2 {
+  width: 64%;
+  bottom: -14%;
+  right: 4%;
+  animation: wxNclDrift2 15s ease-in-out infinite alternate;
+}
+.wx-ncl-cloud-3 {
+  width: 46%;
+  top: 42%;
+  left: 10%;
+  animation: wxNclDrift3 14s ease-in-out infinite alternate;
+}
+@keyframes wxNclTwinkle {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.72; }
+}
+@keyframes wxNclMoonGlow {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes wxNclDrift1 {
+  0% { transform: translateX(-12px); }
+  100% { transform: translateX(12px); }
+}
+@keyframes wxNclDrift2 {
+  0% { transform: translateX(14px); }
+  100% { transform: translateX(-14px); }
+}
+@keyframes wxNclDrift3 {
+  0% { transform: translateX(-10px); }
+  100% { transform: translateX(14px); }
+}
+
+.wx-hazy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E49454 0%, #F1B375 55%, #F8CEA2 100%);
+}
+.wx-hz-glow {
+  position: absolute;
+  top: -36px;
+  right: 6%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 214, 0.52) 0%, rgba(255, 232, 186, 0.16) 52%, transparent 74%);
+  animation: wxHzBreath 7s ease-in-out infinite;
+}
+.wx-hz-wave {
+  position: absolute;
+  bottom: -8px;
+  left: -10%;
+  width: 120%;
+  pointer-events: none;
+}
+.wx-hz-wave-1 {
+  height: 62%;
+  animation: wxHzSwayA 11s ease-in-out infinite alternate;
+}
+.wx-hz-wave-2 {
+  height: 54%;
+  animation: wxHzSwayB 14s ease-in-out infinite alternate;
+}
+.wx-hz-wave-3 {
+  height: 44%;
+  animation: wxHzSwayA 9.5s ease-in-out infinite alternate-reverse;
+}
+.wx-hz-band {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 248, 235, 0.30) 35%, rgba(255, 248, 235, 0.24) 68%, transparent 100%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.wx-hz-band-1 {
+  top: 26%;
+  animation: wxHzMist 10s ease-in-out infinite alternate;
+}
+.wx-hz-band-2 {
+  top: 52%;
+  height: 28px;
+  animation: wxHzMist 13s ease-in-out infinite alternate-reverse;
+}
+@keyframes wxHzBreath {
+  0%, 100% { transform: scale(1); opacity: 0.86; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes wxHzSwayA {
+  0% { transform: translateX(-4%) translateY(0); }
+  100% { transform: translateX(4%) translateY(4px); }
+}
+@keyframes wxHzSwayB {
+  0% { transform: translateX(4%) translateY(3px); }
+  100% { transform: translateX(-4%) translateY(-3px); }
+}
+@keyframes wxHzMist {
+  0% { transform: translateX(-5%); opacity: 0.65; }
+  100% { transform: translateX(5%); opacity: 1; }
+}

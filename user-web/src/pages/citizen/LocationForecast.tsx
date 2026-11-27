@@ -25,7 +25,12 @@ function weather(code: number) {
 }
 
 export function LocationForecast({ area }: { area: HomeArea }) {
-  const { data, failed, loading, retry } = useLocationForecast(area);
+  const forecast = useLocationForecast(area);
+  return <LocationForecastPanel area={area} forecast={forecast} />;
+}
+
+export function LocationForecastPanel({ area, forecast }: { area: HomeArea; forecast: ReturnType<typeof useLocationForecast> }) {
+  const { data, failed, loading, retry } = forecast;
   const points = data?.hours.map((hour, index) => ({
     x: (index + 0.5) * columnWidth, y: 50 - hour.probability * 0.44,
   })) ?? [];

@@ -3,11 +3,12 @@ import { rainForecastFreshMs } from "../../../../supabase/functions/location-for
 import type { HomeArea } from "./homeAreas";
 import { loadLocationForecast } from "./openMeteoForecast";
 type Forecast = Awaited<ReturnType<typeof loadLocationForecast>>;
-export function useLocationForecast(area: HomeArea) {
+export function useLocationForecast(area: HomeArea, enabled = true) {
   const [state, setState] = useState<{ area: HomeArea; data: Forecast | null; failed: boolean; loading: boolean }>({ area, data: null, failed: false, loading: true });
   const [now, setNow] = useState(Date.now);
   const retryRef = useRef<() => void>(() => {});
   useEffect(() => {
+    if (!enabled) return;
     let disposed = false;
     let pending = false;
     let nextRefresh = -Infinity;
@@ -68,7 +69,7 @@ export function useLocationForecast(area: HomeArea) {
       document.removeEventListener("visibilitychange", tick);
       window.removeEventListener("online", tick);
     };
-  }, [area]);
+  }, [area, enabled]);
   const current = state.area === area ? state.data : null;
   const hours = current?.hours.filter(hour => Date.parse(hour.at) > now) ?? [];
   const data = current ? { ...current, hours, stale: current.stale || state.failed || now < current.fetchedAt || now - current.fetchedAt >= rainForecastFreshMs || hours.length < 24 } : null;
