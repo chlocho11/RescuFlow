@@ -2,6 +2,7 @@ import { RefreshCw } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { RainForecastState } from './rainForecast';
 import { UpdatedAt } from '../data/UpdatedAt';
+import { animateMapReload } from './animateMapReload';
 
 const stamp = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
 function time(value: string | undefined) { return value && Number.isFinite(Date.parse(value)) ? `${stamp.format(new Date(value))} MYT` : ''; }
@@ -16,7 +17,7 @@ export function ForecastPlayback({ state, onHour, onRetry }: {
   const available = state?.status === 'ready' && times.length > 0;
   return <section className="citizen-map-forecast" aria-label="Rain forecast playback">
     <div className="forecast-player-heading citizen-map-sheet-header"><h2>Rain forecast <small>mm/h</small></h2>
-      <button type="button" aria-label="Reload forecast" onClick={onRetry}><RefreshCw size={18} /></button>
+      <button type="button" aria-label="Reload forecast" onClick={event => { animateMapReload(event.currentTarget); onRetry(); }}><RefreshCw size={18} /></button>
     </div>
     <div className="forecast-player-time">{active ? <time dateTime={active}>{time(active)}</time> : 'Upcoming hourly rain'}</div>
     <div className="citizen-map-radar-playback">
@@ -28,7 +29,7 @@ export function ForecastPlayback({ state, onHour, onRetry }: {
           style={{ '--radar-progress': `${100 * (state?.index ?? 0) / Math.max(1, times.length - 1)}%` } as CSSProperties} /></div>
       </div>
     </div>
-    {state?.status === 'error' ? <div className="forecast-player-error"><p role="alert">{state.error || 'Rain forecast is unavailable.'}</p><button type="button" onClick={onRetry}>Retry forecast</button></div>
+    {state?.status === 'error' ? <div className="forecast-player-error"><p role="alert">{state.error || 'Rain forecast is unavailable.'}</p><button type="button" onClick={event => { animateMapReload(event.currentTarget); onRetry(); }}>Retry forecast</button></div>
       : !available ? <p role="status">Loading rain forecast…</p>
       : <p role="status">{state.loadingTiles ? 'Loading this hour…' : state.reading ? state.reading.value === null ? 'Rainfall unavailable at this point.' : `${state.reading.value.toFixed(2)} mm/h · hour ending ${time(active)}` : null}</p>}
     {state?.stale && <p className="forecast-player-stale">Forecast is out of date. Check its update time.</p>}

@@ -24,6 +24,7 @@ import type { CitizenMapKind, CitizenMapRecord, CitizenMapSnapshot, CitizenMapSo
 import { UpdatedAt } from '../data/UpdatedAt';
 import { radarZoom } from "./rainViewer";
 import { useRainRadar } from "./useRainRadar";
+import { animateMapReload } from "./animateMapReload";
 import { ForecastPlayback } from './ForecastPlayback';
 import type { RainForecastController, RainForecastState } from './rainForecast';
 
@@ -404,7 +405,8 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         onHour={index => forecastController.current?.setHour(index)}
         onRetry={() => forecastController.current?.retry()} />}
       {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
-      <div className="citizen-map-sheet-header"><h2>Rain radar</h2><button className="map-panel-reload" type="button" aria-label="Reload radar" onClick={radar.reload}><RefreshCw size={18} /></button></div>
+      <div className="citizen-map-sheet-header"><h2>Rain radar</h2><button className="map-panel-reload" type="button" aria-label="Reload radar" onClick={event => { animateMapReload(event.currentTarget); radar.reload(); }}><RefreshCw size={18} /></button></div>
+      <div>
       {radar.status && <p role="status">{radar.status}</p>}
       {radar.frame && Array.isArray(radar.frames) && <>
         <div className="citizen-map-radar-stamp">
@@ -431,6 +433,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         </div>
       </>}
 
+      </div>
     </section>}
 
     </div></div></section>}
@@ -439,7 +442,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
       <span>{error ? (data?.records.length ? "Couldn’t refresh map information. Showing the last available data." : "Map information could not load.") : locating ? "Finding your location…" : locationMessage || data?.snapshotLabel || "Flood information unavailable."}</span>
 
-      {error && <button type="button" disabled={refreshing} onClick={() => { setError(false); setRetry(value => value + 1); }}>Retry</button>}
+      {error && <button type="button" disabled={refreshing} onClick={() => { if (sheetRef.current) animateMapReload(sheetRef.current); setError(false); setRetry(value => value + 1); }}>Retry</button>}
 
       {locationMessage && <button type="button" aria-label="Dismiss location message" onClick={() => setLocationMessage("")}><X size={16} /></button>}
 
@@ -458,7 +461,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
-        <button className="map-panel-reload" type="button" aria-label="Reload map information" aria-busy={refreshing} disabled={refreshing} onClick={() => { setError(false); setRetry(value => value + 1); }}><RefreshCw size={18} aria-hidden="true" /></button>
+        <button className="map-panel-reload" type="button" aria-label="Reload map information" aria-busy={refreshing} disabled={refreshing} onClick={event => { animateMapReload(event.currentTarget); setError(false); setRetry(value => value + 1); }}><RefreshCw size={18} aria-hidden="true" /></button>
       </div>
       <span className="ios-visually-hidden" role="status">{refreshing && retry > 0 ? "Refreshing map information…" : ""}</span>
 
