@@ -62,6 +62,8 @@ Approved Volunteer case data currently lacks a trusted priority field. The case 
 - [x] Collect full name, IC number and contact phone in one onboarding form. Treat the phone as contact information. Remove the separate profile-save screen.
 - [x] Open Home or the permitted SOS or Track destination after onboarding. Show distinct loading, validation, verification and retry states.
 
+28 November 2026 — Checked role selection → Citizen sign-in → sign-up in Chrome at 375 × 812 with touch emulation and reduced motion. The role cards use the supplied artwork. Citizen authentication and onboarding reuse its Citizen illustration. The production build passed. Controlled tests cover verification and profile routing. Live email delivery and physical-phone testing remain unverified for this increment.
+
 ### Home and navigation
 
 - [x] Use **Home**, **Map**, **SOS** and **Track**, with an **Alerts** bell on Home.

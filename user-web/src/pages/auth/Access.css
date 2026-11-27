@@ -1,5 +1,5 @@
 /* Approved access-page design: isolated from legacy forms and operational screens. */
-.access-page { box-sizing:border-box; width:100%; max-width:640px; min-height:100dvh; margin:0 auto; padding:28px 26px 36px; background:#fff; color:#1c1c1e; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.access-page { box-sizing:border-box; width:100%; max-width:640px; min-height:100dvh; margin:0 auto; padding:28px 26px 36px; background:#fff; color:#1c1c1e; font-family:inherit; }
 .access-page *, .access-prompt * { box-sizing:border-box; }
 .access-back { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:#1c1c1e; text-decoration:none; font-size:15px; }
 .access-page > header { margin:64px 0 38px; }
@@ -24,6 +24,7 @@
 .access-switch { margin:30px 0; text-align:center; font-size:15px; color:#3f454a; }
 .access-switch a { color:var(--rf-blue-strong); padding:12px 2px; display:inline-block; text-decoration:none; font-weight:600; }
 .role-page { background:#f6f6f6; text-align:center; }
+.role-page .access-back { display:flex; width:fit-content; }
 .role-page > header { margin:24px 0 28px; padding:0; }
 .role-page h1 { margin:0; }
 .access-roles { min-inline-size:0; padding:0; border:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; }
@@ -31,6 +32,7 @@
 .access-roles label.is-selected { border-color:var(--rf-blue); background:var(--rf-blue-soft); }
 .access-roles label:focus-within { outline:2px solid var(--rf-blue-strong); outline-offset:2px; }
 .role-art { display:block; width:calc(100% + 20px); margin:-8px -10px 6px; aspect-ratio:600 / 650; border-radius:12px; background:url('/role-scenes.png') left 38% / 200% auto no-repeat; transition:transform 180ms ease; }
+.citizen-access-art { display:block; width:clamp(64px, 20vw, 84px); aspect-ratio:600 / 650; margin:0 auto 12px; border-radius:14px; background:url('/role-scenes.png') left 38% / 200% auto no-repeat; }
 .role-art-volunteer { background-position:right 38%; }
 @media(prefers-reduced-motion:no-preference) { .is-selected .role-art { transform:translateY(-3px); } }
 .access-roles strong { font-size:1.25rem; overflow-wrap:anywhere; }

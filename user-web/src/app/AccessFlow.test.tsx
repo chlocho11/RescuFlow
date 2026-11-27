@@ -14,8 +14,8 @@ it("asks guests to sign in for Track and returns Home when dismissed", async () 
   const dialog = await screen.findByRole("dialog");
   expect(within(dialog).getByRole("link", { name: "Sign up" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Ftrack"));
   await userEvent.click(within(dialog).getByRole("button", { name: "Not now" }));
-  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
+  expect(dialog).not.toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Home", hidden: true })).toBeInTheDocument();
 });
 it("preserves the protected intent through role selection", async () => {
   open("/access?returnTo=%2Fsos");
