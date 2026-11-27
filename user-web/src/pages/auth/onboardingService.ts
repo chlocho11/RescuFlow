@@ -11,7 +11,7 @@ export type RegistrationRecord = {
   approvalAcknowledged?: boolean;
 };
 export interface OnboardingService {
-  submit(uid: string, role: 'citizen' | 'volunteer', input: OnboardingInput): Promise<void>;
+  submit(uid: string, role: 'citizen' | 'volunteer', input: OnboardingInput, progress?: (uploaded: number) => void): Promise<void>;
   load?(uid: string, role: 'citizen' | 'volunteer'): Promise<RegistrationRecord | null>;
 }
 function requireOwner(uid: string) {
@@ -48,7 +48,7 @@ export const onboardingService: OnboardingService = {
         approvalAcknowledged: !!row.approval_acknowledged_at, reviewReason: typeof profile.reviewReason === 'string' ? profile.reviewReason : undefined, volunteerId: typeof profile.volunteerId === 'string' ? profile.volunteerId : undefined,
         volunteerCode: typeof profile.volunteerCode === 'string' && /^\d{4}$/.test(profile.volunteerCode) ? profile.volunteerCode : undefined } : {}) };
   },
-  async submit(uid, role, input) {
+  async submit(uid, role, input, progress) {
     await connect(uid);
     const basic = { fullName: input.fullName, phone: input.phone, icNumber: input.icNumber };
     if (role === 'citizen') { await command({ action: 'citizen', ...basic, expectedUid: uid }); requireOwner(uid); return; }
@@ -60,8 +60,12 @@ export const onboardingService: OnboardingService = {
     const attemptId = crypto.randomUUID();
     const paths = ['identity', 'certificate'].map(kind => `${uid}/${attemptId}/${kind}`);
     try {
-      const uploaded = await Promise.allSettled(paths.map((path, index) => supabase.storage.from('registration-staging')
-        .upload(path, files[index]!, { contentType: files[index]!.type, upsert: false })));
+      let completed = 0;
+      const uploaded = await Promise.allSettled(paths.map(async (path, index) => {
+        const result = await supabase.storage.from('registration-staging').upload(path, files[index]!, { contentType: files[index]!.type, upsert: false });
+        if (!result.error) progress?.(++completed);
+        return result;
+      }));
       if (uploaded.some(result => result.status === 'rejected' || result.value.error)) throw new Error('Documents could not be uploaded. Please retry both files.');
       requireOwner(uid);
       await command({ action: 'volunteer', ...basic, expectedUid: uid, contactEmail: input.contactEmail, organisation: input.organisation || '', attemptId });

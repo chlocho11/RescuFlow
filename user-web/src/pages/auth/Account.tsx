@@ -30,6 +30,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const [fullName, setName] = useState(preview ? previewContact?.fullName || "" : session?.name || ""), [phone, setPhone] = useState(preview ? previewContact?.phone || "" : ""), [icNumber, setIc] = useState("");
   const [contactEmail, setEmail] = useState(session?.email || ""), [organisation, setOrganisation] = useState("");
   const [identityDocument, setIdentity] = useState<File>(), [certificate, setCertificate] = useState<File>();
+  const [uploaded, setUploaded] = useState(0);
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState<{ uid: string; record: RegistrationRecord } | null>(null);
   const saved = loaded && loaded.uid === session?.uid ? loaded.record : null;
@@ -102,7 +103,9 @@ export function Account({ volunteer = false, preview = false, profileService = o
     <div className="access-identity">{session?.email || "Profile preview"}</div>
     {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :
     <form className="access-form" onSubmit={async event => {
-      event.preventDefault(); setBusy(true); setError(""); setNotice("");
+      event.preventDefault();
+      if (busy) return;
+      setBusy(true); setUploaded(0); setError(""); setNotice("");
       if (preview && onPreviewContactSave) {
         if (!fullName.trim() || !phone.trim()) { setError("Enter a full name and contact phone number."); setBusy(false); return; }
         onPreviewContactSave({ fullName: fullName.trim(), phone: phone.trim() }); setNotice("Contact details saved for this preview only."); setBusy(false); return;
@@ -111,9 +114,11 @@ export function Account({ volunteer = false, preview = false, profileService = o
       const submittedIdentity = activeIdentity.current;
       const stillCurrent = () => mounted.current && activeIdentity.current === submittedIdentity;
       try {
-        await profileService.submit(session.uid, volunteer ? "volunteer" : "citizen", { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate });
+        const input = { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim(), contactEmail, organisation, identityDocument, certificate };
+        if (volunteer) await profileService.submit(session.uid, "volunteer", input, count => { if (stillCurrent()) setUploaded(count); });
+        else await profileService.submit(session.uid, "citizen", input);
         if (!stillCurrent()) return;
-        if (volunteer) { setIdentity(undefined); setCertificate(undefined); setLoadVersion(value => value + 1); }
+        if (volunteer) { setIdentity(undefined); setCertificate(undefined); navigate("/volunteer/application-status", { replace:true }); setLoadVersion(value => value + 1); }
         else setLoaded({ uid: session.uid, record: { fullName: fullName.trim(), phone: phone.trim(), icNumber: icNumber.trim() } });
         setNotice(volunteer ? "Application submitted for review. Mission access requires Admin approval." : "Your profile was saved.");
       } catch (issue) { if (stillCurrent()) setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
@@ -124,13 +129,16 @@ export function Account({ volunteer = false, preview = false, profileService = o
       <label>IC number<input required autoComplete="off" value={icNumber} onChange={e => setIc(e.target.value)} aria-describedby="ic-privacy" /></label>
       <small id="ic-privacy">Private identity information. This is not shown on public maps or case cards.</small>
       {volunteer && <>
-        <label>Contact email<input type="email" required autoComplete="email" value={contactEmail} onChange={e => setEmail(e.target.value)} /></label>
+        <label>Contact email<input type="email" required readOnly autoComplete="email" value={contactEmail} /></label>
         <label>Organisation (optional)<input value={organisation} onChange={e => setOrganisation(e.target.value)} /></label>
-        <label>Identity document<input type="file" required accept=".pdf,.jpg,.jpeg,.png" onChange={e => setIdentity(e.target.files?.[0])} /></label>
-        <label>Volunteer / rescue certification<input type="file" required accept=".pdf,.jpg,.jpeg,.png" onChange={e => setCertificate(e.target.files?.[0])} /></label>
+        <label>Identity document<input type="file" required aria-describedby="identity-file-help" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setIdentity(e.target.files?.[0])} /></label>
+        <small id="identity-file-help">Upload a clear copy of your IC. PDF, JPEG or PNG, up to 5 MB.</small>
+        <label>Volunteer / rescue certification<input type="file" required aria-describedby="certificate-file-help" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setCertificate(e.target.files?.[0])} /></label>
+        <small id="certificate-file-help">Upload a readable volunteer or rescue certificate. PDF, JPEG or PNG, up to 5 MB.</small>
         <small>Approval is required before accessing missions.</small>
       </>}
-      <button className="access-primary" disabled={busy}>{busy ? "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
+      <button className="access-primary" disabled={busy}>{busy && <span className="access-spinner" aria-hidden="true" />}{busy ? volunteer ? uploaded < 2 ? `Uploading documents (${uploaded} of 2)…` : "Saving your application…" : "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
+      {busy && volunteer && <span className="citizen-map-sr" role="status">{uploaded < 2 ? `${uploaded} of 2 documents uploaded` : "Saving your application…"}</span>}
     </form>}
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}
     {(notice || saved) && !requiresVerification && !volunteer && <Link className="access-guest" to={preview ? "/dev/preview/sos" : nextScreen} state={location.state}>{preview ? "Continue" : `Continue to ${nextLabel}`}</Link>}
