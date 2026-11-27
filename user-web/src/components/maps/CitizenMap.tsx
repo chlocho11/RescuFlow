@@ -386,8 +386,8 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
 
     {mode === "Cases" && <aside className="citizen-priority-legend" aria-label="Case urgency">
-      {["High","Medium","Low","Unassessed"].map(label => <span className={`citizen-map-urgency is-${label.toLowerCase()}`} key={label}><span aria-hidden="true" />{label}</span>)}
-      {data && !items.length && <small>No matching cases</small>}
+      {["High","Medium","Low"].map(label => <span className={`citizen-map-urgency is-${label.toLowerCase()}`} key={label}><span aria-hidden="true" />{label}</span>)}
+
     </aside>}
 
     <div className="citizen-map-controls" aria-label="Map controls">
@@ -500,10 +500,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
                 {record.waterLevel.thresholds && <span className="wl-limits"><span>Warning <b>{record.waterLevel.thresholds.warningM.toFixed(2)} m</b></span><span>Danger <b>{record.waterLevel.thresholds.dangerM.toFixed(2)} m</b></span></span>}
                 <UpdatedAt value={record.waterLevel.observedAt} />
               </button>
-            : record.rainfall ? <button className="citizen-map-list-row citizen-water-row citizen-rain-row" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
-                <CloudRain className="citizen-rain-icon" size={25} aria-hidden="true" />
-                <span><strong>{record.title}</strong><small>{record.rainfall.district} · {stationReadingStatus(record, displayTime)}</small><UpdatedAt value={record.rainfall.observedAt} /></span>
-                <b className="citizen-water-number"><small>Last hour:</small>{" "}{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b>
+            : record.rainfall ? <button className="water-level-card citizen-water-row rain-station-card" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
+                <span className="wl-heading"><CloudRain size={32} aria-hidden="true" /><span><strong>{record.title}</strong><small>{record.rainfall.district}</small></span></span>
+                <span className="wl-reading"><span className="wl-badge">{stationReadingStatus(record, displayTime) === "Stale" ? "Out of date" : stationReadingStatus(record, displayTime)}</span>
+                  <span className="rain-hour-value"><small>Last hour:</small>{" "}<b>{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b></span></span>
+                <UpdatedAt value={record.rainfall.observedAt} />
               </button>
             : <button className="citizen-map-list-row" key={record.id} type="button" onClick={() => pickRecord(record)}><span><strong>{record.title}</strong><small>{listSummary(record)}</small></span><ChevronRight size={18} /></button>)}
         </div>

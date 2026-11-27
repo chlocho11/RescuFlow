@@ -311,3 +311,20 @@
 .citizen-shelter-counts { margin:10px 0 4px; }
 .shelter-opened { display:block; }
 .citizen-shelter-actions > :is(button,a) { font-family:inherit; font-size:.95rem; }
+
+.citizen-map-basemap::after { content:""; position:absolute; inset:auto 0 0; height:72px; pointer-events:none; background:linear-gradient(to top,rgba(58,62,67,.38),transparent); }
+.citizen-priority-legend { left:50%; transform:translateX(-50%); bottom:24px; width:max-content; padding:5px; gap:5px; border-radius:14px; box-shadow:0 2px 8px #0002; }
+.citizen-map-urgency { padding:5px 9px; font-size:16px; font-weight:650; line-height:1.2; border:1px solid currentColor; border-radius:9px; }
+.citizen-map-urgency.is-high { color:#a02a34; background:#fbe6e8; }
+.citizen-map-urgency.is-medium { color:#98450d; background:#ffead7; }
+.citizen-map-urgency.is-low { color:#276443; background:#e3f3e8; }
+.citizen-map .citizen-map-marker.case.urgency-high { background:#a02a34; }
+.citizen-map .citizen-map-marker.case.urgency-medium { background:#98450d; }
+.citizen-map .citizen-map-marker.case.urgency-low { background:#276443; }
+.citizen-map-sheet.is-expanded,.citizen-map-sheet.is-expanded .citizen-map-sheet-header { background:#f1f2f3; }
+.citizen-shelter-card { padding:10px 12px; margin-bottom:8px; }
+.citizen-map-sheet .citizen-shelter-location { margin:3px 0 6px; }
+.shelter-capacity { padding:6px 10px; }
+.citizen-shelter-counts { margin:5px 0 2px; }
+.citizen-shelter-actions { margin-top:6px; }
+.rain-hour-value { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:flex-end; gap:4px; }

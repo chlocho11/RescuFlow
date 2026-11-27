@@ -6,7 +6,7 @@
 .citizen-map .citizen-reading-pin.citizen-water-pin[class] { background:var(--wl-pin); }
 .citizen-map .citizen-reading-pin.citizen-water-pin.is-warning { color:#493a00; }
 .citizen-map .citizen-reading-pin.citizen-water-pin .citizen-water-pin-label { color:var(--wl-ink); }
-.citizen-map .water-level-card { box-sizing:border-box; width:100%; display:grid; gap:10px; margin:0 0 10px; padding:14px; background:white; border:1px solid #dedfe1; border-radius:18px; text-align:left; font:inherit; color:#242629; cursor:pointer; }
+.citizen-map .water-level-card { box-sizing:border-box; width:100%; display:grid; gap:5px; margin:0 0 8px; padding:10px 12px; background:white; border:1px solid #dedfe1; border-radius:14px; text-align:left; font:inherit; color:#242629; cursor:pointer; }
 .water-level-card[aria-pressed=true] { outline:2px solid var(--rf-blue-strong); outline-offset:-2px; }
 .wl-heading,.wl-reading,.wl-limits { display:flex; align-items:center; gap:10px; }
 .wl-heading svg { box-sizing:border-box; flex:none; padding:8px; border-radius:50%; background:#f2f2f1; }
@@ -14,7 +14,7 @@
 .wl-heading strong { font-size:17px; line-height:1.25; overflow-wrap:anywhere; }
 .wl-heading small { font-size:14px; color:#53575b; }
 .wl-reading { justify-content:space-between; color:var(--wl-ink); }
-.wl-reading b { font-size:24px; font-variant-numeric:tabular-nums; }
-.wl-badge { border-radius:999px; padding:4px 10px; background:var(--wl-fill); font-size:14px; font-weight:600; }
+.wl-reading b { font-size:21px; font-variant-numeric:tabular-nums; }
+.wl-badge { border-radius:999px; padding:2px 8px; background:var(--wl-fill); font-size:14px; font-weight:600; }
 .wl-badge::first-letter { text-transform:uppercase; }
-.wl-limits { flex-wrap:wrap; gap:4px 16px; border-top:1px solid #e7e8e9; padding-top:8px; font-size:14px; }
+.wl-limits { flex-wrap:wrap; gap:4px 16px; border-top:1px solid #e7e8e9; padding-top:5px; font-size:14px; }
