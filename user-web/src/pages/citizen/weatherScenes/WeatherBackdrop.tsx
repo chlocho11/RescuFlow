@@ -15,13 +15,14 @@ export function currentScene(current: import("../../../../../supabase/functions/
     return "unknown";
   }
   if (code === 0) return day ? "sunny" : "night-clear";
-  if (code === 1 || code === 2) return day ? "partly-cloudy" : "night-cloudy";
+  if (code === 1 || code === 2) return day ? "partly-cloudy" : "night-partly-cloudy";
   if (code === 3) return day ? "cloudy" : "night-cloudy";
   if (code === 45 || code === 48) return "hazy";
   return "unknown";
 }
 
 export function WeatherBackdrop({ scene }: { scene: string }) {
+  const asset = scene === "night-partly-cloudy" ? "night-cloudy" : scene;
   return <div className="home-weather-art" aria-hidden="true"
-    dangerouslySetInnerHTML={{ __html: artwork["./" + scene + ".html"] }} />;
+    dangerouslySetInnerHTML={{ __html: artwork["./" + asset + ".html"] }} />;
 }

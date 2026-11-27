@@ -1,25 +1,52 @@
 <div class="wx-bg wx-rainy">
-  <!-- Soft Dark Cloud Canopy (Top) -->
-  <svg class="wx-rn-clouds wx-rn-clouds-back" viewBox="0 0 500 110" preserveAspectRatio="none">
-    <path d="M0 0h500v48c-28 24-72 28-108 10-30 28-84 30-118 4-34 26-86 24-118-4-34 24-76 22-112 2C24 70 10 68 0 60V0z" fill="rgba(36, 38, 82, 0.42)"/>
+  <!-- Softly Shifting Dark Rain Cloud Canopy -->
+  <svg class="wx-rn-canopy wx-rn-canopy-back" viewBox="0 0 500 115" preserveAspectRatio="none">
+    <path d="M0 0h500v52c-28 24-72 28-108 10-30 28-84 30-118 4-34 26-86 24-118-4-34 24-76 22-112 2C24 72 10 70 0 62V0z" fill="rgba(30, 32, 74, 0.56)"/>
   </svg>
-  <svg class="wx-rn-clouds wx-rn-clouds-front" viewBox="0 0 500 100" preserveAspectRatio="none">
-    <path d="M0 0h500v34c-34 22-82 22-114-2-32 26-82 28-118 4-36 22-88 22-122-4-32 20-76 22-112 2-12 8-24 10-34 8V0z" fill="rgba(30, 32, 72, 0.48)"/>
+  <svg class="wx-rn-canopy wx-rn-canopy-front" viewBox="0 0 500 100" preserveAspectRatio="none">
+    <path d="M0 0h500v36c-34 22-82 22-114-2-32 26-82 28-118 4-36 22-88 22-122-4-32 20-76 22-112 2-12 8-24 10-34 8V0z" fill="rgba(22, 24, 62, 0.62)"/>
   </svg>
-  <!-- Continuous Slanted Falling Raindrops -->
-  <div class="wx-rn-rain-layer">
-  <span class="wx-rn-drop" style="left:10%;height:24px;opacity:0.35;animation-duration:1.35s;animation-delay:-0.2s;"></span>
-<span class="wx-rn-drop" style="left:18%;height:32px;opacity:0.45;animation-duration:1.15s;animation-delay:-0.9s;"></span>
-<span class="wx-rn-drop" style="left:25%;height:20px;opacity:0.28;animation-duration:1.50s;animation-delay:-0.5s;"></span>
-<span class="wx-rn-drop" style="left:33%;height:28px;opacity:0.42;animation-duration:1.25s;animation-delay:-1.1s;"></span>
-<span class="wx-rn-drop" style="left:41%;height:36px;opacity:0.50;animation-duration:1.10s;animation-delay:-0.4s;"></span>
-<span class="wx-rn-drop" style="left:48%;height:22px;opacity:0.30;animation-duration:1.45s;animation-delay:-0.8s;"></span>
-<span class="wx-rn-drop" style="left:55%;height:30px;opacity:0.48;animation-duration:1.20s;animation-delay:-0.1s;"></span>
-<span class="wx-rn-drop" style="left:62%;height:26px;opacity:0.36;animation-duration:1.32s;animation-delay:-1.0s;"></span>
-<span class="wx-rn-drop" style="left:69%;height:34px;opacity:0.52;animation-duration:1.12s;animation-delay:-0.6s;"></span>
-<span class="wx-rn-drop" style="left:75%;height:22px;opacity:0.32;animation-duration:1.42s;animation-delay:-0.3s;"></span>
-<span class="wx-rn-drop" style="left:82%;height:30px;opacity:0.46;animation-duration:1.18s;animation-delay:-0.85s;"></span>
-<span class="wx-rn-drop" style="left:89%;height:26px;opacity:0.38;animation-duration:1.30s;animation-delay:-0.15s;"></span>
-<span class="wx-rn-drop" style="left:95%;height:20px;opacity:0.28;animation-duration:1.48s;animation-delay:-0.7s;"></span>
+  <!-- Background Rain Layer (Softer, Slower) -->
+  <div class="wx-rn-layer wx-rn-back">
+  <span class="wx-rn-drop" style="left:5%;height:22px;--op:0.34;--d:1.25s;--dl:-0.2s;"></span>
+  <span class="wx-rn-drop" style="left:12%;height:28px;--op:0.38;--d:1.15s;--dl:-0.7s;"></span>
+  <span class="wx-rn-drop" style="left:19%;height:20px;--op:0.3;--d:1.32s;--dl:-0.4s;"></span>
+  <span class="wx-rn-drop" style="left:26%;height:26px;--op:0.36;--d:1.18s;--dl:-0.9s;"></span>
+  <span class="wx-rn-drop" style="left:34%;height:24px;--op:0.35;--d:1.22s;--dl:-0.1s;"></span>
+  <span class="wx-rn-drop" style="left:41%;height:30px;--op:0.4;--d:1.12s;--dl:-0.6s;"></span>
+  <span class="wx-rn-drop" style="left:48%;height:22px;--op:0.32;--d:1.28s;--dl:-1s;"></span>
+  <span class="wx-rn-drop" style="left:55%;height:28px;--op:0.38;--d:1.16s;--dl:-0.3s;"></span>
+  <span class="wx-rn-drop" style="left:63%;height:24px;--op:0.35;--d:1.24s;--dl:-0.8s;"></span>
+  <span class="wx-rn-drop" style="left:70%;height:30px;--op:0.4;--d:1.14s;--dl:-0.5s;"></span>
+  <span class="wx-rn-drop" style="left:77%;height:22px;--op:0.32;--d:1.3s;--dl:-0.15s;"></span>
+  <span class="wx-rn-drop" style="left:85%;height:26px;--op:0.36;--d:1.2s;--dl:-0.75s;"></span>
+  <span class="wx-rn-drop" style="left:92%;height:24px;--op:0.34;--d:1.26s;--dl:-0.45s;"></span>
+  </div>
+  <!-- Foreground Rain Layer (Brighter, Faster) -->
+  <div class="wx-rn-layer wx-rn-front">
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:8%;height:36px;--op:0.78;--d:0.78s;--dl:-0.1s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:16%;height:42px;--op:0.85;--d:0.72s;--dl:-0.48s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:23%;height:32px;--op:0.72;--d:0.84s;--dl:-0.22s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:31%;height:44px;--op:0.88;--d:0.7s;--dl:-0.62s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:38%;height:38px;--op:0.8;--d:0.76s;--dl:-0.35s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:46%;height:46px;--op:0.9;--d:0.68s;--dl:-0.05s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:53%;height:34px;--op:0.74;--d:0.82s;--dl:-0.54s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:61%;height:42px;--op:0.86;--d:0.73s;--dl:-0.28s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:68%;height:36px;--op:0.78;--d:0.79s;--dl:-0.66s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:76%;height:44px;--op:0.88;--d:0.71s;--dl:-0.18s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:83%;height:34px;--op:0.75;--d:0.81s;--dl:-0.42s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:90%;height:40px;--op:0.84;--d:0.74s;--dl:-0.58s;"></span>
+  <span class="wx-rn-drop wx-rn-drop-fg" style="left:96%;height:36px;--op:0.78;--d:0.77s;--dl:-0.12s;"></span>
+  </div>
+  <!-- Crisp Raindrop Splash Ripples Along Bottom -->
+  <div class="wx-rn-splashes">
+  <span class="wx-rn-splash" style="left:11%;bottom:5%;--d:1.35s;--dl:-0.1s;"></span>
+  <span class="wx-rn-splash" style="left:23%;bottom:9%;--d:1.5s;--dl:-0.7s;"></span>
+  <span class="wx-rn-splash" style="left:36%;bottom:4%;--d:1.25s;--dl:-0.35s;"></span>
+  <span class="wx-rn-splash" style="left:49%;bottom:8%;--d:1.45s;--dl:-0.95s;"></span>
+  <span class="wx-rn-splash" style="left:61%;bottom:5%;--d:1.3s;--dl:-0.5s;"></span>
+  <span class="wx-rn-splash" style="left:73%;bottom:10%;--d:1.55s;--dl:-1.1s;"></span>
+  <span class="wx-rn-splash" style="left:84%;bottom:6%;--d:1.38s;--dl:-0.25s;"></span>
+  <span class="wx-rn-splash" style="left:92%;bottom:8%;--d:1.42s;--dl:-0.8s;"></span>
   </div>
 </div>

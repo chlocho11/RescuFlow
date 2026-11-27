@@ -145,15 +145,6 @@
 .home-location-message { position:absolute; left:12px; right:12px; top:100%; margin:0; padding:10px 14px; border:1px solid #cad9e3; border-radius:12px; background:#fff; color:var(--rf-blue-strong); font-size:13px; line-height:1.45; box-shadow:0 4px 16px #0001; z-index:20; overflow-wrap:anywhere; }
 
 .home-live-forecast { position:relative; isolation:isolate; overflow:hidden; }
-.home-live-forecast[aria-busy="false"]::before {
-  content:""; pointer-events:none; position:absolute; z-index:-1; right:-1rem; top:-1.5rem;
-  width:12rem; height:5rem; opacity:.7;
-  background:radial-gradient(ellipse at 20% 30%, white 24%, transparent 25%), radial-gradient(ellipse at 55% 15%, white 34%, transparent 35%), radial-gradient(ellipse at 90% 35%, white 28%, transparent 29%);
-}
-@media (prefers-reduced-motion:no-preference) {
-  .home-live-forecast::before { animation:forecast-cloud 4s ease-out both; }
-}
-@keyframes forecast-cloud { from { transform:translateX(12px); opacity:.3; } }
 
 .home-warning-location { display:grid; gap:6px; padding:14px 16px; margin:8px 0; background:white; border:1px solid #dedede; border-radius:16px; font-weight:600; }
 .home-warning-location select { min-width:0; min-height:44px; width:100%; font:inherit; border-radius:10px; border:1px solid var(--rf-blue-border); color:inherit; background:white; }
@@ -196,7 +187,9 @@
 .home-weather-art::after { content:""; position:absolute; inset:0; background:rgb(255 255 255 / 55%); }
 .home-page .home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) { color:white; background:#252744; }
 .home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) .home-weather-art::after { background:rgb(0 0 0 / 62%); }
-.home-weather-art :is(.wx-st-flash,.wx-st-bolt) { animation:none; }
+.home-weather-art :is(.wx-st-flash-all,.wx-st-bolt,.wx-nc-meteor,.wx-nc-star-cross,.wx-ncl-star-cross) { display:none; }
+[data-weather-scene="night-cloudy"] .home-weather-art :is(.wx-ncl-stars,.wx-ncl-moon-stage),
+[data-weather-scene="night-partly-cloudy"] .home-weather-art :is(.wx-ncl-front2,.wx-ncl-front3) { display:none; }
 @media (prefers-reduced-motion:reduce) { .home-weather-art * { animation:none !important; } }
 .home-observed-panel[data-weather-scene] :focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
 .home-condition-rules summary { cursor:pointer; padding:12px 4px; font-size:.875rem; text-decoration:underline; }

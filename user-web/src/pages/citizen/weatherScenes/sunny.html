@@ -1,19 +1,51 @@
 <div class="wx-bg wx-sunny">
-  <!-- Pulsing Sun & Concentric Glow Rings (Upper Right) -->
-  <div class="wx-sun-group">
-    <div class="wx-sun-ring wx-sun-ring-3"></div>
-    <div class="wx-sun-ring wx-sun-ring-2"></div>
-    <div class="wx-sun-ring wx-sun-ring-1"></div>
-    <svg class="wx-sun-rays" viewBox="0 0 200 200" fill="none">
-      <circle cx="100" cy="100" r="82" stroke="rgba(255, 240, 170, 0.35)" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round"/>
+  <!-- Prominent Glowing Sun with Rotating Sunbeams & Expanding Halos -->
+  <div class="wx-sun-stage">
+    <div class="wx-sun-halo wx-sun-halo-3"></div>
+    <div class="wx-sun-halo wx-sun-halo-2"></div>
+    <div class="wx-sun-halo wx-sun-halo-1"></div>
+    <svg class="wx-sun-beams" viewBox="0 0 240 240" fill="none">
+      <g stroke="#FFF3B0" stroke-width="4" stroke-linecap="round" opacity="0.72">
+        <line x1="120" y1="14" x2="120" y2="42"/>
+        <line x1="120" y1="198" x2="120" y2="226"/>
+        <line x1="14" y1="120" x2="42" y2="120"/>
+        <line x1="198" y1="120" x2="226" y2="120"/>
+        <line x1="45" y1="45" x2="65" y2="65"/>
+        <line x1="175" y1="175" x2="195" y2="195"/>
+        <line x1="195" y1="45" x2="175" y2="65"/>
+        <line x1="65" y1="175" x2="45" y2="195"/>
+      </g>
+      <g stroke="#FFE588" stroke-width="2.5" stroke-linecap="round" opacity="0.55" transform="rotate(22.5 120 120)">
+        <line x1="120" y1="26" x2="120" y2="46"/>
+        <line x1="120" y1="194" x2="120" y2="214"/>
+        <line x1="26" y1="120" x2="46" y2="120"/>
+        <line x1="194" y1="120" x2="214" y2="120"/>
+        <line x1="54" y1="54" x2="68" y2="68"/>
+        <line x1="172" y1="172" x2="186" y2="186"/>
+        <line x1="186" y1="54" x2="172" y2="68"/>
+        <line x1="68" y1="172" x2="54" y2="186"/>
+      </g>
     </svg>
     <div class="wx-sun-core"></div>
   </div>
-  <!-- Subtle Undulating Warm Wave Bands (Bottom) -->
-  <svg class="wx-sunny-wave wx-sunny-wave-1" viewBox="0 0 800 120" preserveAspectRatio="none">
-    <path d="M0,64 C160,18 320,104 480,54 C600,18 710,74 800,48 L800,120 L0,120 Z" fill="rgba(255, 224, 150, 0.18)"/>
+  <!-- Warm Floating Sparkles / Motes -->
+  <div class="wx-sun-motes">
+  <span class="wx-sun-mote" style="left:14%;top:74%;width:5px;height:5px;--d:5.2s;--dl:-0.4s;"></span>
+  <span class="wx-sun-mote" style="left:24%;top:58%;width:7px;height:7px;--d:6.4s;--dl:-2.1s;"></span>
+  <span class="wx-sun-mote" style="left:35%;top:80%;width:4px;height:4px;--d:4.8s;--dl:-1.3s;"></span>
+  <span class="wx-sun-mote" style="left:46%;top:66%;width:6px;height:6px;--d:5.8s;--dl:-3.2s;"></span>
+  <span class="wx-sun-mote" style="left:56%;top:76%;width:8px;height:8px;--d:6.8s;--dl:-0.9s;"></span>
+  <span class="wx-sun-mote" style="left:64%;top:50%;width:5px;height:5px;--d:5s;--dl:-2.6s;"></span>
+  <span class="wx-sun-mote" style="left:74%;top:68%;width:6px;height:6px;--d:5.5s;--dl:-1.7s;"></span>
+  <span class="wx-sun-mote" style="left:84%;top:56%;width:4px;height:4px;--d:4.6s;--dl:-3.8s;"></span>
+  <span class="wx-sun-mote" style="left:42%;top:38%;width:5px;height:5px;--d:5.9s;--dl:-0.2s;"></span>
+  <span class="wx-sun-mote" style="left:60%;top:30%;width:6px;height:6px;--d:5.3s;--dl:-2.9s;"></span>
+  </div>
+  <!-- Undulating Layered Horizon Waves -->
+  <svg class="wx-sun-wave wx-sun-wave-1" viewBox="0 0 800 130" preserveAspectRatio="none">
+    <path d="M0,62 C150,12 310,108 480,52 C610,10 710,74 800,44 L800,130 L0,130 Z" fill="rgba(255, 232, 160, 0.24)"/>
   </svg>
-  <svg class="wx-sunny-wave wx-sunny-wave-2" viewBox="0 0 800 120" preserveAspectRatio="none">
-    <path d="M0,78 C190,115 360,30 560,72 C670,95 745,56 800,66 L800,120 L0,120 Z" fill="rgba(255, 198, 120, 0.16)"/>
+  <svg class="wx-sun-wave wx-sun-wave-2" viewBox="0 0 800 130" preserveAspectRatio="none">
+    <path d="M0,78 C185,122 355,26 555,74 C670,102 745,54 800,66 L800,130 L0,130 Z" fill="rgba(255, 206, 125, 0.22)"/>
   </svg>
 </div>
