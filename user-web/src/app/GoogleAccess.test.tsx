@@ -33,8 +33,8 @@ describe("Firebase Google access", () => {
     open();
     expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
     expect(within(screen.getByRole("navigation", { name: "Guest navigation" })).getAllByRole("link")).toHaveLength(2);
-    expect(screen.getByRole("link", { name: "Request rescue" })).toHaveAttribute("href", "/sos");
-    expect(screen.getByRole("link", { name: /Sign in to track your SOS/ })).toHaveAttribute("href", "/track");
+    expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
+    expect(screen.getByRole("navigation", { name: "Quick actions" })).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
     expect(screen.getByRole("link", { name: "Call 999" })).toHaveAttribute("href", "tel:999");
     expect(screen.queryByRole("link", { name: "Emergency Contacts" })).not.toBeInTheDocument();
@@ -53,7 +53,7 @@ describe("Firebase Google access", () => {
   });
   it("keeps Request rescue as an authenticated intent from public Home", async () => {
     open();
-    await userEvent.click(screen.getByRole("link", { name: "Request rescue" }));
+    await userEvent.click(screen.getByRole("link", { name: "SOS" }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(within(screen.getByRole("dialog")).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Fsos"));
     expect(firebase.googleSignIn).not.toHaveBeenCalled();

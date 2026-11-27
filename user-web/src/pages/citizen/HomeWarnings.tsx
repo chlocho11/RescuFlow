@@ -1,0 +1,43 @@
+import { ChevronRight, CircleAlert, CloudLightning, CloudRain, MapPin, Star } from "lucide-react";
+import { Link } from "react-router";
+import type { HomeArea } from "./homeAreas";
+import type { OfficialWarningFeed } from "./officialWeatherWarnings";
+import { notificationTime } from "./notificationData";
+import "./HomeWarnings.css";
+
+type TownFeed = {town: HomeArea; feed: OfficialWarningFeed | null};
+type Props = {
+  area: HomeArea;
+  currentFeed: OfficialWarningFeed | null;
+  favourites: TownFeed[];
+  onRetry(): void;
+  alertsPath?: string;
+};
+
+function TownWarnings({town,feed}: TownFeed) {
+  const entries = feed?.status === "ready" ? feed.entries : [];
+  const status = !feed ? "Checking official warnings…" : feed.status === "stale" ? "Warning data is out of date." :
+    feed.status === "unavailable" ? "Official warnings are unavailable." : "No active official warnings.";
+  return <div className="home-warning-town">
+    <h4>{town}</h4>
+    {entries.length ? <ul>{entries.map(warning => <li key={warning.id}>
+      {/thunder|lightning/i.test(warning.title) ? <CloudLightning size={20} aria-hidden="true"/> : <CloudRain size={20} aria-hidden="true"/>}
+      <div><strong>{warning.title}</strong><small>Valid until {notificationTime(warning.validTo)}</small></div>
+    </li>)}</ul> : <p>{status}</p>}
+  </div>;
+}
+
+export function HomeWarnings({area,currentFeed,favourites,onRetry,alertsPath="/alerts"}: Props) {
+  return <section className="home-warning-groups" aria-label="Warnings">
+    <header><h2><CircleAlert size={19} aria-hidden="true" /> Weather warnings</h2><Link to={`${alertsPath}?area=${encodeURIComponent(area)}`}>View more <ChevronRight size={17} aria-hidden="true"/></Link></header>
+    <section aria-label="Current location warnings"><h3><MapPin size={18} aria-hidden="true"/>Current location</h3>
+      <TownWarnings town={area} feed={currentFeed}/>
+    </section>
+    <section aria-label="Favourite location warnings"><h3><Star size={18} aria-hidden="true"/>Favourite locations</h3>
+      {favourites.length ? favourites.map(item => <TownWarnings key={item.town} {...item}/>) : <p>No favourite locations saved.</p>}
+    </section>
+    <footer><small>MET Malaysia{currentFeed?.fetchedAt && <> · Checked {notificationTime(currentFeed.fetchedAt)}</>}</small>
+      <button type="button" onClick={onRetry} disabled={currentFeed?.refreshing}>{currentFeed?.refreshing ? "Refreshing…" : "Refresh"}</button></footer>
+    {currentFeed?.refreshError && <p role="status">{currentFeed.refreshError}</p>}
+  </section>;
+}

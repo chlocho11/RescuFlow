@@ -1,3 +1,7 @@
+# Home layout — 28 November 2026
+
+Local phone-width verification at 375 px confirmed that scrolling reduced the sticky header from 112 px to a 68 px navigation bar. Returning to the top restored search. Home showed rainfall and water level, the SOS, Preparedness, Map and Alarm shortcuts, and separate current and favourite warning groups. The expand control opened Map with its existing short fade. Hourly and seven-day forecasts retain their existing designs. Physical-device and deployment verification remain pending.
+
 # UI redesign — first local increment
 
 - 27 November 2026: Citizen, Volunteer and Admin controls share a blue palette. Role selection and the user app frame use centred alignment. Removed the visible Skip login links from role selection, authentication and protected-page prompts. Both frontend production builds passed and 38 access-flow tests passed. Physical-device verification is pending.

@@ -36,14 +36,20 @@
 .rf-home-screen .home-alerts-link { margin:0; }
 .rf-home-screen .rf-user-header > .rf-icon { min-width:44px; min-height:44px; }
 
-.rf-app.rf-home-screen .home-search-header { background:var(--rf-blue-strong); color:white; padding:12px var(--rf-page-gutter,20px); height:auto; }
-.rf-home-screen .home-search-header .home-area-control { flex:1; max-width:none; justify-content:flex-start; padding:0 16px; background:white; color:#283745; border-radius:24px; }
-.rf-home-screen .home-search-header > .rf-icon { color:white; background:transparent; }
-.rf-home-screen .home-search-header :focus-visible { outline:3px solid white; outline-offset:2px; }
-.home-page .home-observed-panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:16px 0; padding:18px 16px; border-radius:20px; color:white; background:#183d66; }
-.home-observed-panel > header { grid-column:1/-1; display:flex; align-items:center; gap:6px; margin-bottom:16px; }
-.home-page .home-observed-panel .home-measured-reading { display:block; min-width:0; margin:0; padding:2px 6px; border:0; border-radius:0; box-shadow:none; color:white; background:transparent; text-align:center; }
-.home-page .home-measured-reading + .home-measured-reading { border-left:1px solid #7992af; }
-.home-observed-panel .home-measured-reading h2 { display:flex; align-items:center; justify-content:center; gap:5px; color:white; font-size:1rem; margin:0; }
-.home-observed-panel .home-measured-reading .home-hero-number { display:block; margin:6px 0; font-size:clamp(2.4rem,10.5vw,3.5rem); line-height:1.15; color:white; font-variant-numeric:tabular-nums; }
-.home-observed-panel .home-measured-reading small { color:#e1eaf4; }
+.rf-app.rf-home-screen .home-search-header { position:sticky; top:0; z-index:38; display:block; height:auto; padding:4px var(--rf-page-gutter,20px); background:var(--rf-blue); color:#101010; }
+.home-toolbar { display:flex; align-items:center; gap:8px; }
+.home-toolbar .rf-icon,.home-town-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border:0; background:transparent; color:#101010; }
+.home-toolbar .rf-icon { min-width:44px; }
+.home-town-button { min-width:0; gap:5px; padding:4px; font:inherit; font-weight:650; }
+.home-town-button span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.home-toolbar .home-alerts-link { margin-left:auto; }
+.home-search-slot { display:grid; grid-template-rows:1fr; transition:grid-template-rows 200ms ease-out,opacity 160ms ease-out; }
+.home-search-slot > div { min-height:0; overflow:hidden; }
+.home-search-slot .home-search-pill { transition:transform 200ms ease-out; }
+.home-search-header[data-compact=true] .home-search-pill { transform:translateY(-10px); }
+.home-search-header[data-compact=true] .home-search-slot { grid-template-rows:0fr; opacity:0; }
+.home-search-pill { display:flex; width:100%; align-items:center; justify-content:space-between; min-height:44px; margin:4px 0 12px; padding:8px 16px; border:0; border-radius:999px; background:white; color:#171717; font:inherit; }
+.home-search-header :focus-visible { outline:2px solid black; outline-offset:-3px; }
+@media(prefers-reduced-motion:reduce) { .home-search-slot,.home-search-slot .home-search-pill { transition:none; } }
+
+.rf-home-screen:has(.home-observed-panel) > .rf-main { background:linear-gradient(to bottom,var(--rf-blue) 0 48px,transparent 48px); }

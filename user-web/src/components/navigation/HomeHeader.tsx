@@ -1,4 +1,4 @@
-import { Bell, Check, Search, Menu } from "lucide-react";
+import { Bell, Check, Search, Menu, MapPin, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router";
 import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
@@ -18,6 +18,16 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
   const [locationMessage, setLocationMessage] = useState('');
   const locationRequest = useRef<AbortController | null>(null);
   useEffect(() => () => locationRequest.current?.abort(), []);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    function onScroll() {
+      const offset = window.scrollY;
+      setCompact(previous => previous ? offset > 12 : offset > 96);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive:true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const places = query === null ? [] : searchHomeAreas(query);
 
   function selectArea(area: HomeArea) {
@@ -45,16 +55,18 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
     } finally { if (locationRequest.current === controller) setLocating(false); }
   }
 
-  return <header className="rf-user-header home-search-header">
-    <button type="button" className="home-area-control" data-guide="location" onClick={() => setQuery("")}
-      aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
-      <Search size={20} aria-hidden="true" />
-      <span>Search location</span>
-    </button>
-    {alertsTo && <Link data-guide="alerts" className="rf-icon home-alerts-link" to={alertsTo} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>}
-    <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog">
-      <Menu size={24} aria-hidden="true" />
-    </button>
+  return <header className="rf-user-header home-search-header" data-compact={compact}>
+    <div className="home-toolbar">
+      <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog"><Menu size={22} aria-hidden="true" /></button>
+      <button type="button" className="home-town-button" data-guide="location" onClick={() => setQuery("")}
+        aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
+        <MapPin size={17} aria-hidden="true" /><span>{selected}</span><ChevronDown size={15} aria-hidden="true" />
+      </button>
+      <Link data-guide="alerts" className="rf-icon home-alerts-link" to={alertsTo ?? "/alerts"} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell size={21} aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>
+    </div>
+    <div className="home-search-slot" inert={compact}><div>
+      <button type="button" className="home-search-pill" onClick={() => setQuery("")} aria-haspopup="dialog"><span>Search location</span><Search size={18} aria-hidden="true" /></button>
+    </div></div>
     {query !== null && <Dialog title="Select location" onClose={closePicker} initialFocus={searchInput}>
       <div className="home-location-picker">
         <button type="button" className="nearby-view-all" onClick={() => void locateCurrentTown()} disabled={locating}>{locating ? 'Finding your town…' : 'Use current location'}</button>

@@ -19,11 +19,11 @@ function retainObservations(records: CitizenMapRecord[], previous: CitizenMapRec
 }
 type Result = { area: HomeArea; records: CitizenMapRecord[]; warnings: unknown; riverUnavailable: boolean; rainfallUnavailable: boolean; checkedAt: number };
 export type TownObservations = { area: HomeArea; rainfall?: NearbyTownReading; river?: NearbyTownReading; now: number };
-type TownReadingsProps = { area: HomeArea; onObservations?(value: TownObservations): void };
+type TownReadingsProps = { area: HomeArea };
 export function NearbyTownReadings(props: TownReadingsProps) {
   return <TownReadings key={props.area} {...props} />;
 }
-function TownReadings({ area, onObservations }: TownReadingsProps) {
+function useTownData(area: HomeArea, enabled: boolean, withWarnings: boolean) {
   const [attempt, setAttempt] = useState(0);
   const [manual, setManual] = useState(manualWeatherSnapshot);
   const [busy, setBusy] = useState(false);
@@ -34,13 +34,8 @@ function TownReadings({ area, onObservations }: TownReadingsProps) {
     return () => window.removeEventListener(manualWeatherEvent, update);
   }, []);
   const [result, setResult] = useState<Result>();
-  const [expandedFor, setExpandedFor] = useState<HomeArea>();
-  const [previousOpen, setPreviousOpen] = useState(false);
-  const [previousAll, setPreviousAll] = useState(false);
-  const listId = useId(), previousId = useId();
-  const location = useLocation();
-  const volunteer = location.pathname.startsWith('/volunteer/');
   useEffect(() => {
+    if (!enabled) return;
     const controller = new AbortController();
     let loading = false;
     async function load() {
@@ -50,12 +45,23 @@ function TownReadings({ area, onObservations }: TownReadingsProps) {
         const [water, rain, warnings] = await Promise.allSettled([
           import('../../components/maps/selangorWaterLevels').then(module => module.loadSelangorWaterLevels(controller.signal)),
           import('../../components/maps/jpsRainfall').then(module => module.loadJpsRainfall(controller.signal)),
-          loadOfficialWarningCache(controller.signal),
+          withWarnings ? loadOfficialWarningCache(controller.signal) : Promise.resolve(null),
         ]);
         if (!controller.signal.aborted) {
-          setResult(previous => ({ area, warnings: warnings.status === 'fulfilled' && warnings.value ? warnings.value : previous?.warnings ?? null, records: retainObservations([...(water.status === 'fulfilled' && !water.value.riverUnavailable ? water.value.records : previous?.records.filter(record => record.kind === 'station') ?? []), ...(rain.status === 'fulfilled' && !rain.value.rainfallUnavailable ? rain.value.records : previous?.records.filter(record => record.kind === 'rainfall') ?? [])], previous?.records),
-            riverUnavailable: water.status !== 'fulfilled' || !!water.value.riverUnavailable,
-            rainfallUnavailable: rain.status !== 'fulfilled' || !!rain.value.rainfallUnavailable, checkedAt: Date.now() }));
+          setResult(saved => {
+            const previous = saved?.area === area ? saved : undefined;
+            const rivers = water.status === "fulfilled" && !water.value.riverUnavailable
+              ? water.value.records : previous?.records.filter(record => record.kind === "station") ?? [];
+            const rainfall = rain.status === "fulfilled" && !rain.value.rainfallUnavailable
+              ? rain.value.records : previous?.records.filter(record => record.kind === "rainfall") ?? [];
+            return {
+              area, records: retainObservations([...rivers, ...rainfall], previous?.records),
+              warnings: warnings.status === "fulfilled" ? warnings.value ?? previous?.warnings : previous?.warnings,
+              riverUnavailable: water.status !== "fulfilled" || !!water.value.riverUnavailable,
+              rainfallUnavailable: rain.status !== "fulfilled" || !!rain.value.rainfallUnavailable,
+              checkedAt: Date.now(),
+            };
+          });
           setClock(Date.now());
         }
       } finally { loading = false; if (!controller.signal.aborted) setBusy(false); }
@@ -65,7 +71,7 @@ function TownReadings({ area, onObservations }: TownReadingsProps) {
     const interval = window.setInterval(resume, 60000);
     document.addEventListener('visibilitychange', resume);
     return () => { controller.abort(); window.clearInterval(interval); document.removeEventListener('visibilitychange', resume); };
-  }, [area, attempt]);
+  }, [area, attempt, enabled, withWarnings]);
   const current = result?.area === area ? result : undefined;
   useEffect(() => {
     if (!current) return;
@@ -82,15 +88,28 @@ function TownReadings({ area, onObservations }: TownReadingsProps) {
     const timer = window.setTimeout(() => setClock(Date.now()), Math.max(1, Math.min(...boundaries) - now));
     return () => window.clearTimeout(timer);
   }, [current, clock, area, manual.payload]);
-  useEffect(() => {
-    if (!current || !onObservations) return;
-    const readings = lastKnownTownReadings(current.records, area, clock);
-    const nearest = (kind: "rainfall" | "station") => {
-      const stations = readings.filter(item => item.record.kind === kind);
-      return stations.find(item => clock - Date.parse(item.observedAt) < 30 * 60000) ?? stations[0];
-    };
-    onObservations({ area, now: clock, rainfall: nearest("rainfall"), river: nearest("station") });
-  }, [current, area, clock, onObservations]);
+  return {current,clock,manual,busy,setAttempt};
+}
+
+export function useTownObservations(area: HomeArea, enabled: boolean): TownObservations | undefined {
+  const {current,clock} = useTownData(area, enabled, false);
+  if (!enabled || !current) return undefined;
+  const readings = lastKnownTownReadings(current.records, area, clock);
+  function nearest(kind: "rainfall" | "station") {
+    const stations = readings.filter(item => item.record.kind === kind);
+    return stations.find(item => clock - Date.parse(item.observedAt) < 30 * 60000) ?? stations[0];
+  }
+  return {area, now:clock, rainfall:nearest("rainfall"), river:nearest("station")};
+}
+
+function TownReadings({ area }: TownReadingsProps) {
+  const {current,clock,manual,busy,setAttempt} = useTownData(area, true, true);
+  const [expandedFor, setExpandedFor] = useState<HomeArea>();
+  const [previousOpen, setPreviousOpen] = useState(false);
+  const [previousAll, setPreviousAll] = useState(false);
+  const listId = useId(), previousId = useId();
+  const location = useLocation();
+  const volunteer = location.pathname.startsWith('/volunteer/');
   const cachedWeather = nearbyWeatherWarnings(current?.warnings, area, clock);
   const manualWeather = nearbyWeatherWarnings(manual.payload, area, clock);
   const warningPayload = manualWeather.fetchedAt && (!cachedWeather.fetchedAt || Date.parse(manualWeather.fetchedAt) >= Date.parse(cachedWeather.fetchedAt)) ? manual.payload : current?.warnings;

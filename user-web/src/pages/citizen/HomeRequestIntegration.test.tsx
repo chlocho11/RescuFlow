@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CitizenHome } from './CitizenHome';
@@ -9,7 +9,7 @@ vi.mock('./trackingData', () => ({ trackingUpdateIntervalMs: 5000, trackingSourc
 vi.mock('./LocationForecast', () => ({ LocationForecast: () => <div>Forecast</div> }));
 vi.mock('./useOfficialWeatherWarnings', () => ({ useOfficialWeatherWarnings: () => ({ feed: null, retry: vi.fn() }) }));
 vi.mock('./OfficialWarningAlerts', () => ({ OfficialWeatherWarnings: () => null }));
-vi.mock('./NearbyTownReadings', () => ({ NearbyTownReadings: () => null }));
+vi.mock('./NearbyTownReadings', () => ({ useTownObservations: () => undefined }));
 vi.mock('../../components/maps/GoogleBasemap', () => ({ GoogleBasemap: () => <div>Basemap</div> }));
 vi.mock('./homeData', async importOriginal => {
   const original = await importOriginal<typeof import('./homeData')>();
@@ -22,14 +22,12 @@ it('connects the default Home to confirmed owned Track state independently of aw
   load.mockResolvedValue({ status: 'ready', records: [{ reference: 'TEST-OWNED', status: 'En route', submittedAt: '2026-11-21T12:00:00Z' }] });
   const view = render(<MemoryRouter><CitizenHome /></MemoryRouter>);
   await act(async () => {});
-  const request = within(screen.getByRole('region', { name: 'Your rescue request' }));
-  expect(request.getByText('TEST-OWNED')).toBeVisible();
-  expect(request.getByText('En route')).toBeVisible();
+  expect(screen.getByRole('link', {name: /Track active SOS/})).toHaveAttribute('href','/track');
   load.mockResolvedValue({ status: 'ready', records: [{ reference: 'TEST-OWNED', status: 'Completed', submittedAt: '2026-11-21T12:00:00Z' }] });
   await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
-  expect(request.getByText('Completed')).toBeVisible();
+  expect(screen.getByRole('link', {name:'SOS'})).toHaveAttribute('href','/sos');
   identity.uid = null;
   view.rerender(<MemoryRouter><CitizenHome /></MemoryRouter>);
-  expect(request.queryByText('TEST-OWNED')).toBeNull();
-  expect(request.getByText('Sign in to view your request.')).toBeVisible();
+  expect(screen.queryByText('TEST-OWNED')).toBeNull();
+  expect(screen.queryByRole('link', {name:/Track active SOS/})).toBeNull();
 });

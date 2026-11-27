@@ -70,8 +70,8 @@ it("shows 24 hours, rain chances and seven days for each location selected on Ci
   expect(await screen.findByText(/Next 24 hours.*Subang Jaya/)).toBeVisible();
   expect(within(await screen.findByRole("list", { name: "Hourly forecast" })).getAllByRole("listitem")).toHaveLength(24);
   expect(within(screen.getByRole("list", { name: "Hourly forecast" })).getAllByText("1.5 mm")).toHaveLength(24);
-  expect(await screen.findByRole("heading", { name: "Official weather warnings" })).toBeVisible();
-  expect(within(screen.getByRole("region", {name:"Official weather warnings"})).getByText("MET Malaysia · data.gov.my")).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "Weather warnings" })).toBeVisible();
+  expect(within(screen.getByRole("region", {name:"Warnings"})).getByText(/MET Malaysia/)).toBeVisible();
   expect(within(screen.getByRole("list", { name: "Chance of rain by hour" })).getAllByText("45%")).toHaveLength(24);
   await user.click(screen.getByText("7-day forecast"));
   expect(within(screen.getByRole("list", { name: "Daily forecast" })).getAllByRole("listitem")).toHaveLength(7);
@@ -82,7 +82,7 @@ it("shows 24 hours, rain chances and seven days for each location selected on Ci
   expect(await screen.findByText(/Next 24 hours.*Kuala Lumpur/)).toBeVisible();
   expect(await screen.findAllByText("26°C")).toHaveLength(24);
   expect(within(screen.getByRole("list", { name: "Chance of rain by hour" })).getAllByText("72%")).toHaveLength(24);
-  expect(await screen.findByText("No matching warnings in the latest cached feed.")).toBeVisible();
-  expect(within(screen.getByRole('region', { name: 'Official weather warnings' })).queryByText("Thunderstorms Warning")).not.toBeInTheDocument();
+  expect(await screen.findByText("No active official warnings.")).toBeVisible();
+  expect(within(screen.getByRole('region', { name: 'Warnings' })).queryByText("Thunderstorms Warning")).not.toBeInTheDocument();
   expect(forecast.mock.calls.filter(([url]) => url.includes("/functions/"))).toHaveLength(2);
 });

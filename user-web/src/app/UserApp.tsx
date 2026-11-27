@@ -52,10 +52,10 @@ const PhoneAuthTest = import.meta.env.DEV
 function GuidedHome({ volunteer = false }: { volunteer?: boolean }) {
   const { session, authReady } = useSession();
   const role = volunteer ? "volunteer" : session?.role === "citizen" ? "citizen" : "guest";
+  const guide = authReady !== false && <HomeGuide key={role + (session?.uid ?? "")} role={role} uid={session?.uid} />;
   return <>
     {!volunteer && session?.role === "volunteer" && <section className="application-home-link"><Link to="/volunteer/application-status">View Volunteer application status</Link></section>}
-    {authReady !== false && <HomeGuide key={role + (session?.uid ?? "")} role={role} uid={session?.uid} />}
-    {volunteer ? <VolunteerHome /> : <CitizenHome />}
+    {volunteer ? <>{guide}<VolunteerHome /></> : <><CitizenHome />{guide}</>}
   </>;
 }
 

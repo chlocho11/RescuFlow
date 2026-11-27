@@ -24,18 +24,18 @@ describe("Citizen Home integration boundary", () => {
     const alert = await screen.findByRole("heading", { name: "Heavy rain warning" });
     const forecast = screen.getByRole("heading", { name: "Rainfall data & forecast" });
     const map = screen.getByRole("heading", { name: "Flood map" });
-    const nearby = screen.getByRole("heading", { name: "Nearby warnings" });
+    expect(screen.queryByRole("heading", { name: "Nearby warnings" })).toBeNull();
     expect(alert.compareDocumentPosition(forecast) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(alert.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(map.compareDocumentPosition(nearby) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Emergency alarm/ })).toHaveAttribute("href", "/alarm");
-    expect(screen.getByRole("link", { name: "Request rescue" })).toHaveAttribute("href", "/sos");
+    expect(forecast.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Alarm" })).toHaveAttribute("href", "/alarm");
+    expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
     expect(screen.getByText("4.20 m")).toBeInTheDocument();
     expect(screen.getByText("32 mm")).toBeInTheDocument();
     expect(screen.getByText("10:00")).toBeInTheDocument();
     expect(screen.getByText("13:00")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Preparedness guide/ })).toHaveAttribute("href", "/preparedness");
-    expect(screen.getByRole("link", { name: /Shelters 2 locations/ })).toHaveAttribute("href", expect.stringContaining("category=shelter"));
+    expect(screen.getByRole("link", { name: "Preparedness" })).toHaveAttribute("href", "/preparedness");
+    expect(screen.getByRole("link", { name: "Map" })).toHaveAttribute("href", expect.stringContaining("/map"));
     expect(screen.queryByRole("heading", { name: "Nearby shelters" })).not.toBeInTheDocument();
     expect(screen.queryByText("Sample data")).not.toBeInTheDocument();
     expect(screen.getByText('Example data · Not live')).toBeInTheDocument();
@@ -48,11 +48,11 @@ describe("Citizen Home integration boundary", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
     render(<MemoryRouter><CitizenHome /></MemoryRouter>);
     expect(await screen.findByText("Forecast unavailable for this location.")).toBeInTheDocument();
-    expect(screen.getByRole("link", {name: /River level/})).toHaveTextContent("—");
-    expect(screen.getByRole("link", {name: /Measured rainfall/})).toHaveTextContent("—");
-    expect(screen.getByText("Request information unavailable.")).toBeInTheDocument();
+    expect(screen.getByRole("link", {name: /Water level/})).toHaveTextContent("—");
+    expect(screen.getByRole("link", {name: /Rainfall/})).toHaveTextContent("—");
+    expect(screen.queryByRole("region", {name:"Your rescue request"})).toBeNull();
     expect(screen.queryByText(/4.20 m|32 mm|Warning example/)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Request rescue/ })).toHaveAttribute("href", "/sos");
+    expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
   });
 
   it("retries a failed adapter without claiming successful conditions or a saved request", async () => {
@@ -79,7 +79,7 @@ describe("Citizen Home integration boundary", () => {
     expect(await screen.findByText("Moderate rain")).toBeInTheDocument();
     expect(screen.getByText(/25 Oct 2026.*9:00 am MYT/)).toHaveAttribute('dateTime', '2026-10-25T01:00:00.000Z');
     expect(screen.queryByText('Test source')).toBeNull();
-    expect(screen.getByRole("link", { name: /RF-0248/ })).toHaveAttribute("href", "/track");
+    expect(screen.getByRole("link", { name: /Track active SOS/ })).toHaveAttribute("href", "/track");
   });
 
   it("discards a previous account's delayed response after an identity change", async () => {
@@ -91,7 +91,7 @@ describe("Citizen Home integration boundary", () => {
     const view = render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>);
     identity.uid = "another-user";
     view.rerender(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>);
-    expect(await screen.findByText("No active rescue request")).toBeInTheDocument();
+    expect(await screen.findByText("Current conditions are unavailable")).toBeInTheDocument();
     await act(async () => finish?.({ awareness: { status: "unavailable" }, request: {
       status: "ready", id: "private-old-record", reference: "PRIVATE-OLD", label: "Assigned", submittedAt: "2026-10-25T00:45:00Z",
     } }));
@@ -107,7 +107,7 @@ describe("Citizen Home integration boundary", () => {
     await act(async () => { render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>); });
     expect(screen.getByText("Current conditions are unavailable")).toBeInTheDocument();
     expect(screen.queryByText("PRIVATE")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/access");
+    expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
   });
   it('labels Kuala Lumpur as its federal territory instead of Selangor', async () => {
     localStorage.setItem('rescuflow:forecast-area', 'Kuala Lumpur');
