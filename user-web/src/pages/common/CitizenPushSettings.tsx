@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import { citizenPushConfigured, citizenPushEnabled, disableCitizenPush, enableCitizenPush, supportsCitizenPush } from "../../lib/citizenPush";
 import { retryWeatherPreferenceSync, useWeatherSyncState } from "../../lib/weatherPreferenceSyncState";
 import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
+import "./NotificationSwitch.css";
 
 export function CitizenPushSettings({ uid }: { uid?: string }) {
   const [enabled, setEnabled] = useState(false);
+  const [checking, setChecking] = useState(Boolean(uid));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const supported = supportsCitizenPush();
@@ -14,7 +16,10 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
   useEffect(() => {
     if (!uid) return;
     let active = true;
-    void citizenPushEnabled(uid).then(value => { if (active) setEnabled(value); }).catch(() => {});
+    setChecking(true);
+    void citizenPushEnabled(uid).then(value => { if (active) setEnabled(value); }).catch(() => {
+      if (active) setMessage("Could not check this browser’s notification setting.");
+    }).finally(() => { if (active) setChecking(false); });
     return () => { active = false; };
   }, [uid]);
 
@@ -38,10 +43,10 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
   return <>
     <div className="ios-inset-group">
       <div className="ios-settings-row">
-        <span className="ios-settings-icon red"><Bell size={20} aria-hidden="true" /></span>
+        <span className="ios-settings-icon blue"><Bell size={20} aria-hidden="true" /></span>
         <span>SOS &amp; weather notifications</span>
-        <button type="button" className="rf-button" disabled={!uid || !supported || (!citizenPushConfigured && !enabled) || busy}
-          onClick={() => void toggle()}>{busy ? "Saving…" : enabled ? "Turn off" : "Turn on"}</button>
+        <button type="button" role="switch" aria-label="SOS and weather notifications" aria-checked={enabled} className="notification-switch" disabled={!uid || !supported || (!citizenPushConfigured && !enabled) || busy || checking}
+          onClick={() => void toggle()}><span aria-hidden="true" />{busy ? "Saving…" : checking ? "Checking…" : enabled ? "On" : "Off"}</button>
       </div>
     </div>
     <p className="ios-footer-copy" role="status">

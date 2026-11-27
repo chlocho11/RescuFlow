@@ -30,9 +30,18 @@ it('keeps Settings disabled after turning off during a pending town save', async
   let finish!: (value: boolean) => void;
   push.sync.mockImplementationOnce(() => new Promise<boolean>(resolve => { finish = resolve; }));
   render(<><WeatherPushPreferenceSync uid="citizen" area="Kajang" /><CitizenPushSettings uid="citizen" /></>);
-  await userEvent.click(await screen.findByRole('button', { name: 'Turn off' }));
+  await userEvent.click(await screen.findByRole('switch', { name: 'SOS and weather notifications', checked:true }));
   expect(screen.getByText('Weather notifications are off for this browser.')).toBeVisible();
   await act(async () => finish(true));
   expect(screen.getByText('Weather notifications are off for this browser.')).toBeVisible();
   expect(screen.queryByText(/Notification town confirmed/)).not.toBeInTheDocument();
+});
+it('retains the confirmed notification state after a failed save', async () => {
+  push.disable.mockRejectedValueOnce(new Error("Could not save notification settings."));
+  render(<CitizenPushSettings uid="citizen" />);
+  const toggle = await screen.findByRole("switch", {checked:true});
+  await userEvent.click(toggle);
+  expect(await screen.findByText("Could not save notification settings.")).toBeVisible();
+  expect(toggle).toHaveAttribute("aria-checked","true");
+  expect(toggle).toBeEnabled();
 });
