@@ -159,6 +159,9 @@
 .home-measured-reading h2 { display:flex; align-items:center; justify-content:center; gap:5px; font-size:.88rem; margin:0; text-transform:uppercase; letter-spacing:.045em; }
 .home-hero-number { display:block; margin:5px 0; font-size:clamp(2rem,8.2vw,3rem); line-height:1.12; font-variant-numeric:tabular-nums; }
 .home-hero-summary { grid-column:1/-1; display:grid; gap:4px; margin-top:15px; padding-top:12px; border-top:1px solid #c8d8e5; text-align:center; }
+.home-observed-panel :is(.home-measured-reading,.home-hero-summary) small {
+  display:block; color:var(--home-reading-muted,#364553); font-size:.8125rem; font-weight:550; line-height:1.45; opacity:1;
+}
 .rf-home-screen .home-quick-panel { padding:12px 6px; }
 .rf-home-screen .home-quick-panel h2 { margin-left:8px; }
 .rf-home-screen .home-shortcuts { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(64px,1fr); gap:8px; overflow-x:auto; padding:2px 0 5px; scroll-snap-type:x proximity; }
@@ -189,6 +192,7 @@
 .home-weather-art { position:absolute; inset:0; z-index:-1; pointer-events:none; }
 .home-page .home-observed-panel[data-weather-scene] { background:#f4f6f8; color:black; }
 .home-weather-art::after { content:""; position:absolute; inset:0; background:rgb(255 255 255 / 55%); }
+.home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) { --home-reading-muted:#fff3dc; }
 .home-page .home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) { color:white; background:#252744; }
 .home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) .home-weather-art::after { background:rgb(0 0 0 / 62%); }
 .home-weather-art :is(.wx-st-flash-all,.wx-st-bolt,.wx-nc-meteor,.wx-nc-star-cross,.wx-ncl-star-cross) { display:none; }

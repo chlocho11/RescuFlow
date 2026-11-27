@@ -99,8 +99,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         return <Link className="home-measured-reading" key={kind} state={navigationOrigin(location)} to={awarenessPath(mapDestination(area, kind === "rainfall" ? "rainfall" : "station", item?.record.id))}>
           <div><h2><Icon size={18} aria-hidden="true" />{kind === "rainfall" ? "Rainfall" : "Water level"}</h2>
             <strong className="home-hero-number">{item?.value.replace(/ (at station datum|in the last hour)$/, "") ?? "—"}</strong>
-            <small>{item ? stale ? "Stale reading" : "Recent reading" : observed ? "Unavailable" : "Checking…"}</small>
-            {item && <span className="citizen-map-sr">{item.value} · {item.record.title} · JPS · {item.observedAt}</span>}
+            <small>{item ? <SourceTime value={item.observedAt} /> : observed ? "Unavailable" : "Checking…"}</small>
+            {item && <span className="citizen-map-sr">{item.record.title} · JPS{stale ? " · Reading is out of date" : ""}</span>}
           </div>
         </Link>;
       })}
