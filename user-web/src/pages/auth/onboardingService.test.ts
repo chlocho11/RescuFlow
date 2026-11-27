@@ -8,7 +8,7 @@ vi.unmock("./onboardingService");
 vi.mock("../../lib/firebase", () => ({ auth: fixture.auth }));
 vi.mock("../../lib/supabase", () => ({ supabase: { from: fixture.read, functions: { invoke: fixture.command } } }));
 vi.mock("../../lib/firebaseAccess", () => ({ firebaseAccessToken: async () => fixture.auth.currentUser?.getIdToken() }));
-import { onboardingService, hasVolunteerWorkspaceAccess } from "./onboardingService";
+import { onboardingService, hasVolunteerWorkspaceAccess, readVolunteerApplicationStatus } from "./onboardingService";
 const input = { fullName: "Fictional Applicant", phone: "0123456789", icNumber: "000101010001", contactEmail: "fixture@example.test" };
 beforeEach(() => { vi.clearAllMocks(); fixture.auth.currentUser = { uid: "a", emailVerified: true, getIdToken: vi.fn(async () => "token") }; });
 it("does not send one person's profile after the signed-in account changes", async () => {
@@ -30,6 +30,12 @@ function applicationRead(data: unknown, error: unknown = null) {
   fixture.read.mockReturnValue(result);
   return result;
 }
+it('reads only the signed-in applicant status for Volunteer updates', async () => {
+  const read = applicationRead({status:"pending"});
+  expect(await readVolunteerApplicationStatus("a", new AbortController().signal)).toBe("pending");
+  expect(read.select).toHaveBeenCalledWith("status");
+  expect(read.eq).toHaveBeenCalledWith("uid", "a");
+});
 it.each([null, '2026-11-21T00:00:00Z'])('allows an approved Volunteer regardless of legacy acknowledgement %s', async acknowledgement => {
   applicationRead({ status: 'approved', approval_acknowledged_at: acknowledgement });
   expect(await hasVolunteerWorkspaceAccess('a', new AbortController().signal)).toBe(true);

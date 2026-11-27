@@ -80,13 +80,17 @@ export const onboardingService: OnboardingService = {
   },
 };
 
-export async function hasVolunteerWorkspaceAccess(uid: string, signal: AbortSignal) {
+export async function readVolunteerApplicationStatus(uid: string, signal: AbortSignal): Promise<string | null> {
   await connect(uid);
   const { data, error } = await supabase.from('volunteer_applications')
     .select('status').eq('uid', uid).abortSignal(signal).maybeSingle();
   requireOwner(uid);
   if (error) throw error;
-  return data?.status === 'approved';
+  return typeof data?.status === 'string' ? data.status : null;
+}
+
+export async function hasVolunteerWorkspaceAccess(uid: string, signal: AbortSignal) {
+  return await readVolunteerApplicationStatus(uid, signal) === 'approved';
 }
 
 export async function acknowledgeVolunteerApproval(uid: string) {
