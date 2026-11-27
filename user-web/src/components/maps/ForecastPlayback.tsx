@@ -1,4 +1,4 @@
-import { Pause, Play, RefreshCw, X } from 'lucide-react';
+import { Pause, Play, RefreshCw } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { RainForecastState } from './rainForecast';
 import { UpdatedAt } from '../data/UpdatedAt';
@@ -6,19 +6,17 @@ import { UpdatedAt } from '../data/UpdatedAt';
 const stamp = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
 function time(value: string | undefined) { return value && Number.isFinite(Date.parse(value)) ? `${stamp.format(new Date(value))} MYT` : ''; }
 
-export function ForecastPlayback({ state, onHour, onPlaying, onRetry, onClose }: {
+export function ForecastPlayback({ state, onHour, onPlaying, onRetry }: {
   state: RainForecastState | null;
   onHour(index: number): void;
   onPlaying(playing: boolean): void;
   onRetry(): void;
-  onClose(): void;
 }) {
   const times = state?.times ?? [];
   const active = times[state?.index ?? 0];
   const available = state?.status === 'ready' && times.length > 0;
   return <section className="citizen-map-forecast" aria-label="Rain forecast playback">
     <div className="forecast-player-heading"><strong>Rain forecast <small>mm/h</small></strong>
-      <button type="button" aria-label="Close forecast" onClick={onClose}><X size={18} /></button>
       <button type="button" aria-label="Reload forecast" onClick={onRetry}><RefreshCw size={18} /></button>
     </div>
     <div className="forecast-player-time">{active ? <time dateTime={active}>{time(active)}</time> : 'Upcoming hourly rain'}</div>
@@ -34,7 +32,7 @@ export function ForecastPlayback({ state, onHour, onPlaying, onRetry, onClose }:
     </div>
     {state?.status === 'error' ? <div className="forecast-player-error"><p role="alert">{state.error || 'Rain forecast is unavailable.'}</p><button type="button" onClick={onRetry}>Retry forecast</button></div>
       : !available ? <p role="status">Loading rain forecast…</p>
-      : <p role="status">{state.loadingTiles ? 'Loading this hour…' : state.reading ? state.reading.value === null ? 'Rainfall unavailable at this point.' : `${state.reading.value.toFixed(2)} mm/h · hour ending ${time(active)}` : 'Tap the map for rainfall at a point.'}</p>}
+      : <p role="status">{state.loadingTiles ? 'Loading this hour…' : state.reading ? state.reading.value === null ? 'Rainfall unavailable at this point.' : `${state.reading.value.toFixed(2)} mm/h · hour ending ${time(active)}` : null}</p>}
     {state?.stale && <p className="forecast-player-stale">Forecast is out of date. Check its update time.</p>}
     {state?.legend && <div className="forecast-player-legend" aria-label="Rainfall rate legend">{state.legend.map(item => <span key={item.value}><i style={{ backgroundColor: item.color }} />{item.value}</span>)}<span>mm/h</span></div>}
     <UpdatedAt value={state?.updatedAt} forecastCredit />

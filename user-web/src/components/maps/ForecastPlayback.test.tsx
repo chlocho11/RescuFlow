@@ -18,14 +18,14 @@ it('labels forecast times in MYT, keeps zero rainfall and separates the forecast
   expect(screen.getByRole('link', { name: /Open-Meteo/ })).toHaveAttribute('href', 'https://open-meteo.com/');
   expect(screen.queryByText(/RainViewer/)).toBeNull();
 });
-it('sends play, seek and close actions to the controller', () => {
+it('sends play, seek and reload actions to the controller', () => {
   const actions = handlers(); render(<ForecastPlayback state={ready} {...actions} />);
   fireEvent.click(screen.getByRole('button', { name: 'Play forecast' }));
   expect(actions.onPlaying).toHaveBeenCalledWith(true);
   fireEvent.change(screen.getByRole('slider', { name: 'Forecast hour' }), { target: { value: '1' } });
   expect(actions.onHour).toHaveBeenCalledWith(1);
-  fireEvent.click(screen.getByRole('button', { name: 'Close forecast' }));
-  expect(actions.onClose).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole('button', { name: 'Reload forecast' }));
+  expect(actions.onRetry).toHaveBeenCalledOnce();
 });
 it('distinguishes loading, missing readings, stale data and source failure', () => {
   const actions = handlers();

@@ -1,3 +1,5 @@
+import { TownFilter } from "./TownFilter";
+import { MapPuller } from "./MapPuller";
 import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
 import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, CloudSun, Radar, Crosshair, RefreshCw, House, Layers, Minus, Pause, Play, Plus, Waves, X } from "lucide-react";
 
@@ -24,7 +26,7 @@ import { useRainRadar } from "./useRainRadar";
 import { ForecastPlayback } from './ForecastPlayback';
 import type { RainForecastController, RainForecastState } from './rainForecast';
 
-const malaysiaForecastCenter = { lat: 4.157116, lng: 109.5 };
+const selangorForecastCenter = { lat: 3.25, lng: 101.48 };
 
 const radarTimeFormat = new Intl.DateTimeFormat("en-MY", {
   timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true,
@@ -155,7 +157,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const [center, setCenter] = useState<google.maps.LatLngLiteral>(() => initialLocation?.point ?? homeAreas[jpsPilot ? "Klang" : area]);
   const [radarEnabled, setRadarEnabled] = useState(false);
   const [forecastEnabled, setForecastEnabled] = useState(initialCategory === 'forecast');
-  const [forecastZoom, setForecastZoom] = useState(4);
+  const [forecastZoom, setForecastZoom] = useState(8);
   const [forecastState, setForecastState] = useState<RainForecastState | null>(null);
   const forecastController = useRef<RainForecastController | null>(null);
   const forecastToggleRef = useRef<HTMLButtonElement>(null);
@@ -270,7 +272,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     if (kind === 'forecast') {
       setRadarEnabled(false);
       setForecastEnabled(value => !value);
-      setForecastZoom(4);
+      setForecastZoom(8); setExpanded(true);
       setForecastState(null);
       if (category === 'forecast') setCategory('station');
       return;
@@ -321,7 +323,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={forecastActive ? [] : items} activeStationId={radarActive || forecastActive ? null : activeStationId} onSelect={id => { if (radarActive || forecastActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record, true); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={forecastActive ? forecastZoom : radarActive ? radarZoom : zoom} center={forecastActive ? malaysiaForecastCenter : center} publicMarkers radarMode={radarActive} radarFrame={radarActive ? radar.frame : undefined} forecastMode={forecastActive} mapLabel={forecastActive ? "Google map of Malaysia rain forecast" : "Google map of Selangor"} onForecastState={setForecastState} forecastControllerRef={forecastController} onForecastZoom={forecastActive ? setForecastZoom : undefined} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={forecastActive || radarActive ? [] : items} activeStationId={radarActive || forecastActive ? null : activeStationId} onSelect={id => { if (radarActive || forecastActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record, true); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={forecastActive ? forecastZoom : radarActive ? radarZoom : zoom} center={forecastActive ? selangorForecastCenter : center} publicMarkers radarMode={radarActive} radarFrame={radarActive ? radar.frame : undefined} forecastMode={forecastActive} mapLabel={forecastActive ? "Google map of Selangor rain forecast" : "Google map of Selangor"} onForecastState={setForecastState} forecastControllerRef={forecastController} onForecastZoom={forecastActive ? setForecastZoom : undefined} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
 
     {!routePrefix && session && <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
@@ -334,7 +336,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     {mode === "Flood" ? <div className="citizen-map-flood-layers" role="group" aria-label="Flood map layers">
       {radarAvailable && <button className="citizen-map-tool citizen-map-layer-button" type="button"
         title="Rain radar" aria-label="Rain radar" aria-pressed={radarActive} onClick={() => {
-          setRadarCenter(null);
+          setRadarCenter(null); setExpanded(true);
           setForecastEnabled(false);
           setRadarEnabled(value => !value);
         }}><Radar size={22} aria-hidden="true" /><span>Radar</span></button>}
@@ -375,13 +377,14 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     </div>
 
-    {forecastActive && <ForecastPlayback state={forecastState}
-      onHour={index => forecastController.current?.setHour(index)}
-      onPlaying={playing => forecastController.current?.setPlaying(playing)}
-      onRetry={() => forecastController.current?.retry()}
-      onClose={() => { setForecastEnabled(false); if (category === 'forecast') setCategory('station'); setExpanded(false); forecastToggleRef.current?.focus(); }} />}
-
-    {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
+    {(forecastActive || radarActive) && <section className="map-playback-sheet">
+      <MapPuller expanded={expanded} setExpanded={setExpanded} controls="playback-content" />
+      <div id="playback-content" className="playback-content" data-expanded={expanded} inert={!expanded}><div>
+      {forecastActive && <ForecastPlayback state={forecastState}
+        onHour={index => forecastController.current?.setHour(index)}
+        onPlaying={playing => forecastController.current?.setPlaying(playing)}
+        onRetry={() => forecastController.current?.retry()} />}
+      {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
       <button className="map-panel-reload radar-reload" type="button" aria-label="Reload radar" onClick={radar.reload}><RefreshCw size={18} /></button>
       {radar.status && <p role="status">{radar.status}</p>}
       {radar.frame && Array.isArray(radar.frames) && <>
@@ -411,6 +414,8 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       <a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">Weather data by RainViewer</a>
     </section>}
 
+    </div></div></section>}
+
     {!forecastActive && (error || data?.status === "unavailable" || locationMessage || locating || data?.snapshotLabel) && <div className="citizen-map-notice" role="status">
 
       <span>{locating ? "Finding your location…" : locationMessage || (error ? "Map information could not load." : data?.snapshotLabel || "Flood information unavailable.")}</span>
@@ -425,11 +430,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     {!radarActive && !forecastActive && (mode === "Flood" || sheet.type === "details") && <section className={`citizen-map-sheet${expanded ? " is-expanded" : ""}`} aria-label="Map information">
 
-      <button ref={toggleRef} className="citizen-map-sheet-toggle" type="button" aria-label={expanded ? "Collapse map information" : "Expand map information"} aria-expanded={expanded} aria-controls="citizen-map-sheet-content" onClick={() => setExpanded(value => !value)}>
-
-        <span className="citizen-map-grabber" aria-hidden="true" />{!expanded && <strong>{groupLabels[category]}</strong>}
-
-      </button>
+      <MapPuller buttonRef={toggleRef} controls="citizen-map-sheet-content" expanded={expanded} setExpanded={setExpanded} />
 
       <div ref={sheetRef} className="citizen-map-sheet-content" id="citizen-map-sheet-content" aria-hidden={!expanded} inert={!expanded}>
 
@@ -449,12 +450,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
       {sheet.type === "list" ? <>
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
-          <label>Filter by<select value={stationArea} onChange={event => {
-            const town = resolveHomeArea(event.target.value);
+          <TownFilter value={stationArea} onChange={town => {
             setStationArea(town); setCenter(homeAreas[town]); setZoom(12); setActiveStationId(null);
-          }}>
-            {Object.keys(homeAreas).sort().map(town => <option key={town}>{town}</option>)}
-          </select></label>
+          }} />
         </div>}
         {path === "/map" && category === "warning" && expanded &&
           <FloodHubForecasts area={resolveHomeArea(params.get("area"))} />}
