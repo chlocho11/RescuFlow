@@ -47,7 +47,7 @@ it('uses one Missions workspace with Available, Active and Completed views', asy
   render(<MemoryRouter initialEntries={['/volunteer/missions']}><LiveMissions /></MemoryRouter>);
   expect(await screen.findByText('Available rescue')).toBeVisible();
   expect(screen.queryByText('Active rescue')).toBeNull();
-  await user.click(screen.getByRole('button', { name: /^Active$/ }));
+  await user.click(screen.getByRole('button', { name: /^Ongoing$/ }));
   expect(screen.getByText('Active rescue')).toBeVisible();
   expect(screen.queryByText('Available rescue')).toBeNull();
   await user.click(screen.getByRole('button', { name: /^Completed$/ }));
@@ -83,7 +83,7 @@ it('opens a selected case inside the canonical workspace and keeps it open after
   expect(screen.getByRole('heading', { name: 'Missions' })).toBeVisible();
   await user.click(within(dialog).getByRole('button', { name: 'Accept mission' }));
   expect(await within(dialog).findByRole('button', { name: 'Mark on the way' })).toBeVisible();
-  expect(screen.getByRole('button', { name: /^Active$/ })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: /^Ongoing$/ })).toHaveAttribute('aria-pressed', 'true');
   await user.click(screen.getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(screen.getByText('Selected rescue')).toBeVisible();

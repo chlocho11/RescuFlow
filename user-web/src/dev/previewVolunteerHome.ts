@@ -3,7 +3,7 @@ import type { VolunteerHomeSource } from "../pages/volunteer/volunteerHomeData";
 export function createVolunteerHomePreview(active: boolean): VolunteerHomeSource {
   let available = !active;
   return {
-    async load() { return { status: "ready", available, activeMission: active ? {
+    async load() { return { status: "ready", available, dashboard: { waiting: 1, ongoing: active ? 1 : 0, completed: 0, cases: [{ reference: "DEMO-RESCUE", emergency: "Flood evacuation", people: 2 }] }, activeMission: active ? {
       reference: "EXAMPLE-1", title: "Help leaving a flooded home", area: "USJ 1, Subang Jaya", people: 3, status: "En route",
       history: [{ label: "Assigned", at: "2026-10-26T02:00:00Z" }, { label: "En route", at: "2026-10-26T02:10:00Z" }, { label: "Assistance in progress" }, { label: "Completed" }],
     } : null }; },
