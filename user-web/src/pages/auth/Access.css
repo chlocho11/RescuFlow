@@ -32,8 +32,8 @@
 .access-roles label.is-selected { border-color:var(--rf-blue); background:var(--rf-blue-soft); }
 .access-roles label:focus-within { outline:2px solid var(--rf-blue-strong); outline-offset:2px; }
 .role-art { display:block; width:calc(100% + 20px); margin:-8px -10px 6px; aspect-ratio:600 / 650; border-radius:12px; background:url('/role-scenes.png') left 38% / 200% auto no-repeat; transition:transform 180ms ease; }
-.citizen-access-art { display:block; width:clamp(64px, 20vw, 84px); aspect-ratio:600 / 650; margin:0 auto 12px; border-radius:14px; background:url('/role-scenes.png') left 38% / 200% auto no-repeat; }
-.role-art-volunteer { background-position:right 38%; }
+.access-role-art { display:block; width:clamp(64px, 20vw, 84px); aspect-ratio:600 / 650; margin:0 auto 12px; border-radius:14px; background:url('/role-scenes.png') left 38% / 200% auto no-repeat; }
+.volunteer-portrait, .role-art-volunteer { background-position:right 38%; }
 @media(prefers-reduced-motion:no-preference) { .is-selected .role-art { transform:translateY(-3px); } }
 .access-roles strong { font-size:1.25rem; overflow-wrap:anywhere; }
 .access-roles small { font-size:1rem; color:#3f454a; line-height:1.4; overflow-wrap:anywhere; }
@@ -87,3 +87,6 @@
 .application-status-page > header { margin:12px 0 4px; text-align:center; }
 .application-status-page .tracking-timeline-box { padding:20px; margin:0; border:1px solid #ddd; border-radius:18px; background:white; }
 .application-status-page .tracking-timeline-box h2 { font-size:1.25rem; margin:0 0 20px; }
+
+.application-section-title { margin:0; font-size:1.125rem; }
+.application-section-title:not(:first-child) { border-top:1px solid #ddd; padding-top:20px; }

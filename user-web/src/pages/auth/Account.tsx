@@ -33,7 +33,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   const [uploaded, setUploaded] = useState(0);
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState<{ uid: string; record: RegistrationRecord } | null>(null);
-  const saved = loaded && loaded.uid === session?.uid ? loaded.record : null;
+  const saved: Partial<RegistrationRecord> | null = preview && volunteer && previewContact ? {fullName: previewContact.fullName, status: "pending"} : loaded && loaded.uid === session?.uid ? loaded.record : null;
   const progressPanel = useRef<HTMLElement>(null);
   const previousStatus = useRef<{uid:string; status:string} | null>(null);
   useEffect(() => {
@@ -73,12 +73,12 @@ export function Account({ volunteer = false, preview = false, profileService = o
   if (!volunteer && !preview && !requiresVerification && saved && (location.pathname === "/account" || notice === "Your profile was saved.")) {
     return <Navigate to={nextScreen} state={location.state} replace />;
   }
-  if (preview && notice === "Contact details saved for this preview only.") return <ProfileSaved to="/dev/preview/sos" label="SOS preview" state={location.state} preview onEdit={() => setNotice("")} />;
+  if (preview && !volunteer && notice === "Contact details saved for this preview only.") return <ProfileSaved to="/dev/preview/sos" label="SOS preview" state={location.state} preview onEdit={() => setNotice("")} />;
   if (!preview && volunteer && saved?.status === "approved" && openingWorkspace) {
     return <Navigate to={volunteerDestination} state={location.state} replace />;
   }
-  if (!preview && volunteer && saved) return <section className="access-page application-status-page">
-    <header><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
+  if (volunteer && saved) return <section className="access-page application-status-page">
+    <header><span className="access-role-art volunteer-portrait" aria-hidden="true" /><h1>{saved.status === "pending" ? "Application submitted" : saved.status === "rejected" ? "Application not approved" : saved.status === "approved" ? "Application approved" : "Application status"}</h1><p>{saved.fullName}</p></header>
     <section className="tracking-timeline-box" aria-label="Application progress" ref={progressPanel}>
       <h2>Application progress</h2>
       <ol>
@@ -102,8 +102,8 @@ export function Account({ volunteer = false, preview = false, profileService = o
     </>}
     {error && <p role="alert" className="access-error">{error}</p>}
     <Link className="access-primary" to="/">Return to public Home</Link>
-    <button className="access-google" disabled={busy} onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>
-    <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>
+    {!preview && <button className="access-google" disabled={busy} onClick={() => setLoadVersion(value => value + 1)}>Refresh status</button>}
+    {!preview && <button className="access-signout" onClick={() => { void signOut(); }}>Sign out</button>}
   </section>;
   async function verify(check: boolean) {
     setBusy(true); setError(""); setNotice("");
@@ -114,7 +114,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
   }
   return <section className="access-page onboarding-page">
     <Link className="access-back" to={preview ? "/dev/preview" : destination.to} state={appBackState(location.state)}><ArrowLeft size={19} />{preview ? "Screens" : destination.label}</Link>
-    <header>{!volunteer && <span className="citizen-access-art" aria-hidden="true" />}<h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
+    <header><span className={volunteer ? "access-role-art volunteer-portrait" : "access-role-art"} aria-hidden="true" /><h1>{requiresVerification ? "Verify your email" : volunteer ? "Volunteer application" : "Complete your profile"}</h1><p>{requiresVerification ? "Open the verification link sent to your email before continuing." : volunteer ? "Provide your details and documents for Admin review." : "Add your basic details to continue."}</p></header>
     <div className="access-identity">{session?.email || "Profile preview"}</div>
     {requiresVerification ? <div className="access-form"><button className="access-primary" disabled={busy} onClick={() => { void verify(true); }}>I have verified my email</button><button className="access-google" disabled={busy} onClick={() => { void verify(false); }}>Resend verification email</button></div> :
     <form className="access-form" onSubmit={async event => {
@@ -139,6 +139,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
       } catch (issue) { if (stillCurrent()) setError(issue instanceof Error ? issue.message : "Your details could not be saved. Please try again."); }
       finally { if (stillCurrent()) setBusy(false); }
     }}>
+      {volunteer && <h2 className="application-section-title">Personal details</h2>}
       <label>{volunteer ? "Full name as on IC" : "Full name"}<input required autoComplete="name" value={fullName} onChange={e => setName(e.target.value)} /></label>
       <label>Contact phone number<input required type="tel" autoComplete="tel" placeholder="+60" value={phone} onChange={e => setPhone(e.target.value)} /></label>
       <label>IC number<input required autoComplete="off" value={icNumber} onChange={e => setIc(e.target.value)} aria-describedby="ic-privacy" /></label>
@@ -146,6 +147,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
       {volunteer && <>
         <label>Contact email<input type="email" required readOnly={!preview} autoComplete="email" value={contactEmail} onChange={event => { if (preview) setEmail(event.target.value); }} /></label>
         <label>Organisation (optional)<input value={organisation} onChange={e => setOrganisation(e.target.value)} /></label>
+        <h2 className="application-section-title">Supporting documents</h2>
         <label>Identity document<input type="file" required aria-describedby="identity-file-help" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setIdentity(e.target.files?.[0])} /></label>
         <small id="identity-file-help">Upload a clear copy of your IC. PDF, JPEG or PNG, up to 5 MB.</small>
         <label>Volunteer / rescue certification<input type="file" required aria-describedby="certificate-file-help" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setCertificate(e.target.files?.[0])} /></label>

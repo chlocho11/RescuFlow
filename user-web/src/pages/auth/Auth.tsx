@@ -22,7 +22,7 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
   }
   return <section className="access-page auth-entry" key={path}>
     <Link className="access-back" state={location.state} to={reset ? `${prefix}/login${query}` : `/access${query}${signup ? "&intent=signup" : ""}`}><ArrowLeft size={19} />Back</Link>
-    <header>{!volunteer && <span className="citizen-access-art" aria-hidden="true" />}<h1>{reset ? "Reset your password" : signup ? "Create your account" : "Welcome back"}</h1><p>{reset ? "Enter your account email to receive a reset link." : `${signup ? "Create an account" : "Sign in"} as a ${volunteer ? "Volunteer" : "Citizen"}.`}</p></header>
+    <header><span className={volunteer ? "access-role-art volunteer-portrait" : "access-role-art"} aria-hidden="true" /><h1>{reset ? "Reset your password" : signup ? "Create your account" : "Welcome back"}</h1><p>{reset ? "Enter your account email to receive a reset link." : `${signup ? "Create an account" : "Sign in"} as a ${volunteer ? "Volunteer" : "Citizen"}.`}</p></header>
     <form className="access-form" onSubmit={event => {
       event.preventDefault();
       if (signup && password !== confirm) { setError("Passwords do not match."); return; }
