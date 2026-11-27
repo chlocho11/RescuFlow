@@ -160,7 +160,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const forecastToggleRef = useRef<HTMLButtonElement>(null);
   const forecastActive = mode === 'Flood' && forecastEnabled;
   const [radarCenter, setRadarCenter] = useState<google.maps.LatLngLiteral | null>(null);
-  const radarAvailable = !routePrefix && mode === "Flood";
+  const radarAvailable = mode === "Flood";
   const radarActive = radarAvailable && radarEnabled && !forecastActive;
   const radar = useRainRadar(radarActive, radarCenter ?? center);
 
@@ -315,7 +315,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
   }
 
-  return <div className={`citizen-map${expanded && !radarActive && !forecastActive ? " has-expanded-sheet" : ""}${mode === "Cases" && sheet.type === "list" ? " has-case-cards" : ""}${radarActive ? " has-radar" : ""}${forecastActive ? " has-forecast" : ""}`}>
+  return <div className={`citizen-map${expanded && !radarActive && !forecastActive ? " has-expanded-sheet" : ""}${mode === "Cases" && sheet.type === "list" ? " has-case-pins" : ""}${radarActive ? " has-radar" : ""}${forecastActive ? " has-forecast" : ""}`}>
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
@@ -424,13 +424,13 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
       <button ref={toggleRef} className="citizen-map-sheet-toggle" type="button" aria-label={expanded ? "Collapse map information" : "Expand map information"} aria-expanded={expanded} aria-controls="citizen-map-sheet-content" onClick={() => setExpanded(value => !value)}>
 
-        <span className="citizen-map-grabber" aria-hidden="true" />{expanded ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+        <span className="citizen-map-grabber" aria-hidden="true" />{!expanded && <strong>{groupLabels[category]}</strong>}{expanded ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
 
       </button>
 
       <div ref={sheetRef} className="citizen-map-sheet-content" id="citizen-map-sheet-content" aria-hidden={!expanded} inert={!expanded}>
 
-      <div className={`citizen-map-sheet-header${mode === "Cases" && sheet.type === "list" ? " citizen-map-sr" : ""}`}>
+      <div className="citizen-map-sheet-header">
 
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
@@ -461,9 +461,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {category === "warning" && data?.officialWarningCheck
           ? <div><p>{data.officialWarningCheck.description}</p><a href={data.officialWarningCheck.url} target="_blank" rel="noreferrer">Open official JPS Flood Alert</a></div>
           : category === "station" && data?.riverUnavailable
-            ? <p>Water level readings are unavailable. Station locations are shown below.</p>
+            ? <p>Water level readings are unavailable. Choose All stations to see locations with missing readings.</p>
             : category === "rainfall" && data?.rainfallUnavailable
-              ? <p>Rainfall readings are unavailable. Station locations are shown below.</p>
+              ? <p>Rainfall readings are unavailable. Choose All stations to see locations with missing readings.</p>
               : category === "shelter" && data?.sheltersUnavailable
                 ? <p>Shelter information could not be verified. <a href="https://infobencanajkmv2.jkm.gov.my/landing/index.php" target="_blank" rel="noreferrer">Check JKM</a></p>
                 : !listItems.length && <p>{error ? "Map information could not load." : data ? category === "shelter" ? "No active shelters reported in this area." : "No information available in this category." : "Loading map information…"}</p>}

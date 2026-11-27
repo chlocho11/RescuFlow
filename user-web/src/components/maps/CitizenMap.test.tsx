@@ -46,6 +46,7 @@ describe("Citizen map browsing", () => {
   it.each(['/map', '/volunteer/map'])('opens Forecast playback inside the shared map on %s', async path => {
     render(<MemoryRouter initialEntries={[path]}><CitizenMap dataSource={source} /></MemoryRouter>);
     const layers = screen.getByRole('group', { name: 'Flood map layers' });
+    expect(within(layers).getByRole('button', { name: 'Rain radar' })).toBeVisible();
     await userEvent.click(within(layers).getByRole('button', { name: 'Forecast' }));
     expect(screen.getByRole('region', { name: 'Rain forecast playback' })).toBeVisible();
     expect(screen.queryByRole('region', { name: 'Map information' })).toBeNull();
