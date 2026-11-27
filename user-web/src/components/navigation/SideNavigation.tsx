@@ -18,15 +18,14 @@ export function SideNavigation({ volunteer, signedIn, onClose, onSignOut, opener
     return () => { document.documentElement.style.overflow = previousOverflow; if (!navigating.current) requestAnimationFrame(() => { if (opener?.isConnected) opener.focus({ preventScroll: true }); }); };
   }, [openerRef]);
   const groups = [
-    { title: "Account", items: [
+    ...(signedIn ? [{ title: "Account", items: [
       { to: volunteer ? "/volunteer/profile" : "/profile", label: "Profile information", icon: User },
       ...(volunteer ? [
         { to: "/volunteer/application-status", label: "Application & credentials", icon: FileCheck },
         { to: "/", label: "Public flood awareness", icon: Map },
       ] : [{ to: "/volunteer/login", label: "Volunteer access", icon: Users }]),
-    ] },
-    { title: "Emergency", items: [
-      { to: `${prefix}/contacts`, label: "Emergency Contacts", icon: Phone },
+    ] }] : []),
+    { title: "Safety", items: [
       { to: `${prefix}/preparedness`, label: "Preparedness", icon: BookOpen },
     ] },
     { title: "Preferences", items: [{ to: volunteer ? "/volunteer/settings" : "/settings", label: "Settings", icon: Settings }] },
@@ -42,8 +41,8 @@ export function SideNavigation({ volunteer, signedIn, onClose, onSignOut, opener
     const box = event.currentTarget.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX >= box.right || event.clientY < box.top || event.clientY >= box.bottom) onClose();
   }}>
-    <header className="side-navigation-header"><div><h2>Menu</h2><p>{volunteer ? "Volunteer" : "Citizen"}</p></div><button type="button" onClick={onClose} aria-label="Close menu"><X size={24} /></button></header>
+    <header className="side-navigation-header"><div><h2>Menu</h2><p>{volunteer ? "Volunteer" : signedIn ? "Citizen" : "Guest"}</p></div><button type="button" onClick={onClose} aria-label="Close menu"><X size={24} /></button></header>
     <nav aria-label={volunteer ? "Volunteer menu" : "Citizen menu"}>{groups.map(group => <section key={group.title}><h3>{group.title}</h3><ul>{group.items.map(({ to, label, icon: Icon }) => <li key={to}><Link to={to} state={navigationOrigin(location)} onClick={navigate}><Icon size={21} aria-hidden="true" /><span>{label}</span><ChevronRight size={17} aria-hidden="true" /></Link></li>)}</ul></section>)}</nav>
-    <footer>{error && <p role="alert">Could not sign out. Please try again.</p>}{signedIn ? <button type="button" className="side-navigation-signout" disabled={busy} onClick={() => { void signOut(); }}><LogOut size={21} aria-hidden="true" />{busy ? "Signing out…" : "Sign out"}</button> : <Link to="/access" state={navigationOrigin(location)} onClick={navigate}><LogIn size={21} aria-hidden="true" /><span>Sign in / Create account</span></Link>}</footer>
+    <footer><a href="tel:999"><Phone size={21} aria-hidden="true" /><span>Call 999</span></a>{error && <p role="alert">Could not sign out. Please try again.</p>}{signedIn ? <button type="button" className="side-navigation-signout" disabled={busy} onClick={() => { void signOut(); }}><LogOut size={21} aria-hidden="true" />{busy ? "Signing out…" : "Sign out"}</button> : <Link to="/access" state={navigationOrigin(location)} onClick={navigate}><LogIn size={21} aria-hidden="true" /><span>Sign in / Create account</span></Link>}</footer>
   </dialog>, document.body);
 }

@@ -1,3 +1,9 @@
+# UI redesign — first local increment
+
+- Role selection uses side-by-side Citizen and Volunteer cards with existing Lucide icons. The existing radio controls and sign-in destinations are retained.
+- The shared Preparedness page uses Before, During and After cards. The side menu groups destinations by role and offers a direct Call 999 dialler link.
+- The design references, remaining screens and build order are in the [redesign checklist](RESCUFLOW_REDESIGN_CHECKLIST.md). Physical-phone verification and deployment are pending.
+
 # AI increment — 24 November 2026 (local only, partial)
 
 The owner approved OpenAI in place of Gemini for the five-function local pilot.

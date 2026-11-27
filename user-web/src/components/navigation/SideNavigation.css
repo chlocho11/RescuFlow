@@ -16,9 +16,10 @@
 .side-navigation a>svg:last-child:not(:first-child) { flex-shrink:0; color:#5b6b78; margin-left:auto; }
 .side-navigation footer { margin-top:auto; padding:0 24px calc(20px + env(safe-area-inset-bottom)); }
 .side-navigation footer button { border:0; background:transparent; font-family:inherit; cursor:pointer; text-align:left; }
-.side-navigation footer .side-navigation-signout { color:#a33f49; }
+.side-navigation footer a,.side-navigation footer button { width:100%; margin-bottom:8px; padding-inline:14px; border:1px solid #dedede; border-radius:14px; background:#fff; }
+.side-navigation footer .side-navigation-signout { color:#285d88; }
 .side-navigation footer button:disabled { opacity:.65; cursor:wait; }
-.side-navigation footer p { font-size:14px; line-height:1.5; color:#944149; }
+.side-navigation footer p { font-size:1rem; line-height:1.5; color:#242424; }
 .side-navigation :is(a,button):focus-visible { outline:3px solid #365f7d; outline-offset:2px; border-radius:8px; }
 .side-navigation :is(a,button):hover { background:#eaf0f4; }
 @keyframes side-navigation-enter { from { transform:translateX(-100%); } to { transform:translateX(0); } }

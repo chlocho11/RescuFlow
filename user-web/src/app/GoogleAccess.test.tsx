@@ -34,7 +34,8 @@ describe("Firebase Google access", () => {
     expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
     await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(screen.getByRole("link", { name: "Emergency Contacts" })).toHaveAttribute("href", "/contacts");
+    expect(screen.getByRole("link", { name: "Call 999" })).toHaveAttribute("href", "tel:999");
+    expect(screen.queryByRole("link", { name: "Emergency Contacts" })).not.toBeInTheDocument();
   }, 15000);
   it("uses Google sign-in and displays the authenticated account", async () => {
     open("/login");
