@@ -36,7 +36,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const area = useSelectedForecastArea();
   const [observations, setObservations] = useState<TownObservations>();
   const observed = observations?.area === area ? observations : undefined;
-  const uid = volunteer ? null : session?.uid || null;
+  const uid = volunteer || session?.role === "volunteer" ? null : session?.uid || null;
   const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
   const ownedRequest = useHomeRequest(ownedRequestEnabled ? uid ?? undefined : undefined);
   const key = JSON.stringify([area, uid]);

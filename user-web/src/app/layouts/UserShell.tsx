@@ -27,7 +27,7 @@ import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weath
 
 export function UserShell({ role = "citizen" }: { role?: Role }) {
   const { session } = useSession();
-  return role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
+  return role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
 }
 function UserShellContent({ role }: { role: Role }) {
   const rescueEvents = useCitizenRescueEvents();
@@ -48,14 +48,15 @@ function UserShellContent({ role }: { role: Role }) {
   const volunteer = role === "volunteer";
   // Reading another town's warning must not change the notification subscription.
   const selectedTown = useSelectedForecastArea();
-  const weatherSync = useWeatherSyncState(session?.uid, selectedTown);
+  const citizenUid = !volunteer && session?.role !== "volunteer" ? session?.uid : undefined;
+  const weatherSync = useWeatherSyncState(citizenUid, selectedTown);
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
-      {!volunteer && <WeatherPushPreferenceSync uid={session?.uid} area={selectedTown} />}
+      {!volunteer && <WeatherPushPreferenceSync uid={citizenUid} area={selectedTown} />}
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={session ? volunteer ? "/volunteer/alerts" : "/alerts" : undefined} unread={unread.length} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
+      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={session ? volunteer || session.role === "volunteer" ? "/volunteer/alerts" : "/alerts" : undefined} unread={unread.length} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
         <button
           type="button"
           className="rf-icon"
@@ -88,12 +89,12 @@ function UserShellContent({ role }: { role: Role }) {
             `Weather notification town could not be saved. Your selected town remains ${selectedTown}.${weatherSync.confirmedArea ? ` Last confirmed notification town: ${weatherSync.confirmedArea}.` : ''}`}</p>
           {weatherSync.status === 'failed' && <button type="button" className="rf-button" onClick={retryWeatherPreferenceSync}>Retry notification town</button>}
         </div>}
-        {!volunteer && <WeatherWarningNotice uid={session?.uid} area={selectedTown} />}
+        {!volunteer && <WeatherWarningNotice uid={citizenUid} area={selectedTown} />}
         {!volunteer && rescueEvents?.notice && <aside className="weather-notice" role="status" aria-label="New SOS update"><strong>{rescueEvents.notice.title}</strong><Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link><button type="button" onClick={rescueEvents.dismissNotice} aria-label="Dismiss SOS update">Dismiss</button></aside>}
         <Outlet />
       </main>
       <BottomNavigation volunteer={volunteer} guest={!volunteer && (!session || session.role === "volunteer")} unreadRequests={unreadRequests} />
-      {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
+      {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer || session?.role === "volunteer"} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
     </div>
   );
 }
