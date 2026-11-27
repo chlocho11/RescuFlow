@@ -1,0 +1,6 @@
+.location-loading { display:flex; align-items:center; gap:12px; max-width:40rem; margin:16px auto; padding:16px; border-radius:16px; background:white; color:#222; font-size:1rem; }
+.location-loading svg { flex:none; color:var(--rf-blue-strong); border-radius:50%; }
+@media (prefers-reduced-motion:no-preference) {
+  .location-loading svg { animation:location-pulse 1.6s ease-out infinite; }
+  @keyframes location-pulse { from { box-shadow:0 0 0 0 var(--rf-blue-border); } to { box-shadow:0 0 0 8px transparent; } }
+}

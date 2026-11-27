@@ -2,6 +2,7 @@ import { Link, Navigate,Route,Routes } from "react-router";
 import { lazy, Suspense } from "react";
 import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
+import { LocationLoading } from "../components/LocationLoading";
 import { ChooseRole } from "../pages/auth/ChooseRole";
 import { Auth } from "../pages/auth/Auth";
 import { AlertDetail } from "../pages/citizen/AlertDetail";
@@ -27,7 +28,7 @@ import { UserShell } from "./layouts/UserShell";
 const SosForm = lazy(() => import("../pages/citizen/SosForm").then(module => ({ default: module.SosForm })));
 const AccountPage = lazy(() => import("../pages/auth/Account").then(module => ({ default: module.Account })));
 function Account({ volunteer = false }: { volunteer?: boolean }) {
-  return <Suspense fallback={<p role="status">Loading registration…</p>}><AccountPage volunteer={volunteer} /></Suspense>;
+  return <Suspense fallback={<LocationLoading>Loading registration…</LocationLoading>}><AccountPage volunteer={volunteer} /></Suspense>;
 }
 const Track = lazy(() => import("../pages/citizen/Track").then(module => ({ default: module.Track })));
 const DevelopmentPreview = import.meta.env.DEV ? lazy(() => import("../dev/DevelopmentPreview")) : null;
@@ -89,8 +90,8 @@ export default function UserApp() {
           <Route path="about" element={<About />} />
           <Route path="settings" element={<Settings />} />
           <Route element={<Protected />}>
-            <Route path="sos" element={<Suspense fallback={<p role="status">Loading request form…</p>}><SosForm /></Suspense>} />
-            <Route path="track" element={<Suspense fallback={<p role="status">Loading requests…</p>}><Track /></Suspense>} />
+            <Route path="sos" element={<Suspense fallback={<LocationLoading>Loading request form…</LocationLoading>}><SosForm /></Suspense>} />
+            <Route path="track" element={<Suspense fallback={<LocationLoading>Loading requests…</LocationLoading>}><Track /></Suspense>} />
             <Route path="requests/:id" element={<RequestDetail />} />
             <Route path="requests/:id/received" element={<Received />} />
             <Route path="chat/:id" element={<Chat />} />
