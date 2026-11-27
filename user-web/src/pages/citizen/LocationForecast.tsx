@@ -1,5 +1,5 @@
-import { CalendarDays, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Droplet, Sun } from "lucide-react";
-import { type CSSProperties } from "react";
+import { CalendarDays, ChevronDown, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Droplet, Sun } from "lucide-react";
+import { type CSSProperties, useId, useState } from "react";
 import type { HomeArea } from "./homeAreas";
 import { useLocationForecast } from "./useLocationForecast";
 import { UpdatedAt } from "../../components/data/UpdatedAt";
@@ -7,6 +7,8 @@ import { UpdatedAt } from "../../components/data/UpdatedAt";
 const zone = "Asia/Kuala_Lumpur";
 const hourFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, hour: "numeric", hour12: true });
 const dayFormat = new Intl.DateTimeFormat("en-MY", { timeZone: zone, weekday: "short", day: "numeric", month: "short" });
+const weekday = new Intl.DateTimeFormat("en-MY", { timeZone: zone, weekday: "short" });
+const shortDate = new Intl.DateTimeFormat("en-MY", { timeZone: zone, day: "numeric", month: "short" });
 const columnWidth = 78;
 const celsius = (value: number) => `${Math.round(value)}°C`;
 const rainAmount = new Intl.NumberFormat("en-MY", { maximumFractionDigits: 2 });
@@ -31,10 +33,13 @@ export function LocationForecast({ area }: { area: HomeArea }) {
 
 export function LocationForecastPanel({ area, forecast }: { area: HomeArea; forecast: ReturnType<typeof useLocationForecast> }) {
   const { data, failed, loading, retry } = forecast;
+  const [allDays, setAllDays] = useState(false);
+  const gradientId = useId();
   const points = data?.hours.map((hour, index) => ({
     x: (index + 0.5) * columnWidth, y: 50 - hour.probability * 0.44,
   })) ?? [];
 
+  const line = points.map(({ x, y }) => `${x},${y}`).join(" ");
   return <>
     <section className="home-rainfall-panel home-live-forecast" aria-labelledby="home-rainfall-title" aria-busy={loading}>
       <h2 id="home-rainfall-title">Rainfall forecast</h2>
@@ -58,7 +63,12 @@ export function LocationForecastPanel({ area, forecast }: { area: HomeArea; fore
             <div className="home-rain-chart">
               <h3>Chance of rain</h3>
               <svg width="100%" height="56" viewBox={`0 0 ${columnWidth * Math.max(1, points.length)} 56`} aria-hidden="true">
-                <polyline fill="none" stroke="currentColor" strokeWidth="2" points={points.map(({ x, y }) => `${x},${y}`).join(" ")} />
+                <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop stopColor="currentColor" stopOpacity=".28" /><stop offset="1" stopColor="currentColor" stopOpacity="0" />
+                </linearGradient></defs>
+                {points.length > 1 && <polygon points={`${points[0].x},56 ${line} ${points[points.length - 1].x},56`} fill={`url(#${gradientId})`} />}
+                {points.length > 0 && <circle cx={points[0].x} cy={points[0].y} r="6" fill="currentColor" opacity=".2" />}
+                <polyline fill="none" stroke="currentColor" strokeWidth="2" points={line} />
                 {points.map(({ x, y }) => <circle key={x} cx={x} cy={y} r="3.5" fill="currentColor" />)}
               </svg>
               <ol aria-label="Chance of rain by hour">
@@ -82,22 +92,26 @@ export function LocationForecastPanel({ area, forecast }: { area: HomeArea; fore
         {failed && <button type="button" onClick={retry} disabled={loading}>Try forecast again</button>}
       </div>}
     </section>
-    {data && <details className="home-daily-forecast">
+    {data && <details className="home-daily-forecast" onToggle={event => { if (!event.currentTarget.open) setAllDays(false); }}>
       <summary className="home-river-observation">
         <CalendarDays size={22} aria-hidden="true" />
         <span><strong>7-day forecast</strong><small>{data.days.length === 7 ? "Daily outlook and temperatures" : `${data.days.length} days available`}</small></span>
         <ChevronRight size={16} aria-hidden="true" />
       </summary>
       <ul aria-label="Daily forecast">
-        {data.days.map(day => {
+        {data.days.slice(0, allDays ? undefined : 4).map(day => {
           const { Icon, label } = weather(day.code);
           return <li key={day.date}>
-            <time dateTime={day.date}>{dayFormat.format(new Date(day.date))}</time>
-            <span><Icon size={18} aria-hidden="true" />{label}</span>
-            <span aria-label={`Low ${celsius(day.low)}, high ${celsius(day.high)}`}>{celsius(day.low)}–{celsius(day.high)}</span>
+            <time dateTime={day.date}><strong>{weekday.format(new Date(day.date))}</strong> {shortDate.format(new Date(day.date))}</time>
+            <span className="daily-condition"><Icon size={26} aria-hidden="true" />{label}</span>
+            <span className="daily-temperature"><small>Max</small><strong>{celsius(day.high)}</strong></span>
+            <span className="daily-temperature"><small>Min</small><strong>{celsius(day.low)}</strong></span>
           </li>;
         })}
       </ul>
+      {data.days.length > 4 && <button className="daily-more" type="button" aria-expanded={allDays} onClick={() => setAllDays(!allDays)}>
+        {allDays ? "Show less" : "Show more"} <ChevronDown size={16} aria-hidden="true" />
+      </button>}
     </details>}
   </>;
 }

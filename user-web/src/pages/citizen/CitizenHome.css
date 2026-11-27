@@ -49,10 +49,15 @@
 .home-daily-forecast > summary::-webkit-details-marker { display:none; }
 .home-daily-forecast > summary svg:last-child { margin-left:auto; }
 .home-daily-forecast[open] > summary svg:last-child { transform:rotate(90deg); }
-.home-daily-forecast ul { margin:-10px 0 16px; padding:0 12px; border-radius:12px; background:#fff; list-style:none; }
-.home-daily-forecast li { display:grid; grid-template-columns:1fr 1fr auto; align-items:center; gap:8px; padding:10px 0; font-size:1rem; }
-.home-daily-forecast li + li { border-top:1px solid #d9e3eb; }
-.home-daily-forecast li span:nth-child(2) { display:flex; align-items:center; gap:5px; }
+.home-daily-forecast[open] { border-radius:20px; background:#f8fafc; box-shadow:var(--home-box-shadow); padding-bottom:8px; }
+.home-daily-forecast ul { display:grid; gap:8px; margin:8px 0; padding:0 10px; list-style:none; }
+.home-daily-forecast li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) repeat(2,minmax(0,.7fr)); align-items:center; gap:4px; padding:12px 6px; background:white; border:1px solid #dae0e5; border-radius:14px; font-size:.875rem; }
+.home-daily-forecast li time strong { display:block; }
+.daily-condition,.daily-temperature { display:grid; justify-items:center; gap:4px; text-align:center; overflow-wrap:anywhere; }
+.daily-temperature small { text-transform:uppercase; letter-spacing:.05em; }
+.daily-temperature + .daily-temperature { border-left:1px solid #dce1e5; }
+.daily-more { display:flex; align-items:center; justify-content:center; gap:6px; margin:auto; min-height:44px; background:transparent; border:0; color:inherit; font:inherit; cursor:pointer; }
+.daily-more[aria-expanded="true"] svg { transform:rotate(180deg); }
 .home-daily-forecast li svg { flex-shrink:0; color:var(--rf-blue-strong); }
 .rf-home-screen .home-weather-source { margin-top:12px; display:flex; flex-direction:column; gap:4px; }
 .rf-home-screen .home-weather-source small { color:#161616; font-size:12px; line-height:1.5; }

@@ -74,6 +74,8 @@ it("shows 24 hours, rain chances and seven days for each location selected on Ci
   expect(within(screen.getByRole("region", {name:"Warnings"})).getByText(/MET Malaysia/)).toBeVisible();
   expect(within(screen.getByRole("list", { name: "Chance of rain by hour" })).getAllByText("45%")).toHaveLength(24);
   await user.click(screen.getByText("7-day forecast"));
+  expect(within(screen.getByRole("list", { name: "Daily forecast" })).getAllByRole("listitem")).toHaveLength(4);
+  await user.click(screen.getByRole("button", {name:"Show more"}));
   expect(within(screen.getByRole("list", { name: "Daily forecast" })).getAllByRole("listitem")).toHaveLength(7);
 
   await user.type(screen.getByRole("searchbox"), "Kuala Lumpur");
