@@ -12,6 +12,7 @@ import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 import { WeatherWarningNotice } from '../../pages/citizen/WeatherWarningNotice';
+import { InAppNotice } from "../../components/InAppNotice";
 import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
 import { WeatherPushPreferenceSync } from '../../lib/WeatherPushPreferenceSync';
 import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weatherPreferenceSyncState';
@@ -89,10 +90,15 @@ function UserShellContent({ role }: { role: Role }) {
             `Weather notification town could not be saved. Your selected town remains ${selectedTown}.${weatherSync.confirmedArea ? ` Last confirmed notification town: ${weatherSync.confirmedArea}.` : ''}`}</p>
           {weatherSync.status === 'failed' && <button type="button" className="rf-button" onClick={retryWeatherPreferenceSync}>Retry notification town</button>}
         </div>}
-        {!volunteer && <WeatherWarningNotice uid={citizenUid} area={selectedTown} />}
-        {!volunteer && rescueEvents?.notice && <aside className="weather-notice" role="status" aria-label="New SOS update"><strong>{rescueEvents.notice.title}</strong><Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link><button type="button" onClick={rescueEvents.dismissNotice} aria-label="Dismiss SOS update">Dismiss</button></aside>}
         <Outlet />
       </main>
+      {!volunteer && <div className="rf-in-app-notices">
+        <WeatherWarningNotice uid={citizenUid} area={selectedTown} />
+        {rescueEvents?.notice && <InAppNotice key={rescueEvents.notice.id} label="New SOS update" closeLabel="Dismiss SOS update"
+          title={rescueEvents.notice.title} onDismiss={rescueEvents.dismissNotice}>
+          <Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link>
+        </InAppNotice>}
+      </div>}
       <BottomNavigation volunteer={volunteer} guest={!volunteer && (!session || session.role === "volunteer")} unreadRequests={unreadRequests} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer || session?.role === "volunteer"} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
     </div>

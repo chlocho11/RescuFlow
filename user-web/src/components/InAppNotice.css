@@ -1,0 +1,27 @@
+.rf-in-app-notices {
+  position:fixed; top:calc(env(safe-area-inset-top) + 12px); inset-inline:0;
+  z-index:40; display:grid; gap:8px; width:min(420px, calc(100% - 32px)); margin-inline:auto;
+  pointer-events:none;
+}
+.rf-in-app-notice {
+  display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:8px; align-items:start;
+  padding:8px 8px 8px 14px; border:1px solid rgb(255 255 255 / 80%); border-radius:18px;
+  background:#f5f7fa; color:#192630; box-shadow:0 8px 24px rgb(19 34 49 / 20%);
+  pointer-events:auto; overflow-wrap:anywhere;
+}
+@supports (backdrop-filter:blur(16px)) {
+  .rf-in-app-notice { background:rgb(247 249 252 / 87%); backdrop-filter:blur(16px) saturate(145%); }
+}
+.rf-in-app-notice strong { display:block; padding-top:5px; line-height:1.35; }
+.rf-in-app-notice a { display:inline-flex; align-items:center; min-height:44px; color:var(--rf-blue-strong); font-weight:600; }
+.rf-in-app-notice button {
+  display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%;
+  background:rgb(33 55 73 / 8%); color:inherit; cursor:pointer;
+}
+.rf-in-app-notice[data-closing="true"] { pointer-events:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .rf-in-app-notice { animation:in-app-notice-enter 300ms cubic-bezier(.2,.7,.2,1) both; }
+  .rf-in-app-notice[data-closing="true"] { animation:in-app-notice-exit 220ms ease-in both; }
+  @keyframes in-app-notice-enter { from { opacity:0; transform:translateY(-12px) scale(.98); } }
+  @keyframes in-app-notice-exit { to { opacity:0; transform:translateY(-8px) scale(.98); } }
+}

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import type { HomeArea } from './homeAreas';
 import { useOfficialWeatherWarnings } from './useOfficialWeatherWarnings';
 import { selectedForecastArea } from './selectedForecastArea';
+import { InAppNotice } from '../../components/InAppNotice';
 
 export function WeatherWarningNotice({ uid, area }: { uid?: string; area: HomeArea }) {
   const { feed } = useOfficialWeatherWarnings(uid ? area : undefined);
@@ -25,9 +26,12 @@ export function WeatherWarningNotice({ uid, area }: { uid?: string; area: HomeAr
     try { localStorage.setItem(scope, JSON.stringify([...new Set([...stored, ...entries.map(item => item.id)])].slice(-100))); } catch { /* Reading never requires persistent storage. */ }
   });
   if (!uid || reading || !pending.length) return null;
-  return <aside className="weather-notice" role="alert" aria-label="New official weather warning">
-    <strong>{pending[0].title} · {area}</strong>
+  return <InAppNotice key={JSON.stringify([scope, pending.map(item => item.id)])} urgent
+    label="New official weather warning" closeLabel="Dismiss weather notification"
+    title={`${pending[0].title} · ${area}`} onDismiss={reason => {
+      if (reason === "close") acknowledge();
+      else setDismissed(previous => [...previous, ...pending.map(item => `${scope}:${item.id}`)].slice(-100));
+    }}>
     <Link to={`/alerts?area=${encodeURIComponent(area)}`} onClick={acknowledge}>View warning{pending.length > 1 ? ` (${pending.length})` : ''}</Link>
-    <button type="button" onClick={acknowledge} aria-label="Dismiss weather notification">Dismiss</button>
-  </aside>;
+  </InAppNotice>;
 }
