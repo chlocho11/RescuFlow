@@ -183,9 +183,13 @@ it.each(["Google", "email/password"])("opens Home on first and later approved %s
   }
 }, 20000);
 
-it("offers a development preview without creating a Firebase session", async () => {
-  open("/access");
-  await userEvent.click(screen.getByRole("link", { name: "Skip login · development preview" }));
+it.each(["/access", "/login", "/signup", "/track", "/sos"])("omits the skip-login shortcut on %s", path => {
+  open(path);
+  expect(screen.queryByRole("link", { name: /Skip login/i })).not.toBeInTheDocument();
+});
+
+it("opens the direct development preview without creating a Firebase session", async () => {
+  open("/dev/preview");
   // This route loads the preview module lazily; allow cold compilation on Windows.
   expect(await screen.findByRole("heading", { name: "Screen previews" }, { timeout: 10000 })).toBeInTheDocument();
   await userEvent.click(screen.getByRole("link", { name: "Citizen profile" }));

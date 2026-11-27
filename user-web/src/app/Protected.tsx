@@ -48,7 +48,6 @@ export function Protected({
       <div className="access-prompt"><p>Create an account or sign in to submit and track your request.</p>
       <Link className="access-primary" to={`/access?returnTo=${encodeURIComponent(location.pathname)}`} state={location.state}>Sign in</Link>
       <Link className="access-google" to={`/access?intent=signup&returnTo=${encodeURIComponent(location.pathname)}`} state={location.state}>Sign up</Link>
-      {import.meta.env.DEV && <Link className="access-guest" to={`/dev/preview/${location.pathname === "/track" ? "track" : "sos"}`}>Skip login · development preview</Link>}
       <button className="access-guest" onClick={() => navigate("/", { replace: true })}>Not now</button></div>
     </Dialog>
   </>;

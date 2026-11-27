@@ -27,6 +27,5 @@ export function ChooseRole() {
     </fieldset>
     <button className="access-primary role-continue" onClick={() => navigate(`${role === "volunteer" ? "/volunteer" : ""}/${params.get("intent") === "signup" ? "signup" : "login"}${accessQuery(safeReturnTo(params.get("returnTo") ?? "/"))}`, { state: location.state })}>Continue</button>
     <Link className="access-guest" to="/">Continue as guest</Link>
-    {import.meta.env.DEV && <Link className="access-guest" to="/dev/preview">Skip login · development preview</Link>}
   </section>;
 }
