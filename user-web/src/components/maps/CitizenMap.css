@@ -271,3 +271,16 @@
 .map-town-filter li { display:flex; justify-content:space-between; align-items:center; min-height:44px; padding:0 12px; border-radius:8px; cursor:pointer; }
 .map-town-filter li:is(:hover,[aria-selected=true],[data-active=true]) { background:var(--rf-blue-soft); }
 @media(prefers-reduced-motion:reduce) { .playback-content { transition:none; } }
+.citizen-map-sheet,.map-playback-sheet { --sheet-gutter:16px; font-family:inherit; color:#202428; }
+.citizen-map-sheet { padding-inline:var(--sheet-gutter); }
+.citizen-map-sheet-content { margin-top:0; }
+.map-playback-sheet :is(.citizen-map-forecast,.citizen-map-radar) { padding:0 var(--sheet-gutter) 12px; font-size:14px; line-height:1.45; }
+.citizen-map-sheet-header,.forecast-player-heading { min-height:44px; padding:0; gap:8px; }
+.citizen-map-sheet-header h2 { margin:0; line-height:1.35; font-family:inherit; font-size:18px; font-weight:650; }
+.citizen-rain-filter { display:grid; gap:6px; margin:4px 0 12px; }
+.map-town-filter label { margin-bottom:4px; }
+.citizen-map-forecast .citizen-map-radar-playback { display:block; }
+.forecast-hour-track { position:relative; }
+.forecast-hour-dots { position:absolute; display:flex; justify-content:space-between; align-items:center; inset:0 9px; pointer-events:none; z-index:1; }
+.forecast-hour-dots i { width:3px; height:3px; border-radius:50%; background:#668098; }
+.citizen-map-forecast p[role=status] { min-height:1.45em; }

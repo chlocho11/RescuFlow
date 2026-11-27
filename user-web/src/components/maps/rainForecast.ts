@@ -162,7 +162,13 @@ export function createRainForecast(map: google.maps.Map, onState: (state: RainFo
     if (!state.times.length || !spatial || disposed) return;
     try {
       const padded = bounds();
-      if (padded && padded.map(value => value.toFixed(5)).join(',') !== viewKey) draw();
+      if (!padded) return;
+      if (!layer) { draw(); return; }
+      const nextKey = padded.map(value => value.toFixed(5)).join(',');
+      if (nextKey !== viewKey) {
+        spatial.updateCurrentBounds(padded);
+        viewKey = nextKey;
+      }
     } catch (error) { removeLayer(); fail(error instanceof Error ? error.message : 'Forecast area is unavailable.'); }
   }
   async function start() {

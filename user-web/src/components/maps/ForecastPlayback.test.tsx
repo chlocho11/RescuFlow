@@ -18,10 +18,8 @@ it('labels forecast times in MYT, keeps zero rainfall and separates the forecast
   expect(screen.getByRole('link', { name: /Open-Meteo/ })).toHaveAttribute('href', 'https://open-meteo.com/');
   expect(screen.queryByText(/RainViewer/)).toBeNull();
 });
-it('sends play, seek and reload actions to the controller', () => {
+it('sends hourly selection and reload actions to the controller', () => {
   const actions = handlers(); render(<ForecastPlayback state={ready} {...actions} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Play forecast' }));
-  expect(actions.onPlaying).toHaveBeenCalledWith(true);
   fireEvent.change(screen.getByRole('slider', { name: 'Forecast hour' }), { target: { value: '1' } });
   expect(actions.onHour).toHaveBeenCalledWith(1);
   fireEvent.click(screen.getByRole('button', { name: 'Reload forecast' }));
@@ -31,7 +29,7 @@ it('distinguishes loading, missing readings, stale data and source failure', () 
   const actions = handlers();
   const { rerender } = render(<ForecastPlayback state={null} {...actions} />);
   expect(screen.getByRole('status')).toHaveTextContent('Loading');
-  expect(screen.getByRole('button', { name: 'Play forecast' })).toBeDisabled();
+  expect(screen.getByRole('slider', { name: 'Forecast hour' })).toBeDisabled();
   rerender(<ForecastPlayback state={{ ...ready, stale: true, reading: { lat: 3, lng: 101, value: null } }} {...actions} />);
   expect(screen.getByText(/Rainfall unavailable at this point/)).toBeVisible();
   expect(screen.getByText(/out of date/i)).toBeVisible();

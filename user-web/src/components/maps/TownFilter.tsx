@@ -2,13 +2,14 @@ import { useId, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
 
-export function TownFilter({ value, onChange }: {value: HomeArea; onChange(town: HomeArea): void}) {
+export function TownFilter({ value, allowAll, onChange }: {value: HomeArea | "All stations"; allowAll?: boolean; onChange(town: HomeArea | "All stations"): void}) {
   const [query, setQuery] = useState<string | null>(null);
   const [index, setIndex] = useState(-1);
   const id = useId();
-  const towns = searchHomeAreas(query ?? "");
+  const towns: (HomeArea | "All stations")[] = searchHomeAreas(query ?? "");
+  if (allowAll && "all stations".includes((query ?? "").trim().toLowerCase())) towns.unshift("All stations");
   function close() { setQuery(null); setIndex(-1); }
-  function choose(town: HomeArea) { onChange(town); close(); }
+  function choose(town: HomeArea | "All stations") { onChange(town); close(); }
   return <div className="map-town-filter" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}>
     <label htmlFor={id}>Filter by</label>
     <div className="map-town-input"><input id={id} role="combobox" autoComplete="off" aria-autocomplete="list"

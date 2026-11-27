@@ -137,6 +137,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
   const [category, setCategory] = useState<CitizenMapKind>(initialCategory);
   const [activeStationId, setActiveStationId] = useState<string | null>(null);
+  const [allWater, setAllWater] = useState(false);
   const [stationArea, setStationArea] = useState<HomeArea>(area);
   const [refreshing, setRefreshing] = useState(false);
   const openedRecord = useRef(false);
@@ -216,14 +217,14 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     if (item.kind === "case" || item.kind !== category) return false;
     if (item.shelter && shelterArea !== "all" && item.shelter.state !== shelterArea) return false;
     const district = item.waterLevel?.district ?? item.rainfall?.district;
-    if (district) {
+    if (district && !(category === "station" && allWater)) {
       const town = homeAreas[stationArea];
       if (item.id === requestedRecord && stationArea === area) return true;
       return district.trim().toLowerCase() === town.district.toLowerCase() &&
         (stationArea === town.district || townDistanceKm(town, item.position) <= nearbyRadiusKm);
     }
     return true;
-  }), [records, mode, session, category, priority, shelterArea, stationArea, requestedRecord, area]);
+  }), [records, mode, session, category, priority, shelterArea, stationArea, allWater, requestedRecord, area]);
 
   const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id && (item.kind !== "case" || !!session)) : undefined;
 
@@ -382,10 +383,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       <div id="playback-content" className="playback-content" data-expanded={expanded} inert={!expanded}><div>
       {forecastActive && <ForecastPlayback state={forecastState}
         onHour={index => forecastController.current?.setHour(index)}
-        onPlaying={playing => forecastController.current?.setPlaying(playing)}
         onRetry={() => forecastController.current?.retry()} />}
       {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
-      <button className="map-panel-reload radar-reload" type="button" aria-label="Reload radar" onClick={radar.reload}><RefreshCw size={18} /></button>
+      <div className="citizen-map-sheet-header"><h2>Rain radar</h2><button className="map-panel-reload" type="button" aria-label="Reload radar" onClick={radar.reload}><RefreshCw size={18} /></button></div>
       {radar.status && <p role="status">{radar.status}</p>}
       {radar.frame && Array.isArray(radar.frames) && <>
         <div className="citizen-map-radar-stamp">
@@ -451,7 +451,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       {sheet.type === "list" ? <>
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
           {category === "station" && <small>High water appears red at or above each station’s JPS Warning level. Only recent readings are classified.</small>}
-          <TownFilter value={stationArea} onChange={town => {
+          <TownFilter allowAll={category === "station"} value={category === "station" && allWater ? "All stations" : stationArea} onChange={town => {
+            if (category === "station") setAllWater(town === "All stations");
+            if (town === "All stations") { setCenter(selangorForecastCenter); setZoom(8); setActiveStationId(null); return; }
             setStationArea(town); setCenter(homeAreas[town]); setZoom(12); setActiveStationId(null);
           }} />
         </div>}
