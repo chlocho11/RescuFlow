@@ -11,6 +11,7 @@ import { useHomeScroll } from "../homeScroll";
 import { navigationOrigin } from "../navigation";
 import { SideNavigation } from "../../components/navigation/SideNavigation";
 import { BottomNavigation } from "../../components/navigation/BottomNavigation";
+import { useWeatherBannerPreference } from "../../pages/common/weatherBannerPreference";
 import { WeatherWarningNotice } from '../../pages/citizen/WeatherWarningNotice';
 import { InAppNotice } from "../../components/InAppNotice";
 import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
@@ -51,6 +52,7 @@ function UserShellContent({ role }: { role: Role }) {
   const selectedTown = useSelectedForecastArea();
   const citizenUid = !volunteer && session?.role !== "volunteer" ? session?.uid : undefined;
   const weatherSync = useWeatherSyncState(citizenUid, selectedTown);
+  const banners = useWeatherBannerPreference(volunteer ? session?.uid : citizenUid, volunteer);
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
       {!volunteer && <WeatherPushPreferenceSync uid={citizenUid} area={selectedTown} />}
@@ -92,9 +94,9 @@ function UserShellContent({ role }: { role: Role }) {
         </div>}
         <Outlet />
       </main>
-      {!volunteer && <div className="rf-in-app-notices">
-        <WeatherWarningNotice uid={citizenUid} area={selectedTown} />
-        {rescueEvents?.notice && <InAppNotice key={rescueEvents.notice.id} label="New SOS update" closeLabel="Dismiss SOS update"
+      {(!volunteer || banners.enabled) && <div className="rf-in-app-notices">
+        {banners.enabled && <WeatherWarningNotice uid={volunteer ? session?.uid : citizenUid} area={selectedTown} volunteer={volunteer} />}
+        {!volunteer && rescueEvents?.notice && <InAppNotice key={rescueEvents.notice.id} label="New SOS update" closeLabel="Dismiss SOS update"
           title={rescueEvents.notice.title} onDismiss={rescueEvents.dismissNotice}>
           <Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link>
         </InAppNotice>}

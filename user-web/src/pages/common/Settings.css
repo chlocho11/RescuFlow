@@ -1,0 +1,11 @@
+.role-settings { display:grid; gap:18px; color:#222; }
+.role-settings h2 { margin:0 0 6px 4px; color:#525252; font-size:1rem; }
+.settings-group { background:white; border:1px solid #ddd; border-radius:16px; overflow:hidden; }
+.settings-item { display:flex; align-items:center; gap:12px; min-height:54px; padding:6px 14px; color:inherit; font-weight:600; text-decoration:none; }
+.settings-item > span { flex:1; }
+.settings-item > svg { color:#555; }
+.role-settings .ios-inset-group { margin:0; border:0; border-top:1px solid #eee; border-radius:0; box-shadow:none; }
+.role-settings .ios-footer-copy { margin:4px 14px 12px; color:#555; }
+.role-settings .ios-settings-icon { background:transparent; }
+.role-settings .notification-switch { flex:none; }
+.settings-item:focus-visible { outline:2px solid var(--rf-blue-strong); outline-offset:-3px; }

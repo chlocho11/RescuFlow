@@ -1,4 +1,4 @@
-import { Bell } from "lucide-react";
+import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { useEffect, useState } from "react";
 import { citizenPushConfigured, citizenPushEnabled, disableCitizenPush, enableCitizenPush, supportsCitizenPush } from "../../lib/citizenPush";
 import { retryWeatherPreferenceSync, useWeatherSyncState } from "../../lib/weatherPreferenceSyncState";
@@ -43,7 +43,7 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
   return <>
     <div className="ios-inset-group">
       <div className="ios-settings-row">
-        <span className="ios-settings-icon blue"><Bell size={20} aria-hidden="true" /></span>
+        <span className="ios-settings-icon blue"><QuickAccessIcon name="sos" /></span>
         <span>SOS &amp; weather notifications</span>
         <button type="button" role="switch" aria-label="SOS and weather notifications" aria-checked={enabled} className="notification-switch" disabled={!uid || !supported || (!citizenPushConfigured && !enabled) || busy || checking}
           onClick={() => void toggle()}><span aria-hidden="true" />{busy ? "Saving…" : checking ? "Checking…" : enabled ? "On" : "Off"}</button>

@@ -230,3 +230,5 @@ Volunteer Home and missions — Verified at 375 × 812 with an isolated mission 
 Volunteer Home and Missions palette — Reused the existing Icons8 SOS, checklist and map artwork. Checked the neutral cards and primary actions from waiting through completion at 375 × 812 in the local preview. Production build passed.
 
 Citizen and Volunteer Alerts — Checked All, Warnings and Updates at 375 × 812 using labelled example data. Citizen history expanded by case, Volunteer mission and application updates remained separate from warnings. Both pages fit without horizontal scrolling. Focused tests include ordering explicit Danger/Bahaya and Severe/Buruk headlines. Production build passed. [Phone comparison](reports/evidence/role-alerts/phone.jpg).
+
+Settings — Verified grouped Citizen and Volunteer screens at 375 × 812, toggled each role's local weather banner setting, reloaded to confirm persistence and followed the Replay guide links. Citizen browser push remains account- and permission-dependent. 12 focused tests passed. [Phone comparison](reports/evidence/role-settings/phone.jpg).
