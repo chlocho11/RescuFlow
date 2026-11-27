@@ -128,6 +128,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")}><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
       <Link state={navigationOrigin(location)} className="home-shortcut" to={awarenessPath(mapDestination(area, "shelter"))}><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
       <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
+      {!volunteer && !session && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><ClipboardList size={23} aria-hidden="true" /></span><span className="home-shortcut-copy"><strong>Already reported?</strong><small>Sign in to track your SOS</small></span><ChevronRight size={16} aria-hidden="true" /></Link>}
     </nav>
 
 
