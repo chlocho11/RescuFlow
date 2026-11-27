@@ -5,6 +5,7 @@ import { useSession } from "../../app/context";
 import { Link, useLocation } from "react-router";
 import { FloodHome } from "../common/FloodHome";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
+import { QuickAccess } from "../../components/navigation/QuickAccess";
 import type { HomeDataSource } from "../citizen/homeData";
 import { VolunteerMissionPanel } from "./VolunteerMissionPanel";
 import { volunteerHomeSource } from "./volunteerHomeData";
@@ -71,15 +72,11 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
         </Link>) : <p>{!snapshot ? "Loading cases…" : !summary ? "Case information unavailable." : "No approved cases are waiting."}</p>}
       </div>
     </section>
-    <section>
-      <h2>Quick Actions</h2>
-      <div className="volunteer-dashboard-actions">
-        <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="preparedness" /></span><span>Safety Guide</span></Link>
-        <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="checklist" /></span><span>My Missions</span></Link>
-        <Link state={navigationOrigin(location)} to="/volunteer/settings#town-preferences"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="favourite" /></span><span>Favourite places</span></Link>
-      </div>
-
-    </section>
+    <QuickAccess volunteer scope={`volunteer:${actorUid ? `account:${actorUid}` : "guest"}`} actions={[
+      { id: "preparedness", label: "Safety Guide", content: <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="preparedness" /></span><span>Safety Guide</span></Link> },
+      { id: "missions", label: "My Missions", content: <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="checklist" /></span><span>My Missions</span></Link> },
+      { id: "favourite", label: "Favourite places", content: <Link state={navigationOrigin(location)} to="/volunteer/settings#town-preferences"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="favourite" /></span><span>Favourite places</span></Link> },
+    ]} />
     {availability}
   </section>;
   return <>

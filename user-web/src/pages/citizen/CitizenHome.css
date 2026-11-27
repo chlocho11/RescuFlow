@@ -170,7 +170,6 @@
 .rf-home-screen .home-shortcut { padding:5px 0; scroll-snap-align:start; }
 .rf-home-screen .home-shortcut-icon { background:#eceef0; color:#191b20; }
 .rf-home-screen .home-shortcut strong { overflow-wrap:anywhere; font-size:.8125rem; }
-.home-quick-scroll-hint { display:flex; align-items:center; justify-content:flex-end; gap:3px; margin-top:5px; color:var(--home-muted); }
 .rf-home-screen .home-map-expand { display:grid; place-items:center; width:44px; height:44px; color:inherit; }
 @media (prefers-reduced-motion:no-preference) {
   .home-hero-weather { animation:forecast-cloud 4s ease-out both; }

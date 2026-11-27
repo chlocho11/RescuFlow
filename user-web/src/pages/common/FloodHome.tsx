@@ -1,6 +1,6 @@
 import { Maximize2, ChevronRight, CloudRain, Info, MapPin, TriangleAlert, Waves } from "lucide-react";
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { mapDestination, navigationOrigin } from "../../app/navigation";
 import { HomeWarnings } from "../citizen/HomeWarnings";
@@ -19,6 +19,7 @@ import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
 import { UpdatedAt } from '../../components/data/UpdatedAt';
 import { accessQuery } from "../auth/accessFlow";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
+import { QuickAccess } from "../../components/navigation/QuickAccess";
 
 const noMarkers: [] = [];
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
@@ -36,20 +37,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
-  const shortcuts = useRef<HTMLElement>(null);
-  const [shortcutsOverflow, setShortcutsOverflow] = useState(false);
-  const showShortcuts = !volunteer || !!primaryShortcut;
   const favouriteDestination = volunteer ? "/volunteer/settings#town-preferences"
     : session ? "/settings#town-preferences" : `/access${accessQuery("/settings#town-preferences")}`;
-  useEffect(() => {
-    const row = shortcuts.current;
-    if (!row) return;
-    const measure = () => setShortcutsOverflow(row.scrollWidth > row.clientWidth);
-    measure();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    observer?.observe(row);
-    return () => observer?.disconnect();
-  }, [showShortcuts]);
   const area = useSelectedForecastArea();
   const forecast = useLocationForecast(area, showLocationForecast);
   const observed = useTownObservations(area, showLocationForecast);
@@ -148,20 +137,16 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
 
     </>}
-    {showShortcuts && <section className="home-quick-panel" aria-labelledby="home-quick-title">
-      <h2 id="home-quick-title">Quick access</h2>
-    <nav ref={shortcuts} className="home-shortcuts" aria-label="Quick actions" aria-describedby={shortcutsOverflow ? "home-quick-scroll-hint" : undefined}>
-      {primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos" aria-label="SOS">
+    {(!volunteer || primaryShortcut) && <QuickAccess scope={`${variant}:${session?.uid ? `account:${session.uid}` : "guest"}`} actions={[
+      { id: "sos", label: volunteer ? "Active mission" : "SOS", content: primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos" aria-label="SOS">
         <span className="home-shortcut-icon"><QuickAccessIcon name="sos" /></span><strong>SOS</strong>
-      </Link>}
-      <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="preparedness" /></span><strong>Preparedness</strong></Link>
-      <Link className="home-shortcut" to={awarenessPath(mapDestination(area))} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="map" /></span><strong>Map</strong></Link>
-      <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="alarm" /></span><strong>Alarm</strong></Link>
-      <Link className="home-shortcut" to={favouriteDestination} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="favourite" /></span><strong>Favourite places</strong></Link>
-      {activeRequest && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="checklist" /></span><strong>Track active SOS</strong></Link>}
-    </nav>
-    {shortcutsOverflow && <small id="home-quick-scroll-hint" className="home-quick-scroll-hint">Scroll sideways for more <ChevronRight size={14} aria-hidden="true" /></small>}
-    </section>}
+      </Link> },
+      { id: "preparedness", label: "Preparedness", content: <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="preparedness" /></span><strong>Preparedness</strong></Link> },
+      { id: "map", label: "Map", content: <Link className="home-shortcut" to={awarenessPath(mapDestination(area))} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="map" /></span><strong>Map</strong></Link> },
+      { id: "alarm", label: "Alarm", content: <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="alarm" /></span><strong>Alarm</strong></Link> },
+      { id: "favourite", label: "Favourite places", content: <Link className="home-shortcut" to={favouriteDestination} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="favourite" /></span><strong>Favourite places</strong></Link> },
+      { id: "track", label: "Track active SOS", content: activeRequest && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="checklist" /></span><strong>Track active SOS</strong></Link> },
+    ]} />}
     {showLocationForecast ? <LocationForecastPanel area={area} forecast={forecast} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
       <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
       <div className="home-current-rain">
