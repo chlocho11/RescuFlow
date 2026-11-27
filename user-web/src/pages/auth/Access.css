@@ -24,13 +24,15 @@
 .access-switch { margin:30px 0; text-align:center; font-size:15px; color:#3f454a; }
 .access-switch a { color:#285d88; padding:12px 2px; display:inline-block; text-decoration:none; font-weight:600; }
 .role-page { background:#f6f6f6; }
-.role-page > header { margin:24px 0 16px; padding:20px; border-radius:20px; background:#fff; }
+.role-page > header { margin:24px 0 28px; padding:0; }
 .role-page h1 { margin:0; }
 .access-roles { min-inline-size:0; padding:0; border:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; }
 .access-roles label { display:grid; grid-template-rows:auto auto 1fr auto; justify-items:start; gap:8px; padding:14px; border:2px solid #dedede; border-radius:20px; background:#fff; cursor:pointer; transition:border-color 160ms,background-color 160ms; }
 .access-roles label.is-selected { border-color:#498fe5; background:#f4f8ff; }
 .access-roles label:focus-within { outline:2px solid #285d88; outline-offset:2px; }
-.role-art { display:grid; place-items:center; width:100%; min-height:88px; border-radius:12px; color:#285d88; background:#e9f1fc; }
+.role-art { display:block; width:calc(100% + 20px); margin:-8px -10px 6px; aspect-ratio:600 / 650; border-radius:12px; background:url('/role-scenes.png') left 38% / 200% auto no-repeat; transition:transform 180ms ease; }
+.role-art-volunteer { background-position:right 38%; }
+@media(prefers-reduced-motion:no-preference) { .is-selected .role-art { transform:translateY(-3px); } }
 .access-roles strong { font-size:1.25rem; overflow-wrap:anywhere; }
 .access-roles small { font-size:1rem; color:#3f454a; line-height:1.4; overflow-wrap:anywhere; }
 .access-roles input { width:20px; height:20px; margin:0; accent-color:#285d88; }
