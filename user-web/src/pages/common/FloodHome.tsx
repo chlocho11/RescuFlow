@@ -35,6 +35,20 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
+  const shortcuts = useRef<HTMLElement>(null);
+  const [shortcutsOverflow, setShortcutsOverflow] = useState(false);
+  const showShortcuts = !volunteer || !!primaryShortcut;
+  const favouriteDestination = volunteer ? "/volunteer/settings#town-preferences"
+    : session ? "/settings#town-preferences" : `/access${accessQuery("/settings#town-preferences")}`;
+  useEffect(() => {
+    const row = shortcuts.current;
+    if (!row) return;
+    const measure = () => setShortcutsOverflow(row.scrollWidth > row.clientWidth);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(row);
+    return () => observer?.disconnect();
+  }, [showShortcuts]);
   const area = useSelectedForecastArea();
   const forecast = useLocationForecast(area, showLocationForecast);
   const observed = useTownObservations(area, showLocationForecast);
