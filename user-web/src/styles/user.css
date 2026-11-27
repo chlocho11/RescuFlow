@@ -90,3 +90,11 @@
 }
 
 .volunteer-map-tabs { min-inline-size: min(216px, 100%); }
+
+.home-favourites-dialog-host .rf-dialog[open] {
+  position:fixed; inset:0; margin:auto; height:min(78dvh,620px); max-height:calc(100dvh - 32px);
+  box-sizing:border-box; display:flex; flex-direction:column; overflow:hidden;
+}
+.home-favourites-dialog-host .home-favourites-results {
+  flex:1; overflow-y:auto; min-height:0; align-content:start; overscroll-behavior:contain;
+}
