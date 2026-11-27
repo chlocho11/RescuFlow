@@ -1,9 +1,10 @@
 import { missionStatusLabel } from "../../components/missionStatusLabel";
-import { ArrowRight, ChevronRight, CircleAlert, Map, ShieldCheck, ClipboardList, Star } from "lucide-react";
+import { ArrowRight, ChevronRight, CircleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
 import { Link, useLocation } from "react-router";
 import { FloodHome } from "../common/FloodHome";
+import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import type { HomeDataSource } from "../citizen/homeData";
 import { VolunteerMissionPanel } from "./VolunteerMissionPanel";
 import { volunteerHomeSource } from "./volunteerHomeData";
@@ -59,7 +60,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
         <div><dt><Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active">Ongoing</Link></dt><dd>{summary?.ongoing ?? "—"}</dd></div>
         <div><dt><Link state={navigationOrigin(location)} to="/volunteer/missions?tab=completed">Completed</Link></dt><dd>{summary?.completed ?? "—"}</dd></div>
       </dl>
-      <Link state={navigationOrigin(location)} className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
+      <Link state={navigationOrigin(location)} className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><QuickAccessIcon name="map" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
     </div>
     <section>
       <div className="volunteer-dashboard-heading"><h2>Available Cases</h2><Link state={navigationOrigin(location)} to="/volunteer/missions">View All Cases <ChevronRight size={16} aria-hidden="true" /></Link></div>
@@ -73,9 +74,9 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     <section>
       <h2>Quick Actions</h2>
       <div className="volunteer-dashboard-actions">
-        <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><ShieldCheck size={24} /></span><span>Safety Guide</span></Link>
-        <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><ClipboardList size={24} /></span><span>My Missions</span></Link>
-        <Link state={navigationOrigin(location)} to="/volunteer/settings#town-preferences"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><Star size={24} /></span><span>Favourite places</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="preparedness" /></span><span>Safety Guide</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="checklist" /></span><span>My Missions</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/settings#town-preferences"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="favourite" /></span><span>Favourite places</span></Link>
       </div>
 
     </section>

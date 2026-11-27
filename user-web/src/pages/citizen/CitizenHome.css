@@ -118,6 +118,8 @@
 .rf-home-screen .home-shortcut > svg { display:none; }
 .rf-home-screen .home-shortcut strong { display:block; font-size:1rem; line-height:1.25; }
 .rf-home-screen .home-shortcut small { display:block; font-size:.875rem; line-height:1.35; color:var(--home-muted); }
+.home-shortcut-credit { color:var(--home-muted); font-size:.75rem; }
+.home-shortcut-credit a { color:inherit; }
 @media (hover:hover) { .rf-home-screen .home-shortcut:hover { background:var(--rf-blue-soft); } }
 @media (prefers-reduced-motion:no-preference) {
   .home-daily-forecast[open] ul { animation:forecast-reveal 180ms ease-out; }
