@@ -216,3 +216,5 @@ Open-source repositories for the references above are [Motion](https://github.co
 Shared segmented controls — Verified Alerts at 375 px in Chrome touch emulation. Switching to Warnings selected the gray pill with blue text, all controls measured 44 px high, and the row fit its container. User web production build passed.
 
 Phone segmented controls — At 375 × 812, selected Active on Track and Missions, Cases on the Volunteer map and Selangor on Shelters. All four rows fit without internal overflow. Track used the development preview, Shelters the public map, and the Volunteer components an isolated local render without a signed-in account. Captures are in reports/evidence/phone-segments.
+
+Citizen SOS and Track — Verified at 375 × 812 in the local development preview with simulated geolocation and a fictional SOS. Confirmed the point, reviewed the request, submitted, opened its matching case from the receipt, dismissed with Escape, filtered Completed and opened a separate example case. Case detail had no horizontal overflow. Ten focused tests and the production build passed. [Phone flow](reports/evidence/citizen-sos-track/flow.jpg).

@@ -79,3 +79,13 @@
 }
 .tracking-timeline-box li[aria-current="step"] strong { color:var(--rf-blue-strong); }
 .tracking-timeline-box li[aria-current="step"]::before { outline:3px solid var(--rf-blue-border); outline-offset:2px; }
+
+.track-case-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; }
+.track-case-heading h2 { flex:1 1 10rem; min-width:0; margin:0; font-size:1.25rem; line-height:1.3; overflow-wrap:anywhere; }
+.track-case-heading .track-status { max-width:none; border-radius:12px; }
+.tracking-detail .track-case-meta { margin:6px 0 2px; }
+.tracking-detail, .track-page { font-family:inherit; }
+.track-volunteer-person { display:flex; align-items:center; gap:12px; }
+.track-volunteer-person > span { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; background:var(--rf-blue-soft); color:var(--rf-blue-strong); font-weight:700; }
+.track-volunteer-person p { margin:2px 0 0; }
+.tracking-detail .tracking-timeline-box li:not(:last-child) { padding-bottom:12px; }

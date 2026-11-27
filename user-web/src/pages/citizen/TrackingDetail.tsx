@@ -21,12 +21,13 @@ export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; o
   const nextStages = record.status === "Under review" ? ["Admin review", "Assigned"] : record.status === "Approved" ? ["Assigned"] : [];
   const events = [...record.history, ...nextStages.filter(label => !record.history.some(event => event.label === label)).map(label => ({ label, at: undefined }))];
   return <article className="tracking-detail">
-    <small className="track-reference">Reference: {record.reference}</small><span className={`track-status is-${record.status.toLowerCase().replaceAll(" ", "-")}`}>{record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : missionStatusLabel(record.status)}</span>
-    <h2>{record.title || title}</h2>
+    <div className="track-case-heading"><h2>{record.title || title}</h2><span className={`track-status is-${record.status.toLowerCase().replaceAll(" ", "-")}`}>{record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : missionStatusLabel(record.status)}</span>
+    </div>
     <p className="track-case-meta">{record.area} · Submitted {requestTime(record.submittedAt)}</p>
+    <small className="track-reference">Reference: {record.reference}</small>
     <StatusTimeline events={events} formatTime={requestTime} />
     {assigned && record.volunteer && <section className="tracking-white-box"><h3>Your Volunteer</h3>
-      <strong>{record.volunteer.name}</strong>{record.volunteer.operationalId && <p>Volunteer ID: {record.volunteer.operationalId}</p>}
+      <div className="track-volunteer-person"><span aria-hidden="true">{record.volunteer.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span><div><strong>{record.volunteer.name}</strong>{record.volunteer.operationalId && <p>Volunteer ID: {record.volunteer.operationalId}</p>}</div></div>
     </section>}
     {record.status === "Under review" && <p>Your request was received. An Admin will review it.</p>}
     {record.status === "Approved" && <p>An Admin approved your request. A Volunteer has not been assigned yet.</p>}
