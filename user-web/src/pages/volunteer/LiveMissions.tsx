@@ -1,7 +1,7 @@
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
 import { MissionResources } from '../../features/mission-resources/MissionResources';
 import { useEffect, useRef, useState } from "react";
-import { LifeBuoy, Navigation } from "lucide-react";
+import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
 import { MobilePage } from "../../app/layouts/MobilePage";
 import { useSession } from "../../app/context";
@@ -66,7 +66,7 @@ function MissionDetails({ mission, busy, save, decline }: {
         <StatusTimeline events={["Accepted", "On the way", "Assistance in progress", "Completed"].map((label, index) => ({ label, confirmed: index <= missionStages.indexOf(status) }))} formatTime={value => value} />
         {next && <button type="button" className="volunteer-case-update" disabled={busy} onClick={() => save(next)}>{busy ? "Updating…" : progress[next].action}</button>}
       </section>
-      {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><Navigation size={17} aria-hidden="true" /> Navigate with Google Maps</a>}
+      {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><QuickAccessIcon name="map" /> Navigate with Google Maps</a>}
     </>}
     {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} />}
     {status !== "approved" && <RescueCommunication reference={mission.reference} completed={status === "completed"} />}
@@ -219,7 +219,7 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
       {approvalRequired && <p>An approved Volunteer application is required. <Link to="/volunteer/application-status">Check application status</Link></p>}
       {!approvalRequired && !error && shown?.length === 0 && <p className="volunteer-mission-card">{tab === "available" ? "No approved missions are available." : tab === "completed" ? "No completed missions yet." : "No active missions yet."}</p>}
       {shown?.map(mission => <article className="volunteer-mission-card mission-summary" key={mission.reference}>
-        <span className="mission-summary-icon" aria-hidden="true"><LifeBuoy size={26}/></span>
+        <span className="mission-summary-icon" aria-hidden="true"><QuickAccessIcon name={mission.status === "approved" ? "sos" : "checklist"} /></span>
         <div className="mission-summary-copy">
           <header><h2>{mission.emergency}</h2><span className="volunteer-mission-status" data-status={mission.status}>{missionStatus(mission)}</span></header>
           <p>{mission.people} {mission.people === 1 ? "person" : "people"} reported</p>

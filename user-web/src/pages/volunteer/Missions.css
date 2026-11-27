@@ -2,6 +2,19 @@
 .volunteer-mission-card.mission-summary { grid-template-columns:auto minmax(0,1fr); align-items:start; }
 .mission-summary-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--rf-blue-soft); color:var(--rf-blue-strong); }
 .mission-summary-copy { display:grid; gap:6px; min-width:0; }
-.volunteer-case-sheet .volunteer-case-actions .volunteer-case-primary { background:var(--rf-blue-strong); border-color:var(--rf-blue-strong); }
+.volunteer-case-sheet .volunteer-case-actions .volunteer-case-primary { background:#252525; border-color:#252525; }
 @media(prefers-reduced-motion:no-preference) { .rf-dialog[open]:has(.volunteer-case-sheet) { animation:mission-sheet-in 180ms ease-out; } }
 @keyframes mission-sheet-in { from { opacity:0; transform:translateY(8px); } }
+
+.volunteer-dashboard h2, .volunteer-dashboard dt a, .volunteer-dashboard .volunteer-dashboard-counts dd,
+.volunteer-dashboard-active, .volunteer-dashboard-heading a, .volunteer-case-open { color:#222; }
+.volunteer-dashboard .volunteer-dashboard-map, .volunteer-mission-toolbar .rf-button,
+.volunteer-case-sheet .volunteer-case-route {
+  background:#fff; border:1px solid #d6d6d6; color:#222;
+}
+.volunteer-dashboard .volunteer-dashboard-action-icon, .mission-summary .mission-summary-icon,
+.volunteer-case-progress .tracking-timeline-box { background:#f2f2f2; color:#222; }
+.volunteer-case-sheet .volunteer-case-update { background:#252525; color:#fff; }
+.volunteer-missions .volunteer-mission-status { background:#eee; color:#333; }
+.volunteer-case-progress .tracking-timeline-box li.is-confirmed::before { border-color:#333; background:#333; }
+.volunteer-case-progress .tracking-timeline-box li[aria-current=step]::before { border-color:var(--rf-blue-strong); background:var(--rf-blue-strong); }
