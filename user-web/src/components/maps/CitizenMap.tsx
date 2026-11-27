@@ -1,5 +1,5 @@
 import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, CloudSun, Radar, Crosshair, House, Layers, Minus, Pause, Play, Plus, Waves, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, CloudRain, CloudSun, Radar, Crosshair, RefreshCw, House, Layers, Minus, Pause, Play, Plus, Waves, X } from "lucide-react";
 
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
@@ -135,8 +135,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
   const [category, setCategory] = useState<CitizenMapKind>(initialCategory);
   const [activeStationId, setActiveStationId] = useState<string | null>(null);
-  const [stationScope, setStationScope] = useState<"nearby" | "all">(requestedRecord || jpsPilot ? "all" : "nearby");
-  const [rainDistrict, setRainDistrict] = useState("all");
+  const [stationArea, setStationArea] = useState<HomeArea>(area);
+  const [refreshing, setRefreshing] = useState(false);
+  const openedRecord = useRef(false);
   const [shelterArea, setShelterArea] = useState("all");
 
   const lifetime = useRef({ mounted: true, locationVersion: 0 });
@@ -182,15 +183,16 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     const controller = new AbortController();
 
+    setRefreshing(true);
     void dataSource.load({ signal: controller.signal, includeLocalRiver }).then(snapshot => {
 
       if (!controller.signal.aborted) {
         setData(snapshot); setError(false);
         const requestedStation = snapshot.records.find(record => record.id === requestedRecord && (record.waterLevel || record.rainfall || record.shelter));
-        if (requestedStation) pickRecord(requestedStation);
+        if (requestedStation && !openedRecord.current) { openedRecord.current = true; pickRecord(requestedStation); }
       }
 
-    }).catch(() => { if (!controller.signal.aborted) setError(true); });
+    }).catch(() => { if (!controller.signal.aborted) setError(true); }).finally(() => { if (!controller.signal.aborted) setRefreshing(false); });
 
     return () => controller.abort();
 
@@ -210,21 +212,21 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const items = useMemo(() => records.filter(item => {
     if (mode === "Cases") return !!session && item.kind === "case" && (priority === "All" || item.status === priority);
     if (item.kind === "case" || item.kind !== category) return false;
-    if (item.rainfall && rainDistrict !== "all" && rainDistrict !== `${item.rainfall.state}:${item.rainfall.district}`) return false;
     if (item.shelter && shelterArea !== "all" && item.shelter.state !== shelterArea) return false;
-    if ((item.waterLevel || item.rainfall) && stationScope === "nearby") {
-      return stationReadingStatus(item, displayTime) === "Recent" && townDistanceKm(homeAreas[area], item.position) <= nearbyRadiusKm;
+    const district = item.waterLevel?.district ?? item.rainfall?.district;
+    if (district) {
+      const town = homeAreas[stationArea];
+      if (item.id === requestedRecord && stationArea === area) return true;
+      return district.trim().toLowerCase() === town.district.toLowerCase() &&
+        (stationArea === town.district || townDistanceKm(town, item.position) <= nearbyRadiusKm);
     }
     return true;
-  }), [records, mode, session, category, priority, rainDistrict, shelterArea, stationScope, area, displayTime]);
+  }), [records, mode, session, category, priority, shelterArea, stationArea, requestedRecord, area]);
 
   const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id && (item.kind !== "case" || !!session)) : undefined;
 
-  const rainDistricts = [...new Map(records.filter(item => item.rainfall).map(item => {
-    const rain = item.rainfall!;
-    return [`${rain.state}:${rain.district}`, `${rain.state === "SEL" ? "Selangor" : "KL listing"} · ${rain.district}`];
-  })).entries()].sort((a, b) => a[1].localeCompare(b[1]));
-  const listItems = [...items].sort((a, b) => townDistanceKm(homeAreas[area], a.position) - townDistanceKm(homeAreas[area], b.position) || a.title.localeCompare(b.title));
+  const sortCentre = homeAreas[category === "station" || category === "rainfall" ? stationArea : area];
+  const listItems = [...items].sort((a, b) => townDistanceKm(sortCentre, a.position) - townDistanceKm(sortCentre, b.position) || a.title.localeCompare(b.title));
 
   useLayoutEffect(() => {
     if (!expanded || !activeStationId || sheet.type !== "list") return;
@@ -335,11 +337,11 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
           setRadarCenter(null);
           setForecastEnabled(false);
           setRadarEnabled(value => !value);
-        }}><Radar size={22} aria-hidden="true" /></button>}
+        }}><Radar size={22} aria-hidden="true" /><span>Radar</span></button>}
       {layerOptions.map(({ kind, label, buttonLabel, icon: Icon }) => <button key={kind} type="button" ref={kind === 'forecast' ? forecastToggleRef : undefined}
         className="citizen-map-tool citizen-map-layer-button" title={buttonLabel} aria-label={label} aria-pressed={kind === 'forecast' ? forecastActive : !radarActive && !forecastActive && category === kind}
         onClick={() => toggleLayer(kind)}>
-        <Icon size={22} aria-hidden="true" />
+        <Icon size={22} aria-hidden="true" /><span>{buttonLabel}</span>
       </button>)}
 
     </div> : <aside className="citizen-map-filters">
@@ -380,6 +382,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
       onClose={() => { setForecastEnabled(false); if (category === 'forecast') setCategory('station'); setExpanded(false); forecastToggleRef.current?.focus(); }} />}
 
     {radarActive && <section className="citizen-map-radar" aria-label="Radar playback">
+      <button className="map-panel-reload radar-reload" type="button" aria-label="Reload radar" onClick={radar.reload}><RefreshCw size={18} /></button>
       {radar.status && <p role="status">{radar.status}</p>}
       {radar.frame && Array.isArray(radar.frames) && <>
         <div className="citizen-map-radar-stamp">
@@ -424,7 +427,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
       <button ref={toggleRef} className="citizen-map-sheet-toggle" type="button" aria-label={expanded ? "Collapse map information" : "Expand map information"} aria-expanded={expanded} aria-controls="citizen-map-sheet-content" onClick={() => setExpanded(value => !value)}>
 
-        <span className="citizen-map-grabber" aria-hidden="true" />{!expanded && <strong>{groupLabels[category]}</strong>}{expanded ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+        <span className="citizen-map-grabber" aria-hidden="true" />{!expanded && <strong>{groupLabels[category]}</strong>}
 
       </button>
 
@@ -441,29 +444,26 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
           </select>
         </label>}
 
+        <button className="map-panel-reload" type="button" aria-label="Reload map information" disabled={refreshing} onClick={() => setRetry(value => value + 1)}><RefreshCw size={18} /></button>
       </div>
 
       {sheet.type === "list" ? <>
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
-          <label>Station coverage<select value={stationScope} onChange={event => setStationScope(event.target.value === "all" ? "all" : "nearby")}>
-            <option value="nearby">Recent readings within {nearbyRadiusKm} km</option><option value="all">All stations</option>
+          <label>Filter by<select value={stationArea} onChange={event => {
+            const town = resolveHomeArea(event.target.value);
+            setStationArea(town); setCenter(homeAreas[town]); setZoom(12); setActiveStationId(null);
+          }}>
+            {Object.keys(homeAreas).sort().map(town => <option key={town}>{town}</option>)}
           </select></label>
-        </div>}
-        {category === "rainfall" && rainDistricts.length > 0 && <div className="citizen-rain-filter">
-          <label>Rainfall district<select value={rainDistrict} onChange={event => setRainDistrict(event.target.value)}>
-            <option value="all">All districts</option>
-            {rainDistricts.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-          </select></label>
-          <small>JPS-reported last-hour totals · Nearest to selected location first</small>
         </div>}
         {path === "/map" && category === "warning" && expanded &&
           <FloodHubForecasts area={resolveHomeArea(params.get("area"))} />}
         {category === "warning" && data?.officialWarningCheck
           ? <div><p>{data.officialWarningCheck.description}</p><a href={data.officialWarningCheck.url} target="_blank" rel="noreferrer">Open official JPS Flood Alert</a></div>
           : category === "station" && data?.riverUnavailable
-            ? <p>Water level readings are unavailable. Choose All stations to see locations with missing readings.</p>
+            ? <p>Water level readings are unavailable.</p>
             : category === "rainfall" && data?.rainfallUnavailable
-              ? <p>Rainfall readings are unavailable. Choose All stations to see locations with missing readings.</p>
+              ? <p>Rainfall readings are unavailable.</p>
               : category === "shelter" && data?.sheltersUnavailable
                 ? <p>Shelter information could not be verified. <a href="https://infobencanajkmv2.jkm.gov.my/landing/index.php" target="_blank" rel="noreferrer">Check JKM</a></p>
                 : !listItems.length && <p>{error ? "Map information could not load." : data ? category === "shelter" ? "No active shelters reported in this area." : "No information available in this category." : "Loading map information…"}</p>}

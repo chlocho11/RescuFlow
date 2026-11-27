@@ -4,6 +4,7 @@ import { loadRadarFrames, readRadarCoverage, type RadarFrame } from "./rainViewe
 type Coverage = "covered" | "missing" | "error";
 
 export function useRainRadar(enabled: boolean, { lat, lng }: google.maps.LatLngLiteral) {
+  const [revision, setRevision] = useState(0);
   const [frames, setFrames] = useState<RadarFrame[] | "error" | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -24,7 +25,7 @@ export function useRainRadar(enabled: boolean, { lat, lng }: google.maps.LatLngL
       setFrames(result);
     }).catch(() => { if (!controller.signal.aborted) setFrames("error"); });
     return () => controller.abort();
-  }, [enabled]);
+  }, [enabled, revision]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -35,7 +36,7 @@ export function useRainRadar(enabled: boolean, { lat, lng }: google.maps.LatLngL
       if (!controller.signal.aborted) setCoverage({ lat, lng, value: "error" });
     });
     return () => controller.abort();
-  }, [enabled, lat, lng]);
+  }, [enabled, lat, lng, revision]);
 
   useEffect(() => {
     if (!enabled || !playing || coverageStatus !== "covered" || !Array.isArray(frames) || frames.length < 2) return;
@@ -44,6 +45,7 @@ export function useRainRadar(enabled: boolean, { lat, lng }: google.maps.LatLngL
   }, [enabled, playing, frames, coverageStatus]);
 
   return {
+    reload: () => { setPlaying(false); setFrames(null); setCoverage(null); setRevision(value => value + 1); },
     frames,
     index,
     playing,

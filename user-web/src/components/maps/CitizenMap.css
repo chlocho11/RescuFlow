@@ -48,7 +48,7 @@
 
 .citizen-map-flood-layers { position:absolute; z-index:5; top:88px; left:10px; display:flex; flex-direction:column; gap:7px; max-height:calc(100% - var(--map-sheet-height) - 88px); overflow:auto; padding:4px; scrollbar-width:none; }
 .citizen-map.has-radar .citizen-map-flood-layers { max-height:calc(100% - 224px); }
-.citizen-map-flood-layers .citizen-map-tool { width:46px; height:46px; min-height:46px; border-radius:14px; }
+.citizen-map-flood-layers .citizen-map-tool { width:68px; height:auto; min-height:50px; border-radius:14px; }
 .citizen-map-flood-layers small { align-self:center; max-width:66px; padding:2px 4px; border-radius:4px; background:#fff; color:var(--rf-blue-strong); font-size:10px; text-align:center; }
 .citizen-map-layer-button { flex:none; flex-direction:column; gap:3px; padding:5px 3px; font-size:10px; font-weight:700; line-height:1.1; }
 .citizen-map-layer-button svg { flex:none; }
@@ -248,3 +248,8 @@
 .citizen-rain-filter label,.citizen-shelter-area select { font-size:1rem; }
 .citizen-shelter-area select { min-height:44px; }
 .citizen-water-row { scroll-margin-block:48px 8px; }
+
+.map-panel-reload { display:grid; place-items:center; width:44px; height:44px; flex:none; border:0; border-radius:12px; background:transparent; color:inherit; cursor:pointer; }
+.map-panel-reload:disabled { opacity:.5; }
+.citizen-map-radar .radar-reload { align-self:end; margin-left:auto; }
+.forecast-player-heading strong { margin-right:auto; }

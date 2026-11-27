@@ -1,4 +1,4 @@
-import { Pause, Play, X } from 'lucide-react';
+import { Pause, Play, RefreshCw, X } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { RainForecastState } from './rainForecast';
 import { UpdatedAt } from '../data/UpdatedAt';
@@ -19,6 +19,7 @@ export function ForecastPlayback({ state, onHour, onPlaying, onRetry, onClose }:
   return <section className="citizen-map-forecast" aria-label="Rain forecast playback">
     <div className="forecast-player-heading"><strong>Rain forecast <small>mm/h</small></strong>
       <button type="button" aria-label="Close forecast" onClick={onClose}><X size={18} /></button>
+      <button type="button" aria-label="Reload forecast" onClick={onRetry}><RefreshCw size={18} /></button>
     </div>
     <div className="forecast-player-time">{active ? <time dateTime={active}>{time(active)}</time> : 'Upcoming hourly rain'}</div>
     <div className="citizen-map-radar-playback">

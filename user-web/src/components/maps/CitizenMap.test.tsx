@@ -108,10 +108,10 @@ describe("Citizen map browsing", () => {
         meta: "JPS · Last observed 20 Nov 2026, 10:00 am MYT", rainfall: { state: "WLH", district: "Kuala Lumpur", oneHourMm: null, observedAt: null, retrievedAt: null } },
     ] }) };
     render(<MemoryRouter initialEntries={["/map?category=rainfall"]}><CitizenMap dataSource={rainSource} /></MemoryRouter>);
-    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Station coverage" }), "all");
+    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Filter by" }), "Subang Jaya");
     const row = await screen.findByRole("button", { name: /Nearby rain gauge.*Last hour: 0.0 mm/ });
     expect(row).toHaveTextContent("Last updated:");
-    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Rainfall district" }), "SEL:Petaling");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Filter by" }), "Subang Jaya");
     expect(screen.queryByRole("button", { name: /KL rain gauge.*Unavailable/ })).toBeNull();
     await userEvent.click(row);
     expect(screen.getByRole("button", { name: "Expand map information" })).toHaveFocus();
@@ -126,7 +126,7 @@ describe("Citizen map browsing", () => {
       fields: [{ label: "Level", value: "2.51 m" }],
     }] }) };
     render(<MemoryRouter initialEntries={["/map?category=station"]}><CitizenMap dataSource={riverSource} /></MemoryRouter>);
-    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Station coverage" }), "all");
+    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Filter by" }), "Klang");
     const row = await screen.findByRole("button", { name: /Sg. Rasau.*2.51 m/ });
     expect(row).toHaveTextContent("Last updated:");
     await userEvent.click(row);
@@ -144,7 +144,7 @@ describe("Citizen map browsing", () => {
     ] })));
     try {
       render(<MemoryRouter initialEntries={["/map?area=Klang&category=station"]}><CitizenMap /></MemoryRouter>);
-    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Station coverage" }), "all");
+    await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Filter by" }), "Klang");
       expect(await screen.findByText("Pin Sg. Rasau di Taman Desa Kemuning", {}, { timeout: 10000 })).toBeVisible();
       expect(screen.getByText("2.51 m")).toBeVisible();
       await userEvent.click(screen.getByText("Pin Sg. Rasau di Taman Desa Kemuning"));
