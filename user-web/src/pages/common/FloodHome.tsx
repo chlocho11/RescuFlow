@@ -1,8 +1,9 @@
-import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, MapPin, Megaphone, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
+import { ArrowUpRight, ChevronRight, ClipboardList, CloudRain, House, Info, Bookmark, Map, MapPin, Megaphone, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { isHomeArea, mapDestination, navigationOrigin } from "../../app/navigation";
+import { readFavouriteTowns } from "./favouriteTowns";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource } from "../citizen/homeData";
@@ -12,7 +13,7 @@ import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { LocationForecast } from "../citizen/LocationForecast";
 import { OfficialWeatherWarnings } from '../citizen/OfficialWarningAlerts';
 import { useOfficialWeatherWarnings } from '../citizen/useOfficialWeatherWarnings';
-import { NearbyTownReadings } from '../citizen/NearbyTownReadings';
+import { NearbyTownReadings, type TownObservations } from '../citizen/NearbyTownReadings';
 import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
 import { UpdatedAt } from '../../components/data/UpdatedAt';
 
@@ -27,12 +28,14 @@ function SourceTime({ value }: { value: string | null }) {
 }
 type LoadState = { key: string; status: "ready"; data: HomeSnapshot } | { key: string; status: "error" };
 
-export function FloodHome({ dataSource = homeDataSource, variant = "citizen", controls, primaryShortcut, beforeForecast, afterForecast, showLocationForecast = false }: { dataSource?: HomeDataSource; variant?: "citizen" | "volunteer"; controls?: ReactNode; primaryShortcut?: ReactNode; beforeForecast?: ReactNode; afterForecast?: ReactNode; showLocationForecast?: boolean }) {
+export function FloodHome({ dataSource = homeDataSource, variant = "citizen", controls, primaryShortcut, beforeForecast, showLocationForecast = false }: { dataSource?: HomeDataSource; variant?: "citizen" | "volunteer"; controls?: ReactNode; primaryShortcut?: ReactNode; beforeForecast?: ReactNode; showLocationForecast?: boolean }) {
   const location = useLocation();
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
   const area = useSelectedForecastArea();
+  const [observations, setObservations] = useState<TownObservations>();
+  const observed = observations?.area === area ? observations : undefined;
   const uid = volunteer ? null : session?.uid || null;
   const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
   const ownedRequest = useHomeRequest(ownedRequestEnabled ? uid ?? undefined : undefined);
@@ -58,14 +61,23 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const content = result?.status === "ready" ? result.data.content : undefined;
   const warnings = content?.weatherWarnings;
   const liveWarnings = dataSource === homeDataSource && showLocationForecast;
-  const official = useOfficialWeatherWarnings(liveWarnings ? area : undefined);
+  const favouriteTowns = readFavouriteTowns(uid ?? undefined);
+  const [warningSelection, setWarningSelection] = useState("");
+  const warningArea = favouriteTowns.find(town => town === warningSelection) ?? area;
+  const official = useOfficialWeatherWarnings(liveWarnings ? warningArea : undefined);
 
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
     {controls}
     {beforeForecast}
 
-    {liveWarnings ? <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} /> : warnings ? warnings.status === "ready" && warnings.entries.length > 0 ?
+    {liveWarnings ? <>
+      {uid && <label className="home-warning-location">Warnings for<select value={favouriteTowns.includes(warningArea) && warningSelection === warningArea ? warningArea : ""} onChange={event => setWarningSelection(event.target.value)}>
+        <option value="">Current location · {area}</option>
+        <optgroup label="Favourite locations">{favouriteTowns.map(town => <option key={town} value={town}>{town}</option>)}</optgroup>
+      </select></label>}
+      <OfficialWeatherWarnings area={warningArea} feed={official.feed} onRetry={official.retry} />
+    </> : warnings ? warnings.status === "ready" && warnings.entries.length > 0 ?
       <section className="home-advisory has-warning" aria-labelledby="home-advisory-title">
       <span className="home-advisory-icon"><TriangleAlert size={21} aria-hidden="true" /></span>
       <div>
@@ -92,10 +104,19 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </div>
     </section>}
 
-    {showLocationForecast && <section className="home-measured-reading" aria-label="Measured rainfall">
-      <CloudRain size={24} aria-hidden="true" /><div><h2>Measured rainfall</h2><strong>{rainfall?.label ?? (!result ? "Loading�" : "No current rainfall measurement")}</strong>
-      {rainfall && <><p>{rainfall.detail}</p><small>{rainfall.source}</small><UpdatedAt value={rainfall.observedAt ?? rainfall.fetchedAt} /></>}</div>
-    </section>}
+    {showLocationForecast ? <section className="home-observed-panel" aria-label="Measured flood conditions">
+      {(["rainfall", "river"] as const).map(kind => {
+        const item = observed?.[kind];
+        const Icon = kind === "rainfall" ? CloudRain : Waves;
+        const stale = item && observed && observed.now - Date.parse(item.observedAt) >= 30 * 60000;
+        return <Link className="home-measured-reading" key={kind} state={navigationOrigin(location)} to={awarenessPath(mapDestination(area, kind === "rainfall" ? "rainfall" : "station", item?.record.id))}>
+          <Icon size={24} aria-hidden="true" /><div><h2>{kind === "rainfall" ? "Measured rainfall" : "River level"}</h2>
+            <strong>{item?.value ?? (kind === "river" ? "No current observation" : "No current rainfall measurement")}</strong>
+            {item && <><p>{item.record.title}</p><small>JPS · {stale ? "Stale reading" : "Recent reading"}</small><UpdatedAt value={item.observedAt} /></>}
+          </div>
+        </Link>;
+      })}
+    </section> : <>
     <Link state={navigationOrigin(location)} className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
       <Waves size={22} />
       <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
@@ -104,13 +125,16 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </Link>
     {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
 
-    {!volunteer && <section className="home-quick-panel" aria-labelledby="home-quick-title">
+    </>}
+    {(!volunteer || primaryShortcut) && <section className="home-quick-panel" aria-labelledby="home-quick-title">
       <h2 id="home-quick-title">Quick access</h2>
     <nav className="home-shortcuts" aria-label="Quick actions">
       {primaryShortcut || (request?.status === "ready" ? <Link state={navigationOrigin(location)} className="home-shortcut" to="/track"><span className="home-shortcut-icon"><ClipboardList size={23} /></span><strong>Track active SOS</strong></Link> : <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>)}
       <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")}><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
       <Link state={navigationOrigin(location)} className="home-shortcut" to={awarenessPath(mapDestination(area, "shelter"))}><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
       <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
+      {!volunteer && <Link className="home-shortcut" to={session ? "/settings#town-preferences" : "/access?returnTo=%2Fsettings%23town-preferences"} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Bookmark size={23} aria-hidden="true" /></span><strong>Favourite places</strong></Link>}
+      <Link className="home-shortcut" to={awarenessPath(mapDestination(area))} state={navigationOrigin(location)}><span className="home-shortcut-icon"><Map size={23} aria-hidden="true" /></span><strong>Map</strong></Link>
       {!volunteer && !session && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><ClipboardList size={23} aria-hidden="true" /></span><span className="home-shortcut-copy"><strong>Already reported?</strong><small>Sign in to track your SOS</small></span><ChevronRight size={16} aria-hidden="true" /></Link>}
     </nav>
     </section>}
@@ -136,22 +160,22 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </div>
     </section>}
 
-    {afterForecast ?? <>
+    <>
 
 
 
 
-    <section className="home-map-section" aria-labelledby="home-map-title">
+    {!volunteer && <section className="home-map-section" aria-labelledby="home-map-title">
       <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link state={navigationOrigin(location)} to={awarenessPath(mapDestination(area))}>Open map <ArrowUpRight size={15} /></Link></div>
       <div className="home-map-preview" aria-label={`Map preview of ${area}`}>
         <GoogleBasemap items={noMarkers} onSelect={() => {}} zoom={12} center={homeAreas[area]} />
       </div>
       <div className="home-map-caption"><MapPin size={14} /><span>{area}, {area === "Kuala Lumpur" ? "Federal Territory of Kuala Lumpur" : "Selangor"}</span><span>Basemap</span></div>
-    </section>
+    </section>}
 
     <section className="home-nearby" aria-labelledby="home-nearby-title">
-      <div className="home-section-heading"><h2 id="home-nearby-title">{liveWarnings ? 'Nearby updates' : 'Nearby warnings'}</h2><Link state={navigationOrigin(location)} to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
-      {liveWarnings ? <NearbyTownReadings area={area} /> : <div className="home-nearby-group">
+      <div className="home-section-heading"><h2 id="home-nearby-title">{liveWarnings || volunteer ? 'Nearby updates' : 'Nearby warnings'}</h2><Link state={navigationOrigin(location)} to={awarenessPath(`/alerts?area=${encodeURIComponent(area)}`)}>All alerts <ChevronRight size={15} /></Link></div>
+      {liveWarnings || volunteer ? <NearbyTownReadings area={area} onObservations={setObservations} /> : <div className="home-nearby-group">
         {content?.nearbyWarnings?.length ? content.nearbyWarnings.map(item => <Link className="home-nearby-row" to={awarenessPath(item.to === "/map" ? mapDestination(isHomeArea(item.title) ? item.title : area) : item.to)} state={navigationOrigin(location)} key={item.title}>
           <span className="home-row-icon">{item.to.startsWith("/alerts/") ? <TriangleAlert size={21} /> : <MapPin size={21} />}</span>
           <span className="home-row-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={17} />
@@ -171,7 +195,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         </div>
       </div>}
     </section>}
-    </>}
+    </>
 
   </div>;
 }

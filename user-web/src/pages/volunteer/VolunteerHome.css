@@ -107,3 +107,7 @@
 .volunteer-mission-continue { display: block; padding: 14px 18px; border-radius: 12px; background: #1c1c1e; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
 @keyframes volunteer-panel-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .volunteer-mission-panel { animation: none; } .volunteer-availability-switch::before, .volunteer-availability-switch span { transition: none; } }
+
+.volunteer-dashboard-counts dt a { display:grid; place-items:center; min-height:44px; color:var(--rf-blue-strong); }
+.volunteer-dashboard-action-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--rf-blue-soft); color:var(--rf-blue-strong); }
+.volunteer-availability-row > small { margin-left:auto; }

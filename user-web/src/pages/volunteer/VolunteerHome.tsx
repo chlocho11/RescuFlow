@@ -1,6 +1,5 @@
-import { NearbyTownReadings } from '../citizen/NearbyTownReadings';
 import { missionStatusLabel } from "../../components/missionStatusLabel";
-import { ArrowRight, ChevronRight, CircleAlert, Map } from "lucide-react";
+import { ArrowRight, ChevronRight, CircleAlert, Map, ShieldCheck, ClipboardList } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
 import { Link, useLocation } from "react-router";
@@ -47,21 +46,18 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
   const availability = ready?.available !== null && <section className="volunteer-availability" aria-label="Mission availability">
-    <div className="volunteer-availability-row"><span id="volunteer-availability-label">Available for missions</span><button type="button" className="volunteer-availability-switch" role="switch" aria-labelledby="volunteer-availability-label" aria-checked={ready?.available || false} disabled={!ready || busy} aria-busy={busy} onClick={() => { void changeAvailability(); }}><span /></button></div>
+    <div className="volunteer-availability-row"><span id="volunteer-availability-label">Available for missions</span><small aria-live="polite">{busy ? "Saving…" : ready ? ready.available ? "On" : "Off" : "Unavailable"}</small><button type="button" className="volunteer-availability-switch" role="switch" aria-labelledby="volunteer-availability-label" aria-checked={ready?.available || false} disabled={!ready || busy} aria-busy={busy} onClick={() => { void changeAvailability(); }}><span /></button></div>
     {!snapshot && <p role="status">Loading mission information…</p>}{snapshot?.status === "unavailable" && <p role="status">Mission information unavailable.</p>}{error && <p className="volunteer-availability-error" role="alert">{error}</p>}
   </section>;
   const summary = ready?.dashboard;
   const dashboard = <section className="volunteer-dashboard" aria-label="Volunteer dashboard">
     <h2 className="ios-visually-hidden">Volunteer Home</h2>
+      {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Continue active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
     <div className="volunteer-dashboard-summary">
-      <dl className="volunteer-dashboard-totals">
-        <div><dt>Registered volunteers</dt><dd aria-label="Unavailable">—</dd></div>
-        <div><dt>My rescues completed</dt><dd>{summary?.completed ?? "—"}</dd></div>
-      </dl>
       <dl className="volunteer-dashboard-counts">
-        <div><dt>Waiting</dt><dd>{summary?.waiting ?? "—"}</dd></div>
-        <div><dt>Ongoing</dt><dd>{summary?.ongoing ?? "—"}</dd></div>
-        <div><dt>Completed</dt><dd>{summary?.completed ?? "—"}</dd></div>
+        <div><dt><Link state={navigationOrigin(location)} to="/volunteer/missions?tab=available">Waiting</Link></dt><dd>{summary?.waiting ?? "—"}</dd></div>
+        <div><dt><Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active">Ongoing</Link></dt><dd>{summary?.ongoing ?? "—"}</dd></div>
+        <div><dt><Link state={navigationOrigin(location)} to="/volunteer/missions?tab=completed">Completed</Link></dt><dd>{summary?.completed ?? "—"}</dd></div>
       </dl>
       <Link state={navigationOrigin(location)} className="volunteer-dashboard-map" to={`/volunteer${mapDestination(area)}`}><Map size={20} aria-hidden="true" /> View live map <ArrowRight size={18} aria-hidden="true" /></Link>
     </div>
@@ -77,15 +73,15 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     <section>
       <h2>Quick Actions</h2>
       <div className="volunteer-dashboard-actions">
-        <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true">🦺</span><span>Safety Guide</span></Link>
-        <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true">📋</span><span>My Missions</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><ShieldCheck size={24} /></span><span>Safety Guide</span></Link>
+        <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><ClipboardList size={24} /></span><span>My Missions</span></Link>
       </div>
-      {ready?.activeMission && <button type="button" className="volunteer-dashboard-active" aria-haspopup="dialog" aria-expanded={panel} onClick={event => { opener.current = event.currentTarget; setPanel(true); }}>Active mission · {missionStatusLabel(ready.activeMission.status)}<ChevronRight size={18} aria-hidden="true" /></button>}
+
     </section>
     {availability}
   </section>;
   return <>
-    <FloodHome variant="volunteer" dataSource={awarenessSource} beforeForecast={dashboard} afterForecast={<section className="home-nearby" aria-labelledby="volunteer-nearby-title"><div className="home-section-heading"><h2 id="volunteer-nearby-title">Nearby updates</h2><Link state={navigationOrigin(location)} to={`/volunteer/alerts?area=${encodeURIComponent(area)}`}>All alerts <ChevronRight size={15} /></Link></div><NearbyTownReadings area={area} /></section>} showLocationForecast />
+    <FloodHome variant="volunteer" dataSource={awarenessSource} beforeForecast={dashboard} showLocationForecast />
     {panel && ready && <VolunteerMissionPanel mission={ready.activeMission} openerRef={opener} onClose={() => setPanel(false)} />}
   </>;
 }

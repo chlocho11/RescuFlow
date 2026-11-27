@@ -18,10 +18,12 @@ function retainObservations(records: CitizenMapRecord[], previous: CitizenMapRec
   return records.map(record => valid(record) ? record : saved.get(record.id) && valid(saved.get(record.id)!) ? saved.get(record.id)! : record);
 }
 type Result = { area: HomeArea; records: CitizenMapRecord[]; warnings: unknown; riverUnavailable: boolean; rainfallUnavailable: boolean; checkedAt: number };
-export function NearbyTownReadings({ area }: { area: HomeArea }) {
-  return <TownReadings key={area} area={area} />;
+export type TownObservations = { area: HomeArea; rainfall?: NearbyTownReading; river?: NearbyTownReading; now: number };
+type TownReadingsProps = { area: HomeArea; onObservations?(value: TownObservations): void };
+export function NearbyTownReadings(props: TownReadingsProps) {
+  return <TownReadings key={props.area} {...props} />;
 }
-function TownReadings({ area }: { area: HomeArea }) {
+function TownReadings({ area, onObservations }: TownReadingsProps) {
   const [attempt, setAttempt] = useState(0);
   const [manual, setManual] = useState(manualWeatherSnapshot);
   const [busy, setBusy] = useState(false);
@@ -80,6 +82,15 @@ function TownReadings({ area }: { area: HomeArea }) {
     const timer = window.setTimeout(() => setClock(Date.now()), Math.max(1, Math.min(...boundaries) - now));
     return () => window.clearTimeout(timer);
   }, [current, clock, area, manual.payload]);
+  useEffect(() => {
+    if (!current || !onObservations) return;
+    const readings = lastKnownTownReadings(current.records, area, clock);
+    const nearest = (kind: "rainfall" | "station") => {
+      const stations = readings.filter(item => item.record.kind === kind);
+      return stations.find(item => clock - Date.parse(item.observedAt) < 30 * 60000) ?? stations[0];
+    };
+    onObservations({ area, now: clock, rainfall: nearest("rainfall"), river: nearest("station") });
+  }, [current, area, clock, onObservations]);
   const cachedWeather = nearbyWeatherWarnings(current?.warnings, area, clock);
   const manualWeather = nearbyWeatherWarnings(manual.payload, area, clock);
   const warningPayload = manualWeather.fetchedAt && (!cachedWeather.fetchedAt || Date.parse(manualWeather.fetchedAt) >= Date.parse(cachedWeather.fetchedAt)) ? manual.payload : current?.warnings;

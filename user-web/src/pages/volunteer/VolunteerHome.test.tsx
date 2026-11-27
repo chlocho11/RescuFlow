@@ -17,7 +17,7 @@ it('orders dashboard, available cases and quick actions before forecast without 
     dashboard: { waiting: 1, ongoing: 0, completed: 0, cases: [{ reference: 'TEST-CASE', emergency: 'Evacuation help', people: 2 }] } }), setAvailability: vi.fn() };
   render(<MemoryRouter initialEntries={['/volunteer/home']}><VolunteerHome dataSource={source} awarenessSource={weather} /></MemoryRouter>);
   await screen.findByText('Evacuation help');
-  const summary = screen.getByText('Registered volunteers');
+  const summary = screen.getByRole('link', { name: 'Waiting' });
   const available = screen.getByRole('heading', { name: 'Available Cases' });
   const quick = screen.getByRole('heading', { name: 'Quick Actions' });
   const forecast = screen.getByRole('heading', { name: 'Rainfall forecast' });
@@ -59,7 +59,7 @@ it("waits for acknowledgement before changing availability", async () => {
 it("opens a compact mission panel without embedding another map", async () => {
   const source = { load: async () => ({ status: "ready" as const, available: false, activeMission: { reference: "OWN-1", title: "Evacuation help", area: "USJ", people: 3, status: "En route" as const, history: [{ label: "Assigned", at: "2026-10-26T02:00:00Z" }, { label: "En route", at: "2026-10-26T02:10:00Z" }] } }), setAvailability: vi.fn() };
   render(<MemoryRouter><VolunteerHome dataSource={source} awarenessSource={weather} /></MemoryRouter>);
-  await userEvent.click(await screen.findByRole("button", { name: /Active mission/ }));
+  await userEvent.click(await screen.findByRole("button", { name: /active mission/i }));
   const panel = screen.getByRole("dialog", { name: "Active mission" });
   expect(panel).toHaveTextContent("OWN-1"); expect(panel).toHaveTextContent("USJ");
   expect(panel.querySelector(".home-map-preview")).toBeNull();
