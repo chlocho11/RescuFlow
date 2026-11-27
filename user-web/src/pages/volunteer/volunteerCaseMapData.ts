@@ -39,3 +39,12 @@ export async function loadCaseMap(uid: string | undefined, signal: AbortSignal, 
  if(page.offset!==offset || page.limit!==limit) throw invalid();
  return page;
 }
+
+export async function acceptMapMission(uid: string, reference: string) {
+  if (auth.currentUser?.uid !== uid || !auth.currentUser.emailVerified) throw invalid();
+  const { error } = await supabase.rpc("accept_sos_mission", { p_reference: reference });
+  if (auth.currentUser?.uid !== uid) throw invalid();
+  if (error?.code === "PT409") return "unavailable";
+  if (error) throw new Error("Acceptance could not be confirmed. Check the case and try again.");
+  return "assigned";
+}

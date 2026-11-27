@@ -1,10 +1,10 @@
-import {useEffect,useMemo,useState} from 'react';
-import {Link} from 'react-router';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {Link,useNavigate} from 'react-router';
 import {useSession} from '../../app/context';
 import {GoogleBasemap} from '../../components/maps/GoogleBasemap';
 import {Dialog} from '../../components/ui';
 import {homeAreas,resolveHomeArea} from '../citizen/homeAreas';
-import {caseMapItems,caseStatuses,loadCaseMap,type CaseMapRecord} from './volunteerCaseMapData';
+import {acceptMapMission,caseMapItems,caseStatuses,loadCaseMap,type CaseMapRecord} from './volunteerCaseMapData';
 import './VolunteerCasesMap.css';
 export function VolunteerCasesMap({area}:{area:string|null}) {
  const {session}=useSession();
@@ -17,6 +17,30 @@ function CaseWorkspace({uid,area}:{uid?:string;area:string|null}) {
  const [revision,setRevision]=useState(0);
  const [state,setState]=useState<'loading'|'ready'|'unavailable'>('loading');
  const [selected,setSelected]=useState<string>();
+ const navigate = useNavigate();
+ const pending = useRef(false);
+ const mounted = useRef(true);
+ const [claim,setClaim] = useState<"idle"|"saving"|"unavailable"|"error">("idle");
+ useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+ function showCase(reference: string) {
+   setSelected(reference);
+   setClaim("idle");
+ }
+ function closePreview() {
+   if (!pending.current) { setSelected(undefined); setClaim("idle"); }
+ }
+ async function accept(reference: string) {
+   if (!uid || pending.current) return;
+   pending.current = true;
+   setClaim("saving");
+   try {
+     const result = await acceptMapMission(uid, reference);
+     if (!mounted.current) return;
+     if (result === "unavailable") setClaim("unavailable");
+     else navigate(`/volunteer/missions?${new URLSearchParams({ tab: "active", case: reference })}`);
+   } catch { if (mounted.current) setClaim("error"); }
+   finally { pending.current = false; }
+ }
  const [busy,setBusy]=useState(false);
  useEffect(()=>{
  let disposed=false; let running=false; let controller:AbortController|undefined; let timer:ReturnType<typeof setTimeout>|undefined;
@@ -48,7 +72,7 @@ function CaseWorkspace({uid,area}:{uid?:string;area:string|null}) {
  const chosen=records.find(row=>row.reference===selected);
  return <div className="volunteer-cases-view">
  <div className="volunteer-cases-basemap" aria-label="Case locations">
- <GoogleBasemap items={items} fitItems publicMarkers onSelect={setSelected} zoom={12} center={homeAreas[resolveHomeArea(area)]} mapLabel="Volunteer case locations"/>
+ <GoogleBasemap items={items} fitItems publicMarkers onSelect={showCase} zoom={12} center={homeAreas[resolveHomeArea(area)]} mapLabel="Volunteer case locations"/>
  </div>
  <section className="volunteer-map-cases" aria-labelledby="volunteer-cases-title">
  <h1 id="volunteer-cases-title">Rescue cases</h1>
@@ -59,22 +83,28 @@ function CaseWorkspace({uid,area}:{uid?:string;area:string|null}) {
  {state==='ready' && <>
  <p role="status">Showing {records.length} of {total} cases{busy?' · Refreshing…':''}</p>
  {!records.length && <p>No available or ongoing cases.</p>}
- <ul className="case-map-list">{records.map(row=><li key={row.reference}>
+ <ul className="case-map-list">{records.filter(row => !row.position).map(row=><li key={row.reference}>
  <span className="volunteer-mission-status" data-status={row.status}>{caseStatuses[row.status]}{row.isOwnAssignment?' · Your mission':''}</span>
  <h2>{row.emergency}</h2><p>{row.people??'Unknown'} people reported · {row.position ? row.approximate?'Approximate area':'Assigned location' : 'Location unavailable'}</p>
  <small>Reference {row.reference}</small>
- {row.status==='approved'||row.isOwnAssignment ? <Link to={`/volunteer/missions?${new URLSearchParams({tab:row.status==='approved'?'available':'active',case:row.reference})}`}>Open mission</Link> : <button type="button" onClick={()=>setSelected(row.reference)}>View case {row.reference}</button>}
+ {row.status==='approved'||row.isOwnAssignment ? <Link to={`/volunteer/missions?${new URLSearchParams({tab:row.status==='approved'?'available':'active',case:row.reference})}`}>Open mission</Link> : <button type="button" onClick={()=>showCase(row.reference)}>View case {row.reference}</button>}
  </li>)}</ul>
  {records.length<total && count<100200 && <button type="button" disabled={busy} onClick={()=>setCount(value=>value+200)}>Load more cases</button>}
  {records.length<total && count>=100200 && <p>Additional cases are outside the supported map page range.</p>}
  </>}
  </section>
- {chosen && <Dialog title="Case summary" onClose={()=>setSelected(undefined)}>
- <p>{chosen.emergency}</p><p>{caseStatuses[chosen.status]}{chosen.isOwnAssignment?' · Your mission':''}</p>
- <p>{chosen.people??'Unknown'} people reported</p><p>Received {new Date(chosen.receivedAt).toLocaleString()}</p>
- <p>{chosen.position ? chosen.approximate?'Approximate area · about 1 km':'Assigned location':'Location unavailable'}</p>
- <small>Reference {chosen.reference}</small>
- {(chosen.status==='approved'||chosen.isOwnAssignment) && <Link to={`/volunteer/missions?${new URLSearchParams({tab:chosen.status==='approved'?'available':'active',case:chosen.reference})}`}>Open mission</Link>}
+ {selected && <Dialog title="Case summary" onClose={closePreview}>
+   {claim === "unavailable" || (!chosen && claim !== "saving") ? <div className="volunteer-case-preview">
+     <p role="status">This case is no longer available.</p>
+     <button type="button" onClick={() => { closePreview(); setRevision(value => value + 1); }}>Return to available cases</button>
+   </div> : <div className="volunteer-case-preview" aria-busy={claim === "saving"}>
+     {chosen && <><h2>{chosen.emergency}</h2><p>{caseStatuses[chosen.status]}{chosen.isOwnAssignment ? " · Your mission" : ""}</p>
+       <p>{chosen.people ?? "Unknown"} people reported · {chosen.position ? chosen.approximate ? "Approximate area" : "Assigned location" : "Location unavailable"}</p>
+       <small>Priority unavailable</small></>}
+     {claim === "error" && <p role="alert">Acceptance could not be confirmed. Check this case and try again.</p>}
+     {(chosen?.status === "approved" || claim === "saving") && <button type="button" disabled={claim === "saving"} onClick={() => void accept(selected)}>{claim === "saving" ? "Accepting mission…" : "Accept mission"}</button>}
+     {chosen?.isOwnAssignment && <Link to={`/volunteer/missions?${new URLSearchParams({ tab:"active",case:chosen.reference })}`}>Open mission</Link>}
+   </div>}
  </Dialog>}
  </div>;
 }

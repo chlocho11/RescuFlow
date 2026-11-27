@@ -2,3 +2,9 @@
 .case-map-list a,.case-map-list button,.volunteer-map-cases>button,.volunteer-map-cases [role=alert] button{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}.case-map-list h2{overflow-wrap:anywhere}.case-map-list :focus-visible{outline:3px solid var(--rf-blue-strong);outline-offset:3px}
 /* Cases is a sibling of the flood map, so its marker geometry is explicit. */
 .volunteer-cases-view .citizen-map-marker.case { width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#fff; border:3px solid #fff; border-radius:50%; box-shadow:0 2px 7px #18344855; }
+
+.volunteer-case-preview { display:grid; gap:10px; padding:16px 4px; }
+.volunteer-case-preview h2,.volunteer-case-preview p { margin:0; overflow-wrap:anywhere; }
+.volunteer-case-preview button,.volunteer-case-preview a { min-height:48px; display:grid; place-items:center; padding:10px 14px; background:var(--rf-blue-strong); color:white; border:0; border-radius:12px; font:inherit; }
+.volunteer-case-preview button:disabled { opacity:.75; }
+@media(prefers-reduced-motion:no-preference) { .volunteer-case-preview { animation:map-details-enter 180ms ease-out; } }

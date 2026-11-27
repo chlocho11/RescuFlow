@@ -15,3 +15,9 @@ Controlled map, radar, station, shelter, forecast, Home and Volunteer preview ch
 ## Basemap feedback
 
 Confirmed SDK authentication-failure handling with a controlled callback and late tile event. GoogleBasemap and shared Home regression checks passed (13 tests). On unavailable maps users can retry or inspect stations through the layer list.
+
+## Volunteer case map
+
+Located cases open from their pins. Reports without usable coordinates remain accessible in the list. Approved Volunteers can accept in the preview and reach their confirmed assignment. On a stale claim the preview explains that the case is unavailable and provides a return action. Priority is shown as unavailable when the trusted map response omits it.
+
+Controlled VolunteerCasesMap checks passed (six tests), including pending, conflict, dismissal, pagination and polling.

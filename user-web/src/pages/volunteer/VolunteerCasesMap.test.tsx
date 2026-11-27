@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event';
 import {MemoryRouter} from 'react-router';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {VolunteerCasesMap} from './VolunteerCasesMap';
-import {loadCaseMap} from './volunteerCaseMapData';
+import {acceptMapMission,loadCaseMap} from './volunteerCaseMapData';
 vi.mock('../../app/context',()=>({useSession:()=>({session:{uid:'test-volunteer'}})}));
-vi.mock('./volunteerCaseMapData',async original=>({...await original<typeof import('./volunteerCaseMapData')>(),loadCaseMap:vi.fn()}));
-vi.mock('../../components/maps/GoogleBasemap',()=>({GoogleBasemap:(props:{items:unknown[];publicMarkers:boolean})=><div>Map markers: {props.items.length} {props.publicMarkers?'custom':''}</div>}));
+vi.mock('./volunteerCaseMapData',async original=>({...await original<typeof import('./volunteerCaseMapData')>(),loadCaseMap:vi.fn(),acceptMapMission:vi.fn()}));
+vi.mock('../../components/maps/GoogleBasemap',()=>({GoogleBasemap:(props:{items:{id:string;title:string}[];publicMarkers:boolean;onSelect(id:string):void})=><div>Map markers: {props.items.length} {props.publicMarkers?'custom':''}{props.items.map(item=><button key={item.id} onClick={()=>props.onSelect(item.id)}>{item.title}</button>)}</div>}));
 const row={reference:'TEST-1',receivedAt:'2026-11-22T00:00:00Z',status:'en_route' as const,emergency:'Flood help',people:2,position:null,isOwnAssignment:false,approximate:true};
 beforeEach(()=>vi.clearAllMocks());
 it('keeps missing locations in the list and other assignments read only',async()=>{
@@ -74,4 +74,19 @@ it('refreshes only while visible, does not overlap, and aborts stalled requests'
  await act(async()=>{await vi.advanceTimersByTimeAsync(5000);});
  expect(loadCaseMap).toHaveBeenCalledTimes(3);
  unmount();expect(signal?.aborted).toBe(true);
+});
+
+it("keeps the stale acceptance result at the selected map pin", async () => {
+  const located = {...row, status:"approved" as const, position:{lat:3.1,lng:101.6}};
+  vi.mocked(loadCaseMap).mockResolvedValue({records:[located],total:1,limit:200,offset:0});
+  let finish!: (value:"unavailable") => void;
+  vi.mocked(acceptMapMission).mockImplementation(() => new Promise<"unavailable">(resolve => { finish = resolve; }));
+  render(<MemoryRouter><VolunteerCasesMap area="Klang" /></MemoryRouter>);
+  await userEvent.click(await screen.findByRole("button", {name:"Available: Flood help"}));
+  await userEvent.click(screen.getByRole("button", {name:"Accept mission"}));
+  expect(screen.getByRole("button", {name:"Accepting mission…"})).toBeDisabled();
+  await act(async () => finish("unavailable"));
+  expect(screen.getByRole("dialog")).toHaveTextContent("This case is no longer available");
+  await userEvent.click(screen.getByRole("button", {name:"Return to available cases"}));
+  expect(screen.queryByRole("dialog")).toBeNull();
 });
