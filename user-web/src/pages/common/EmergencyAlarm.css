@@ -4,8 +4,8 @@
 .emergency-alarm-page>header button { width:44px; height:44px; display:grid; place-items:center; border:0; background:transparent; color:var(--rf-blue-strong); border-radius:10px; cursor:pointer; }
 .emergency-alarm-page h1 { font-size:28px; line-height:1.25; margin:0 0 12px; letter-spacing:-.4px; }
 .alarm-intro { font-size:16px; line-height:1.5; margin:0 auto; max-width:290px; }
-.alarm-sound-control { width:min(100%,260px); aspect-ratio:1; border-radius:50%; border:1px solid #e4e8ec; background:white; box-shadow:0 5px 22px #182b3a0b; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; margin:32px auto 20px; color:#a83f49; font-family:inherit; font-size:18px; font-weight:600; cursor:pointer; padding:24px; }
-.alarm-sound-control.is-playing { background:#b95159; color:white; border-color:#b95159; }
+.alarm-sound-control { width:min(100%,260px); aspect-ratio:1; border-radius:50%; border:1px solid #e4e8ec; background:white; box-shadow:0 5px 22px #182b3a0b; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; margin:32px auto 20px; color:var(--rf-blue-strong); font-family:inherit; font-size:18px; font-weight:600; cursor:pointer; padding:24px; }
+.alarm-sound-control.is-playing { background:var(--rf-blue-strong); color:white; border-color:var(--rf-blue-strong); }
 .alarm-sound-control:hover { box-shadow:0 6px 24px #182b3a18; }
 .emergency-alarm-page :is(a,button):focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:4px; }
 .alarm-playback-status { font-size:16px; min-height:24px; line-height:1.5; margin:14px 0 24px; }
