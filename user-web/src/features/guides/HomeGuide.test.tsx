@@ -8,7 +8,7 @@ it("keeps Home accessible, highlights each guest step and remembers dismissal", 
   localStorage.clear();
   const home = <MemoryRouter><button data-guide="location">Town</button><button data-guide="map">Map</button><HomeGuide role="guest" /></MemoryRouter>;
   const view = render(home);
-  await userEvent.click(screen.getByRole("button", {name:"Start guide"}));
+  expect(screen.getByRole("dialog", {name:"Welcome to RescuFlow"})).toBeVisible();
   await userEvent.click(screen.getByRole("button", {name:"Continue"}));
   await userEvent.click(screen.getByRole("button", {name:"Back"}));
   await userEvent.click(screen.getByRole("button", {name:"Continue"}));
@@ -21,5 +21,6 @@ it("keeps Home accessible, highlights each guest step and remembers dismissal", 
   await userEvent.click(guide.getByRole("button", {name:"Skip"}));
   view.unmount();
   render(home);
-  expect(screen.queryByText("Start guide")).toBeNull();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByText("Explore RescuFlow")).toBeNull();
 });

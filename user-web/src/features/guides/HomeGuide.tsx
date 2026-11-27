@@ -26,7 +26,7 @@ export function HomeGuide({role, uid}: {role: Role; uid?: string}) {
   });
   const [step, setStep] = useState<number | null>(replay ? 0 : null);
   const [rect, setRect] = useState<DOMRect>();
-  const [intro, setIntro] = useState<number | null>(null);
+  const [intro, setIntro] = useState<number | null>(offered && !replay ? 0 : null);
   const introDialog = useRef<HTMLDialogElement>(null);
   const introContent = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number>();
@@ -34,6 +34,7 @@ export function HomeGuide({role, uid}: {role: Role; uid?: string}) {
   const steps = guides[role];
   useLayoutEffect(() => {
     if (intro === null) return;
+    try { localStorage.setItem(key, "seen"); } catch { /* Storage may be unavailable. */ }
     if (!introDialog.current?.open) introDialog.current?.showModal();
     const element = introContent.current;
     if (!element) return;
@@ -42,7 +43,7 @@ export function HomeGuide({role, uid}: {role: Role; uid?: string}) {
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : undefined;
     observer?.observe(element);
     return () => observer?.disconnect();
-  }, [intro]);
+  }, [intro, key]);
   function finish() {
     try { localStorage.setItem(key, "seen"); } catch { /* Storage may be unavailable. */ }
     setStep(null);
@@ -72,15 +73,10 @@ export function HomeGuide({role, uid}: {role: Role; uid?: string}) {
   }, [active]);
   if (!offered) return null;
   return <>
-    <section className="home-guide-invite" aria-label="Home guide">
-      <strong>{role === "volunteer" ? "Welcome to Volunteer Home" : "Explore RescuFlow"}</strong>
-      <button type="button" onClick={() => setIntro(0)}>Start guide</button>
-      <button type="button" onClick={finish}>Skip</button>
-    </section>
-    {intro !== null && <dialog className="guide-intro" ref={introDialog} aria-labelledby="guide-intro-heading" onCancel={event => {event.preventDefault();setIntro(null);}}>
+    {intro !== null && <dialog className="guide-intro" ref={introDialog} aria-labelledby="guide-intro-heading" onCancel={event => {event.preventDefault();finish();}}>
       <div className="guide-intro-height" style={{height}}>
         <div ref={introContent} className="guide-intro-content">
-          <button type="button" className="guide-close" onClick={() => setIntro(null)}>Close</button>
+          <button type="button" className="guide-close" onClick={finish}>Close</button>
           <div key={intro} className="guide-intro-copy">
             <h2 id="guide-intro-heading">{intro === 0 ? "Welcome to RescuFlow" : role === "volunteer" ? "Find your next mission" : role === "citizen" ? "Get help during a flood" : "Explore local conditions"}</h2>
             <p>{intro === 0 ? "Start with your town to see flood observations and forecasts." : role === "volunteer" ? "Open available cases and follow your assigned rescue through My missions." : role === "citizen" ? "Send an SOS with your confirmed location and follow its progress in Track." : "Open Map to explore rainfall, water levels and shelters nearby. Sign in when you need to request rescue."}</p>

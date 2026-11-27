@@ -435,3 +435,5 @@ had already reached Completed.
 
 This verifies open-app Alerts delivery for approval, acceptance, and all mission
 progress stages. Closed-tab browser push remains unverified.
+
+- 28 November 2026 — Home guide opens on the first visit for the current browser/profile and role. Returning guest Home verified without the invite. At 375 px in Chrome touch emulation, search and five Home sections shared 24 px gutters with no page overflow. Focused guide and Home tests and production build passed.

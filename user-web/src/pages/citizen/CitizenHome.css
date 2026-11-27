@@ -173,3 +173,16 @@
 @media (prefers-reduced-motion:no-preference) {
   .home-hero-weather { animation:forecast-cloud 4s ease-out both; }
 }
+
+/* One outer gutter and one section rhythm throughout Home. */
+.rf-app.rf-home-screen { --rf-page-gutter:clamp(24px, 6.5vw, 32px); }
+.rf-home-screen .rf-main { padding-inline:var(--rf-page-gutter); }
+.rf-home-screen .home-page { gap:16px; padding-top:16px; }
+.rf-home-screen .home-page > :is(section,details,p,a) { margin-block:0; min-width:0; }
+.rf-home-screen .home-daily-forecast > summary { margin:0; }
+.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-map-section) { padding:16px; }
+.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-section-heading) h2,
+.rf-home-screen .home-page .home-daily-forecast summary strong {
+  font-family:inherit; font-size:1.125rem; font-weight:650; line-height:1.35;
+  letter-spacing:normal; text-transform:none; margin-inline:0;
+}

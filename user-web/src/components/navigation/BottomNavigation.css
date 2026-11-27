@@ -36,7 +36,8 @@
 .rf-home-screen .home-alerts-link { margin:0; }
 .rf-home-screen .rf-user-header > .rf-icon { min-width:44px; min-height:44px; }
 
-.rf-app.rf-home-screen .home-search-header { position:sticky; top:0; z-index:38; display:block; height:auto; padding:4px var(--rf-page-gutter,20px); background:var(--rf-blue); color:#101010; }
+.rf-app.rf-home-screen .home-search-header { position:sticky; top:0; z-index:38; display:block; height:auto; padding:16px var(--rf-page-gutter,20px) 8px; background:var(--rf-blue); color:#101010; }
+.rf-app.rf-home-screen .home-search-header[data-compact=true] { padding-block:4px; }
 .home-toolbar { display:flex; align-items:center; gap:8px; }
 .home-toolbar .rf-icon,.home-town-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border:0; background:transparent; color:#101010; }
 .home-toolbar .rf-icon { min-width:44px; }
@@ -52,4 +53,11 @@
 .home-search-header :focus-visible { outline:2px solid black; outline-offset:-3px; }
 @media(prefers-reduced-motion:reduce) { .home-search-slot,.home-search-slot .home-search-pill { transition:none; } }
 
-.rf-home-screen:has(.home-observed-panel) > .rf-main { background:linear-gradient(to bottom,var(--rf-blue) 0 48px,transparent 48px); }
+.rf-home-screen:has(.home-observed-panel) > .rf-main { position:relative; isolation:isolate; background:transparent; }
+.rf-home-screen:has(.home-observed-panel) > .rf-main::before {
+  content:""; position:absolute; z-index:-1; inset:0 0 auto; height:80px;
+  background:var(--rf-blue);
+  mask:radial-gradient(circle at 28px 28px, transparent 28px, black 29px) left bottom / 28px 28px no-repeat,
+       radial-gradient(circle at calc(100% - 28px) 28px, transparent 28px, black 29px) right bottom / 28px 28px no-repeat,
+       linear-gradient(black,black) top / 100% 52px no-repeat;
+}
