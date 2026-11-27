@@ -5,8 +5,8 @@ export function createNotificationPreview(includeRescue = false): NotificationSo
   const records: NotificationRecord[] = [
     { id: "warning-usj", kind: "warning", title: "Heavy rain warning", detail: "Continuous rain may affect low-lying areas around Subang Jaya. Prepare essentials and monitor official instructions.", area: "Subang Jaya", at: "2026-10-26T08:45:00+08:00", related: "Valid until 12:00 MYT", read: false, sample: true },
     ...(includeRescue ? [
-      { id: "preview-assigned", kind: "rescue" as const, title: "Volunteer assigned", detail: "A Volunteer has been assigned to your rescue request. Check Track for the latest confirmed progress.", at: "2026-10-25T16:40:00+08:00", related: "Request PREVIEW-1", read: false, sample: true },
-      { id: "preview-received", kind: "rescue" as const, title: "Rescue request received", detail: "Your request has been received and is awaiting Admin review. A Volunteer has not been assigned yet.", at: "2026-10-25T16:30:00+08:00", related: "Request PREVIEW-1", read: true, sample: true },
+      { id: "preview-assigned", kind: "rescue" as const, title: "Volunteer assigned", detail: "A Volunteer has been assigned to your rescue request. Check Track for the latest confirmed progress.", at: "2026-10-25T16:40:00+08:00", reference: "PREVIEW-1", related: "Request PREVIEW-1", read: false, sample: true },
+      { id: "preview-received", kind: "rescue" as const, title: "Rescue request received", detail: "Your request has been received and is awaiting Admin review. A Volunteer has not been assigned yet.", at: "2026-10-25T16:30:00+08:00", reference: "PREVIEW-1", related: "Request PREVIEW-1", read: true, sample: true },
     ] : []),
   ];
   return {

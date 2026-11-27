@@ -54,3 +54,15 @@
 .notification-empty h2 { font-size:20px; margin:12px 0; }
 .notification-empty p { font-size:16px; line-height:1.5; }
 .notification-empty button { min-height:44px; padding:8px 16px; background:var(--rf-blue-strong); color:white; border:0; border-radius:10px; font:inherit; cursor:pointer; }
+
+.notification-page .alerts-group > h2, .notification-page .volunteer-updates h3 {
+  margin:16px 0 8px; font-size:1.05rem; color:#222;
+}
+.notification-page .notification-row { background:white; }
+.notification-page .notification-row:hover { background:#f6f6f6; }
+.notification-page .notification-row:is([data-kind=warning], :has(.notification-icon.warning)) {
+  border-inline-start:4px solid #222;
+}
+.notification-page .notification-icon, .notification-page .volunteer-updates a { background:#f1f1f1; }
+.notification-page .notification-row:has(.notification-icon.warning) :is(h2,h3) { color:#151515; font-weight:750; }
+.notification-page .notification-history summary { color:#333; }

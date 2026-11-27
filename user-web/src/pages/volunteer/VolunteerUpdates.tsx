@@ -4,8 +4,8 @@ import { readVolunteerApplicationStatus } from "../auth/onboardingService";
 import { volunteerHomeSource, type VolunteerHomeSnapshot } from "./volunteerHomeData";
 
 type Snapshot = {application: string | null; missions?: VolunteerHomeSnapshot};
-export function VolunteerUpdates({uid}: {uid?:string}) {
-  const [result, setResult] = useState<Snapshot>();
+export function VolunteerUpdates({uid, preview}: {uid?:string; preview?:Snapshot}) {
+  const [loaded, setResult] = useState<Snapshot>();
   const [failed, setFailed] = useState(false);
   const [revision, setRevision] = useState(0);
   useEffect(() => {
@@ -20,11 +20,13 @@ export function VolunteerUpdates({uid}: {uid?:string}) {
     return () => controller.abort();
   }, [uid,revision]);
   function refresh() { setResult(undefined); setFailed(false); setRevision(value => value+1); }
+  const result = preview ?? loaded;
   const missions = result?.missions?.status === "ready" ? result.missions : undefined;
   const applicationLabel = result?.application === "approved" ? "Approved" : result?.application === "pending" ? "Under review" : result?.application === "rejected" ? "Not approved" : undefined;
   return <section className="volunteer-updates" aria-label="Volunteer updates">
     <header><h2>Volunteer updates</h2>{uid && <button type="button" disabled={!failed && !result} onClick={refresh}>Refresh</button>}</header>
-    {!uid ? <p>Sign in as a Volunteer to view your updates.</p> : failed ? <p role="alert">Your Volunteer updates could not be loaded.</p> : !result ? <p role="status">Checking your updates…</p> : <>
+    {!uid && !preview ? <p>Sign in as a Volunteer to view your updates.</p> : failed ? <p role="alert">Your Volunteer updates could not be loaded.</p> : !result ? <p role="status">Checking your updates…</p> : <>
+      {missions && <h3>Rescue updates</h3>}
       {missions?.activeMission && <Link to={`/volunteer/missions?${new URLSearchParams({tab:"active",case:missions.activeMission.reference})}`}>
         <strong>{missions.activeMission.title}</strong><span>{missions.activeMission.status} · Continue mission</span></Link>}
       {missions?.dashboard && <Link to="/volunteer/map?view=cases"><strong>Available cases</strong><span>{missions.dashboard.waiting} waiting · View cases</span></Link>}

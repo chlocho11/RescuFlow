@@ -124,3 +124,10 @@ it('retains a cached warning as dated history after expiry and the first empty m
   expect(screen.getByText(cachedWarning.title).closest('article')).toHaveTextContent('Issued');
   expect(screen.getByText(cachedWarning.title).closest('article')).toHaveTextContent('Valid until');
 });
+
+it('puts official danger and severe headlines ahead of unranked warnings', () => {
+  const titles = ['Thunderstorms warning', 'Continuous rain (Buruk)', 'Continuous rain (Danger)'];
+  const entries = titles.map(title => ({...warning, id:title, title}));
+  render(<OfficialWeatherWarnings area="Klang" feed={{status:'ready', entries}} onRetry={()=>{}} />);
+  expect(screen.getAllByRole('heading',{level:3}).map(el=>el.textContent)).toEqual([titles[2],titles[1],titles[0]]);
+});
