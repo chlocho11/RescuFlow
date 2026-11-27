@@ -1,7 +1,7 @@
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
 import { MissionResources } from '../../features/mission-resources/MissionResources';
 import { useEffect, useRef, useState } from "react";
-import { Navigation } from "lucide-react";
+import { LifeBuoy, Navigation } from "lucide-react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
 import { MobilePage } from "../../app/layouts/MobilePage";
 import { useSession } from "../../app/context";
@@ -205,12 +205,13 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
       {!shown && <p role="status">Loading missions…</p>}
       {approvalRequired && <p>An approved Volunteer application is required. <Link to="/volunteer/application-status">Check application status</Link></p>}
       {!approvalRequired && !error && shown?.length === 0 && <p className="volunteer-mission-card">{tab === "available" ? "No approved missions are available." : tab === "completed" ? "No completed missions yet." : "No active missions yet."}</p>}
-      {shown?.map(mission => <article className="volunteer-mission-card" key={mission.reference}>
-        <header><h2>{mission.emergency}</h2><span className="volunteer-mission-status" data-status={mission.status}>{missionStatus(mission)}</span></header>
-        <>
+      {shown?.map(mission => <article className="volunteer-mission-card mission-summary" key={mission.reference}>
+        <span className="mission-summary-icon" aria-hidden="true"><LifeBuoy size={26}/></span>
+        <div className="mission-summary-copy">
+          <header><h2>{mission.emergency}</h2><span className="volunteer-mission-status" data-status={mission.status}>{missionStatus(mission)}</span></header>
           <p>{mission.people} {mission.people === 1 ? "person" : "people"} reported</p>
           <button type="button" className="volunteer-case-open" onClick={() => selectCase(mission.reference)}>Open mission<span className="notification-sr"> for {mission.emergency}</span></button>
-        </>
+        </div>
       </article>)}
       {selected && <Dialog title={selectedMission?.emergency ?? "Mission details"} onClose={dismiss}>
         <div className="volunteer-case-sheet">
