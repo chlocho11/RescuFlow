@@ -324,7 +324,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
     <h1 className="citizen-map-sr">Flood map</h1>
 
-    <div className="citizen-map-basemap"><GoogleBasemap items={forecastActive || radarActive ? [] : items} activeStationId={radarActive || forecastActive ? null : activeStationId} onSelect={id => { if (radarActive || forecastActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record, true); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={forecastActive ? forecastZoom : radarActive ? radarZoom : zoom} center={forecastActive ? selangorForecastCenter : center} publicMarkers radarMode={radarActive} radarFrame={radarActive ? radar.frame : undefined} forecastMode={forecastActive} mapLabel={forecastActive ? "Google map of Selangor rain forecast" : "Google map of Selangor"} onForecastState={setForecastState} forecastControllerRef={forecastController} onForecastZoom={forecastActive ? setForecastZoom : undefined} onViewportCenter={radarActive ? setRadarCenter : undefined} /></div>
+    <div className="citizen-map-basemap"><GoogleBasemap items={forecastActive || radarActive ? [] : items} activeStationId={radarActive || forecastActive ? null : activeStationId} onSelect={id => { if (radarActive || forecastActive) return; const record = data?.records.find(item => item.id === id); if (record?.waterLevel || record?.rainfall || record?.shelter) { pickRecord(record, true); return; } if (record) setCategory(record.kind); openSheet({ type: "details", id, fromList: false }); }} zoom={forecastActive ? forecastZoom : radarActive ? radarZoom : zoom} center={forecastActive ? selangorForecastCenter : center} publicMarkers radarMode={radarActive} radarFrame={radarActive ? radar.frame : undefined} forecastMode={forecastActive} mapLabel={forecastActive ? "Google map of Selangor rain forecast" : "Google map of Selangor"} onForecastState={setForecastState} forecastControllerRef={forecastController} onForecastZoom={forecastActive ? setForecastZoom : undefined} onViewportCenter={radarActive ? setRadarCenter : undefined} />{radarActive && <a className="map-radar-credit" aria-label="Weather data by RainViewer" href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">RainViewer</a>}</div>
 
     {!routePrefix && session && <div className="citizen-map-modes" role="group" aria-label="Map mode">
 
@@ -411,7 +411,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
           </div>
         </div>
       </>}
-      <a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">Weather data by RainViewer</a>
+
     </section>}
 
     </div></div></section>}
@@ -439,16 +439,14 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
-        {category === "shelter" && sheet.type === "list" && <label className="citizen-shelter-area">
-          <span className="citizen-map-sr">Shelter area</span><select value={shelterArea} onChange={event => setShelterArea(event.target.value)}>
-            <option value="all">All areas</option><option value="SEL">Selangor</option><option value="WLH">Kuala Lumpur</option>
-          </select>
-        </label>}
-
         <button className="map-panel-reload" type="button" aria-label="Reload map information" disabled={refreshing} onClick={() => setRetry(value => value + 1)}><RefreshCw size={18} /></button>
       </div>
 
       {sheet.type === "list" ? <>
+        {category === "shelter" && <div className="shelter-area-options" role="group" aria-label="Shelter area">
+          {[["all","All areas"],["SEL","Selangor"],["WLH","Kuala Lumpur"]].map(([key,label]) =>
+            <button key={key} type="button" aria-pressed={shelterArea === key} onClick={() => setShelterArea(key)}>{label}</button>)}
+        </div>}
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
           {category === "station" && <small>High water appears red at or above each station’s JPS Warning level. Only recent readings are classified.</small>}
           <TownFilter allowAll={category === "station"} value={category === "station" && allWater ? "All stations" : stationArea} onChange={town => {
