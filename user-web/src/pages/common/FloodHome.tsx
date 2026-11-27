@@ -69,6 +69,21 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
     {controls}
+    {showLocationForecast && <section className="home-observed-panel" aria-label="Measured flood conditions">
+      <header><MapPin size={16} aria-hidden="true" /><strong>{area}</strong></header>
+      {(["river", "rainfall"] as const).map(kind => {
+        const item = observed?.[kind];
+        const Icon = kind === "rainfall" ? CloudRain : Waves;
+        const stale = item && observed && observed.now - Date.parse(item.observedAt) >= 30 * 60000;
+        return <Link className="home-measured-reading" key={kind} state={navigationOrigin(location)} to={awarenessPath(mapDestination(area, kind === "rainfall" ? "rainfall" : "station", item?.record.id))}>
+          <div><h2><Icon size={18} aria-hidden="true" />{kind === "rainfall" ? "Measured rainfall" : "River level"}</h2>
+            <strong className="home-hero-number">{item?.value.replace(/ (at station datum|in the last hour)$/, "") ?? "—"}</strong>
+            <small>{item ? stale ? "Stale reading" : "Recent reading" : observed ? "Unavailable" : "Checking…"}</small>
+            {item && <span className="citizen-map-sr">{item.value} · {item.record.title} · JPS · {item.observedAt}</span>}
+          </div>
+        </Link>;
+      })}
+    </section>}
     {beforeForecast}
 
     {liveWarnings ? <>
@@ -104,19 +119,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </div>
     </section>}
 
-    {showLocationForecast ? <section className="home-observed-panel" aria-label="Measured flood conditions">
-      {(["rainfall", "river"] as const).map(kind => {
-        const item = observed?.[kind];
-        const Icon = kind === "rainfall" ? CloudRain : Waves;
-        const stale = item && observed && observed.now - Date.parse(item.observedAt) >= 30 * 60000;
-        return <Link className="home-measured-reading" key={kind} state={navigationOrigin(location)} to={awarenessPath(mapDestination(area, kind === "rainfall" ? "rainfall" : "station", item?.record.id))}>
-          <Icon size={24} aria-hidden="true" /><div><h2>{kind === "rainfall" ? "Measured rainfall" : "River level"}</h2>
-            <strong>{item?.value ?? (kind === "river" ? "No current observation" : "No current rainfall measurement")}</strong>
-            {item && <><p>{item.record.title}</p><small>JPS · {stale ? "Stale reading" : "Recent reading"}</small><UpdatedAt value={item.observedAt} /></>}
-          </div>
-        </Link>;
-      })}
-    </section> : <>
+    {!showLocationForecast && <>
     <Link state={navigationOrigin(location)} className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
       <Waves size={22} />
       <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>

@@ -1,4 +1,4 @@
-import { Bell, Check, ChevronDown, MapPin, Menu } from "lucide-react";
+import { Bell, Check, Search, Menu } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router";
 import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
@@ -45,12 +45,11 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, unread = 0 }: 
     } finally { if (locationRequest.current === controller) setLocating(false); }
   }
 
-  return <header className="rf-user-header">
+  return <header className="rf-user-header home-search-header">
     <button type="button" className="home-area-control" data-guide="location" onClick={() => setQuery("")}
       aria-label={`Select location. Current location ${selected}`} aria-haspopup="dialog" aria-expanded={query !== null}>
-      <MapPin size={16} aria-hidden="true" />
-      <span>{selected}</span>
-      <ChevronDown size={16} aria-hidden="true" />
+      <Search size={20} aria-hidden="true" />
+      <span>Search location</span>
     </button>
     {alertsTo && <Link data-guide="alerts" className="rf-icon home-alerts-link" to={alertsTo} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>}
     <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog">

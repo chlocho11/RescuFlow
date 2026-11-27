@@ -48,7 +48,8 @@ describe("Citizen Home integration boundary", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
     render(<MemoryRouter><CitizenHome /></MemoryRouter>);
     expect(await screen.findByText("Forecast unavailable for this location.")).toBeInTheDocument();
-    expect(screen.getByText("No current observation")).toBeInTheDocument();
+    expect(screen.getByRole("link", {name: /River level/})).toHaveTextContent("—");
+    expect(screen.getByRole("link", {name: /Measured rainfall/})).toHaveTextContent("—");
     expect(screen.getByText("Request information unavailable.")).toBeInTheDocument();
     expect(screen.queryByText(/4.20 m|32 mm|Warning example/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Request rescue/ })).toHaveAttribute("href", "/sos");
