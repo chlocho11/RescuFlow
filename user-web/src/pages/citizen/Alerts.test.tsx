@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
 import { Alerts } from "./Alerts";
@@ -16,6 +17,12 @@ it("shows one mixed list with distinct types and explicit unread state", async (
   expect(screen.getByText("Rescue update")).toBeInTheDocument();
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Flood & Weather" })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", {name:"Updates"}));
+  expect(screen.queryByText("Heavy rain warning")).toBeNull();
+  expect(screen.getByText("Volunteer assigned")).toBeVisible();
+  await userEvent.click(screen.getByRole("button", {name:"Warnings"}));
+  expect(screen.getByText("Heavy rain warning")).toBeVisible();
+  expect(screen.queryByText("Volunteer assigned")).toBeNull();
 });
 it("shows an unavailable state without manufacturing notifications", async () => {
   render(<MemoryRouter><Alerts dataSource={{ load: async () => ({ status: "unavailable", records: [] }), markRead: vi.fn() }} /></MemoryRouter>);
