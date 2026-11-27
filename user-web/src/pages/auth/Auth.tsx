@@ -12,12 +12,13 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
   const [params] = useSearchParams();
   const query = accessQuery(safeReturnTo(params.get("returnTo") ?? "/"));
   const prefix = volunteer ? "/volunteer" : "";
-  const [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState<"form" | "google" | null>(null), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [email, setEmail] = useState(""), [password, setPassword] = useState(""), [confirm, setConfirm] = useState(""), [show, setShow] = useState(false);
   if (authReady && session) return <Navigate to={`${prefix}/account${query}`} state={location.state} replace />;
-  async function perform(action: () => Promise<unknown>) {
-    setBusy(true); setError(""); setNotice("");
-    try { await action(); } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(false); }
+  async function perform(source: "form" | "google", action: () => Promise<unknown>) {
+    if (busy) return;
+    setBusy(source); setError(""); setNotice("");
+    try { await action(); } catch (issue) { setError(authErrorMessage(issue)); } finally { setBusy(null); }
   }
   return <section className="access-page" key={path}>
     <Link className="access-back" state={location.state} to={reset ? `${prefix}/login${query}` : `/access${query}${signup ? "&intent=signup" : ""}`}><ArrowLeft size={19} />Back</Link>
@@ -25,7 +26,7 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
     <form className="access-form" onSubmit={event => {
       event.preventDefault();
       if (signup && password !== confirm) { setError("Passwords do not match."); return; }
-      void perform(async () => {
+      void perform("form", async () => {
         if (reset) { await resetPassword(email.trim()); setNotice("If an account is eligible, a password reset email will arrive shortly. Check your inbox and spam folder."); }
         else if (signup) await emailSignUp(email.trim(), password);
         else await emailSignIn(email.trim(), password);
@@ -36,9 +37,9 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
       {signup && <label>Confirm password<input type={show ? "text" : "password"} autoComplete="new-password" required value={confirm} onChange={e => setConfirm(e.target.value)} /></label>}
       {!signup && <Link className="access-forgot" state={location.state} to={`${prefix}/reset-password${query}`}>Forgot password?</Link>}</>}
       {error && <p className="access-error" role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
-      <button className="access-primary" disabled={!authReady || busy}>{busy ? "Please wait…" : reset ? "Send reset link" : signup ? "Create account" : "Sign in"}</button>
+      <button className="access-primary" disabled={!authReady || !!busy}>{busy === "form" && <span aria-hidden="true" className="access-spinner" />}{busy === "form" ? reset ? "Sending reset link…" : signup ? "Creating account…" : "Signing in…" : reset ? "Send reset link" : signup ? "Create account" : "Sign in"}</button>
     </form>
-    {!reset && <><div className="access-divider"><span>or</span></div><button className="access-google" disabled={!authReady || busy} onClick={() => { void perform(async () => { await signIn(volunteer ? "volunteer" : "citizen"); }); }}>Continue with Google</button>
+    {!reset && <><div className="access-divider"><span>or</span></div><button className="access-google" disabled={!authReady || !!busy} onClick={() => { void perform("google", async () => { await signIn(volunteer ? "volunteer" : "citizen"); }); }}>{busy === "google" && <span aria-hidden="true" className="access-spinner" />}{busy === "google" ? "Signing in…" : "Continue with Google"}</button>
     <p className="access-switch">{signup ? "Already have an account?" : "New here?"} <Link state={location.state} to={`${prefix}/${signup ? "login" : "signup"}${query}`} onClick={() => { setError(""); setPassword(""); setConfirm(""); }}>{signup ? "Sign in" : "Sign up"}</Link></p></>}
   </section>;
 }

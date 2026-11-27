@@ -63,3 +63,7 @@
 .rf-preview-root { max-width:640px; margin:auto; }
 .rf-preview-notice { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:8px 16px; background:#eaf0f4; color:#304451; font-size:12px; line-height:1.5; }
 .rf-preview-notice a { color:inherit; min-height:32px; display:inline-flex; align-items:center; margin-left:auto; }
+
+.access-spinner { display:inline-block; width:1em; height:1em; flex:none; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:access-spin .8s linear infinite; }
+@keyframes access-spin { to { transform:rotate(1turn); } }
+@media(prefers-reduced-motion:reduce) { .access-spinner { animation:none; } }
