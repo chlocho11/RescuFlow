@@ -55,6 +55,21 @@ it('uses one Missions workspace with Available, Active and Completed views', asy
   expect(screen.queryByText('Active rescue')).toBeNull();
 });
 
+it('shows a lost claim in the open sheet and returns to available cases', async () => {
+  let taken = false;
+  rpc.mockImplementation((command: string) => {
+    if (command === "accept_sos_mission") { taken = true; return Promise.resolve({error:{code:"PT409"}}); }
+    return {abortSignal:async () => ({data:taken ? [] : [{reference:"race", emergency:"Test rescue", status:"approved", people:1}]})};
+  });
+  render(<MemoryRouter initialEntries={["/volunteer/missions?case=race"]}><LiveMissions /></MemoryRouter>);
+  await userEvent.click(await screen.findByRole("button",{name:"Accept mission"}));
+  const sheet = within(screen.getByRole("dialog"));
+  expect(sheet.getByRole("alert")).toHaveTextContent("This mission is no longer available.");
+  await userEvent.click(sheet.getByRole("button",{name:"Back to available cases"}));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(await screen.findByText("No approved missions are available.")).toBeVisible();
+});
+
 it('opens a selected case inside the canonical workspace and keeps it open after accepting', async () => {
   let accepted = false;
   rpc.mockImplementation((command: string) => {

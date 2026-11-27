@@ -114,6 +114,7 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
   const [error, setError] = useState("");
   const [approvalRequired, setApprovalRequired] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [taken, setTaken] = useState<string>();
   const [revision, setRevision] = useState(0);
   const [declined, setDeclined] = useState<string[]>([]);
   useEffect(() => {
@@ -172,6 +173,7 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
         : await supabase.rpc("accept_sos_mission", { p_reference: reference });
       if (!current()) return;
       if (issue) {
+        if (!stage && issue.code === "PT409") { setTaken(reference); return; }
         if (issue.code === "42501") throw new Error(stage ? "Only the assigned, approved Volunteer can update this mission." : "An approved Volunteer application is required.");
         if (issue.code === "PT409") throw new Error(stage ? "The mission status has changed. Check the current status before trying again." : "This mission is no longer available.");
         throw new Error("The mission update could not be confirmed. Check the current status before trying again.");
@@ -187,7 +189,7 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
   });
   const currentDetail = detail && detail.reference === selected && detail.revision === revision ? detail : undefined;
   const selectedMission = approvalRequired ? undefined : currentDetail?.mission;
-  function dismiss() { selectCase(undefined); setError(""); }
+  function dismiss() { selectCase(undefined); setError(""); setTaken(undefined); }
   function decline(reference: string) {
     setDeclined(previous => [...previous, reference]);
     dismiss();
@@ -212,10 +214,15 @@ function MissionWorkspace({ uid, activity, embedded }: { uid?: string; activity:
       </article>)}
       {selected && <Dialog title={selectedMission?.emergency ?? "Mission details"} onClose={dismiss}>
         <div className="volunteer-case-sheet">
+          {taken === selected ? <div className="volunteer-mission-card">
+            <p role="alert">This mission is no longer available.</p>
+            <button type="button" className="volunteer-case-primary" onClick={() => {setTaken(undefined); setError(""); selectCase(undefined, "available");}}>Back to available cases</button>
+          </div> : <>
           {error && <p role="alert">{error}</p>}
           {currentDetail?.error && <p role="alert">{currentDetail.error}</p>}
           {selectedMission ? <MissionDetails mission={selectedMission} busy={busy} save={stage => void saveMission(selected, stage)} decline={() => decline(selected)} />
             : !currentDetail && !approvalRequired ? <p role="status">Loading mission…</p> : <p>This mission is no longer available.</p>}
+          </>}
         </div>
       </Dialog>}
     </div>;
