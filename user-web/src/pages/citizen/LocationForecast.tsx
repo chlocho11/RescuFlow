@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronDown, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Droplet, Sun } from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronRight, CircleHelp, Droplet } from "lucide-react";
 import { type CSSProperties, useId, useState } from "react";
 import type { HomeArea } from "./homeAreas";
 import { useLocationForecast } from "./useLocationForecast";
@@ -14,16 +14,27 @@ const celsius = (value: number) => `${Math.round(value)}°C`;
 const rainAmount = new Intl.NumberFormat("en-MY", { maximumFractionDigits: 2 });
 
 function weather(code: number) {
-  if (code === 0) return { label: "Clear", Icon: Sun };
-  if (code === 1 || code === 2) return { label: code === 1 ? "Mainly clear" : "Partly cloudy", Icon: CloudSun };
-  if (code === 3) return { label: "Overcast", Icon: Cloud };
-  if (code === 45 || code === 48) return { label: "Fog", Icon: CloudFog };
-  if ([51, 53, 55, 56, 57].includes(code)) return { label: "Drizzle", Icon: CloudDrizzle };
-  if ([61, 63, 65, 66, 67].includes(code)) return { label: "Rain", Icon: CloudRain };
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: "Snow", Icon: CloudSnow };
-  if ([80, 81, 82].includes(code)) return { label: "Rain showers", Icon: CloudRain };
-  if ([95, 96, 99].includes(code)) return { label: "Thunderstorm", Icon: CloudLightning };
-  return { label: "Condition unavailable", Icon: Cloud };
+  if (code === 0) return { label: "Clear", icon: "sun" };
+  if (code === 1 || code === 2) return { label: code === 1 ? "Mainly clear" : "Partly cloudy", icon: "partly-cloudy-day" };
+  if (code === 3) return { label: "Overcast", icon: "cloud" };
+  if (code === 45 || code === 48) return { label: "Fog", icon: "fog" };
+  if ([51, 53, 55, 56, 57].includes(code)) return { label: "Drizzle", icon: "light-rain" };
+  if ([65, 67, 82].includes(code)) return { label: code === 82 ? "Heavy rain showers" : code === 67 ? "Heavy freezing rain" : "Heavy rain", icon: "heavy-rain" };
+  if ([61, 63, 66].includes(code)) return { label: code === 66 ? "Freezing rain" : "Rain", icon: "rain" };
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: "Snow", icon: "snow" };
+  if ([80, 81].includes(code)) return { label: "Rain showers", icon: "rain" };
+  if ([95, 96, 97, 99].includes(code)) return { label: "Thunderstorm", icon: "storm" };
+  return { label: "Condition unavailable", icon: null };
+}
+
+function ForecastIcon({ condition, size, decorative = false }: {
+  condition: ReturnType<typeof weather>;
+  size: number;
+  decorative?: boolean;
+}) {
+  return condition.icon
+    ? <img src={`${import.meta.env.BASE_URL}weather-icons/${condition.icon}.png`} alt={decorative ? "" : condition.label} width={size} height={size} />
+    : <CircleHelp size={size} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : condition.label} aria-hidden={decorative || undefined} />;
 }
 
 export function LocationForecast({ area }: { area: HomeArea }) {
@@ -49,10 +60,10 @@ export function LocationForecastPanel({ area, forecast }: { area: HomeArea; fore
           <div className="home-hourly-track" style={{ "--forecast-column": `${columnWidth}px` } as CSSProperties}>
             <ol className="home-hourly-tiles" aria-label="Hourly forecast">
               {data.hours.map(hour => {
-                const { Icon, label } = weather(hour.code);
+                const condition = weather(hour.code);
                 return <li key={hour.at}>
                   <time dateTime={hour.at} title={dayFormat.format(new Date(hour.at))}>{hourFormat.format(new Date(hour.at))}</time>
-                  <Icon size={24} role="img" aria-label={label} />
+                  <ForecastIcon condition={condition} size={24} />
                   <strong>{celsius(hour.temperature)}</strong>
                   <small aria-label={`${rainAmount.format(hour.rain + hour.showers)} millimetres of forecast rain`}>
                     {rainAmount.format(hour.rain + hour.showers)} mm
@@ -86,6 +97,7 @@ export function LocationForecastPanel({ area, forecast }: { area: HomeArea; fore
           {failed && <small role="status">Forecast refresh failed. Showing retained data.</small>}
           {data.stale && <button type="button" onClick={retry} disabled={loading}>Try forecast again</button>}
           <UpdatedAt value={data.fetchedAt} forecastCredit />
+          <small>Weather icons by <a href="https://icons8.com/" target="_blank" rel="noreferrer">Icons8</a></small>
         </div>
       </> : <div role="status">
         <p>{loading ? "Loading forecast…" : "Forecast unavailable for this location."}</p>
@@ -100,10 +112,10 @@ export function LocationForecastPanel({ area, forecast }: { area: HomeArea; fore
       </summary>
       <ul aria-label="Daily forecast">
         {data.days.slice(0, allDays ? undefined : 4).map(day => {
-          const { Icon, label } = weather(day.code);
+          const condition = weather(day.code);
           return <li key={day.date}>
             <time dateTime={day.date}><strong>{weekday.format(new Date(day.date))}</strong> {shortDate.format(new Date(day.date))}</time>
-            <span className="daily-condition"><Icon size={26} aria-hidden="true" />{label}</span>
+            <span className="daily-condition"><ForecastIcon condition={condition} size={26} decorative />{condition.label}</span>
             <span className="daily-temperature"><small>Max</small><strong>{celsius(day.high)}</strong></span>
             <span className="daily-temperature"><small>Min</small><strong>{celsius(day.low)}</strong></span>
           </li>;
