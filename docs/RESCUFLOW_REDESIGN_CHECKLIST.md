@@ -220,3 +220,5 @@ Phone segmented controls — At 375 × 812, selected Active on Track and Mission
 Citizen SOS and Track — Verified at 375 × 812 in the local development preview with simulated geolocation and a fictional SOS. Confirmed the point, reviewed the request, submitted, opened its matching case from the receipt, dismissed with Escape, filtered Completed and opened a separate example case. Case detail had no horizontal overflow. Ten focused tests and the production build passed. [Phone flow](reports/evidence/citizen-sos-track/flow.jpg).
 
 Citizen rescue reference pattern — The SOS receipt and case sheet use the shared timeline. The case groups Volunteer identity and permitted contact actions together. Verified receipt-to-case navigation, case selection and the completed timeline at 375 × 812 with a fictional local submission. 27 focused tests passed. [Completed case](reports/evidence/rescue-pattern/06-completed.png).
+
+375 × 812 browser check — Favourite places retained its centered 343 × 620 bounds with all, matching and empty results. Verified the centered Track dialog, grouped case details, and SOS progress through a local sample submission. Production build passed.

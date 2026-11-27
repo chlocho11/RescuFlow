@@ -70,9 +70,7 @@
 .track-case-meta { font-size:1rem; line-height:1.5; color:#47515b; }
 .tracking-timeline-box strong { font-size:1rem; }
 .tracking-timeline-box small { font-size:.875rem; }
-@media(max-width:600px) {
-  .rf-dialog:has(> .tracking-detail) { inset:auto 0 0; margin:0 auto; width:100%; max-width:100%; max-height:90dvh; border-radius:24px 24px 0 0; padding:20px 20px calc(20px + env(safe-area-inset-bottom)); }
-}
+
 @media(prefers-reduced-motion:no-preference) {
   .rf-dialog:has(> .tracking-detail)[open] { animation:track-detail-open 180ms ease-out; }
   @keyframes track-detail-open { from { opacity:0; transform:translateY(12px); } }
@@ -105,3 +103,14 @@
 .track-volunteer-person .rescue-chat-state p { font-size:.875rem; }
 .track-volunteer-person .rescue-chat-state { margin:0; padding:0; text-align:start; }
 .track-volunteer-person .rescue-chat-state p { margin:0; }
+
+.rf-dialog:has(> .tracking-detail)[open] {
+  position:fixed; inset:0; margin:auto; width:min(460px,calc(100% - 32px));
+  height:fit-content; max-height:calc(100dvh - 48px); padding:16px;
+  overflow-y:auto; border-radius:20px; box-sizing:border-box;
+}
+.tracking-detail { display:grid; gap:12px; }
+.track-summary-card, .tracking-detail .tracking-white-box, .tracking-detail .tracking-timeline-box, .tracking-detail .track-volunteer {
+  margin:0; padding:14px; background:white; border:1px solid #dee2e5; border-radius:16px; box-shadow:none;
+}
+.tracking-detail .track-cancel-button { margin:0; }

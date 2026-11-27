@@ -136,3 +136,12 @@
 .sos-contact-editor p,.sos-contact-editor small { font-size:14px; line-height:1.5; color:#46535d; margin:0; }
 .rf-dialog:has(.sos-contact-editor) { inset:0; margin:auto; width:calc(100% - 32px); max-width:420px; height:fit-content; max-height:88dvh; padding:24px; border-radius:24px; }
 .rf-dialog:has(.sos-contact-editor)::before { display:none; }
+
+.sos-page .sos-progress {
+  padding:14px 8px; margin-bottom:16px; border:1px solid #dee2e5; border-radius:16px; background:#f3f4f5;
+}
+.sos-page .sos-progress small { font-size:.875rem; }
+.sos-page .sos-progress .is-current > span { border:5px solid #222; background:white; }
+.sos-page .sos-progress .is-current i { display:none; }
+.sos-page .sos-progress .is-complete > span { background:#222; border-color:#222; }
+.sos-page .sos-progress .is-complete::after { background:#222; }
