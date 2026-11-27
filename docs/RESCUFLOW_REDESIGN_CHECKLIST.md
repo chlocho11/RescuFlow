@@ -210,3 +210,5 @@ Open-source repositories for the references above are [Motion](https://github.co
 - Water-level card design applied: matching green Normal, yellow Warning, red Danger and gray unknown/stale pins and numbers; Alert retains a separate amber state. Ampang checked in Chrome at 375 x 812: card and filter aligned at x=16 and x=359, with 13 markers. Production build and 23 map/threshold tests passed.
 - Cases legend uses three bordered priority badges; map bottom fades to gray. Water, rainfall and shelter lists use compact white cards on gray. At 375 px the first Ampang rainfall card measured 120 px high without horizontal overflow. Build and 20 focused tests passed.
 - At 375 px the rainfall row displayed 0.0 mm without the Last hour prefix, and Radar playback had 12 px additional bottom padding. All 16 map tests and the production build passed.
+
+28 November 2026 — Home warning cards use an orange edge, weather icon, yellow Warning badge and official expiry for current and favourite locations. Both HomeWarnings component tests passed. Live active-warning appearance awaits a matching feed.

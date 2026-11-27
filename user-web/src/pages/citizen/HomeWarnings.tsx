@@ -21,8 +21,10 @@ function TownWarnings({town,feed}: TownFeed) {
   return <div className="home-warning-town">
     <h4>{town}</h4>
     {entries.length ? <ul>{entries.map(warning => <li key={warning.id}>
-      {/thunder|lightning/i.test(warning.title) ? <CloudLightning size={20} aria-hidden="true"/> : <CloudRain size={20} aria-hidden="true"/>}
-      <div><strong>{warning.title}</strong><small>Valid until {notificationTime(warning.validTo)}</small></div>
+      <span className="warning-symbol" aria-hidden="true">{/thunder|lightning/i.test(warning.title) ? <CloudLightning size={22}/> : <CloudRain size={22}/>}</span>
+      <div className="warning-summary"><strong>{warning.title}</strong>
+        <div className="warning-meta"><span className="warning-badge">Warning</span><small>Valid until <time dateTime={warning.validTo}>{notificationTime(warning.validTo)}</time></small></div>
+      </div>
     </li>)}</ul> : <p>{status}</p>}
   </div>;
 }

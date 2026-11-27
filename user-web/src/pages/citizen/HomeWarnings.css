@@ -7,8 +7,21 @@
 .home-warning-groups>section { display:grid; gap:10px; padding:14px; border-radius:14px; background:#f6f6f6; }
 .home-warning-town+.home-warning-town { padding-block-start:10px; border-top:1px solid #ddd; }
 .home-warning-town ul { padding:0; margin:6px 0 0; list-style:none; }
-.home-warning-town li { display:flex; align-items:flex-start; gap:8px; }
-.home-warning-town li svg { flex:none; color:#a12728; }
+.home-warning-town li {
+  display:grid;
+  grid-template-columns:4px auto minmax(0,1fr);
+  align-items:center;
+  gap:10px;
+  padding:12px 10px;
+  background:white;
+  border:1px solid #dedede;
+  border-radius:14px;
+}
+.home-warning-town li::before { content:""; align-self:stretch; background:#ff8300; border-radius:4px; }
+.warning-symbol { display:grid; place-items:center; width:36px; height:36px; background:#fff0ce; color:#823700; border-radius:50%; }
+.warning-summary { display:grid; gap:6px; overflow-wrap:anywhere; }
+.warning-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; }
+.warning-badge { padding:2px 9px; border-radius:999px; background:#ffd45b; color:#241800; font-size:.875rem; font-weight:700; }
 .home-warning-town li+li { margin-top:8px; }
 .home-warning-town small { display:block; }
 .home-warning-groups a,.home-warning-groups button { display:inline-flex; align-items:center; gap:4px; min-height:44px; font:inherit; font-weight:600; color:inherit; background:none; border:0; text-decoration:underline; cursor:pointer; }
