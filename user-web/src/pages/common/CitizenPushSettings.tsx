@@ -7,7 +7,8 @@ import "./NotificationSwitch.css";
 
 export function CitizenPushSettings({ uid }: { uid?: string }) {
   const [enabled, setEnabled] = useState(false);
-  const [checking, setChecking] = useState(Boolean(uid));
+  const [checkedUid, setCheckedUid] = useState<string>();
+  const checking = Boolean(uid && checkedUid !== uid);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const supported = supportsCitizenPush();
@@ -16,10 +17,9 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
   useEffect(() => {
     if (!uid) return;
     let active = true;
-    setChecking(true);
     void citizenPushEnabled(uid).then(value => { if (active) setEnabled(value); }).catch(() => {
       if (active) setMessage("Could not check this browser’s notification setting.");
-    }).finally(() => { if (active) setChecking(false); });
+    }).finally(() => { if (active) setCheckedUid(uid); });
     return () => { active = false; };
   }, [uid]);
 

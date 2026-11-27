@@ -20,11 +20,11 @@ const guides: Record<Role, (keyof typeof content)[]> = {
 export function HomeGuide({role, uid}: {role: Role; uid?: string}) {
   const key = `rescuflow:home-guide:1:${role}:${uid || "guest"}`;
   const [params, setParams] = useSearchParams();
-  const replay = useRef(params.get("guide") === "replay");
+  const replay = params.get("guide") === "replay";
   const [offered, setOffered] = useState(() => {
-    try { return replay.current || !localStorage.getItem(key); } catch { return true; }
+    try { return replay || !localStorage.getItem(key); } catch { return true; }
   });
-  const [step, setStep] = useState<number | null>(replay.current ? 0 : null);
+  const [step, setStep] = useState<number | null>(replay ? 0 : null);
   const [rect, setRect] = useState<DOMRect>();
   const [intro, setIntro] = useState<number | null>(null);
   const introDialog = useRef<HTMLDialogElement>(null);
@@ -56,11 +56,7 @@ export function HomeGuide({role, uid}: {role: Role; uid?: string}) {
   useLayoutEffect(() => {
     if (step === null) return;
     const element = document.querySelector<HTMLElement>(`[data-guide="${steps[step]}"]`);
-    if (!element) {
-      if (step + 1 < steps.length) setStep(step + 1);
-      else setStep(null);
-      return;
-    }
+    if (!element) return;
     element.scrollIntoView?.({block:"nearest",behavior:"instant"});
     const measure = () => setRect(element.getBoundingClientRect());
     measure();
