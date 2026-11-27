@@ -12,7 +12,7 @@ import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
 import { useHomeRequest } from "../citizen/useHomeRequest";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { useLocationForecast } from "../citizen/useLocationForecast";
-import { forecastScene, WeatherBackdrop } from "../citizen/weatherScenes/WeatherBackdrop";
+import { stationScene, WeatherBackdrop } from "../citizen/weatherScenes/WeatherBackdrop";
 import { LocationForecastPanel } from "../citizen/LocationForecast";
 import { useTownObservations } from "../citizen/NearbyTownReadings";
 import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
@@ -36,9 +36,9 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const { session } = useSession();
   const area = useSelectedForecastArea();
   const forecast = useLocationForecast(area, showLocationForecast);
-  const hour = forecast.data?.hours[0];
-  const scene = hour && !forecast.data?.stale ? forecastScene(hour.code, hour.at) : undefined;
   const observed = useTownObservations(area, showLocationForecast);
+  const gauge = observed?.rainfall;
+  const scene = stationScene(gauge?.record.rainfall?.oneHourMm, gauge?.observedAt, observed?.now);
   const uid = volunteer || session?.role === "volunteer" ? null : session?.uid || null;
   const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
   const ownedRequest = useHomeRequest(ownedRequestEnabled ? uid ?? undefined : undefined);
@@ -74,8 +74,8 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
     {controls}
-    {showLocationForecast && <section className="home-observed-panel" data-scene={scene} aria-label="Measured flood conditions">
-      {scene && <WeatherBackdrop scene={scene} />}
+    {showLocationForecast && <section className="home-observed-panel" data-station-scene={scene} aria-label="Measured flood conditions">
+      {scene === "recent-rain" && <WeatherBackdrop scene="rainy" />}
       {(["rainfall", "river"] as const).map(kind => {
         const item = observed?.[kind];
         const Icon = kind === "rainfall" ? CloudRain : Waves;
@@ -89,7 +89,14 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
         </Link>;
       })}
       <div className="home-hero-summary"><strong>{summary}</strong>
-        {scene && <small>Next hour forecast · {scene.replace("night-", "night, ").replaceAll("-", " ")}</small>}
+        <small>{!observed ? "Checking local observations…" : scene === "unknown" ? "Current weather unconfirmed" : scene === "recent-rain" ? "Rain recorded in the past hour" : "No rain recorded in the past hour"}</small>
+        <details className="home-condition-rules">
+          <summary>How this background is chosen</summary>
+          <p>Home uses the selected town ({area}). The location icon sets it from your device.</p>
+          <p>A nearby JPS gauge reports the past hour’s rainfall. Readings under 30 minutes old can show recent rain or zero recorded rain. Neither confirms the weather at your exact position right now.</p>
+          {gauge && <p>{gauge.record.title} · {gauge.distanceKm.toFixed(1)} km from town centre · <SourceTime value={gauge.observedAt} /></p>}
+          <p>Missing or outdated readings use a neutral background. Forecasts and warnings never trigger rain animation here.</p>
+        </details>
         {warning && <small>{weatherWarningConditions(warning.detail)}</small>}
       </div>
     </section>}
