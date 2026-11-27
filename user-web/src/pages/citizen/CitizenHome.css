@@ -178,6 +178,9 @@
 .rf-home-screen .home-page > :is(section,details,p,a) { margin-block:0; min-width:0; }
 .rf-home-screen .home-daily-forecast > summary { margin:0; }
 .rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-map-section) { padding:16px; }
+.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-map-section,.home-daily-forecast) {
+  background:white; border:1px solid #ddd; border-radius:20px; box-shadow:none;
+}
 .rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-section-heading) h2,
 .rf-home-screen .home-page .home-daily-forecast summary strong {
   font-family:inherit; font-size:1.125rem; font-weight:650; line-height:1.35;
