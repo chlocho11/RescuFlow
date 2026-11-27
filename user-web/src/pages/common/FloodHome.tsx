@@ -65,36 +65,6 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     {controls}
     {beforeForecast}
 
-    {showLocationForecast ? <LocationForecast key={area} area={area} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
-      <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
-      <div className="home-current-rain">
-        <CloudRain size={36} aria-hidden="true" />
-        <div>
-          {rainfall?.alertId ? <Link state={navigationOrigin(location)} className="home-current-reading" to={awarenessPath(mapDestination(area, "rainfall", rainfall.alertId))}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
-          {rainfall && <span>{rainfall.detail}</span>}
-        </div>
-      </div>
-      {content?.forecast ? <div className="home-forecast-strip" aria-label="Short forecast">
-        {content.forecast.entries.map(entry => <div key={entry.time}>
-          <span>{entry.time}</span><CloudRain size={25} aria-hidden="true" /><strong>{entry.condition}</strong>
-        </div>)}
-      </div> : <p className="home-forecast-empty">{!result ? "Loading forecast…" : "Forecast unavailable"}</p>}
-      <div className="home-weather-source">
-        {(rainfall || content?.forecast) && <UpdatedAt value={rainfall?.observedAt ?? rainfall?.fetchedAt ?? content?.forecast?.fetchedAt} />}
-        {!rainfall && content?.forecast && <small>Forecast context</small>}
-        {/sample|example/i.test(rainfall?.source ?? content?.forecast?.source ?? '') && <small>Example data · Not live</small>}
-        {!rainfall && <small>{!result ? "Checking local observations" : "No current rainfall measurements"}</small>}
-      </div>
-    </section>}
-
-    <Link state={navigationOrigin(location)} className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
-      <Waves size={22} />
-      <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
-      <span className="home-river-reading">{content?.river && <><strong>{content.river.value}</strong><small>{content.river.timeLabel}</small></>}</span>
-      <ChevronRight size={16} />
-    </Link>
-    {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
-
     {liveWarnings ? <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} /> : warnings ? warnings.status === "ready" && warnings.entries.length > 0 ?
       <section className="home-advisory has-warning" aria-labelledby="home-advisory-title">
       <span className="home-advisory-icon"><TriangleAlert size={21} aria-hidden="true" /></span>
@@ -122,14 +92,52 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       </div>
     </section>}
 
-    {afterForecast ?? <>
+    {showLocationForecast && <section className="home-measured-reading" aria-label="Measured rainfall">
+      <CloudRain size={24} aria-hidden="true" /><div><h2>Measured rainfall</h2><strong>{rainfall?.label ?? (!result ? "Loading�" : "No current rainfall measurement")}</strong>
+      {rainfall && <><p>{rainfall.detail}</p><small>{rainfall.source}</small><UpdatedAt value={rainfall.observedAt ?? rainfall.fetchedAt} /></>}</div>
+    </section>}
+    <Link state={navigationOrigin(location)} className="home-river-observation" to={awarenessPath(mapDestination(area, "station", content?.river?.to?.startsWith("/alerts/") ? content.river.to.split("/").pop() : undefined))}>
+      <Waves size={22} />
+      <span><strong>River level</strong><small>{content?.river?.detail || "No current observation"}</small></span>
+      <span className="home-river-reading">{content?.river && <><strong>{content.river.value}</strong><small>{content.river.timeLabel}</small></>}</span>
+      <ChevronRight size={16} />
+    </Link>
+    {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
+
+    {!volunteer && <section className="home-quick-panel" aria-labelledby="home-quick-title">
+      <h2 id="home-quick-title">Quick access</h2>
     <nav className="home-shortcuts" aria-label="Quick actions">
-      {primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>}
+      {primaryShortcut || (request?.status === "ready" ? <Link state={navigationOrigin(location)} className="home-shortcut" to="/track"><span className="home-shortcut-icon"><ClipboardList size={23} /></span><strong>Track active SOS</strong></Link> : <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos"><span className="home-shortcut-icon"><TriangleAlert size={23} /></span><strong>Request rescue</strong><ChevronRight size={16} /></Link>)}
       <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")}><span className="home-shortcut-icon"><Megaphone size={23} /></span><span className="home-shortcut-copy"><strong>Emergency alarm</strong><small>Sound on this device</small></span><ChevronRight size={16} /></Link>
       <Link state={navigationOrigin(location)} className="home-shortcut" to={awarenessPath(mapDestination(area, "shelter"))}><span className="home-shortcut-icon"><House size={23} /></span><span className="home-shortcut-copy"><strong>Shelters</strong>{" "}<small>{content?.shelters?.length ? `${content.shelters.length} locations` : "View map"}</small></span><ChevronRight size={16} /></Link>
       <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><ShieldCheck size={23} /></span><span className="home-shortcut-copy"><strong>Preparedness guide</strong>{" "}<small>Before, during and after a flood</small></span><ChevronRight size={16} /></Link>
       {!volunteer && !session && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><ClipboardList size={23} aria-hidden="true" /></span><span className="home-shortcut-copy"><strong>Already reported?</strong><small>Sign in to track your SOS</small></span><ChevronRight size={16} aria-hidden="true" /></Link>}
     </nav>
+    </section>}
+    {showLocationForecast ? <LocationForecast key={area} area={area} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>
+      <h2 id="home-rainfall-title">Rainfall data &amp; forecast</h2>
+      <div className="home-current-rain">
+        <CloudRain size={36} aria-hidden="true" />
+        <div>
+          {rainfall?.alertId ? <Link state={navigationOrigin(location)} className="home-current-reading" to={awarenessPath(mapDestination(area, "rainfall", rainfall.alertId))}><strong>{rainfall.label}</strong><ChevronRight size={18} /></Link> : <strong>{rainfall ? rainfall.label : !result ? "Loading…" : "Rainfall unavailable"}</strong>}
+          {rainfall && <span>{rainfall.detail}</span>}
+        </div>
+      </div>
+      {content?.forecast ? <div className="home-forecast-strip" aria-label="Short forecast">
+        {content.forecast.entries.map(entry => <div key={entry.time}>
+          <span>{entry.time}</span><CloudRain size={25} aria-hidden="true" /><strong>{entry.condition}</strong>
+        </div>)}
+      </div> : <p className="home-forecast-empty">{!result ? "Loading forecast…" : "Forecast unavailable"}</p>}
+      <div className="home-weather-source">
+        {(rainfall || content?.forecast) && <UpdatedAt value={rainfall?.observedAt ?? rainfall?.fetchedAt ?? content?.forecast?.fetchedAt} />}
+        {!rainfall && content?.forecast && <small>Forecast context</small>}
+        {/sample|example/i.test(rainfall?.source ?? content?.forecast?.source ?? '') && <small>Example data · Not live</small>}
+        {!rainfall && <small>{!result ? "Checking local observations" : "No current rainfall measurements"}</small>}
+      </div>
+    </section>}
+
+    {afterForecast ?? <>
+
 
 
 

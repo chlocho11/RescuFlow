@@ -25,7 +25,7 @@ describe("Citizen Home integration boundary", () => {
     const forecast = screen.getByRole("heading", { name: "Rainfall data & forecast" });
     const map = screen.getByRole("heading", { name: "Flood map" });
     const nearby = screen.getByRole("heading", { name: "Nearby warnings" });
-    expect(forecast.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(alert.compareDocumentPosition(forecast) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(alert.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(map.compareDocumentPosition(nearby) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole("link", { name: /Emergency alarm/ })).toHaveAttribute("href", "/alarm");
@@ -40,8 +40,8 @@ describe("Citizen Home integration boundary", () => {
     expect(screen.queryByText("Sample data")).not.toBeInTheDocument();
     expect(screen.getByText('Example data · Not live')).toBeInTheDocument();
     const river = screen.getByRole("link", { name: /River level/ });
-    expect(forecast.compareDocumentPosition(river) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(river.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(river.compareDocumentPosition(forecast) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(alert.compareDocumentPosition(river) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByText(/Stay aware\.|Stay prepared\.|A little preparation/)).not.toBeInTheDocument();
   });
   it("does not present sample weather or someone else's request as real data", async () => {

@@ -100,18 +100,25 @@
   .rf-home-screen .home-rainfall-panel { margin-inline:-32px; padding-inline:32px; }
   .rf-home-screen .home-map-preview { height:224px; }
 }
-.rf-home-screen .home-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:4px 0 26px; }
-.rf-home-screen .home-shortcut { display:flex; align-items:center; gap:8px; padding:12px 10px; min-height:76px; border:1px solid #e6ebee; border-radius:10px; background:#fff; color:#1c1c1e; text-decoration:none; min-width:0; }
-.rf-home-screen .home-shortcut-icon { display:flex; align-items:center; justify-content:center; flex-shrink:0; width:36px; height:40px; border-radius:8px; background:#edf3f6; color:var(--rf-blue-strong); }
-.rf-home-screen .home-shortcut-rescue .home-shortcut-icon { background:#fcebed; color:#b32c3d; }
-.rf-home-screen .home-shortcut > strong,.rf-home-screen .home-shortcut-copy { flex:1; min-width:0; }
-.rf-home-screen .home-shortcut > svg { margin-left:auto; flex-shrink:0; color:#6b7d87; }
-.rf-home-screen .home-shortcut-wide { grid-column:1 / -1; }
-.rf-home-screen .home-shortcut-copy strong,.rf-home-screen .home-shortcut-copy small { display:block; }
-.rf-home-screen .home-shortcut strong { font-size:15px; font-weight:600; line-height:1.4; }
-.rf-home-screen .home-shortcut small { font-size:13px; line-height:1.5; color:var(--home-muted); }
-.rf-home-screen .home-shortcut:hover .home-shortcut-icon { background:#dbe7ef; }
-.rf-home-screen .home-shortcut-rescue:hover .home-shortcut-icon { background:#f6d9de; }
+.home-quick-panel, .home-measured-reading {
+  background:white; border:1px solid #dedede; border-radius:20px; padding:16px; margin:12px 0;
+}
+.home-quick-panel h2,.home-measured-reading h2 { font-size:1.2rem; margin:0 0 10px; }
+.home-measured-reading { display:flex; gap:12px; align-items:flex-start; }
+.home-measured-reading > svg { flex-shrink:0; color:var(--rf-blue-strong); }
+.home-measured-reading p { margin:4px 0; }
+.rf-home-screen .home-shortcuts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap:8px; }
+.rf-home-screen .home-shortcut { display:flex; align-items:center; flex-direction:column; gap:6px; padding:10px 4px; min-width:0; text-align:center; color:inherit; text-decoration:none; border-radius:14px; }
+.rf-home-screen .home-shortcut-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--rf-blue-soft); color:var(--rf-blue-strong); }
+.rf-home-screen .home-shortcut > svg { display:none; }
+.rf-home-screen .home-shortcut strong { display:block; font-size:1rem; line-height:1.25; }
+.rf-home-screen .home-shortcut small { display:block; font-size:.875rem; line-height:1.35; color:var(--home-muted); }
+@media (hover:hover) { .rf-home-screen .home-shortcut:hover { background:var(--rf-blue-soft); } }
+@media (prefers-reduced-motion:no-preference) {
+  .home-daily-forecast[open] ul { animation:forecast-reveal 180ms ease-out; }
+  .home-daily-forecast summary svg:last-child { transition:transform 180ms ease; }
+}
+@keyframes forecast-reveal { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
 .rf-home-screen .home-rainfall-panel a:focus-visible { outline-color:var(--rf-blue-strong); }
 .rf-home-screen .home-river-observation { display:flex; align-items:center; gap:12px; padding:18px; border:0; border-radius:20px; background:#fff; margin-bottom:8px; color:var(--rf-blue-strong); text-decoration:none; }
 .rf-home-screen .home-river-observation > svg { flex-shrink:0; }
@@ -120,13 +127,12 @@
 .rf-home-screen .home-river-reading { margin-left:auto; text-align:right; }
 .rf-home-screen .home-river-reading strong { font-size:20px; }
 @media(max-width:360px) {
-  .rf-home-screen .home-shortcuts { grid-template-columns:minmax(0,1fr); }
+  .rf-home-screen .home-shortcuts { gap:4px; }
   .rf-home-screen .home-shortcut-wide { grid-column:auto; }
 }
 .rf-home-screen .home-nearby-group,
 .rf-home-screen .home-request-row,
 .rf-home-screen .home-river-observation,
-.rf-home-screen .home-shortcut,
 .rf-home-screen .home-advisory,
 .rf-home-screen .home-map-preview { box-shadow:var(--home-box-shadow); }
 .nearby-view-all { min-height:44px; margin-top:10px; padding:10px 16px; border:1px solid #cbd6df; border-radius:10px; background:white; color:var(--rf-blue-strong); font:inherit; cursor:pointer; }
