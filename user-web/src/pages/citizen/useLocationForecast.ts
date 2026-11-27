@@ -21,7 +21,8 @@ export function useLocationForecast(area: HomeArea, enabled = true) {
       clearTimeout(timer);
       if (disposed || !visible()) return;
       const time = Date.now();
-      const boundaries = [time + 60_000, nextRefresh,
+      const sceneExpiry = current?.current ? Date.parse(current.current.time + "+08:00") + 30 * 60_000 : NaN;
+      const boundaries = [time + 60_000, nextRefresh, sceneExpiry,
         ...(current ? [current.fetchedAt + rainForecastFreshMs, ...current.hours.map(hour => Date.parse(hour.at))] : [])];
       const next = Math.min(...boundaries.filter(value => value > time));
       timer = setTimeout(tick, next - time);

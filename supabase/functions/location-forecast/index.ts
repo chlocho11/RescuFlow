@@ -61,7 +61,7 @@ function availableForecast(forecast: StoredForecast | null, now = Date.now()): L
   const hours = forecast.hours.filter(hour => Date.parse(hour.at) > now).slice(0, 24);
   const days = forecast.days.filter(day => day.date >= malaysiaDate.format(now));
   if (!hours.length || !days.length) return null;
-  return { area: forecast.area, fetchedAt: forecast.fetchedAt, hours, days, stale: now - forecast.fetchedAt >= freshMs || hours.length < 24 || days.length < 7 };
+  return { area: forecast.area, current: forecast.current ?? null, fetchedAt: forecast.fetchedAt, hours, days, stale: now - forecast.fetchedAt >= freshMs || hours.length < 24 || days.length < 7 };
 }
 
 async function getForecast(area: HomeArea) {

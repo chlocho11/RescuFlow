@@ -3,7 +3,9 @@ import { homeAreas, type HomeArea } from "../_shared/homeAreas.ts";
 const timezone = "Asia/Kuala_Lumpur";
 const hourMs = 60 * 60 * 1000;
 type Series = { time: string[] } & Record<string, number[] | string[]>;
-type ForecastPayload = { timezone: string; utc_offset_seconds: number; hourly: Series; daily: Series };
+export const currentFields = "weather_code,is_day,rain,showers";
+export type CurrentWeather = { time: string; weather_code: number; is_day: number; rain: number; showers: number };
+type ForecastPayload = { current?: CurrentWeather; timezone: string; utc_offset_seconds: number; hourly: Series; daily: Series };
 
 function seriesValues(series: Series, field: string) {
   const values = series[field];
@@ -17,7 +19,7 @@ export async function fetchLocationForecast(area: HomeArea) {
   const { lat, lng } = homeAreas[area];
   const params = new URLSearchParams({
     latitude: String(lat), longitude: String(lng), timezone,
-    forecast_hours: "25", forecast_days: "7",
+    current: currentFields, forecast_hours: "25", forecast_days: "7",
     hourly: "temperature_2m,weather_code,precipitation_probability,rain,showers",
     daily: "temperature_2m_min,temperature_2m_max,weather_code",
   });
@@ -25,7 +27,7 @@ export async function fetchLocationForecast(area: HomeArea) {
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) throw new Error("Open-Meteo forecast unavailable");
-  const { timezone: zone, utc_offset_seconds: offset, hourly, daily } = await response.json() as ForecastPayload;
+  const { timezone: zone, utc_offset_seconds: offset, hourly, daily, current } = await response.json() as ForecastPayload;
   if (zone !== timezone || offset !== 28800 || !Array.isArray(hourly?.time) || daily?.time?.length !== 7) {
     throw new Error("Unexpected Open-Meteo forecast coverage");
   }
@@ -57,8 +59,8 @@ export async function fetchLocationForecast(area: HomeArea) {
     (index > 0 && Date.parse(day.date) - Date.parse(days[index - 1].date) !== 24 * hourMs))) {
     throw new Error("Invalid daily forecast");
   }
-  return { area, hours, days, fetchedAt };
+  return { area, hours, days, fetchedAt, current: current ?? null };
 }
 
-export type StoredForecast = Awaited<ReturnType<typeof fetchLocationForecast>>;
+export type StoredForecast = Omit<Awaited<ReturnType<typeof fetchLocationForecast>>, "current"> & { current?: CurrentWeather | null };
 export type LocationForecastResponse = StoredForecast & { stale: boolean };

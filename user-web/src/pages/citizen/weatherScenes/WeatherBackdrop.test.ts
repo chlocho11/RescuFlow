@@ -1,12 +1,14 @@
 import { expect, it } from "vitest";
-import { stationScene } from "./WeatherBackdrop";
+import { currentScene } from "./WeatherBackdrop";
 
-it("uses only a valid gauge total strictly inside the current observation window", () => {
-  const at = "2026-11-28T12:00:00Z";
-  const now = Date.parse(at);
-  expect(stationScene(0, at, now)).toBe("zero-rain");
-  expect(stationScene(0.1, at, now + 1_799_999)).toBe("recent-rain");
-  for (const offset of [-1, 1_800_000]) expect(stationScene(2, at, now + offset)).toBe("unknown");
-  for (const value of [null, undefined, -1, NaN, Infinity]) expect(stationScene(value, at, now)).toBe("unknown");
-  expect(stationScene(1, "invalid", now)).toBe("unknown");
+const current = { time: "2026-11-28T10:00", weather_code: 61, rain: 1, showers: 0, is_day: 1 };
+const now = Date.parse(current.time + "+08:00");
+it("requires consistent, fresh current conditions", () => {
+  expect(currentScene(current, now)).toBe("rainy");
+  expect(currentScene({ ...current, rain: 0 }, now)).toBe("unknown");
+  expect(currentScene({ ...current, weather_code: 0 }, now)).toBe("unknown");
+  expect(currentScene({ ...current, weather_code: 0, rain: 0, is_day: 0 }, now)).toBe("night-clear");
+  expect(currentScene({ ...current, weather_code: 2, rain: 0 }, now)).toBe("partly-cloudy");
+  expect(currentScene(null, now)).toBe("unknown");
+  for (const delta of [-1, 1_800_000]) expect(currentScene(current, now + delta)).toBe("unknown");
 });
