@@ -6,9 +6,22 @@
 .rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link { flex:1; min-width:0; min-height:60px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; padding:6px 2px; border:0; border-radius:0; background:transparent; color:#1c1c1e; font-size:12px; line-height:1.2; font-weight:500; text-decoration:none; }
 .rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link.active { background:transparent; color:var(--rf-blue-strong); font-weight:700; }
 .rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link svg { width:23px; height:23px; fill:none; color:inherit; }
-.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-sos svg { color:var(--rf-blue-strong); }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link.rf-bottom-sos { color:#b72435; font-weight:700; }
+.rf-bottom-sos .rf-nav-icon { isolation:isolate; }
+.rf-bottom-sos .rf-nav-icon::before {
+  content:""; position:absolute; z-index:-1; inset:-3px -9px; border-radius:16px; background:#fdebed;
+}
+.rf-bottom-sos:is(.active,:active) .rf-nav-icon::before { background:#fbd9df; }
+@media (hover:hover) and (pointer:fine) {
+  .rf-bottom-sos:hover .rf-nav-icon::before { background:#fbd9df; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rf-bottom-sos .rf-nav-icon { transition:transform 140ms ease; }
+  .rf-bottom-sos .rf-nav-icon::before { transition:background-color 160ms ease; }
+  .rf-bottom-sos:active .rf-nav-icon { transform:scale(.9); }
+}
 .rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link.active::after { content:""; position:absolute; bottom:3px; width:15px; height:2px; border-radius:1px; background:var(--rf-blue-strong); }
-.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-sos.active::after { background:var(--rf-blue-strong); }
+.rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-sos.active::after { background:currentColor; }
 .rf-app .rf-bottom.rf-bottom-shared > a.rf-bottom-link:focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:-3px; }
 .rf-app.rf-volunteer .rf-bottom.rf-bottom-shared { border-radius:26px 26px 0 0; }
 .rf-nav-icon { position:relative; display:inline-flex; }
