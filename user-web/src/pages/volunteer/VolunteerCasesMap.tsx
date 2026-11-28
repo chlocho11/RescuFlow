@@ -1,3 +1,4 @@
+import { ActionSpinner } from "../../components/ActionSpinner";
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Link,useNavigate} from 'react-router';
 import {useSession} from '../../app/context';
@@ -102,7 +103,7 @@ function CaseWorkspace({uid,area}:{uid?:string;area:string|null}) {
        <p>{chosen.people ?? "Unknown"} people reported · {chosen.position ? chosen.approximate ? "Approximate area" : "Assigned location" : "Location unavailable"}</p>
        <small>Priority unavailable</small></>}
      {claim === "error" && <p role="alert">Acceptance could not be confirmed. Check this case and try again.</p>}
-     {(chosen?.status === "approved" || claim === "saving") && <button type="button" disabled={claim === "saving"} onClick={() => void accept(selected)}>{claim === "saving" ? "Accepting mission…" : "Accept mission"}</button>}
+     {(chosen?.status === "approved" || claim === "saving") && <button type="button" disabled={claim === "saving"} onClick={() => void accept(selected)} aria-busy={claim === "saving"}>{claim === "saving" && <ActionSpinner />}{claim === "saving" ? "Accepting mission…" : "Accept mission"}</button>}
      {chosen?.isOwnAssignment && <Link to={`/volunteer/missions?${new URLSearchParams({ tab:"active",case:chosen.reference })}`}>Open mission</Link>}
    </div>}
  </Dialog>}

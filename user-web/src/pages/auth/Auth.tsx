@@ -1,3 +1,4 @@
+import { ActionSpinner } from "../../components/ActionSpinner";
 import { useState } from "react";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
@@ -37,9 +38,9 @@ export function Auth({ volunteer = false }: { volunteer?: boolean }) {
       {signup && <label>Confirm password<input type={show ? "text" : "password"} autoComplete="new-password" required value={confirm} onChange={e => setConfirm(e.target.value)} /></label>}
       {!signup && <Link className="access-forgot" state={location.state} to={`${prefix}/reset-password${query}`}>Forgot password?</Link>}</>}
       {error && <p className="access-error" role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
-      <button className="access-primary" disabled={!authReady || !!busy}>{busy === "form" && <span aria-hidden="true" className="access-spinner" />}{busy === "form" ? reset ? "Sending reset link…" : signup ? "Creating account…" : "Signing in…" : reset ? "Send reset link" : signup ? "Create account" : "Sign in"}</button>
+      <button className="access-primary" disabled={!authReady || !!busy}>{busy === "form" && <ActionSpinner />}{busy === "form" ? reset ? "Sending reset link…" : signup ? "Creating account…" : "Signing in…" : reset ? "Send reset link" : signup ? "Create account" : "Sign in"}</button>
     </form>
-    {!reset && <><div className="access-divider"><span>or</span></div><button className="access-google" disabled={!authReady || !!busy} onClick={() => { void perform("google", async () => { await signIn(volunteer ? "volunteer" : "citizen"); }); }}>{busy === "google" && <span aria-hidden="true" className="access-spinner" />}{busy === "google" ? "Signing in…" : "Continue with Google"}</button>
+    {!reset && <><div className="access-divider"><span>or</span></div><button className="access-google" disabled={!authReady || !!busy} onClick={() => { void perform("google", async () => { await signIn(volunteer ? "volunteer" : "citizen"); }); }}>{busy === "google" && <ActionSpinner />}{busy === "google" ? "Signing in…" : "Continue with Google"}</button>
     <p className="access-switch">{signup ? "Already have an account?" : "New here?"} <Link state={location.state} to={`${prefix}/${signup ? "login" : "signup"}${query}`} onClick={() => { setError(""); setPassword(""); setConfirm(""); }}>{signup ? "Sign in" : "Sign up"}</Link></p></>}
   </section>;
 }

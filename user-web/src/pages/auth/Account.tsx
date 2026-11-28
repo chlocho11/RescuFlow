@@ -1,3 +1,4 @@
+import { ActionSpinner } from "../../components/ActionSpinner";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
@@ -154,7 +155,7 @@ export function Account({ volunteer = false, preview = false, profileService = o
         <small id="certificate-file-help">Upload a readable volunteer or rescue certificate. PDF, JPEG or PNG, up to 5 MB.</small>
         <small>Approval is required before accessing missions.</small>
       </>}
-      <button className="access-primary" disabled={busy}>{busy && <span className="access-spinner" aria-hidden="true" />}{busy ? volunteer ? uploaded < 2 ? `Uploading documents (${uploaded} of 2)…` : "Saving your application…" : "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
+      <button className="access-primary" disabled={busy}>{busy && <ActionSpinner />}{busy ? volunteer ? uploaded < 2 ? `Uploading documents (${uploaded} of 2)…` : "Saving your application…" : "Saving…" : volunteer ? "Submit application" : "Save and continue"}</button>
       {busy && volunteer && <span className="citizen-map-sr" role="status">{uploaded < 2 ? `${uploaded} of 2 documents uploaded` : "Saving your application…"}</span>}
     </form>}
     {error && <p className="access-error" role="alert">{error}</p>}{notice && <p className="access-notice" role="status">{notice}</p>}

@@ -1,3 +1,4 @@
+import { ActionSpinner } from "../../components/ActionSpinner";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { pageReturn, appBackState } from "../../app/navigation";
@@ -64,7 +65,7 @@ function SosWorkspace({ preview, submissionService, actorUid, contactSource }: {
     {step === 0 ? <SosDetails value={value} contactStatus={contactStatus} onChange={update} onReview={() => setStep(1)} /> : step === 1 ? <>
       <SosReview value={value} onEdit={edit} busy={busy || !!receipt} onContactChange={receipt ? undefined : contact => update({ ...value, contact })} />
       {error && <p className="sos-error" role="alert">{error}</p>}
-      {!receipt && <button type="button" className="sos-submit" disabled={busy} aria-busy={busy} onClick={() => { void submit(); }}>{busy && <span className="access-spinner" aria-hidden="true" />}{busy ? "Sending…" : error ? "Try again" : "Submit SOS"}</button>}
+      {!receipt && <button type="button" className="sos-submit" disabled={busy} aria-busy={busy} onClick={() => { void submit(); }}>{busy && <ActionSpinner />}{busy ? "Sending…" : error ? "Try again" : "Submit SOS"}</button>}
       <button type="button" className="sos-secondary" disabled={busy} onClick={() => receipt ? setStep(2) : edit()}>{receipt ? "Back to receipt" : "Back to edit"}</button>
     </> : <div className="sos-receipt"><span className="sos-receipt-icon"><Check size={30} /></span><small>Request reference</small><strong>{receipt?.reference}</strong><h2>Your request has been received.</h2><p>Awaiting Admin review. A Volunteer has not been assigned yet.</p>{receipt && <StatusTimeline events={[{ label: "Received", at: receipt.receivedAt }, { label: "Admin review" }, { label: "Assigned" }]} formatTime={requestTime} />}<Link className="sos-submit" to={preview ? "/dev/preview/track" : "/track"} state={{ requestReference: receipt?.reference }}>Track request</Link><button className="sos-secondary" onClick={() => setStep(1)}>View submitted details</button></div>}
   </section>;

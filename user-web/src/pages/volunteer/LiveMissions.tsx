@@ -1,3 +1,5 @@
+import { LocationLoading } from "../../components/LocationLoading";
+import { ActionSpinner } from "../../components/ActionSpinner";
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
 import { MissionResources } from '../../features/mission-resources/MissionResources';
 import { useEffect, useRef, useState } from "react";
@@ -59,12 +61,12 @@ function MissionDetails({ mission, busy, save, decline }: {
       <p className="volunteer-case-note">The rescue location becomes visible after you accept.</p>
       <div className="volunteer-case-actions">
         <button type="button" disabled={busy} onClick={decline}>Decline</button>
-        <button type="button" className="volunteer-case-primary" disabled={busy} onClick={() => save()}>{busy ? "Accepting…" : "Accept mission"}</button>
+        <button type="button" className="volunteer-case-primary" disabled={busy} onClick={() => save()} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Accepting…" : "Accept mission"}</button>
       </div>
     </> : <>
       <section className="volunteer-case-progress" aria-label="Mission status">
         <StatusTimeline events={["Accepted", "On the way", "Assistance in progress", "Completed"].map((label, index) => ({ label, confirmed: index <= missionStages.indexOf(status) }))} formatTime={value => value} />
-        {next && <button type="button" className="volunteer-case-update" disabled={busy} onClick={() => save(next)}>{busy ? "Updating…" : progress[next].action}</button>}
+        {next && <button type="button" className="volunteer-case-update" disabled={busy} onClick={() => save(next)} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Updating…" : progress[next].action}</button>}
       </section>
       {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><QuickAccessIcon name="map" /> Navigate with Google Maps</a>}
     </>}
@@ -215,7 +217,7 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
       <button type="button" className="rf-button" disabled={busy} onClick={() => { setError(""); setMissions(undefined); setRevision(value => value + 1); }}>Refresh missions</button>
     </div>
       {error && !selected && <p role="alert">{error}</p>}
-      {!shown && <p role="status">Loading missions…</p>}
+      {!shown && <LocationLoading>Loading missions…</LocationLoading>}
       {approvalRequired && <p>An approved Volunteer application is required. <Link to="/volunteer/application-status">Check application status</Link></p>}
       {!approvalRequired && !error && shown?.length === 0 && <p className="volunteer-mission-card">{tab === "available" ? "No approved missions are available." : tab === "completed" ? "No completed missions yet." : "No active missions yet."}</p>}
       {shown?.map(mission => <article className="volunteer-mission-card mission-summary" key={mission.reference}>
@@ -235,7 +237,7 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
           {error && <p role="alert">{error}</p>}
           {currentDetail?.error && <p role="alert">{currentDetail.error}</p>}
           {selectedMission ? <MissionDetails mission={selectedMission} busy={busy} save={stage => void saveMission(selected, stage)} decline={() => decline(selected)} />
-            : !currentDetail && !approvalRequired ? <p role="status">Loading mission…</p> : <p>This mission is no longer available.</p>}
+            : !currentDetail && !approvalRequired ? <LocationLoading>Loading mission…</LocationLoading> : <p>This mission is no longer available.</p>}
           </>}
         </div>
       </Dialog>}

@@ -4,3 +4,4 @@
   .location-loading svg { animation:location-pulse 1.6s ease-out infinite; }
   @keyframes location-pulse { from { box-shadow:0 0 0 0 var(--rf-blue-border); } to { box-shadow:0 0 0 8px transparent; } }
 }
+.loading-placeholder { display:block; height:.4rem; width:9rem; max-width:100%; margin-top:.5rem; border-radius:1rem; background:#e4e7ea; }
