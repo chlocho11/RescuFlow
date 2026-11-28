@@ -268,9 +268,9 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
           <time dateTime={row.received_at}>{formatAdminDateTime(row.received_at)} MYT</time>
           <span className="admin-record-reference">{row.reference}</span>
         </div>
-        {facts.description && <p className="admin-report-text">{facts.description}</p>}
+        {facts.description && <details><summary>Original Citizen report</summary><p className="admin-report-text">{facts.description}</p></details>}
       </Section>
-      <AssessmentPanel reference={row.reference} revision={revision} />
+      <AssessmentPanel reference={row.reference} report={facts} revision={revision} />
       <Section title="Case details">
         <dl className="rf-facts">
           <div><dt>Water level</dt><dd>{facts.waterLevel}</dd></div>

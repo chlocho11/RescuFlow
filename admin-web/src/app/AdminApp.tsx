@@ -1,11 +1,17 @@
 import { Link, Navigate, Route, Routes } from "react-router";
+import { lazy, Suspense } from "react";
 import { AdminAlerts } from "../pages/AdminAlerts";
 import { LiveSos } from "../pages/LiveSos";
 import { LiveVolunteers } from "../pages/LiveVolunteers";
 import { AdminShell } from "./layouts/AdminShell";
 
+const PanicReviewPreview = import.meta.env.DEV
+  ? lazy(() => import("../dev/PanicReviewPreview"))
+  : null;
+
 export default function AdminApp() {
   return <Routes>
+    {PanicReviewPreview && <Route path="dev/panic-review" element={<Suspense fallback={<p>Loading review…</p>}><PanicReviewPreview /></Suspense>} />}
     <Route element={<AdminShell />}>
       <Route index element={null} />
       <Route path="login" element={null} />

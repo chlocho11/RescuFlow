@@ -75,7 +75,7 @@ class ResourceRecommendation(StrictModel):
 
 
 class Assessment(StrictModel):
-    summary: Text
+    summary: Annotated[str, Field(min_length=1, max_length=6000)]
     reported_facts: Annotated[list[ReportedFact], Field(max_length=20)]
     conflicts: Annotated[list[Conflict], Field(max_length=20)]
     unknowns: Texts

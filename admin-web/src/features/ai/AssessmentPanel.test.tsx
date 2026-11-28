@@ -141,3 +141,23 @@ it('rejects fabricated evidence identifiers before showing interpretations', asy
   expect(screen.queryByText('TEST ONLY household requests assistance.')).toBeNull();
 });
 
+
+it('compares v2 message facts with form selections and opens the exact supporting words', async () => {
+  const response = result();
+  response.provenance.prompt_version = 'sos-v2';
+  response.assessment.reported_facts = [
+    {field:'people',value:'8',evidence_ids:['report:description'],excerpts:['8ppl']},
+    {field:'emergency',value:'Trapped by floodwater',evidence_ids:['report:description'],excerpts:['tfaped water']},
+  ];
+  response.assessment.conflicts = [];
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({data:response,error:null}) }));
+  const report = {description:'Tolong 8ppl tfaped water',people:6,emergency:'Trapped by floodwater',waterLevel:'Not sure',extraHelp:[]};
+  render(<AssessmentPanel reference="TEST-8" report={report} />);
+  expect(await screen.findByText('Cleaned message')).toBeVisible();
+  expect(screen.getByText('Form · 6')).toBeVisible();
+  expect(screen.getByText('Needs confirmation')).toBeVisible();
+  expect(screen.getByText('Matches form selection')).toBeVisible();
+  await userEvent.click(screen.getByRole('button',{name:'Show “8ppl” in original message'}));
+  expect(document.querySelector('mark')).toHaveTextContent('8ppl');
+  expect(document.querySelector('.ai-original')).toHaveTextContent(report.description);
+});

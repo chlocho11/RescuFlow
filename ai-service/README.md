@@ -5,6 +5,16 @@ OpenAI Python SDK. It does not change SOS approval, priority, assignment or miss
 No real provider request was made during the 24 November 2026 controlled tests.
 Area briefings and provider-quality evaluation remain unimplemented in this slice.
 
+## Multilingual SOS review (local pilot)
+
+Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. Select an excerpt to highlight it in the original. The example supplies a controlled response and performs no provider or database writes.
+
+For new assessments, prompt version `sos-v2` returns a faithful English cleanup in the existing `summary` payload field. Admin sees message-derived facts and submitted selections together, explicit discrepancies, unknowns and follow-up questions. Historical v1 results retain the AI summary label. Apply the local v2 migration before exercising the database-backed worker. Actual language quality must be evaluated using fresh model outputs.
+
+A server-side OpenAI key and chosen model are needed when running paid inference on new reports. Agree the model and a bounded call budget before enabling the provider. The browser and the controlled example do not need that key.
+
+[Integration plan](../docs/superpowers/plans/2026-11-24-openai-overnight-integration.md) · [Pilot execution ledger](../docs/reports/2026-11-24-openai-execution-ledger.md)
+
 From the repository root, create `ai-service/.venv` with Python 3.11+ and install
 `ai-service/.venv/Scripts/python -m pip install -e './ai-service[test,worker]'`.
 Run `ai-service/.venv/Scripts/python -m pytest ai-service/tests -q`.

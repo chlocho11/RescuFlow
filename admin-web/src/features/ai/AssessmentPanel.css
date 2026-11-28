@@ -17,3 +17,10 @@
 .ai-assessment .ai-refresh { justify-self: start; }
 .ai-assessment :focus-visible { outline: 2px solid var(--rf-blue-strong); outline-offset: 3px; }
 @media (max-width: 380px) { .ai-assessment { padding: 12px; } .ai-assessment button { width: 100%; } }
+.ai-message-review { display:grid; gap:10px; min-width:0; }
+.ai-message-review h3 { margin:0; }
+.ai-message-review .ai-fact-list { list-style:none; padding:0; margin:0 0 8px; border:1px solid var(--admin-line,#ddd); border-radius:10px; overflow:hidden; }
+.ai-fact-list > li { padding:10px 14px; display:grid; gap:3px; }
+.ai-fact-list > li + li { border-top:1px solid var(--admin-line,#ddd); }
+.ai-assessment .ai-quote { width:auto; margin-inline-start:6px; min-height:28px; background:transparent; border:0; text-decoration:underline; }
+.ai-original { white-space:pre-wrap; }

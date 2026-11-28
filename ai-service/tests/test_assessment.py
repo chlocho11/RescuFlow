@@ -1,4 +1,6 @@
 import asyncio
+import json
+from pathlib import Path
 from copy import deepcopy
 import pytest
 from app.assessment import assess, AssessmentError
@@ -136,4 +138,53 @@ def test_redaction_placeholder_cannot_be_saved_as_original_report_excerpt():
     result["resource_recommendations"][0]["reason"] = "Contact needs confirmation."
     with pytest.raises(AssessmentError,match="invalid_output"):
         run(FixtureProvider(result),data)
+
+
+def mixed_sos():
+    fixture_path = Path(__file__).resolve().parents[2] / "dev-mocks" / "panic-review.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    data = request_data()
+    data["report"] = fixture["report"]
+    return data, fixture["assessment"]
+
+
+def test_mixed_panic_typing_preserves_message_count_when_buttons_disagree():
+    data, result = mixed_sos()
+    response = run(FixtureProvider(result), data)
+    assert response["provenance"]["prompt_version"] == "sos-v2"
+    assert response["assessment"] == result
+    assert data["report"]["people"] == 6
+
+
+@pytest.mark.parametrize("bad_output", ["omit_conflict", "copy_form_count", "invent_cleaned_count", "drop_cleaned_count"])
+def test_mixed_panic_typing_rejects_unsupported_count_comparisons(bad_output):
+    data, result = mixed_sos()
+    if bad_output == "omit_conflict":
+        result["conflicts"] = []
+    elif bad_output == "copy_form_count":
+        result["reported_facts"][0]["value"] = "6"
+    elif bad_output == "invent_cleaned_count":
+        result["summary"] = result["summary"].replace("Eight", "Six")
+    else:
+        result["summary"] = result["summary"].replace("Eight people", "People")
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        run(FixtureProvider(result), data)
+
+
+def test_faithful_cleanup_can_preserve_a_long_description():
+    data = request_data()
+    result = assessment_data()
+    description = data["report"]["description"] + " The doorway is blocked." * 60
+    data["report"]["description"] = description
+    result["summary"] = description
+    assert run(FixtureProvider(result), data)["assessment"]["summary"] == description
+
+
+def test_subgroup_cannot_replace_the_only_explicit_group_size():
+    data, result = mixed_sos()
+    original = data["report"]["description"]
+    result["reported_facts"][0].update(value="1", excerpts=[original])
+    result["conflicts"][0].update(description="Form: 6. Message: 1.", excerpts=[original])
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        run(FixtureProvider(result), data)
 

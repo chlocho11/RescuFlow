@@ -44,7 +44,7 @@ function completed(row: Record<string, unknown>) {
   const result = {
     assessment_id: text(row.assessment_id, 100), input_version: count(row.input_version),
     assessment: {
-      summary: text(ai.summary),
+      summary: text(ai.summary, 6000),
       reported_facts: list(ai.reported_facts, value => { const item = object(value); return { field: text(item.field), value: text(item.value), ...citations(item) }; }),
       conflicts: list(ai.conflicts, value => { const item = object(value); return { field: text(item.field), description: text(item.description), ...citations(item) }; }),
       unknowns: texts(ai.unknowns), clarification_questions: texts(ai.clarification_questions),

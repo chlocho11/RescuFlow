@@ -48,7 +48,7 @@ class Store:
     def __init__(self, description="TEST ONLY two adults need evacuation"):
         self.job = {"id": str(uuid.UUID(int=1)), "lease_token": str(uuid.UUID(int=2)),
                     "request_reference": str(uuid.UUID(int=3)), "input_version": 1,
-                    "original_hash": "b" * 64, "attempts": 1, "schema_version": "1",
+                    "original_hash": "b" * 64, "attempts": 1, "schema_version": "1", "prompt_version": "sos-v2",
                     "report": {"description": description, "emergency": "Evacuation help", "people": 2,
                                "water_level": None, "reported_urgency": None, "extra_help": []},
                     "evidence_bundle": {"items": [], "limitations": []}}
@@ -117,7 +117,7 @@ def test_worker_success_uses_service_validator_and_minimized_request():
         return {"assessment": {"summary": "Two adults report an evacuation need.", "reported_facts": [{"field":"people","value":"2","evidence_ids":["report:description"],"excerpts":["two adults"]}], "conflicts": [],
                 "unknowns": ["Water level unknown"], "clarification_questions": [], "context_assessment": [],
                 "resource_recommendations": [], "limitations": ["TEST ONLY controlled output"]},
-                "provenance": {"provider": "openai", "model": "controlled-test", "schema_version": "1", "prompt_version": "sos-v1",
+                "provenance": {"provider": "openai", "model": "controlled-test", "schema_version": "1", "prompt_version": "sos-v2",
                 "input_hash": worker.input_hash(payload), "evidence_ids": [], "generated_at": "2026-11-24T00:00:00Z", "duration_ms": 1,
                 "token_usage": {"input_tokens": None, "output_tokens": None, "total_tokens": None}},
                 "evidence_bundle": {"items": [], "limitations": []}}
@@ -125,3 +125,14 @@ def test_worker_success_uses_service_validator_and_minimized_request():
     assert outcome["state"] == "succeeded"
     assert len(store.saved) == 1
     assert store.failures == []
+
+
+def test_worker_rejects_job_with_old_prompt_before_provider_call():
+    worker = load_worker()
+    store = Store()
+    store.job["prompt_version"] = "sos-v1"
+    def unexpected(*_):
+        pytest.fail("A v1 job must not spend a v2 provider call")
+    outcome = worker.run_once(store, [store.job["request_reference"]], "local-test-token", unexpected)
+    assert outcome == {"state": "failed", "error_code": "invalid_input"}
+    assert not store.saved

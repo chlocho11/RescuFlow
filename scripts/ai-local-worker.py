@@ -80,7 +80,7 @@ def input_hash(payload):
 
 
 def validate_result(result, payload):
-    from app.assessment import redact, validate_assessment
+    from app.assessment import PROMPT_VERSION, redact, validate_assessment
     from app.contracts import AssessmentRequest
     request = AssessmentRequest.model_validate_json(json.dumps(payload))
     request.report.description = redact(request.report.description)
@@ -88,7 +88,7 @@ def validate_result(result, payload):
         raise ValueError("invalid_output")
     validate_assessment(result["assessment"], request)
     provenance = result["provenance"]
-    if not isinstance(provenance, dict) or provenance.get("provider") != "openai" or provenance.get("schema_version") != "1" or provenance.get("prompt_version") != "sos-v1":
+    if not isinstance(provenance, dict) or provenance.get("provider") != "openai" or provenance.get("schema_version") != "1" or provenance.get("prompt_version") != PROMPT_VERSION:
         raise ValueError("invalid_output")
     if provenance.get("input_hash") != input_hash(payload) or result["evidence_bundle"] != request.evidence_bundle.model_dump(mode="json"):
         raise ValueError("invalid_output")
@@ -152,6 +152,9 @@ def run_once(store, references, token, transport):
             raise ServiceError("invalid_input")
         if not token:
             raise ServiceError("configuration_missing")
+        from app.assessment import PROMPT_VERSION
+        if job.get("prompt_version") != PROMPT_VERSION:
+            raise ServiceError("invalid_input")
         payload = normalized_request({key: job[key] for key in ("request_reference", "input_version", "schema_version", "report", "evidence_bundle")})
         result = transport(payload, token)
         validate_result(result, payload)

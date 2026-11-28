@@ -15,7 +15,7 @@ do $$ declare job uuid; claim jsonb; begin
  claim := public.claim_sos_ai_job(array['a3000000-0000-4000-8000-000000000001'::uuid]);
  perform public.finish_sos_ai_job(job,(claim->>'lease_token')::uuid,jsonb_build_object(
   'assessment','{"summary":"TEST ONLY 2 people need evacuation","reported_facts":[{"field":"people","value":"2","evidence_ids":["report:description"],"excerpts":["2 people"]}],"conflicts":[],"unknowns":["Current local conditions"],"clarification_questions":[],"context_assessment":[],"resource_recommendations":[{"resource":"Evacuation transport","reason":"TEST ONLY reported need for evacuation.","evidence_ids":["report:description"],"excerpts":["need evacuation"],"confirmation_needed":true}],"limitations":["TEST ONLY availability must be confirmed"]}'::jsonb,
-  'provenance',jsonb_build_object('provider','openai','model','controlled-test-not-real-AI','schema_version','1','prompt_version','sos-v1','input_hash',repeat('a',64),'evidence_ids','[]'::jsonb,'generated_at',clock_timestamp(),'duration_ms',0,'token_usage','{"input_tokens":null,"output_tokens":null,"total_tokens":null}'::jsonb),
+  'provenance',jsonb_build_object('provider','openai','model','controlled-test-not-real-AI','schema_version','1','prompt_version','sos-v2','input_hash',repeat('a',64),'evidence_ids','[]'::jsonb,'generated_at',clock_timestamp(),'duration_ms',0,'token_usage','{"input_tokens":null,"output_tokens":null,"total_tokens":null}'::jsonb),
   'evidence_bundle','{"items":[],"limitations":["TEST ONLY monitoring context unavailable"]}'::jsonb));
 end $$;
 set local role authenticated;

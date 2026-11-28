@@ -1,0 +1,93 @@
+{
+  "report": {
+    "description": "Tolong, sini habe 8ppl, tfaped water, ohe old ppl, one chidren, ijnfnronty of kk",
+    "people": 6,
+    "emergency": "Trapped by floodwater",
+    "water_level": "Not sure",
+    "extra_help": [
+      "Child",
+      "Older adult"
+    ],
+    "reported_urgency": null
+  },
+  "assessment": {
+    "summary": "Please help. Eight people are trapped in water in front of “KK”, including one older adult and one child.",
+    "reported_facts": [
+      {
+        "field": "people",
+        "value": "8",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "8ppl"
+        ]
+      },
+      {
+        "field": "emergency",
+        "value": "Trapped by floodwater",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "tfaped water"
+        ]
+      },
+      {
+        "field": "extra_help",
+        "value": "Older adult",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "ohe old ppl"
+        ]
+      },
+      {
+        "field": "extra_help",
+        "value": "Child",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "one chidren"
+        ]
+      },
+      {
+        "field": "location_clue",
+        "value": "In front of “KK”",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "ijnfnronty of kk"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "people",
+        "description": "The message reports 8 people. The selected count is 6.",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "8ppl"
+        ]
+      }
+    ],
+    "unknowns": [
+      "Full name and branch of “KK”.",
+      "Water depth at the rescue point."
+    ],
+    "clarification_questions": [
+      "How many people need help in total?",
+      "What is the full name of the landmark you called “KK”?"
+    ],
+    "context_assessment": [],
+    "resource_recommendations": [],
+    "limitations": [
+      "No current monitoring evidence."
+    ]
+  }
+}

@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { loadAssessment, reviewResources } from './assessmentData';
 import type { Assessment } from './assessmentData';
+import { MessageReview, type ReviewReport } from './MessageReview';
 import './AssessmentPanel.css';
 
-export function AssessmentPanel({ reference, revision = 0 }: { reference: string; revision?: number }) {
-  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} />;
+export function AssessmentPanel({ reference, report, revision = 0 }: { reference: string; report?: ReviewReport; revision?: number }) {
+  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} />;
 }
 function Lines({ items }: { items: string[] }) {
   return items.length ? <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="ai-muted">None provided.</p>;
@@ -12,7 +13,7 @@ function Lines({ items }: { items: string[] }) {
 function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] }) {
   return <div className="ai-sources">{excerpts.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}{ids.length > 0 && <small>Evidence: {ids.join(', ')}</small>}</div>;
 }
-function AssessmentContent({ reference }: { reference: string }) {
+function AssessmentContent({ reference, report }: { reference: string; report?: ReviewReport }) {
   const [data, setData] = useState<Assessment>();
   const [refresh, setRefresh] = useState(0), [busy, setBusy] = useState(false), [reviewError, setReviewError] = useState(''), [note, setNote] = useState('');
   const noteId = useId();
@@ -54,7 +55,7 @@ function AssessmentContent({ reference }: { reference: string }) {
     {(data?.state === 'unavailable' || data?.state === 'failed') && <p role="status">AI assessment unavailable. Continue reviewing the original report.</p>}
     {ready && <>
       {ready.evidence_stale && <p className="ai-caution" role="status">Evidence is outdated. Treat this as a historical assessment; resource review is unavailable.</p>}
-      <div><h3>AI summary</h3><p>{ready.assessment.summary}</p></div>
+      {report && ready.provenance.prompt_version === "sos-v2" ? <MessageReview report={report} assessment={ready.assessment} /> : <><div><h3>AI summary</h3><p>{ready.assessment.summary}</p></div>
       <details open><summary>Reported facts and evidence</summary>
         {ready.assessment.reported_facts.length === 0 && <p>No facts extracted.</p>}
         {ready.assessment.reported_facts.map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.value}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
@@ -64,6 +65,7 @@ function AssessmentContent({ reference }: { reference: string }) {
         <h4>Unknown information</h4><Lines items={ready.assessment.unknowns} />
         <h4>Suggested questions for Admin</h4><Lines items={ready.assessment.clarification_questions} />
       </details>
+      </>}
       <details><summary>Flood context and sources</summary>
         {ready.assessment.context_assessment.length === 0 && <p>No location context available.</p>}
         {ready.assessment.context_assessment.map((item, i) => <div className="ai-entry" key={i}><p>{item.statement}</p><Sources ids={item.evidence_ids} /></div>)}

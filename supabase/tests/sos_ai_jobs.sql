@@ -15,7 +15,9 @@ begin
  begin perform public.enqueue_sos_ai('a1000000-0000-4000-8000-000000000002','{"items":[],"limitations":[]}'); raise exception 'Non synthetic enqueue allowed'; exception when invalid_parameter_value then null; end;
  a := public.enqueue_sos_ai(r,'{"items":[],"limitations":["No monitoring evidence available"]}');
  assert public.enqueue_sos_ai(r,'{"items":[],"limitations":[]}') = a, 'enqueue idempotency';
+ update public.sos_ai_jobs set prompt_version='sos-v1' where id=a; -- queued before the local upgrade
  j := public.claim_sos_ai_job(array[r]);
+ assert j->>'prompt_version'='sos-v2', 'queued legacy input uses the new prompt on claim';
  assert (j->>'attempts')::int=1 and j->>'input_version'='1';
  assert j->'report'->>'description'='TEST ONLY two adults need evacuation';
  assert not (j->'report' ? 'location') and not (j->'report' ? 'contact');
@@ -30,7 +32,11 @@ begin
  update public.citizen_sos_requests set original=original || '{"people":3}' where reference=r;
  a := public.enqueue_sos_ai(r,'{"items":[],"limitations":[]}'); j := public.claim_sos_ai_job(array[r]);
  assert j->>'input_version'='2';
- result := jsonb_build_object('assessment',jsonb_build_object('summary','TEST ONLY report summary','reported_facts','[]'::jsonb,'conflicts','[]'::jsonb,'unknowns','[]'::jsonb,'clarification_questions','[]'::jsonb,'context_assessment','[]'::jsonb,'resource_recommendations',jsonb_build_array(jsonb_build_object('resource','flotation device','reason','Reported evacuation need','evidence_ids',jsonb_build_array('report:description'),'excerpts',jsonb_build_array('need evacuation'),'confirmation_needed',true)),'limitations','[]'::jsonb),'provenance',jsonb_build_object('provider','openai','model','controlled-test','schema_version','1','prompt_version','sos-v1','input_hash',repeat('a',64),'evidence_ids',jsonb_build_array('report:description'),'generated_at',clock_timestamp(),'duration_ms',1,'token_usage','{}'::jsonb),'evidence_bundle','{"items":[],"limitations":[]}'::jsonb);
+ result := jsonb_build_object('assessment',jsonb_build_object('summary','TEST ONLY report summary','reported_facts','[]'::jsonb,'conflicts','[]'::jsonb,'unknowns','[]'::jsonb,'clarification_questions','[]'::jsonb,'context_assessment','[]'::jsonb,'resource_recommendations',jsonb_build_array(jsonb_build_object('resource','flotation device','reason','Reported evacuation need','evidence_ids',jsonb_build_array('report:description'),'excerpts',jsonb_build_array('need evacuation'),'confirmation_needed',true)),'limitations','[]'::jsonb),'provenance',jsonb_build_object('provider','openai','model','controlled-test','schema_version','1','prompt_version','sos-v2','input_hash',repeat('a',64),'evidence_ids',jsonb_build_array('report:description'),'generated_at',clock_timestamp(),'duration_ms',1,'token_usage','{}'::jsonb),'evidence_bundle','{"items":[],"limitations":[]}'::jsonb);
+ begin
+  perform public.finish_sos_ai_job(a,(j->>'lease_token')::uuid,jsonb_set(result,'{provenance,prompt_version}','"sos-v1"'));
+  raise exception 'Accepted an old summary as v2 cleanup';
+ exception when invalid_parameter_value then null; end;
  k := public.finish_sos_ai_job(a,(j->>'lease_token')::uuid,result);
  assert k->>'state'='succeeded';
  assert public.finish_sos_ai_job(a,(j->>'lease_token')::uuid,result)=k, 'lost acknowledgement reuses saved result';
