@@ -153,14 +153,14 @@
 }
 .rf-home-screen .home-quick-panel { padding:12px 6px; }
 .rf-home-screen .home-quick-panel h2 { margin-left:8px; }
-.rf-home-screen .home-shortcuts { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(64px,1fr); gap:8px; overflow-x:auto; padding:2px 0 5px; scroll-snap-type:x proximity; }
+.rf-home-screen .home-shortcuts { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:max(5.75rem,calc((100% - 16px) / 3)); gap:8px; overflow-x:auto; padding:2px 0 5px; scroll-snap-type:x proximity; }
 .rf-home-screen .home-shortcut { padding:5px 0; scroll-snap-align:start; border:0; background:transparent; font:inherit; cursor:pointer; }
 .rf-home-screen .home-shortcut-icon { background:#eceef0; color:#191b20; }
-.rf-home-screen .home-shortcut strong { overflow-wrap:anywhere; font-size:.8125rem; }
+.rf-home-screen .home-shortcut strong { overflow-wrap:break-word; font-size:.875rem; text-align:center; }
 .rf-home-screen .home-map-expand { display:grid; place-items:center; width:44px; height:44px; color:inherit; }
 
 /* One outer gutter and one section rhythm throughout Home. */
-.rf-app.rf-home-screen { --rf-page-gutter:clamp(24px, 6.5vw, 32px); }
+.rf-app.rf-home-screen { --rf-page-gutter:clamp(16px, 5.33vw, 32px); }
 .rf-home-screen .rf-main { padding-inline:var(--rf-page-gutter); }
 .rf-home-screen .home-page { gap:16px; padding-top:16px; }
 .rf-home-screen .home-page > :is(section,details,p,a) { margin-block:0; min-width:0; }
@@ -169,7 +169,7 @@
 .rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-map-section,.home-daily-forecast) {
   background:white; border:1px solid #ddd; border-radius:20px; box-shadow:none;
 }
-.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-section-heading) h2,
+.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-section-heading,.volunteer-dashboard) h2,
 .rf-home-screen .home-page .home-daily-forecast summary strong {
   font-family:inherit; font-size:1.125rem; font-weight:650; line-height:1.35;
   letter-spacing:normal; text-transform:none; margin-inline:0;
