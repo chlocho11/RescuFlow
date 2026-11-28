@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { OfficialWeatherWarnings } from './OfficialWarningAlerts';
 import { useOfficialWeatherWarnings } from './useOfficialWeatherWarnings';
 import { Alerts } from './Alerts';
+import { saveForecastArea } from './selectedForecastArea';
 import type { HomeArea } from './homeAreas';
 
 vi.mock('../../app/context', () => ({ useSession: () => ({ session: null }), useScenario: () => ({ notifications: [], requests: [] }) }));
@@ -119,15 +120,46 @@ it('retains a cached warning as dated history after expiry and the first empty m
   fireEvent.click(screen.getByRole('button', { name: 'Refresh latest' }));
   await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh latest' })).toBeEnabled());
   expect(screen.queryByRole('heading', { name: cachedWarning.title })).toBeNull();
-  expect(screen.getByText('Previous updates · not active warnings')).toBeVisible();
-  expect(screen.getAllByText(cachedWarning.title)).toHaveLength(1);
-  expect(screen.getByText(cachedWarning.title).closest('article')).toHaveTextContent('Issued');
-  expect(screen.getByText(cachedWarning.title).closest('article')).toHaveTextContent('Valid until');
+  const history = screen.getByRole('list', { name: 'Previous warnings' });
+  expect(history).toBeVisible();
+  expect(history).toHaveTextContent('Thunderstorms warning');
+  expect(history).toHaveTextContent('Subang Jaya');
+  expect(history.querySelector('time')).toHaveAttribute('datetime', cachedWarning.validTo);
+  expect(history.querySelector('a, button, details')).toBeNull();
 });
 
 it('puts official danger and severe headlines ahead of unranked warnings', () => {
   const titles = ['Thunderstorms warning', 'Continuous rain (Buruk)', 'Continuous rain (Danger)'];
   const entries = titles.map(title => ({...warning, id:title, title}));
   render(<OfficialWeatherWarnings area="Klang" feed={{status:'ready', entries}} onRetry={()=>{}} />);
-  expect(screen.getAllByRole('heading',{level:3}).map(el=>el.textContent)).toEqual([titles[2],titles[1],titles[0]]);
+  const active = screen.getByRole('list', { name: 'Active official weather warnings' });
+  expect(Array.from(active.querySelectorAll('h3'), heading => heading.textContent)).toEqual([titles[2],titles[1],titles[0]]);
+});
+
+it('shows only archived warnings for the town chosen on Home', async () => {
+  const fetcher = setup();
+  const ended = '2026-11-21T06:55:00.000Z';
+  fetcher.mockImplementation(async () => Response.json([{
+    warnings_fetched_at: new Date(now).toISOString(),
+    selangor_warnings: [],
+    previous_selangor_warnings: [
+      { ...warning, validTo: ended },
+      { ...warning, title: 'CONTINUOUS RAIN WARNING', detail: 'Selangor (Klang)', validTo: ended },
+    ],
+  }]));
+  saveForecastArea('Subang Jaya');
+  try {
+    render(<MemoryRouter><Alerts /></MemoryRouter>);
+    const history = await screen.findByRole('list', { name: 'Previous warnings' });
+    expect(history).toHaveTextContent('Thunderstorms warning');
+    expect(history).toHaveTextContent('Subang Jaya');
+    expect(history).not.toHaveTextContent('Continuous rain warning');
+    expect(history.querySelector('time')).toHaveAttribute('datetime', ended);
+    expect(fetcher).toHaveBeenCalledWith(expect.stringContaining('previous_selangor_warnings'), expect.anything());
+    act(() => saveForecastArea('Klang'));
+    await waitFor(() => expect(screen.getByRole('list', { name: 'Previous warnings' })).toHaveTextContent('Continuous rain warning'));
+    expect(screen.getByRole('list', { name: 'Previous warnings' })).not.toHaveTextContent('Thunderstorms warning');
+  } finally {
+    localStorage.removeItem('rescuflow:forecast-area');
+  }
 });

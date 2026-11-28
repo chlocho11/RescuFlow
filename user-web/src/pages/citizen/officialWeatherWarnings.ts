@@ -41,7 +41,7 @@ export function selectOfficialWeatherWarnings(payload: unknown, area: HomeArea, 
       const target = historical || stale || Date.parse(validTo) <= now ? previous : unique;
       if (!target.has(id)) target.set(id, { id, title, detail, issuedAt, validFrom, validTo });
     }
-    return { status: stale ? 'stale' : 'ready', fetchedAt, entries: [...unique.values()].sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt)), previousEntries: [...previous.values()].filter(entry => !unique.has(entry.id)).slice(0, 10) };
+    return { status: stale ? 'stale' : 'ready', fetchedAt, entries: [...unique.values()].sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt)), previousEntries: [...previous.values()].filter(entry => !unique.has(entry.id)).sort((a, b) => Date.parse(b.validTo) - Date.parse(a.validTo)).slice(0, 10) };
   } catch { return unavailable(); }
 }
 
@@ -60,9 +60,10 @@ export async function loadOfficialWarningCache(signal: AbortSignal): Promise<unk
   const base = import.meta.env.VITE_SUPABASE_URL?.trim(), key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!base || !key) return null;
   try {
-    const response = await fetch(`${base}/rest/v1/weather_forecasts?district_id=eq.Ds057&select=warnings_fetched_at,selangor_warnings,warnings&limit=1`, {
-      headers: { apikey: key }, signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
-    });
+    const options = { headers: { apikey: key }, signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) };
+    const url = `${base}/rest/v1/weather_forecasts?district_id=eq.Ds057&limit=1&select=warnings_fetched_at,selangor_warnings,warnings`;
+    let response = await fetch(`${url},previous_selangor_warnings`, options);
+    if (response.status === 400) response = await fetch(url, options);
     if (!response.ok) return null;
     return await response.json();
   } catch { return null; }

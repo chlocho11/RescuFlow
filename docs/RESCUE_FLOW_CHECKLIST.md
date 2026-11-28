@@ -176,6 +176,8 @@ rescue, old commit, and pending-progress descriptions are superseded above.
   [Weather notification tests and viewing guide](WEATHER_NOTIFICATION_TEST_CASES.md).
 ## Official weather warnings in Citizen Alerts — 21 November 2026
 
+- 28 November 2026 local verification: A controlled Alerts test confirmed that changing the Home-selected town switches the compact, non-interactive previous warnings list. Applied the migration in isolated PostgreSQL and verified retention across refreshes, deduplication, older-write protection, and anonymous reads. Hosted migration and live history verification are pending.
+
 - Selected-town/district matching, explicit statewide Selangor and Kuala Lumpur,
   current validity, 30-minute cache freshness and duplicate suppression implemented.
 - Reads existing weather cache every minute while Alerts is visible; resumes on
