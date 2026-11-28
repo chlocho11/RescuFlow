@@ -72,3 +72,38 @@
 .home-inline-results button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:8px 14px; text-align:left; font:inherit; color:black; background:#f7f7f7; border:1px solid #ddd; border-radius:22px; cursor:pointer; }
 .home-inline-results li + li { margin-top:4px; }
 .home-inline-results svg { flex:none; }
+.home-favourite-towns {
+  display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; padding:0; list-style:none;
+}
+.home-favourite-towns button {
+  display:flex; align-items:center; gap:6px; min-height:44px; max-width:100%;
+  padding:6px 12px; border:1px solid transparent; border-radius:22px; background:#fff;
+  color:#202832; font:inherit; font-size:.875rem; text-align:left; cursor:pointer;
+}
+.home-favourite-towns button[aria-pressed="true"] { border-color:var(--rf-blue-strong); color:var(--rf-blue-strong); }
+.home-favourite-towns svg { flex:none; }
+.home-favourites-dialog-host .rf-dialog {
+  width:min(calc(100% - 32px),420px); max-height: min(78dvh, 620px);
+  margin:auto; padding:16px; border-radius:22px; color:#202832;
+}
+.home-favourites-dialog-host .rf-dialog::backdrop {
+  background:radial-gradient(ellipse at center,rgb(64 68 75 / 48%),rgb(24 27 32 / 78%));
+}
+.home-favourites-dialog-host .rf-dialog > header { margin:0 0 8px; padding:0; }
+.home-favourites-dialog-host .rf-dialog > header h2 { margin:0; font-size:1.25rem; }
+.home-favourites-search {
+  display:flex; align-items:center; gap:10px; padding:0 12px; min-height:44px;
+  border:1px solid #c8d0d8; border-radius:12px; background:#f5f7fa;
+}
+.home-favourites-search input { flex:1; min-width:0; min-height:44px; border:0; background:transparent; color:inherit; font:inherit; }
+.home-favourites-results { display:grid; margin:12px 0 0; padding:0; list-style:none; }
+.home-favourites-results li { display:grid; grid-template-columns:18px minmax(0,1fr) auto; align-items:center; gap:10px; padding:4px 0 4px 8px; min-height:48px; border-top:1px solid #e8edf2; }
+.home-favourites-results li span { min-width:0; overflow-wrap:anywhere; }
+.home-favourites-results small { display:block; color:#526371; }
+.home-favourites-results button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:#526371; cursor:pointer; }
+.home-favourites-results button[aria-pressed="true"] { color:var(--rf-blue-strong); background:var(--rf-blue-soft); }
+.home-favourites-signin,.home-favourites-empty { margin:12px 0 4px; }
+@media(prefers-reduced-motion:no-preference) {
+  .home-favourites-dialog-host .rf-dialog[open] { animation:home-favourites-enter 200ms ease-out both; }
+  @keyframes home-favourites-enter { from { opacity:0; transform:translateY(8px) scale(.98); } }
+}

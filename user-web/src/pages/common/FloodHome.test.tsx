@@ -13,5 +13,5 @@ it("uses the same awareness content and changes only the role-specific slots", a
   expect(screen.queryByRole("link", { name: "Request rescue" })).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Your rescue request" })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Map" })).toHaveAttribute("href", expect.stringContaining("/volunteer/map?"));
-  expect(screen.getByRole("link", { name: "Favourite places" })).toHaveAttribute("href", "/volunteer/settings#town-preferences");
+  expect(screen.getByRole("button", { name: "Favourite places" })).toHaveAttribute("aria-haspopup", "dialog");
 });

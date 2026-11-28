@@ -17,7 +17,7 @@ import { LocationForecastPanel } from "../citizen/LocationForecast";
 import { useTownObservations } from "../citizen/NearbyTownReadings";
 import { weatherWarningConditions } from '../citizen/weatherWarningSummary';
 import { UpdatedAt } from '../../components/data/UpdatedAt';
-import { accessQuery } from "../auth/accessFlow";
+import { FavouritePlacesButton } from "../../components/navigation/FavouritePlacesButton";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { QuickAccess } from "../../components/navigation/QuickAccess";
 
@@ -37,8 +37,6 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const volunteer = variant === "volunteer";
   function awarenessPath(path: string) { return volunteer && /^\/(map|alerts|alarm|preparedness)(?:\/|\?|$)/.test(path) ? `/volunteer${path}` : path; }
   const { session } = useSession();
-  const favouriteDestination = volunteer ? "/volunteer/settings#town-preferences"
-    : session ? "/settings#town-preferences" : `/access${accessQuery("/settings#town-preferences")}`;
   const area = useSelectedForecastArea();
   const forecast = useLocationForecast(area, showLocationForecast);
   const observed = useTownObservations(area, showLocationForecast);
@@ -141,10 +139,10 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       { id: "sos", label: volunteer ? "Active mission" : "SOS", content: primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos" aria-label="SOS">
         <span className="home-shortcut-icon"><QuickAccessIcon name="sos" /></span><strong>SOS</strong>
       </Link> },
+      { id: "favourite", label: "Favourite places", content: <FavouritePlacesButton /> },
       { id: "preparedness", label: "Preparedness", content: <Link className="home-shortcut" to={awarenessPath("/preparedness")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="preparedness" /></span><strong>Preparedness</strong></Link> },
       { id: "map", label: "Map", content: <Link className="home-shortcut" to={awarenessPath(mapDestination(area))} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="map" /></span><strong>Map</strong></Link> },
       { id: "alarm", label: "Alarm", content: <Link className="home-shortcut home-shortcut-alarm" to={awarenessPath("/alarm")} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="alarm" /></span><strong>Alarm</strong></Link> },
-      { id: "favourite", label: "Favourite places", content: <Link className="home-shortcut" to={favouriteDestination} state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="favourite" /></span><strong>Favourite places</strong></Link> },
       { id: "track", label: "Track active SOS", content: activeRequest && <Link className="home-shortcut" to="/track" state={navigationOrigin(location)}><span className="home-shortcut-icon"><QuickAccessIcon name="checklist" /></span><strong>Track active SOS</strong></Link> },
     ]} />}
     {showLocationForecast ? <LocationForecastPanel area={area} forecast={forecast} /> : <section className="home-rainfall-panel" aria-labelledby="home-rainfall-title" aria-busy={!result}>

@@ -27,7 +27,7 @@ it('orders dashboard, available cases and quick actions before forecast without 
   expect(screen.queryByRole('link', { name: 'Request rescue' })).toBeNull();
   expect(screen.getByRole('link', { name: /Evacuation help/ })).toHaveAttribute('href', '/volunteer/missions?tab=available&case=TEST-CASE');
   expect(screen.getByRole('link', { name: /My Missions/ })).toHaveAttribute('href', '/volunteer/missions?tab=active');
-  expect(screen.getByRole('link', { name: 'Favourite places' })).toHaveAttribute('href', '/volunteer/settings#town-preferences');
+  expect(screen.getByRole('button', { name: 'Favourite places' })).toHaveAttribute('aria-haspopup', 'dialog');
   expect(screen.queryByRole('heading', { name: 'Nearby updates' })).toBeNull();
   expect(screen.getByRole('switch', { name: 'Available for missions' })).toBeEnabled();
 });

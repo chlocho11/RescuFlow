@@ -59,7 +59,7 @@ function UserShellContent({ role }: { role: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={session ? volunteer || session.role === "volunteer" ? "/volunteer/alerts" : "/alerts" : undefined} unread={unread.length} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
+      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={session ? volunteer || session.role === "volunteer" ? "/volunteer/alerts" : "/alerts" : undefined} uid={session?.uid} unread={unread.length} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
         <button
           type="button"
           className="rf-icon"

@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { HomeHeader } from "./HomeHeader";
+import { FavouritePlacesButton } from "./FavouritePlacesButton";
 import { locateForecastTown } from '../../pages/citizen/locateForecastTown';
 vi.mock('../../pages/citizen/locateForecastTown', () => ({ locateForecastTown: vi.fn() }));
 afterEach(() => { localStorage.clear(); vi.resetAllMocks(); });
@@ -11,6 +12,27 @@ afterEach(() => { localStorage.clear(); vi.resetAllMocks(); });
 function CurrentQuery() {
   return <output>{useLocation().search}</output>;
 }
+
+it("opens favourites from Home, saves a searched town and selects it from its starred shortcut", async () => {
+  const user = userEvent.setup();
+  render(<MemoryRouter initialEntries={["/?area=Klang"]}>
+    <HomeHeader uid="citizen" onMenu={vi.fn()} expanded={false} menuRef={{ current: null }} />
+    <FavouritePlacesButton />
+    <CurrentQuery />
+  </MemoryRouter>);
+  await user.click(screen.getByRole("button", { name: "Favourite places" }));
+  const modal = screen.getByRole("dialog", { name: "Favourite places" });
+  await user.type(within(modal).getByRole("searchbox"), "Shah Alam");
+  const star = within(modal).getByRole("button", { name: "Favourite Shah Alam" });
+  await user.click(star);
+  expect(star).toHaveAttribute("aria-pressed", "true");
+  await user.click(within(modal).getByRole("button", { name: "Close" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  const saved = within(screen.getByRole("list", { name: "Favourite places" })).getByRole("button", { name: "Shah Alam" });
+  await user.click(saved);
+  expect(saved).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByText("?area=Shah+Alam")).toBeInTheDocument();
+});
 
 it("lists all verified places in A–Z order and updates the selected area from search", async () => {
   const user = userEvent.setup();

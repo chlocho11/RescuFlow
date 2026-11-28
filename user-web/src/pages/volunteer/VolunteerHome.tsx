@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/context";
 import { Link, useLocation } from "react-router";
 import { FloodHome } from "../common/FloodHome";
+import { FavouritePlacesButton } from "../../components/navigation/FavouritePlacesButton";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { QuickAccess } from "../../components/navigation/QuickAccess";
 import type { HomeDataSource } from "../citizen/homeData";
@@ -75,7 +76,7 @@ function VolunteerHomeContent({ actorUid, dataSource, awarenessSource }: { actor
     <QuickAccess volunteer scope={`volunteer:${actorUid ? `account:${actorUid}` : "guest"}`} actions={[
       { id: "preparedness", label: "Safety Guide", content: <Link state={navigationOrigin(location)} to="/volunteer/preparedness"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="preparedness" /></span><span>Safety Guide</span></Link> },
       { id: "missions", label: "My Missions", content: <Link state={navigationOrigin(location)} to="/volunteer/missions?tab=active"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="checklist" /></span><span>My Missions</span></Link> },
-      { id: "favourite", label: "Favourite places", content: <Link state={navigationOrigin(location)} to="/volunteer/settings#town-preferences"><span className="volunteer-dashboard-action-icon" aria-hidden="true"><QuickAccessIcon name="favourite" /></span><span>Favourite places</span></Link> },
+      { id: "favourite", label: "Favourite places", content: <FavouritePlacesButton volunteer /> },
     ]} />
     {availability}
   </section>;
