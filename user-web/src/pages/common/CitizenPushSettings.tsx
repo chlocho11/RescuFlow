@@ -45,7 +45,7 @@ export function CitizenPushSettings({ uid }: { uid?: string }) {
       <div className="ios-settings-row">
         <span className="ios-settings-icon blue"><QuickAccessIcon name="sos" /></span>
         <span>SOS &amp; weather notifications</span>
-        <button type="button" role="switch" aria-label="SOS and weather notifications" aria-checked={enabled} className="notification-switch" disabled={!uid || !supported || (!citizenPushConfigured && !enabled) || busy || checking}
+        <button type="button" role="switch" aria-label="SOS and weather notifications" aria-checked={enabled} aria-busy={busy || checking} className="notification-switch" disabled={!uid || !supported || (!citizenPushConfigured && !enabled) || busy || checking}
           onClick={() => void toggle()}><span aria-hidden="true" />{busy ? "Saving…" : checking ? "Checking…" : enabled ? "On" : "Off"}</button>
       </div>
     </div>

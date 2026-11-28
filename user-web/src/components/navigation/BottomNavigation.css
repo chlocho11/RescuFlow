@@ -29,6 +29,9 @@
 @media (hover:hover) and (pointer:fine) {
   :where(.rf-app,.access-page,.rf-dialog) :where(button:not(:disabled),.home-shortcut,.rf-button,.access-primary):hover { filter:brightness(.96); }
 }
+@media (prefers-reduced-motion:reduce) {
+  :where(.rf-app,.access-page,.rf-dialog) :where(button:not(:disabled),.home-shortcut,.rf-button,.access-primary):active { filter:brightness(.90); }
+}
 @keyframes rf-content-fade { from { opacity:0; } to { opacity:1; } }
 .application-home-link { margin:12px 16px; padding:12px 16px; border:1px solid var(--rf-blue-border); border-radius:16px; background:white; }
 .application-home-link a { display:flex; align-items:center; min-height:44px; color:var(--rf-blue-strong); }
