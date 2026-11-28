@@ -1,18 +1,6 @@
 /* C01 only: Home's palette must not restyle other pages before review. */
 .rf-app.rf-home-screen { --rf-accent:var(--rf-blue-strong); --rf-ink:#1c1c1e; --home-muted:#3f454a; --home-box-shadow:0 3px 12px #20282d09; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--rf-ink); background:#f8f9fa; max-width:640px; padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
 .rf-home-screen .rf-main { padding:0 var(--rf-page-gutter, 20px) 28px; max-width:none; }
-.rf-home-screen .home-area-control { display:flex; align-items:center; gap:8px; min-width:0; max-width:75%; min-height:44px; margin-left:auto; padding:4px 0; border:0; background:transparent; color:var(--rf-blue-strong); font:inherit; font-size:14px; font-weight:600; }
-.home-area-control span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.home-area-control svg { flex-shrink:0; }
-.home-location-picker label { display:block; margin-bottom:6px; font-weight:600; }
-.home-location-picker input { box-sizing:border-box; width:100%; min-height:44px; padding:8px 12px; border:1px solid #9aafbe; border-radius:8px; background:#fff; color:#203747; font:inherit; }
-.home-location-picker p { margin:8px 0; color:#486276; font-size:14px; }
-.home-location-results { list-style:none; margin:0; padding:0; max-height:min(48dvh, 28rem); overflow:auto; overscroll-behavior:contain; }
-.home-location-results li + li { border-top:1px solid #d9e3eb; }
-.home-location-results button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:52px; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:#203747; text-align:left; font:inherit; }
-.home-location-results button[aria-current] { background:#e4f0f8; }
-.home-location-results button:focus-visible { outline-offset:-2px; }
-.home-location-results small { display:block; color:#486276; }
 .rf-home-screen .rf-bottom { width:min(100%,640px); min-height:68px; padding:5px 8px calc(5px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #d6dde2; box-shadow:none; }
 .rf-home-screen .rf-bottom > a,.rf-home-screen .rf-bottom > button { min-height:54px; gap:5px; border-radius:6px; background:transparent; color:#3f454a; font-size:12px; font-weight:500; }
 .rf-home-screen .rf-bottom > a.active { background:#edf3f7; color:var(--rf-blue-strong); font-weight:700; }
@@ -155,7 +143,6 @@
 .home-observed-panel { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:10px; }
 .home-observed-panel .home-measured-reading { margin:6px 0; }
 .home-page .home-observed-panel { position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:14px 0; padding:20px 14px 14px; border:1px solid #d6e4ed; border-radius:20px; color:#15181b; background:linear-gradient(135deg,#fff 8%,#edf6fc 62%,#e1effb); }
-.home-hero-weather { position:absolute; right:4%; top:-25%; width:44%; height:120%; color:#bed5e7; opacity:.45; stroke-width:1; z-index:-1; }
 .home-page .home-measured-reading { display:block; min-width:0; margin:0; padding:4px 6px; border:0; border-radius:0; box-shadow:none; color:inherit; background:transparent; text-align:center; }
 .home-page .home-measured-reading + .home-measured-reading { border-left:1px solid #bcccd8; }
 .home-measured-reading h2 { display:flex; align-items:center; justify-content:center; gap:5px; font-size:.88rem; margin:0; text-transform:uppercase; letter-spacing:.045em; }
@@ -171,9 +158,6 @@
 .rf-home-screen .home-shortcut-icon { background:#eceef0; color:#191b20; }
 .rf-home-screen .home-shortcut strong { overflow-wrap:anywhere; font-size:.8125rem; }
 .rf-home-screen .home-map-expand { display:grid; place-items:center; width:44px; height:44px; color:inherit; }
-@media (prefers-reduced-motion:no-preference) {
-  .home-hero-weather { animation:forecast-cloud 4s ease-out both; }
-}
 
 /* One outer gutter and one section rhythm throughout Home. */
 .rf-app.rf-home-screen { --rf-page-gutter:clamp(24px, 6.5vw, 32px); }

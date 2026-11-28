@@ -122,7 +122,9 @@ Approved Volunteer case data currently lacks a trusted priority field. The case 
 - [x] Share skeletons and progress states for content, sign-in, uploads and submissions. Give buttons and toggles consistent pressed, selected, focus and hover states. Keep controls responsive during animation.
 - Shared loading verification (28 November): sign-in, application upload/save, SOS submission, mission acceptance and progress updates share the inline indicator. Registration, SOS, Track and missions reuse the loading placeholder. Four focused suites passed (25 tests), including the 12 mission tests rerun after the placeholder change. Home weather contrast was checked in-browser with cloudy, night-cloudy and daytime rain styles; Home fit a 375 px viewport.
 - Interaction verification (28 November): at 375 × 812 with touch and reduced motion emulated, Citizen Settings switched off with Space and on with Enter, retained a 3 px focus ring and had no thumb transition. Volunteer Home availability switched on and off. Both controls measured 44 px high. Eleven notification and availability tests passed.
-- [ ] Remove obsolete components, markup and CSS after each replacement is verified. Check shared style references and exercise mobile layouts, other roles, menus, dialogs and error states before deleting shared rules.
+- [x] Remove obsolete components, markup and CSS after each replacement is verified. Check shared style references and exercise mobile layouts, other roles, menus, dialogs and error states before deleting shared rules.
+
+Cleanup verification (28 November): removed unused Home area-control, picker, results and weather-icon styles. Citizen and Volunteer Home previews both fit 375 × 812 without horizontal overflow. The production build and 24 Home, header and side navigation tests passed, including favourites, location failure, Escape and failed sign-out.
 
 ## Animation guide by page
 
