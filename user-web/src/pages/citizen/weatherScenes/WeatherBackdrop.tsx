@@ -3,11 +3,11 @@ import "./scenes.css";
 // Only bundled, decorative artwork from the supplied weather card file is loaded here.
 const artwork = import.meta.glob<string>("./*.html", { eager: true, query: "?raw", import: "default" });
 
-export function currentScene(current: import("../../../../../supabase/functions/location-forecast/provider").CurrentWeather | null | undefined, now: number) {
+export function currentScene(current: import("../../../../../supabase/functions/location-forecast/provider").CurrentWeather | null | undefined, now: number, day: boolean) {
   if (!current || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(current.time)) return "unknown";
   const age = now - Date.parse(current.time + "+08:00");
-  const { weather_code: code, is_day: day, rain, showers } = current;
-  if (!Number.isFinite(age) || age < 0 || age >= 30 * 60_000 || ![0, 1].includes(day) ||
+  const { weather_code: code, rain, showers } = current;
+  if (!Number.isFinite(age) || age < 0 || age >= 30 * 60_000 ||
       !Number.isFinite(rain) || !Number.isFinite(showers) || rain < 0 || showers < 0) return "unknown";
   if (rain + showers > 0) {
     if ([95, 96, 99].includes(code)) return "thunderstorm";

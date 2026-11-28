@@ -12,6 +12,7 @@ import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
 import { useHomeRequest } from "../citizen/useHomeRequest";
 import type { HomeDataSource, HomeSnapshot } from "../citizen/homeData";
 import { useLocationForecast } from "../citizen/useLocationForecast";
+import { isMalaysianDaylight } from "../citizen/weatherScenes/daylight";
 import { currentScene, WeatherBackdrop } from "../citizen/weatherScenes/WeatherBackdrop";
 import { LocationForecastPanel } from "../citizen/LocationForecast";
 import { useTownObservations } from "../citizen/NearbyTownReadings";
@@ -41,7 +42,9 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   const forecast = useLocationForecast(area, showLocationForecast);
   const observed = useTownObservations(area, showLocationForecast);
   const current = forecast.data?.current;
-  const scene = currentScene(forecast.failed ? null : current, Date.now());
+  const now = Date.now();
+  const daylight = isMalaysianDaylight(now, homeAreas[area]);
+  const scene = currentScene(forecast.failed ? null : current, now, daylight);
   const uid = volunteer || session?.role === "volunteer" ? null : session?.uid || null;
   const ownedRequestEnabled = !volunteer && dataSource === homeDataSource && !!import.meta.env.VITE_SUPABASE_URL?.trim();
   const ownedRequest = useHomeRequest(ownedRequestEnabled ? uid ?? undefined : undefined);
@@ -77,7 +80,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
   return <div className="home-page">
     <h1 className="home-page-title">Home</h1>
     {controls}
-    {showLocationForecast && <section className="home-observed-panel" data-weather-scene={scene} aria-label="Measured flood conditions">
+    {showLocationForecast && <section className="home-observed-panel" data-weather-scene={scene} data-daylight={daylight} aria-label="Measured flood conditions">
       {scene !== "unknown" && <WeatherBackdrop scene={scene} />}
       {(["rainfall", "river"] as const).map(kind => {
         const item = observed?.[kind];

@@ -62,6 +62,7 @@ export function useLocationForecast(area: HomeArea, enabled = true) {
     retryRef.current = () => { void refresh(); };
     document.addEventListener("visibilitychange", tick);
     window.addEventListener("online", tick);
+    window.addEventListener("pageshow", tick);
     tick();
     return () => {
       disposed = true;
@@ -69,6 +70,7 @@ export function useLocationForecast(area: HomeArea, enabled = true) {
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", tick);
       window.removeEventListener("online", tick);
+      window.removeEventListener("pageshow", tick);
     };
   }, [area, enabled]);
   const current = state.area === area ? state.data : null;

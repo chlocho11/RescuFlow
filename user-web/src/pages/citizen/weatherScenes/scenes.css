@@ -798,3 +798,10 @@
   75% { opacity: 0.8; }
   100% { transform: translate(36px, -18px) scale(1.15); opacity: 0; }
 }
+
+.home-page .home-observed-panel[data-daylight=true]:is([data-weather-scene=rainy],[data-weather-scene=thunderstorm]) {
+  background:#dae4ea; color:#15191d; --home-reading-muted:#27313a;
+}
+.home-observed-panel[data-daylight=true]:is([data-weather-scene=rainy],[data-weather-scene=thunderstorm]) .home-weather-art::after {
+  background:rgb(242 248 252 / 76%);
+}
