@@ -11,12 +11,16 @@ import { trackingSource } from "./trackingData";
 import type { TrackingSnapshot, TrackingSource } from "./trackingData";
 export function Track({ preview = false, dataSource = trackingSource }: { preview?: boolean; dataSource?: TrackingSource }) {
   const { session } = useSession();
-  const actorUid = preview ? undefined : session?.uid;
-  return <TrackingWorkspace key={preview ? "preview" : actorUid || "guest"} actorUid={actorUid} preview={preview} dataSource={dataSource} />;
-}
-function TrackingWorkspace({ actorUid, preview, dataSource }: { actorUid?: string; preview: boolean; dataSource: TrackingSource }) {
   const location = useLocation();
   const requestedReference = typeof location.state?.requestReference === "string" ? location.state.requestReference : undefined;
+  const actorUid = preview ? undefined : session?.uid;
+  const profileKey = preview ? "preview" : actorUid || "guest";
+  return <TrackingWorkspace key={requestedReference ? `${profileKey}:${location.key}` : profileKey}
+    actorUid={actorUid} preview={preview} dataSource={dataSource} requestedReference={requestedReference} />;
+}
+function TrackingWorkspace({ actorUid, preview, dataSource, requestedReference }: {
+  actorUid?: string; preview: boolean; dataSource: TrackingSource; requestedReference?: string;
+}) {
   const shared = useCitizenRescueEvents();
   const useShared = dataSource === trackingSource && !preview && !!actorUid && shared?.uid === actorUid;
   const [localSnapshot, setSnapshot] = useState<TrackingSnapshot>();

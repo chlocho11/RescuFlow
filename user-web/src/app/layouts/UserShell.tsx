@@ -98,7 +98,9 @@ function UserShellContent({ role }: { role: Role }) {
         {banners.enabled && <WeatherWarningNotice uid={volunteer ? session?.uid : citizenUid} area={selectedTown} volunteer={volunteer} />}
         {!volunteer && rescueEvents?.notice && <InAppNotice key={rescueEvents.notice.id} label="New SOS update" closeLabel="Dismiss SOS update"
           title={rescueEvents.notice.title} onDismiss={rescueEvents.dismissNotice}>
-          <Link to={`/alerts/${encodeURIComponent(rescueEvents.notice.id)}`} onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link>
+          <Link to={rescueEvents.notice.reference ? "/track" : `/alerts/${encodeURIComponent(rescueEvents.notice.id)}`}
+            state={rescueEvents.notice.reference ? { requestReference: rescueEvents.notice.reference } : undefined}
+            onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link>
         </InAppNotice>}
       </div>}
       <BottomNavigation volunteer={volunteer} guest={!volunteer && (!session || session.role === "volunteer")} unreadRequests={unreadRequests} />

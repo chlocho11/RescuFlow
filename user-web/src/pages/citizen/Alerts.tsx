@@ -1,11 +1,9 @@
 import { Bell, ChevronRight } from "lucide-react";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { useState } from "react";
-import { readFavouriteTowns } from "../common/favouriteTowns";
-import type { HomeArea } from "./homeAreas";
-import { Link, useLocation, useSearchParams } from "react-router";
+import { Link, useLocation } from "react-router";
 import { RainAdvisories, useRainAdvisories } from "./RainAdvisories";
-import { selectedForecastArea, useSelectedForecastArea } from "./selectedForecastArea";
+import { useSelectedForecastArea } from "./selectedForecastArea";
 import { useSession } from "../../app/context";
 import { AdminAlertsLegacy } from "./AdminAlertsLegacy";
 import { notificationSource, notificationTime } from "./notificationData";
@@ -31,12 +29,7 @@ export function Alerts({ admin = false, dataSource = notificationSource, preview
 function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPreview?: React.ReactNode; dataSource: NotificationSource; preview: boolean }) {
   const { session } = useSession();
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
-  const [params] = useSearchParams();
-  const selectedArea = useSelectedForecastArea();
-  const currentArea = params.has('area') ? selectedForecastArea(params.get('area')) : selectedArea;
-  const favourites = session?.uid ? readFavouriteTowns(session.uid) : [];
-  const [favourite, setFavourite] = useState<HomeArea>();
-  const area = favourite && favourites.includes(favourite) ? favourite : currentArea;
+  const area = useSelectedForecastArea();
   const officialEnabled = !preview && dataSource === notificationSource;
   const official = useOfficialWeatherWarnings(officialEnabled ? area : undefined);
   const rainAdvisories = useRainAdvisories(officialEnabled && !prefix ? area : undefined);
@@ -48,22 +41,19 @@ function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPre
   );
   const showWeather = filter !== "Updates";
   const volunteerFeed = Boolean(prefix && officialEnabled);
-  function row(item: NotificationRecord) {
-    return <Link className="notification-row" data-kind={item.kind} data-unread={!item.read} to={preview ? `/dev/preview/alerts?id=${encodeURIComponent(item.id)}` : `${prefix}/alerts/${encodeURIComponent(item.id)}`}>
-      <span className={`notification-icon ${item.kind}`} aria-hidden="true"><QuickAccessIcon name={item.kind === "rescue" ? "sos" : "alarm"} /></span>
-      <div className="notification-copy"><span className="notification-type">{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span><h2>{item.title}</h2><p>{item.detail}</p><time dateTime={item.at}>{notificationTime(item.at)}</time></div>
+  function row(item: NotificationRecord, earlier = false) {
+    const requestReference = !preview && !prefix && item.kind === "rescue" && !item.sample ? item.reference : undefined;
+    return <Link className={`notification-row${earlier ? " notification-row-earlier" : ""}`} data-kind={item.kind} data-unread={!item.read}
+      to={requestReference ? "/track" : preview ? `/dev/preview/alerts?id=${encodeURIComponent(item.id)}` : `${prefix}/alerts/${encodeURIComponent(item.id)}`}
+      state={requestReference ? { requestReference } : undefined}>
+      {earlier ? <span className="notification-history-marker" aria-hidden="true" /> : <span className={`notification-icon ${item.kind}`} aria-hidden="true"><QuickAccessIcon name={item.kind === "rescue" ? "sos" : "alarm"} /></span>}
+      <div className="notification-copy">{!earlier && <span className="notification-type">{item.kind === "warning" ? "Flood & weather" : "Rescue update"}{item.sample && " · Example"}</span>}<h2>{item.title}</h2><p>{item.detail}</p><time dateTime={item.at}>{notificationTime(item.at)}</time>{earlier && item.sample && <span className="notification-type"> · Example</span>}</div>
       <span className="notification-indicators">{!item.read && <span className="notification-dot"><span className="notification-sr">Unread</span></span>}<ChevronRight size={17} aria-hidden="true" /></span>
     </Link>;
   }
   return <section className="notification-page"><h1>Alerts</h1>
-    {officialEnabled && area !== selectedArea && <p className="home-observation-note">Viewing {area}. Your selected town and weather notifications remain {selectedArea}.</p>}
     <div className="notification-filters" role="group" aria-label="Alert filters">{(["All","Warnings","Updates"] as const).map(value =>
       <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
-    {showWeather && favourites.length > 0 && <label className="notification-town">Warning location
-      <select value={favourite && favourites.includes(favourite) ? favourite : ""} onChange={event => setFavourite(favourites.find(town => town === event.target.value))}>
-        <option value="">Current town · {currentArea}</option>
-        <optgroup label="Favourite places">{favourites.map(town => <option key={town}>{town}</option>)}</optgroup>
-      </select></label>}
     {showWeather && officialEnabled && <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} />}
     {showWeather && <RainAdvisories area={area} advisories={rainAdvisories} />}
     {volunteerFeed && filter !== "Warnings" && <VolunteerUpdates key={session?.uid} uid={session?.role === "volunteer" ? session.uid : undefined} />}
@@ -76,7 +66,7 @@ function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPre
         {row(latest)}
         {!!earlier.length && <details className="notification-history">
           <summary>Earlier updates ({earlier.length})</summary>
-          <ul>{earlier.map(item => <li key={item.id}>{row(item)}</li>)}</ul>
+          <ul>{earlier.map(item => <li key={item.id}>{row(item, true)}</li>)}</ul>
         </details>}
       </li>)}
     </ul></section> : null;

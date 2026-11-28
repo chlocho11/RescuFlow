@@ -43,7 +43,7 @@ it('shows one official card with a compact update time and MYT validity, then re
   expect(screen.queryByRole('link', { name: /MET Malaysia/ })).toBeNull();
   rerender(<Feed area="Kajang" />);
   expect(screen.queryByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeNull();
-  expect(await screen.findByText(/No matching warnings in the latest cached feed/)).toBeVisible();
+  expect(await screen.findByText("No active official warnings.")).toBeVisible();
 });
 it('expires displayed warnings at the validity boundary without needing another request', async () => {
   const fetcher = setup();
@@ -86,7 +86,7 @@ it('ignores a late response for the previous town after switching districts', as
   fetcher.mockImplementationOnce(() => new Promise<Response>(resolve => { resolveFirst = resolve; }));
   const { rerender } = render(<Feed area="Subang Jaya" />);
   rerender(<Feed area="Kajang" />);
-  await screen.findByText(/No matching warnings in the latest cached feed/);
+  await screen.findByText("No active official warnings.");
   await act(async () => { resolveFirst(Response.json([{ warnings_fetched_at: new Date(now).toISOString(), selangor_warnings: [warning] }])); });
   expect(screen.queryByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeNull();
 });
