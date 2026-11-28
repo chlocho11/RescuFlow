@@ -24,3 +24,19 @@ it("keeps Home accessible, highlights each guest step and remembers dismissal", 
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.queryByText("Explore RescuFlow")).toBeNull();
 });
+
+it.each([
+  ["citizen", ["location","sos","track","map","alerts"]],
+  ["volunteer", ["location","missions","map","alerts"]],
+] as const)("replays each %s control and closes on Done", async (role, steps) => {
+  render(<MemoryRouter initialEntries={["/?guide=replay"]}>
+    {steps.map(item => <button key={item} data-guide={item}>{item}</button>)}
+    <HomeGuide role={role} uid="example"/>
+  </MemoryRouter>);
+  for (const [index] of steps.entries()) {
+    const guide = within(screen.getByRole("dialog"));
+    expect(guide.getByText(`Step ${index+1} of ${steps.length}`)).toBeVisible();
+    await userEvent.click(guide.getByRole("button",{name:index+1 === steps.length ? "Done" : "Next"}));
+  }
+  expect(screen.queryByRole("dialog")).toBeNull();
+});

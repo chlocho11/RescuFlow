@@ -8,13 +8,13 @@ const content = {
   map: ["Explore the flood map", "Open Map to check nearby rainfall and water-level stations."],
   sos: ["Request rescue", "Confirm your location and submit your flood rescue request here."],
   track: ["Track your request", "Follow the confirmed progress of your SOS."],
-  missions: ["Your missions", "Open your available, active and completed missions here."],
-  alerts: ["Review alerts", "See warnings for your town and available updates."],
+  missions: ["Your missions", "See waiting cases, continue an ongoing mission or revisit a completed rescue."],
+  alerts: ["Review alerts", "Check weather warnings for your town first, then review recent updates."],
 };
 const guides: Record<Role, (keyof typeof content)[]> = {
   guest: ["location", "map"],
   citizen: ["location", "sos", "track", "map", "alerts"],
-  volunteer: ["location", "missions", "map"],
+  volunteer: ["location", "missions", "map", "alerts"],
 };
 
 export function HomeGuide({role, uid}: {role: Role; uid?: string}) {

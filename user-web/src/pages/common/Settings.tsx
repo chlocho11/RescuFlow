@@ -39,7 +39,7 @@ export function Settings({ previewRole }: { previewRole?: "citizen" | "volunteer
       </div>{error && <p role="alert">{error}</p>}</section>
       {hash === "#town-preferences" && <TownPreferences uid={uid} />}
       <section><h2>Location</h2><div className="settings-group">{row(home+"?favourites", "Favourite places", "favourite")}</div></section>
-      <section><h2>Help</h2><div className="settings-group">{row(previewRole === "volunteer" ? "/dev/preview/volunteer-home?guide=replay" : home+"?guide=replay", "Replay guide", "preparedness")}</div></section>
+      <section><h2>Help</h2><div className="settings-group">{row(previewRole ? `/dev/preview/${previewRole}-home?guide=replay` : home+"?guide=replay", "Replay guide", "preparedness")}</div></section>
     </div>
   </MobilePage>;
 }

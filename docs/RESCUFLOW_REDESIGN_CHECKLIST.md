@@ -234,3 +234,5 @@ Citizen and Volunteer Alerts — Checked All, Warnings and Updates at 375 × 812
 Settings — Verified grouped Citizen and Volunteer screens at 375 × 812, toggled each role's local weather banner setting, reloaded to confirm persistence and followed the Replay guide links. Citizen browser push remains account- and permission-dependent. 12 focused tests passed. [Phone comparison](reports/evidence/role-settings/phone.jpg).
 
 Home sunrise correction — Selected-town coordinates and the current Malaysian date/time determine the daylight phase. At phone width, a controlled 07:00–07:15 MYT browser resume changed night-clear to sunny with the same fresh observation; advancing to 08:30 with that stale observation produced neutral. Daytime precipitation keeps its weather animation with a light overlay. Seven focused tests and the user-web build passed.
+
+Spotlight tours — Replayed Guest (2 controls), Citizen (5) and Volunteer (4) at 375 × 812. Measured each highlight against the target and confirmed Done dismissed all three. Component tests covered first visit, Back, Next, Skip and remembered dismissal. Citizen Settings preview now replays the Citizen guide.
