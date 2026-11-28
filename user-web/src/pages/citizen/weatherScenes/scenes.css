@@ -799,6 +799,9 @@
   100% { transform: translate(36px, -18px) scale(1.15); opacity: 0; }
 }
 
+/* Keep moving clouds and lightning beneath the scene-specific contrast overlay. */
+.home-weather-art > .wx-bg { isolation:isolate; }
+
 .home-page .home-observed-panel[data-daylight=true]:is([data-weather-scene=rainy],[data-weather-scene=thunderstorm]) {
   background:#dae4ea; color:#15191d; --home-reading-muted:#27313a;
 }
