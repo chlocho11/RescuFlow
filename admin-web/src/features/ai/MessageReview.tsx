@@ -30,8 +30,8 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
   const clarification = new Set<string>();
   if (new Set(counts).size > 1 || assessment.conflicts.some(c => c.field === "people")) clarification.add("Group size differs");
   for (const unknown of assessment.unknowns) {
-    if (/\b(landmark|branch)\b/i.test(unknown)) clarification.add("Landmark unconfirmed");
-    else if (!/\bwater (depth|level)\b/i.test(unknown)) clarification.add(unknown);
+    if (/\b(landmark|branch)\b/i.test(unknown)) continue;
+    if (!/\bwater (depth|level)\b/i.test(unknown)) clarification.add(unknown);
   }
   return <section className="ai-message-review" aria-label="Rescue details">
     <h3>Rescue details</h3>

@@ -5,34 +5,16 @@ import { AssessmentPanel } from './AssessmentPanel';
 import { StrictMode } from 'react';
 import fixture from '../../../../dev-mocks/panic-review.json';
 import { MessageReview } from './MessageReview';
-import { LandmarkReview, parseLandmarkCheck, SavedLandmarkReview } from './LandmarkReview';
-import landmarkExamples from '../../../../dev-mocks/kk-landmarks.json';
 
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('../../../../user-web/src/lib/supabase', () => ({ supabase: { rpc } }));
 const assessmentId = '00000000-0000-4000-8000-000000000001';
-it.each(["one", "multiple", "none"] as const)("shows the %s landmark scenario with only its supplied candidates", scenario => {
-  const check = parseLandmarkCheck(landmarkExamples[scenario]);
-  render(<LandmarkReview check={check} />);
-  expect(screen.queryAllByRole("listitem")).toHaveLength(check.candidates.length);
-  for (const place of check.candidates) {
-    expect(screen.getByText(place.name)).toBeVisible();
-    expect(screen.getByText(place.distance_m + " m")).toBeVisible();
-  }
-  if (scenario === "none") expect(screen.getByText("Landmark unconfirmed")).toBeVisible();
-});
-it("shows an unavailable check after an invalid reviewer RPC response", async () => {
-  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: {status: "one", candidates: []}, error: null }) }));
-  render(<SavedLandmarkReview reference="TEST-case" />);
-  expect(await screen.findByText("Landmark check unavailable")).toBeVisible();
-  expect(rpc).toHaveBeenCalledWith("get_sos_landmark_check", {p_reference: "TEST-case"});
-});
 it('summarizes the mixed SOS discrepancies once without repeating the draft chat questions', async () => {
   const {description, people, emergency, water_level, extra_help} = fixture.report;
   render(<MessageReview assessment={fixture.assessment} report={{
     description, people, emergency, waterLevel:water_level, extraHelp:extra_help,
   }} />);
-  expect(screen.getByText('Group size differs · Landmark unconfirmed')).toBeVisible();
+  expect(screen.getByText('Group size differs')).toBeVisible();
   expect(screen.getByText('6–8 people')).toBeVisible();
   expect(screen.getByText(fixture.assessment.summary)).toBeVisible();
   for (const question of fixture.assessment.clarification_questions) expect(screen.queryByText(question)).toBeNull();

@@ -49,7 +49,7 @@
     {
       "kind": "location",
       "status": "insufficient",
-      "detail": "Landmark unconfirmed.",
+      "detail": "Citizen-confirmed rescue pin saved. No district comparison available.",
       "sources": []
     },
     {
@@ -81,7 +81,7 @@
     {
       "kind": "location",
       "status": "insufficient",
-      "detail": "Landmark unconfirmed.",
+      "detail": "Citizen-confirmed rescue pin saved. No district comparison available.",
       "sources": []
     },
     {

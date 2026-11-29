@@ -1,4 +1,8 @@
-# Local KK landmark pilot — 29 November 2026
+# Submitted rescue location — 29 November 2026
+
+The owner retired the KK lookup after the pilot below. The assigned Volunteer navigates to the saved submission coordinates. The SOS can retain a Citizen’s landmark description. Admin sees the group-size discrepancy and the Volunteer can ask about headcount in chat. The local retirement migration preserves historical records.
+
+# Historical KK landmark pilot — 29 November 2026 (retired)
 
 - [x] Verified one, several and zero synthetic KK Mart matches against the same saved panic-typed SOS and confirmed Klang pin. In three rollback runs the worker produced the assessment through controlled FastAPI and the reviewer RPC matched the preview names and distances.
 - [x] At 375 × 812, all three Admin results and Volunteer chat screens fit horizontally. Sending each landmark prompt added the expected message and removed the suggestion. Database tests verified assigned access and Citizen receipt. The two frontend production builds passed.

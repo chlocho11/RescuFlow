@@ -1,5 +1,4 @@
 import { EvidenceReview } from "./EvidenceReview";
-import { SavedLandmarkReview } from "./LandmarkReview";
 import { useEffect, useId, useRef, useState } from 'react';
 import { loadAssessment, reviewResources } from './assessmentData';
 import type { Assessment } from './assessmentData';
@@ -68,8 +67,6 @@ function AssessmentContent({ reference, report }: { reference: string; report?: 
         <h4>Suggested questions for Admin</h4><Lines items={ready.assessment.clarification_questions} />
       </details>
       </>}
-      {ready.assessment.reported_facts.some(fact => fact.field === "location_clue" && /\bKK\b/i.test(fact.value)) &&
-        <SavedLandmarkReview key={ready.assessment_id} reference={reference} />}
       <EvidenceReview checks={ready.evidence_bundle.checks} />
       <details><summary>Flood context and sources</summary>
         {ready.assessment.context_assessment.length === 0 && <p>No location context available.</p>}

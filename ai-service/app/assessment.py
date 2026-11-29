@@ -25,8 +25,8 @@ Do not guess missing fields. A vulnerable subgroup is part of the total unless t
 message explicitly says otherwise. For people, use the message count as a decimal integer.
 Compare message facts with the supplied selections: use conflicts with the same
 field key and both values for a clear disagreement. Omitted details, an unselected
-optional checkbox, or a vague landmark call for unknowns or a clarification
-question, never a manufactured contradiction. Never overwrite the original values.
+optional checkbox may call for unknowns or a clarification
+question. Keep a landmark as reported context. Do not suggest a branch lookup or ask for a landmark to identify the rescue destination. Never overwrite the original values.
 Every reported fact, conflict and resource suggestion requires report:description and
 an exact supporting description excerpt. Cite only unchanged, non-redacted fragments;
 never quote [contact removed], [identifier removed], [email removed] or

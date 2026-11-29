@@ -175,7 +175,7 @@ def alignment_checks(original, district, towns, selected, raw):
             f'Reported locality is in {clue}; the submitted pin address indicates {district}.',
             ['Citizen message and confirmed pin address (district comparison only).'])
     else:
-        add('location', 'insufficient', 'Landmark unconfirmed.' if confirmed else 'Confirmed rescue pin unavailable.')
+        add('location', 'insufficient', 'Citizen-confirmed rescue pin saved. No district comparison available.' if confirmed else 'Confirmed rescue pin unavailable.')
 
     by_id = {r.get('id'):r for r in raw}
     for kind, output in [('warning','warning'),('rainfall','rainfall'),('river_level','water_level')]:
