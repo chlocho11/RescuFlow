@@ -24,6 +24,7 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
     reported_urgency: [report.reportedUrgency || ""], extra_help: report.extraHelp,
   };
   const fields = new Set([...Object.keys(labels), ...assessment.reported_facts.map(f => f.field), ...assessment.conflicts.map(c => c.field)]);
+  fields.delete("urgency_signal");
   return <section className="ai-message-review" aria-label="Rescue details">
     <h3>Rescue details</h3>
     <dl className="ai-rescue-details">{Array.from(fields, field => {

@@ -1,7 +1,7 @@
 # Local RescuFlow AI service
 
 This private FastAPI service implements validated SOS assessment using the official
-OpenAI Python SDK. It does not change SOS approval, priority, assignment or missions.
+OpenAI Python SDK. PostgreSQL determines suggested rescue priority and Admin confirms the review decision.
 No real provider request was made during the 24 November 2026 controlled tests.
 Area briefings and provider-quality evaluation remain unimplemented in this slice.
 
@@ -9,7 +9,7 @@ Area briefings and provider-quality evaluation remain unimplemented in this slic
 
 **Build first:** Turn a multilingual, panic-typed SOS and its form selections into one readable case review. One assessment produces a faithful English cleanup and structured facts. Preserve uncertainty, group counts and ambiguous landmarks. Keep the Citizen's original wording available to Admin.
 
-**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → trusted checks gather local flood evidence → one AI pass cleans the message, extracts urgency signals and explains how the evidence aligns → a trusted rules engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, the case remains available for manual review with priority unassessed.
+**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → trusted checks gather local flood evidence → one AI pass cleans the message, extracts urgency signals and explains how the evidence aligns → a trusted rules engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, Admin can still review the case. A trusted entrapment selection establishes High. Reports without a supported signal remain unassessed.
 
 ### One Rescue details card (requested design)
 
@@ -49,13 +49,19 @@ The local worker now evaluates location, cached warnings, rainfall and water lev
 - **Admin flood context.** The pilot selects supplied timestamped evidence and displays its freshness and limitations. Coverage still depends on the evidence supplied to the worker.
 - **Admin → assigned Volunteer.** The assessment can suggest preparation and explain why. After Admin explicitly reviews it, the assigned Volunteer can open those suggestions in the mission. Opening the saved guidance requires no additional model call.
 
+### Suggested rescue priority
+
+The local Admin queue uses one PostgreSQL rule set. High applies to reported entrapment by floodwater, rising water with no exit, serious injury or breathing difficulty. Medium requires both a need for assistance and a safe place to wait. Low requires explicit safety and a nonurgent request. Other cases show **Needs Admin review**. The queue displays pending cases in this order: High, Needs Admin review, Medium, Low. Within each group the oldest submission comes first.
+
+The Citizen's “Trapped by floodwater” selection establishes High even before enrichment. Text-based signals require supported excerpts from the current assessment. Headcount and monitoring checks remain visible separately. For the pilot example, Admin sees High alongside 6–8 people and the unconfirmed landmark “KK”. An approval records the suggested and confirmed levels. Changing the suggestion requires a reviewer reason. Approval stays available when urgency is unassessed.
+
 ### Proposed or unfinished
 
 | Where | Next capability |
 | --- | --- |
 | Admin landmark suggestions | Lead with a concrete candidate when a place search around the confirmed SOS pin supports it. For “in front of KK”, a returned nearby KK Mart could appear as **Possible match · KK Mart, [branch] · [distance] from pin**. Show the actual returned name and distance. Keep the Citizen's wording and pin intact. If several branches fit, show the nearest plausible options. If none fits or search is unavailable, show “Landmark unconfirmed” and continue review using the submitted pin. |
 | Admin flood context | Extend cache coverage and integrate flood-risk coverage when available. |
-| Admin queue | Assign a proposed priority from extracted urgency signals using one trusted, explainable rules engine. Show the reasons alongside the approval action. Priority rules and their evaluation remain pending. |
+| Priority evaluation | Evaluate the pilot rules on held-out multilingual reports with reviewer-labelled urgency, including vague messages and under-prioritised cases. |
 | Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
 | Citizen submission integration | Automatically queue saved submissions. The current pilot explicitly queues synthetic reports. |
 

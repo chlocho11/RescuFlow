@@ -10,7 +10,10 @@ import { ReportPhotos } from "../../../user-web/src/pages/citizen/ReportPhotos";
 import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
 import { AssessmentPanel } from "../features/ai/AssessmentPanel";
 
+import { PriorityBadge, PriorityPanel, PrioritySelection, type AssignedPriority, type Priority } from "../features/ai/PriorityReview";
+
 type Row = {
+  priority_level?: Priority | null; priority_reason?: string | null;
   reference: string; received_at: string; status: keyof typeof labels;
   assigned_at: string | null; review_note: string | null; original: Omit<SosInput, "photos">;
   citizen_sos_photos: { ordinal: number; name: string }[];
@@ -46,6 +49,9 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
   const [rows, setRows] = useState<Row[]>();
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
+  const [priority, setPriority] = useState<AssignedPriority | "">("");
+  const [priorityReason, setPriorityReason] = useState("");
+  const [decisionError, setDecisionError] = useState("");
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
   const [broadcastRevision, setBroadcastRevision] = useState(0);
@@ -94,8 +100,11 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       const permission = await supabase.rpc("can_review_citizen_sos").abortSignal(signal);
       if (permission.error) throw new Error("SOS reviewer access could not be checked.");
       if (permission.data !== true) throw new Error("This account does not have SOS reviewer access.");
-      const request = supabase.from("citizen_sos_requests")
-        .select("reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name)");
+      const fields = "reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name)";
+      const table = supabase.from("citizen_sos_requests");
+      const request = mode === "queue"
+        ? table.select("reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason,priority_order")
+        : table.select(fields);
       if (id) request.eq("reference", id);
       else {
         if (mode === "operations") request.not("status", "in", "(completed,rejected)");
@@ -107,7 +116,12 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
           if (filter === "Approved") request.in("status", ["approved", ...missionStatuses]);
           if (filter === "Rejected") request.eq("status", "rejected");
         }
-        request.order("received_at", { ascending: false }).limit(100);
+        if (mode === "queue" && (filter === "All" || filter === "Pending")) {
+          request.order("priority_order").order("received_at").order("reference");
+        } else {
+          request.order("received_at", { ascending: false });
+        }
+        request.limit(100);
       }
       const result = await request.abortSignal(signal);
       if (result.error) throw new Error("Requests could not be loaded.");
@@ -154,15 +168,20 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
 
   async function review(reference: string, decision: "approved" | "rejected") {
     if (busy) return;
-    if (decision === "rejected" && !note.trim()) { setError("Enter a reason the Citizen can see."); return; }
-    setBusy(true); setError("");
+    if (decision === "rejected" && !note.trim()) { setDecisionError("Enter a reason the Citizen can see."); return; }
+    const override = priority && priority !== rows?.[0]?.priority_level ? priority : null;
+    if (override && !priorityReason.trim()) { setDecisionError("Enter a reason for changing priority."); return; }
+    setBusy(true); setDecisionError("");
     try {
-      const { error: issue } = await supabase.rpc("review_citizen_sos", { p_reference: reference, p_decision: decision, p_note: note });
+      const { error: issue } = await supabase.rpc("review_citizen_sos_with_priority", {
+        p_reference: reference, p_decision: decision, p_note: note, p_priority: override,
+        p_priority_reason: override ? priorityReason.trim() : null,
+      });
       if (issue) throw new Error(issue.code === "40001" ? "This request was already reviewed. Refresh to see the decision." : "The review could not be confirmed. Refresh before trying again.");
       setRows(undefined);
       setRevision(value => value + 1);
       onDecision?.();
-    } catch (issue) { setError(issue instanceof Error ? issue.message : "Review could not be confirmed."); }
+    } catch (issue) { setDecisionError(issue instanceof Error ? issue.message : "Review could not be confirmed."); }
     finally { setBusy(false); }
   }
 
@@ -250,15 +269,16 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
     </div>}
     {id && rows?.length === 0 && <p>Request not found.</p>}
     {!id && mode !== "dashboard" && rows && <div className="admin-table-wrap"><table className="admin-table">
-      <thead><tr><th>{mode === "missions" ? "Mission" : "Request"}</th><th>Location</th><th>{mode === "missions" ? "Started (MYT)" : "Submitted (MYT)"}</th><th>Status</th><th><span className="admin-visually-hidden">Action</span></th></tr></thead>
+      <thead><tr><th>{mode === "missions" ? "Mission" : "Request"}</th><th>Location</th><th>{mode === "missions" ? "Started (MYT)" : "Submitted (MYT)"}</th>{mode === "queue" && <th>Priority</th>}<th>Status</th><th><span className="admin-visually-hidden">Action</span></th></tr></thead>
       <tbody>{rows.map(item => <tr key={item.reference}>
         <td><strong>{item.original.emergency}</strong><small>{item.original.people} {item.original.people === 1 ? "person" : "people"}</small></td>
         <td>{item.original.location.address}</td>
         <td className="admin-date-cell">{mode === "missions" ? (item.assigned_at ? formatAdminDateTime(item.assigned_at) : "—") : formatAdminDateTime(item.received_at)}</td>
+        {mode === "queue" && <td><PriorityBadge level={item.priority_level} reviewed={item.status !== "under_review"} /></td>}
         <td><span className="admin-status" data-status={item.status}>{item.status === "under_review" ? "Pending" : labels[item.status]}</span></td>
         <td><Link to={`${back}/${item.reference}`}>{item.status === "under_review" ? "Review" : "View"} ›</Link></td>
       </tr>)}
-      {!rows.length && <tr><td colSpan={5}>{mode === "missions" ? "No missions in this view." : "No requests in this view."}</td></tr>}
+      {!rows.length && <tr><td colSpan={mode === "queue" ? 6 : 5}>{mode === "missions" ? "No missions in this view." : "No requests in this view."}</td></tr>}
       </tbody>
     </table></div>}
     {id && row && facts && <>
@@ -270,6 +290,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
         </div>
         {facts.description && <details><summary>Original Citizen report</summary><p className="admin-report-text">{facts.description}</p></details>}
       </Section>
+      {mode === "queue" && <PriorityPanel level={row.priority_level} reason={row.priority_reason} reviewed={row.status !== "under_review"} />}
       <AssessmentPanel reference={row.reference} report={facts} revision={revision} />
       <Section title="Case details">
         <dl className="rf-facts">
@@ -295,6 +316,9 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       </Section>
       <Section title="Review decision">
         {row.status === "under_review" ? <>
+          {decisionError && <p role="alert">{decisionError}</p>}
+          <PrioritySelection level={row.priority_level} value={priority === row.priority_level ? "" : priority} reason={priorityReason} disabled={busy}
+            onChange={value => { setPriority(value); setPriorityReason(""); setDecisionError(""); }} onReason={setPriorityReason} />
           <label className="admin-field">Decision note<small>Visible to the citizen. Required when rejecting.</small><textarea value={note} maxLength={1000} disabled={busy} onChange={event => setNote(event.target.value)} /></label>
           <div className="rf-toolbar"><button disabled={busy} onClick={() => void review(row.reference, "rejected")}>Reject</button><button className="admin-primary" disabled={busy} onClick={() => void review(row.reference, "approved")}>Approve request</button></div>
         </> : <>

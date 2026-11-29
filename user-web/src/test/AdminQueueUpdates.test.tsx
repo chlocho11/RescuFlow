@@ -2,18 +2,18 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LiveSos } from "../../../admin-web/src/pages/LiveSos";
-const fake = vi.hoisted(() => ({ rows: [] as object[], error: false, allowed: true, detailRead: undefined as Promise<{ data: object[]; error: null }> | undefined, request: vi.fn(), remove: vi.fn(), channel: vi.fn(), broadcast: undefined as (() => void) | undefined }));
+const fake = vi.hoisted(() => ({ rows: [] as object[], error: false, allowed: true, detailRead: undefined as Promise<{ data: object[]; error: null }> | undefined, request: vi.fn(), order: vi.fn(), remove: vi.fn(), channel: vi.fn(), broadcast: undefined as (() => void) | undefined }));
 vi.mock("../lib/supabase", () => ({ supabase: { rpc: () => ({ abortSignal: async () => ({ data: fake.allowed, error: null }) }), from: fake.request, realtime: { setAuth: async () => {} }, channel: fake.channel, removeChannel: fake.remove } }));
 vi.mock("../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => null }));
 const fixture = (status = "under_review") => ({ reference: "controlled", received_at: "2026-11-21T12:00:00Z", assigned_at: null, status, review_note: null, citizen_sos_photos: [], original: { emergency: "Controlled SOS", location: { address: "Test location" }, people: 1, extraHelp: [], waterLevel: "ankle" } });
 const tick = async (ms = 0) => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
 function visibility(state: string) { Object.defineProperty(document, "visibilityState", { configurable: true, value: state }); document.dispatchEvent(new Event("visibilitychange")); }
 beforeEach(() => {
-  vi.useFakeTimers(); fake.rows = []; fake.error = false; fake.allowed = true; fake.detailRead = undefined; fake.request.mockClear(); fake.remove.mockClear(); fake.channel.mockClear(); visibility("visible");
+  vi.useFakeTimers(); fake.rows = []; fake.error = false; fake.allowed = true; fake.detailRead = undefined; fake.request.mockClear(); fake.order.mockClear(); fake.remove.mockClear(); fake.channel.mockClear(); visibility("visible");
   fake.channel.mockImplementation(() => ({ on(_type: string, _filter: object, callback: () => void) { fake.broadcast = callback; return this; }, subscribe() { return this; } }));
   fake.request.mockImplementation(() => {
     let detail = false;
-    return { select() { return this; }, not() { return this; }, in() { return this; }, eq() { detail = true; return this; }, order() { return this; }, limit() { return this; }, async abortSignal() { return detail && fake.detailRead ? fake.detailRead : { data: fake.rows, error: fake.error ? {} : null }; } };
+    return { select() { return this; }, not() { return this; }, in() { return this; }, eq() { detail = true; return this; }, order(column: string) { fake.order(column); return this; }, limit() { return this; }, async abortSignal() { return detail && fake.detailRead ? fake.detailRead : { data: fake.rows, error: fake.error ? {} : null }; } };
   });
 });
 afterEach(() => { vi.useRealTimers(); visibility("visible"); });
@@ -83,3 +83,16 @@ it("keeps recovered drawer actions hidden until its own deferred read is confirm
   expect(drawer.getByRole("button", { name: "Approve request" })).toBeVisible();
 });
 
+
+it("requests server priority order and reflects the worker's new assessment on the next queue refresh", async () => {
+  const row = fixture();
+  fake.rows = [{ ...row, priority_level: "unassessed" }];
+  render(<MemoryRouter><LiveSos mode="queue" /></MemoryRouter>);
+  await tick();
+  expect(fake.order.mock.calls.map(([column]) => column)).toEqual(["priority_order", "received_at", "reference"]);
+  expect(screen.getByText("Needs Admin review")).toBeVisible();
+  fake.rows = [{ ...row, priority_level: "high" }];
+  await tick(15_000);
+  expect(screen.getByText("High")).toBeVisible();
+  expect(screen.queryByText("Needs Admin review")).toBeNull();
+});

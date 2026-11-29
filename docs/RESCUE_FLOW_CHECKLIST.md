@@ -1,3 +1,9 @@
+# Admin rescue priority — 29 November 2026
+
+- [x] Local pilot. The Admin queue ranks pending SOS cases by proposed urgency and then submission time. Admin can keep the suggestion, record a reason for an override, or review an unassessed report.
+- [x] Local PostgreSQL rollback checks covered queue order, reviewer access, override auditing and duplicate decisions. The saved mixed-language SOS returned High through the authenticated reviewer read across three monitoring scenarios. The controlled browser preview displayed High, 6–8 people, the cleaned message and the original.
+- [ ] Evaluate the rules and text coverage on held-out multilingual reports. Real provider evaluation, hosted migration and signed-in end-to-end acceptance remain pending.
+
 # Home layout — 28 November 2026
 
 Local phone-width verification at 375 px confirmed that scrolling reduced the sticky header from 112 px to a 68 px navigation bar. Returning to the top restored search. Home showed rainfall and water level, the SOS, Preparedness, Map and Alarm shortcuts, and separate current and favourite warning groups. The expand control opened Map with its existing short fade. Hourly and seven-day forecasts retain their existing designs. Physical-device and deployment verification remain pending.

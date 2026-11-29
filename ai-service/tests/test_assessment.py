@@ -199,3 +199,30 @@ def test_discrepancy_preserves_cleaned_message_and_is_excluded_from_model_input(
     assert response["assessment"]["summary"] == result["summary"]
     assert response["evidence_bundle"]["checks"] == data["evidence_bundle"]["checks"]
     assert "checks" not in provider.payloads[0]["evidence_bundle"]
+
+@pytest.mark.parametrize(("message", "expected"), [
+    ("We are trapped by floodwater.", True),
+    ("We are trapped by floodwater. There are 8 of us.", True),
+    ("Yesterday we are trapped by floodwater was our message.", False),
+    ("Someone posted: we are trapped by floodwater.", False),
+    ("It is false that we are trapped by floodwater.", False),
+])
+def test_only_direct_current_urgency_signal_is_retained(message, expected):
+    data = request_data()
+    data["report"]["description"] = message
+    result = assessment_data()
+    quote = "We are trapped by floodwater" if expected else "we are trapped by floodwater"
+    result.update(summary=message, resource_recommendations=[], reported_facts=[{
+        "field": "urgency_signal", "value": "trapped_by_floodwater",
+        "evidence_ids": ["report:description"], "excerpts": [quote],
+    }])
+    saved = run(FixtureProvider(result), data)["assessment"]
+    assert bool(saved["reported_facts"]) == expected
+    assert saved["summary"] == message
+
+def test_panic_typing_supports_trapped_signal():
+    data, result = mixed_sos()
+    signal = {"field": "urgency_signal", "value": "trapped_by_floodwater",
+              "evidence_ids": ["report:description"], "excerpts": ["tfaped water"]}
+    result["reported_facts"].append(signal)
+    assert signal in run(FixtureProvider(result), data)["assessment"]["reported_facts"]

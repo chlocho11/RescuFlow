@@ -103,6 +103,11 @@ def run(without_monitoring=False, conflicting_location=False):
                       "email_verified": True}
             db.execute("select set_config('request.jwt.claims', %s, true)", (json.dumps(claims),))
             assert db.execute("select public.can_review_citizen_sos()").fetchone()[0]
+            priority, reason = db.execute(
+                "select public.priority_level(r), public.priority_reason(r) "
+                "from public.citizen_sos_requests r where reference=%s", (reference,)
+            ).fetchone()
+            assert priority == "high" and reason, (priority, reason)
             stored = db.execute("select original from public.citizen_sos_requests where reference=%s",
                                 (reference,)).fetchone()[0]
             result = db.execute("select public.get_sos_ai_assessment(%s)", (reference,)).fetchone()[0]
@@ -121,7 +126,7 @@ def run(without_monitoring=False, conflicting_location=False):
             assert not result["resources_reviewed"]
         assert not db.execute("select exists(select 1 from public.citizen_sos_requests where reference=%s)",
                               (reference,)).fetchone()[0]
-    return {"original": stored, "assessment": result}
+    return {"original": stored, "assessment": result, "priority_level": priority, "priority_reason": reason}
 
 
 if __name__ == "__main__":
