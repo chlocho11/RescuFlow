@@ -169,6 +169,5 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>}
 
     {liveWarnings && <HomeWarnings area={area} currentFeed={official.feed} favourites={official.favourites} onRetry={official.retry} alertsPath={awarenessPath("/alerts")} />}
-    <small className="home-shortcut-credit">Shortcut icons by <a href="https://icons8.com/" target="_blank" rel="noreferrer">Icons8</a></small>
   </div>;
 }

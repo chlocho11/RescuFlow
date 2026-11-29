@@ -18,6 +18,7 @@ export function About() {
       <p>Official weather warnings: <a href="https://www.met.gov.my/" target="_blank" rel="noreferrer">MET Malaysia</a> via <a href="https://developer.data.gov.my/realtime-api/weather" target="_blank" rel="noreferrer">data.gov.my</a>.</p>
       <p>Station observations: <a href="https://publicinfobanjir.water.gov.my/" target="_blank" rel="noreferrer">JPS Public Infobanjir</a>. Shelter information: <a href="https://infobencanajkmv2.jkm.gov.my/" target="_blank" rel="noreferrer">JKM Info Bencana</a>.</p>
       <p>Rain radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">RainViewer</a>. Basemaps and external navigation: Google Maps.</p>
+      <p>Shortcut icons by <a href="https://icons8.com/" target="_blank" rel="noreferrer">Icons8</a>.</p>
     </div>
   </MobilePage>;
 }
