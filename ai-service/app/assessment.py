@@ -150,6 +150,7 @@ async def assess(data, provider):
         raise AssessmentError("invalid_input") from None
     minimized = request.model_dump(mode="json", exclude={"request_reference", "input_version", "schema_version"})
     minimized["report"]["description"] = redact(minimized["report"]["description"])
+    minimized['evidence_bundle'].pop('checks', None)  # Admin-only alignment; keep it outside model input.
     request.report.description = minimized["report"]["description"]
     if provider is None:
         raise AssessmentError("provider_unavailable")

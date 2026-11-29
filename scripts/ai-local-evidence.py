@@ -71,6 +71,7 @@ def monitoring_candidates(repo_root):
                     'lat': lat, 'lng': lng, 'value': value, 'unit': unit,
                     'observed_at': row['observedAt'], 'fetched_at': row['retrievedAt'],
                     'scope': station.get('district', ''),
+                    'warning_threshold': (row.get('thresholds') or {}).get('warningM'),
                 })
         except (OSError, ValueError, TypeError, KeyError):
             result['limitations'].append(f'Local {kind} observations unavailable or invalid.')
@@ -102,6 +103,27 @@ def report_district(original, towns):
     return next(iter(matched)) if len(matched) == 1 else None
 
 
+def warning_candidates(cache, at):
+    """Read only bulletins observed in the local cache by the report time."""
+    if not cache or not isinstance(cache[0], list) or not cache[1] or cache[1] > at:
+        return []
+    result = []
+    for n, bulletin in enumerate(cache[0]):
+        if not isinstance(bulletin, dict) or not all(_time(bulletin.get(k)) for k in ('validFrom','validTo','issuedAt')):
+            continue
+        if datetime.fromisoformat(bulletin['validFrom'].replace('Z','+00:00')) > at:
+            continue
+        districts = bulletin.get('districts')
+        if not isinstance(districts, list):
+            continue
+        for scope in districts:
+            if isinstance(scope, str):
+                result.append(dict(id=f'warning:{n}:{scope}', kind='warning', scope=scope,
+                                   source='MET Malaysia', value=bulletin.get('title'),
+                                   issued_at=bulletin['issuedAt'], valid_until=bulletin['validTo'],
+                                   fetched_at=cache[1].isoformat()))
+    return result
+
 def build_evidence_bundle(original, now, repo_root, cache_candidates=None):
     root = Path(repo_root)
     service = str(root / 'ai-service')
@@ -110,9 +132,11 @@ def build_evidence_bundle(original, now, repo_root, cache_candidates=None):
     from app.evidence import select_evidence
     candidates = monitoring_candidates(root)
     try:
-        district = report_district(original, load_towns(root))
+        towns = load_towns(root)
+        district = report_district(original, towns)
     except (OSError, ValueError):
         district = None
+        towns = {}
     point = original.get('location', {}).get('point', {})
     selected = select_evidence(
         candidates['items'] + list(cache_candidates or []),
@@ -124,4 +148,66 @@ def build_evidence_bundle(original, now, repo_root, cache_candidates=None):
         *([] if district else ['District could not be confidently matched; area warnings excluded.']),
         *([] if cache_candidates else ['No local forecast or official warning cache supplied; no new feed retrieval was attempted.']),
     ]))
+    selected['checks'] = alignment_checks(original, district, towns, selected['items'],
+                                          candidates['items'] + list(cache_candidates or []))
     return selected
+
+
+def alignment_checks(original, district, towns, selected, raw):
+    from app.evidence import distance_km
+    checks = []
+
+    def add(kind, status, detail, sources=()):
+        checks.append(dict(kind=kind, status=status, detail=detail, sources=list(sources)))
+
+    location = original.get('location', {})
+    point = location.get('point') or {}
+    confirmed = location.get('confirmed') is True and all(_number(point.get(k)) and abs(point[k]) <= limit
+                                                        for k, limit in [('lat',90),('lng',180)])
+    # Compare explicit place clues ("in front of", "at", "di", etc.); a town
+    # mentioned in passing or an ambiguous shop name is not a rescue locality.
+    text = original.get('description', '')
+    clues = {info['district'] for town, info in towns.items()
+             if re.search(r'\b(?:in front of|near|at|di|dekat)\s+' + re.escape(town) + r'\b', text, re.I)}
+    if confirmed and district and len(clues) == 1:
+        clue = next(iter(clues))
+        add('location', 'supporting' if clue == district else 'discrepancy',
+            f'Reported locality is in {clue}; the submitted pin address indicates {district}.',
+            ['Citizen message and confirmed pin address (district comparison only).'])
+    else:
+        add('location', 'insufficient', 'Landmark unconfirmed.' if confirmed else 'Confirmed rescue pin unavailable.')
+
+    by_id = {r.get('id'):r for r in raw}
+    for kind, output in [('warning','warning'),('rainfall','rainfall'),('river_level','water_level')]:
+        findings = []
+        if confirmed:
+            for item in selected:
+                if item['kind'] != kind or item.get('historical'):
+                    continue
+                value = item['value']
+                if kind == 'warning':
+                    if not item.get('issued_at') or not isinstance(value,str) or not value.strip():
+                        continue
+                    if not re.search(r'\b(?:heavy rain|continuous rain|flood|thunderstorms?)\b', value, re.I) or re.search(r'cancel|withdraw|ended|lifted|no (?:active )?warning', value, re.I):
+                        continue
+                    findings.append((True, f"{value} · {item['scope']}",
+                                     f"{item['source']} · {item['issued_at']} to {item['valid_until']}"))
+                    continue
+                candidate = by_id[item['id']]
+                if not _number(value) or item['unit'] != ('m' if kind == 'river_level' else 'mm/hour'):
+                    continue
+                distance = distance_km(point['lat'], point['lng'], candidate['lat'], candidate['lng'])
+                threshold = candidate.get('warning_threshold')
+                support = value > 0 if kind == 'rainfall' else _number(threshold) and value >= threshold
+                detail = f"{value:g} {item['unit']} measured nearby"
+                if kind == 'river_level':
+                    detail += f" · {'at or above' if support else 'below'} station warning level {threshold:g} m" if _number(threshold) else ' · warning level unavailable'
+                if kind == 'rainfall' and support:
+                    detail += ' · supports nearby rainfall only'
+                findings.append((support, detail, f"{item['source']} · {item['id']} · {distance:.1f} km · {item['observed_at']}"))
+        if findings:
+            support, detail, source = next((f for f in findings if f[0]), findings[0])
+            add(output, 'supporting' if support else 'insufficient', detail, [source])
+        else:
+            add(output, 'insufficient', 'No applicable report-time evidence available.')
+    return checks

@@ -160,3 +160,18 @@ it('compares v2 message facts with form selections and opens the exact supportin
   await userEvent.click(screen.getByText('View original message'));
   expect(screen.getByText(report.description)).toBeVisible();
 });
+
+it('keeps the cleaned message visible beside adverse and missing evidence', async () => {
+  const data = result({ evidence_bundle: { items: [], limitations: [], checks: [
+    {kind:"location",status:"discrepancy",detail:"Named town differs from the saved pin.",sources:["Synthetic pin comparison"]},
+  ] } });
+  data.provenance.prompt_version = "sos-v2";
+  rpc.mockImplementation(() => ({abortSignal:async () => ({data,error:null})}));
+  render(<AssessmentPanel reference="TEST-discrepancy" report={{description:"TEST ONLY",people:2,emergency:"Evacuation",waterLevel:"Not sure",extraHelp:[]}} />);
+  expect(await screen.findByText("Cleaned message")).toBeVisible();
+  expect(screen.getByText("TEST ONLY household requests assistance.")).toBeVisible();
+  expect(screen.getByText("Discrepancy to review")).toBeVisible();
+  expect(screen.getAllByText("Insufficient evidence")).toHaveLength(3);
+  await userEvent.click(screen.getByText("Source details"));
+  expect(screen.getByText("Synthetic pin comparison")).toBeVisible();
+});

@@ -96,5 +96,18 @@ class CachedEvidenceTests(unittest.TestCase):
         self.assertTrue(any('historical' in item for item in result['limitations']))
 
 
+    def test_conflicting_localities_request_review_without_hiding_other_checks(self):
+        origin = {'description': 'Tolong, near Petaling Jaya', 'location': {
+            'confirmed': True, 'point': {'lat': 3, 'lng': 101}}}
+        result = self.module.alignment_checks(origin, 'Klang', {'Petaling Jaya': {'district': 'Petaling'}}, [], [])
+        self.assertEqual([c['status'] for c in result], ['discrepancy'] + ['insufficient'] * 3)
+
+    def test_wrong_warning_type_does_not_support_report(self):
+        origin = {'location': {'confirmed': True, 'point': {'lat': 3, 'lng': 101}}}
+        for value in ['Heat warning', 'Continuous rain warning cancelled']:
+            item = dict(kind='warning', value=value, issued_at='2026-11-29T01:00:00Z')
+            checks = self.module.alignment_checks(origin, 'Klang', {}, [item], [])
+            self.assertEqual(checks[1]['status'], 'insufficient')
+
 if __name__ == '__main__':
     unittest.main()

@@ -76,6 +76,7 @@ def input_hash(payload):
     normalized = normalized_request(payload)
     minimized = {"report": normalized["report"], "evidence_bundle": normalized["evidence_bundle"]}
     minimized["report"]["description"] = redact(minimized["report"]["description"])
+    minimized['evidence_bundle'].pop('checks', None)
     return canonical_hash(minimized)
 
 
@@ -187,10 +188,10 @@ class PostgresStore:
         from psycopg.types.json import Jsonb
         return self.connection.execute("select public.finish_sos_ai_job(%s::uuid,%s::uuid,%s::jsonb)", (job["id"], job["lease_token"], Jsonb(result))).fetchone()[0]
 
-    def enqueue(self, reference):
+    def enqueue(self, reference, *, cache_candidates=None):
         from app.contracts import EvidenceBundle
         from psycopg.types.json import Jsonb
-        row = self.connection.execute("select original from public.citizen_sos_requests where reference=%s::uuid", (reference,)).fetchone()
+        row = self.connection.execute("select original,received_at from public.citizen_sos_requests where reference=%s::uuid", (reference,)).fetchone()
         if row is None or not row[0].get("description", "").startswith("TEST ONLY"):
             raise ValueError("synthetic_report_required")
         adapter_path = REPO_ROOT / "scripts" / "ai-local-evidence.py"
@@ -198,7 +199,12 @@ class PostgresStore:
             spec = importlib.util.spec_from_file_location("ai_local_evidence", adapter_path)
             adapter = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(adapter)
-            evidence = adapter.build_evidence_bundle(row[0], datetime.now(timezone.utc), REPO_ROOT)
+            if cache_candidates is None:
+                cache = self.connection.execute(
+                    "select selangor_warnings,warnings_fetched_at from public.weather_forecasts where district_id='Ds057'"
+                ).fetchone()
+                cache_candidates = adapter.warning_candidates(cache, row[1])
+            evidence = adapter.build_evidence_bundle(row[0], row[1], REPO_ROOT, cache_candidates)
         else:
             evidence = {"items": [], "limitations": ["Trusted local monitoring evidence adapter is unavailable."]}
         evidence = EvidenceBundle.model_validate_json(json.dumps(evidence)).model_dump(mode="json")

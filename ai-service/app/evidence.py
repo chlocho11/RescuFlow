@@ -16,7 +16,7 @@ def select_evidence(candidates, latitude, longitude, now, areas=None):
     limitations = []
     for raw in candidates:
         try:
-            item = EvidenceItem.model_validate_json(__import__("json").dumps({k:v for k,v in raw.items() if k not in ("lat","lng")}))
+            item = EvidenceItem.model_validate_json(__import__("json").dumps({k:v for k,v in raw.items() if k not in ("lat","lng","warning_threshold")}))
             age = now-item.fetched_at
             if age < -timedelta(minutes=2):
                 continue

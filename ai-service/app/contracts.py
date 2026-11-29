@@ -1,5 +1,5 @@
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, AwareDatetime
+from pydantic import BaseModel, ConfigDict, Field, AwareDatetime, model_serializer
 
 Text = Annotated[str, Field(min_length=1, max_length=1200)]
 Short = Annotated[str, Field(min_length=1, max_length=160)]
@@ -34,9 +34,25 @@ class EvidenceItem(StrictModel):
     historical: bool = False
 
 
+class EvidenceCheck(StrictModel):
+    kind: Literal["location", "warning", "rainfall", "water_level"]
+    status: Literal["supporting", "discrepancy", "insufficient"]
+    detail: Text
+    sources: Texts
+
+
 class EvidenceBundle(StrictModel):
+    checks: Annotated[list[EvidenceCheck], Field(max_length=4)] = Field(default_factory=list)
     items: Annotated[list[EvidenceItem], Field(max_length=30)]
     limitations: Texts
+
+
+    @model_serializer(mode="wrap")
+    def preserve_snapshot(self, handler):
+        data = handler(self)
+        if "checks" not in self.model_fields_set:
+            data.pop("checks", None)
+        return data
 
 
 class AssessmentRequest(StrictModel):

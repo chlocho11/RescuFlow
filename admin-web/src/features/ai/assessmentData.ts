@@ -39,6 +39,21 @@ function evidenceItem(value: unknown) {
   if (!(row.value === null || typeof row.value === 'string' || (typeof row.value === 'number' && Number.isFinite(row.value)))) throw Error('Invalid evidence value');
   return { id: text(row.id, 200), kind, source: text(row.source), observed_at: nullableTime(row.observed_at), issued_at: nullableTime(row.issued_at), fetched_at: timestamp(row.fetched_at), valid_until: nullableTime(row.valid_until), value: typeof row.value === 'string' ? text(row.value) : row.value, unit: nullableText(row.unit), scope: nullableText(row.scope), historical: row.historical === undefined ? false : flag(row.historical) };
 }
+export function parseEvidenceChecks(value: unknown): import("./EvidenceReview").EvidenceCheck[] {
+  // Evidence is advisory. Ignore an unreadable check while retaining the validated message.
+  if (!Array.isArray(value) || value.length > 4) return [];
+  const result: import("./EvidenceReview").EvidenceCheck[] = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object") continue;
+    const {kind, status, detail, sources} = entry;
+    if (kind !== "location" && kind !== "warning" && kind !== "rainfall" && kind !== "water_level") continue;
+    if (status !== "supporting" && status !== "discrepancy" && status !== "insufficient") continue;
+    if (typeof detail !== "string" || !detail.trim() || detail.length > 4000 ||
+        !Array.isArray(sources) || sources.length > 50 || !sources.every(s => typeof s === "string" && s.length <= 4000)) continue;
+    result.push({kind, status, detail, sources});
+  }
+  return result;
+}
 function completed(row: Record<string, unknown>) {
   const ai = object(row.assessment), provenance = object(row.provenance), usage = object(provenance.token_usage), bundle = object(row.evidence_bundle);
   const result = {
@@ -55,7 +70,7 @@ function completed(row: Record<string, unknown>) {
       provider: text(provenance.provider, 100), model: text(provenance.model, 200), schema_version: text(provenance.schema_version, 100), prompt_version: text(provenance.prompt_version, 100), input_hash: text(provenance.input_hash, 200), evidence_ids: texts(provenance.evidence_ids), generated_at: timestamp(provenance.generated_at), duration_ms: count(provenance.duration_ms),
       token_usage: { input_tokens: usage.input_tokens === null ? null : count(usage.input_tokens), output_tokens: usage.output_tokens === null ? null : count(usage.output_tokens), total_tokens: usage.total_tokens === null ? null : count(usage.total_tokens) },
     },
-    evidence_bundle: { items: list(bundle.items, evidenceItem), limitations: texts(bundle.limitations) },
+    evidence_bundle: { items: list(bundle.items, evidenceItem), limitations: texts(bundle.limitations), checks: parseEvidenceChecks(bundle.checks) },
     resources_reviewed: flag(row.resources_reviewed), evidence_stale: flag(row.evidence_stale),
   };
   const evidenceIds = new Set(['report:description', ...result.evidence_bundle.items.map(item => item.id)]);

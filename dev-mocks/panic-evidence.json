@@ -1,0 +1,106 @@
+{
+  "reported_at": "2026-11-29T02:45:00+00:00",
+  "location": {
+    "address": "Klang, Selangor",
+    "confirmed": true,
+    "point": {
+      "lat": 3.041582,
+      "lng": 101.442338
+    }
+  },
+  "candidates": [
+    {
+      "id": "TEST-warning",
+      "kind": "warning",
+      "source": "Synthetic weather bulletin",
+      "scope": "Klang",
+      "value": "Heavy rain warning",
+      "issued_at": "2026-11-29T02:30:00+00:00",
+      "fetched_at": "2026-11-29T02:40:00+00:00",
+      "valid_until": "2026-11-29T03:30:00+00:00"
+    },
+    {
+      "id": "TEST-rain",
+      "kind": "rainfall",
+      "source": "Synthetic rain gauge",
+      "scope": "Klang",
+      "lat": 3.045,
+      "lng": 101.446,
+      "value": 34,
+      "unit": "mm/hour",
+      "observed_at": "2026-11-29T02:38:00+00:00",
+      "fetched_at": "2026-11-29T02:41:00+00:00"
+    },
+    {
+      "id": "TEST-river",
+      "kind": "river_level",
+      "source": "Synthetic river gauge",
+      "scope": "Klang",
+      "lat": 3.043,
+      "lng": 101.445,
+      "value": 4.4,
+      "unit": "m",
+      "warning_threshold": 4.5,
+      "observed_at": "2026-11-29T02:39:00+00:00",
+      "fetched_at": "2026-11-29T02:41:00+00:00"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "location",
+      "status": "insufficient",
+      "detail": "Landmark unconfirmed.",
+      "sources": []
+    },
+    {
+      "kind": "warning",
+      "status": "supporting",
+      "detail": "Heavy rain warning · Klang",
+      "sources": [
+        "Synthetic weather bulletin · 2026-11-29T02:30:00Z to 2026-11-29T03:30:00Z"
+      ]
+    },
+    {
+      "kind": "rainfall",
+      "status": "supporting",
+      "detail": "34 mm/hour measured nearby · supports nearby rainfall only",
+      "sources": [
+        "Synthetic rain gauge · TEST-rain · 0.6 km · 2026-11-29T02:38:00Z"
+      ]
+    },
+    {
+      "kind": "water_level",
+      "status": "insufficient",
+      "detail": "4.4 m measured nearby · below station warning level 4.5 m",
+      "sources": [
+        "Synthetic river gauge · TEST-river · 0.3 km · 2026-11-29T02:39:00Z"
+      ]
+    }
+  ],
+  "unavailable_checks": [
+    {
+      "kind": "location",
+      "status": "insufficient",
+      "detail": "Landmark unconfirmed.",
+      "sources": []
+    },
+    {
+      "kind": "warning",
+      "status": "insufficient",
+      "detail": "No applicable report-time evidence available.",
+      "sources": []
+    },
+    {
+      "kind": "rainfall",
+      "status": "insufficient",
+      "detail": "No applicable report-time evidence available.",
+      "sources": []
+    },
+    {
+      "kind": "water_level",
+      "status": "insufficient",
+      "detail": "No applicable report-time evidence available.",
+      "sources": []
+    }
+  ]
+}

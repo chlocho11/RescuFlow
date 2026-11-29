@@ -188,3 +188,14 @@ def test_subgroup_cannot_replace_the_only_explicit_group_size():
     with pytest.raises(AssessmentError, match="invalid_output"):
         run(FixtureProvider(result), data)
 
+
+def test_discrepancy_preserves_cleaned_message_and_is_excluded_from_model_input():
+    data, result = mixed_sos()
+    data["evidence_bundle"]["checks"] = [
+        {"kind": "location", "status": "discrepancy", "detail": "Different reported areas.", "sources": []}
+    ]
+    provider = FixtureProvider(result)
+    response = run(provider, data)
+    assert response["assessment"]["summary"] == result["summary"]
+    assert response["evidence_bundle"]["checks"] == data["evidence_bundle"]["checks"]
+    assert "checks" not in provider.payloads[0]["evidence_bundle"]
