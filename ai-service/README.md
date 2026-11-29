@@ -24,16 +24,26 @@ Show one row per category. Merge matching facts into one value. Include details 
 
 In this synthetic example the form says 6 and the message says “8ppl”. The card displays the lowest and highest reported counts as a single range. Two matching mentions of a child produce one entry; the child and older adult are already included in the group total. A confirmed pin and a vague landmark can coexist. A nearby river reading cannot supply a missing household water depth.
 
-### Other AI functions and their status
+### Implemented and verified locally with controlled AI output
 
-| Function | Scope and status |
+- **Citizen SOS → Admin review.** One assessment cleans multilingual panic typing and extracts the people, situation, location clues, water depth and support needs. The app merges those details with form selections. Admin can expand the original wording. Missing information and suggested clarification questions are supported.
+- **Admin flood context.** The pilot selects supplied timestamped evidence and displays its freshness and limitations. Coverage still depends on the evidence supplied to the worker.
+- **Admin → assigned Volunteer.** The assessment can suggest preparation and explain why. After Admin explicitly reviews it, the assigned Volunteer can open those suggestions in the mission. Opening the saved guidance requires no additional model call.
+
+### Proposed or unfinished
+
+| Where | Next capability |
 | --- | --- |
-| Missing details and discrepancies | Part of the first assessment. Suggest targeted questions, such as the full landmark name or actual group count. |
-| Location, weather and warning checks | Partially implemented. Trusted rules select time-stamped evidence; Admin sees its freshness, coverage and limitations. Complete the forecast and warning cache wiring. |
-| Volunteer preparation | Local pilot supports suggested resources, explicit Admin review and an assigned-Volunteer preparation view. Case approval and preparation review are separate decisions. |
-| Queue priority | Proposed. Define and approve the ranking rules and evaluate them before using a suggested priority in the queue. |
-| Admin reply suggestions | Proposed. An editable draft could turn a clarification question into a Citizen message. Admin chooses whether to send it. |
-| District briefing | Later. Private storage and read access exist; aggregation, generation and screens remain pending. |
+| Admin landmark suggestions | Lead with a concrete candidate when a place search around the confirmed SOS pin supports it. For “in front of KK”, a returned nearby KK Mart could appear as **Possible match · KK Mart, [branch] · [distance] from pin**. Show the actual returned name and distance. Keep the Citizen's wording and pin intact. If several branches fit, show the nearest plausible options. If none fits or search is unavailable, fall back to one targeted question. |
+| Admin flood context | Connect the worker to the forecast and official-warning caches. |
+| Admin queue | Use extracted urgency signals with approved, explainable ranking rules and evaluate the suggested order. |
+| Admin → Citizen | Offer an editable clarification draft, e.g. “Are you in front of [candidate branch]?” Admin chooses whether to send it. |
+| Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
+| Citizen submission integration | Automatically queue saved submissions. The current pilot explicitly queues synthetic reports. |
+
+### First real API check (pending budget approval)
+
+Start with FIRST-01 in the prepared evaluation set. Check that the cleaned English and structured facts preserve four people in total, one child within that group, knee-level water and being trapped at home. Verify supporting excerpts, valid schema, latency, usage and cost before continuing. FIRST-03 separately tests an ambiguous shop clue: without place results the model must preserve uncertainty. Test candidate-first landmark suggestions later with controlled place-search results for one match, multiple matches and no match.
 
 ### When and where the API is called
 
