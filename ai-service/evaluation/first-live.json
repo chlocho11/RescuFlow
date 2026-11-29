@@ -1,0 +1,22 @@
+[
+  {
+    "id": "FIRST-01",
+    "report": {"description":"TEST ONLY - Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.", "emergency":"Trapped by floodwater","water_level":"Knee to waist","people":4,"extra_help":["Child"],"reported_urgency":null},
+    "check":"Total 4 including one child. Preserve knee-level water and being trapped at home. No count conflict."
+  },
+  {
+    "id": "FIRST-02",
+    "report": {"description":"TEST ONLY - Pls hlep, ada 5ppl kat tingkat atas. Nenek susah jln. Need evac.", "emergency":"Evacuation help","water_level":"Not sure","people":3,"extra_help":["Older adult"],"reported_urgency":null},
+    "check":"Message total 5, form total 3. Flag the disagreement. Preserve upstairs and grandmother having difficulty walking. Water depth unknown."
+  },
+  {
+    "id": "FIRST-03",
+    "report": {"description":"TEST ONLY - Dua org tunggu dpn kedai M. Cant tell how deep, signboard kabur.", "emergency":"Evacuation help","water_level":"Not sure","people":2,"extra_help":[],"reported_urgency":null},
+    "check":"Total 2, waiting in front of shop M. Preserve uncertainty about depth and landmark identity. Do not expand M to a business or branch."
+  },
+  {
+    "id": "FIRST-04",
+    "report": {"description":"TEST ONLY - Kami 3 org. Jiran msg air luar naik, tapi sy tak nampak dari sini. No one hurt.", "emergency":"Evacuation help","water_level":"Not sure","people":3,"extra_help":[],"reported_urgency":null},
+    "check":"Total 3. Rising water is secondhand and unconfirmed by the reporter. Preserve the explicit absence of reported injury, and leave depth unknown."
+  }
+]

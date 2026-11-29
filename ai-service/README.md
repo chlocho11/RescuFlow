@@ -118,3 +118,11 @@ SDK structured-output and timeout/retry references verified read-only:
 [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs),
 [official Python SDK](https://github.com/openai/openai-python).
 Installed model compatibility has not been checked through a paid request.
+
+### First live evaluation proposal (awaiting owner approval)
+
+Use the four fresh synthetic reports in [the first evaluation set](evaluation/first-live.json). Send only the report, standard pilot instructions/schema and an empty evidence bundle with its limitation. The check strings stay with the evaluator. Run the cases sequentially, one attempted provider request per case. Start with FIRST-01, inspect the result and actual usage, and stop on an error, a material unsupported claim or a budget overrun risk. Count failed or timed-out attempts against the four-call limit; no automatic retries. Leave these examples out of a later held-out set.
+
+Proposed snapshot: gpt-5.4-mini-2026-03-17. Proposed ceiling: four calls and USD 0.12 total at standard rates. Allow up to 6,000 input and 5,000 output tokens per call for budgeting; verify the full serialized request fits the input allowance before sending. At USD 0.75 per million input and USD 4.50 per million output, four such calls cost up to USD 0.108 before tax. Record validation result, omitted or invented facts, conflict handling, latency, token usage and actual cost. Grading is human/offline. [Model documentation and pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+Put the project key in the ignored local ai-service/.env file under OPENAI_API_KEY. Keep AI_PROVIDER_ENABLED=false until approval. Launch the private service with the file explicitly loaded into its process environment when ready. This proposal makes no API requests.
