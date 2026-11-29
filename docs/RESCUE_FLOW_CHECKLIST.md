@@ -1,3 +1,7 @@
+# Overnight AI pilot verification — 29–30 November 2026
+
+Steps 1–3 of the [overnight plan](superpowers/plans/2026-11-29-overnight-sos-ai.md) passed offline. The single-call runner’s default preflight made zero attempts and estimated US$0.024576 maximum at the pilot rates. Controlled FIRST-02 through FIRST-04 cases passed. The combined Python suite passed 84 checks, and all 25 Admin AI checks passed using the local rollback export. FIRST-01’s depth comparison and English example were visible at 375 × 812. Live validation of the simplified contract awaits a fresh one-call budget.
+
 # FIRST-01 message-only offline evaluation — 29 November 2026
 
 The evaluation adapter sent only the synthetic SOS text to a mock transport. Its structured response allows an English summary and excerpt-backed facts. The full rejected rerun and isolated translation, citation and extra-field failures passed regression checks. The accepted controlled output matched the Admin fixture. At 375 × 812, Admin showed “Knee-deep”, “Knee to waist” and the app-computed “Within selected range” with no horizontal overflow. The Python suite passed 76 tests. No provider calls. Live quality of this simpler contract remains untested.
