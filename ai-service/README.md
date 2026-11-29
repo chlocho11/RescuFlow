@@ -72,7 +72,15 @@ The first live call correctly counted four people including one child. It copied
 
 The [controlled correction](../dev-mocks/first-01-corrected.json) is an offline acceptance example. Admin can compare the two source-labelled depths at `/admin/dev/panic-review?case=FIRST-01`. The message describes knee-deep water and the form records the broader knee-to-waist category. The two are compatible. A fresh model-quality check requires another separately approved live call.
 
-The [failed live rerun](evaluation/first-01-failed-rerun.json) also copied the mixed-language text and incorrectly flagged the depth range. FIRST-01 now uses a dedicated message-only evaluation path. Its model input contains the redacted message. Its output contains a cleaned English summary and facts with supporting excerpts. The application assigns the message evidence ID after validation and compares depth with the saved form selection. The broader saved-SOS worker retains its current assessment contract.
+The [failed live rerun](evaluation/first-01-failed-rerun.json) also copied the mixed-language text and incorrectly flagged the depth range. The message-only extractor receives the redacted SOS alone and returns English facts with source excerpts. The application attaches the message evidence ID and compares facts against saved form selections.
+
+### Local saved-SOS message extraction
+
+Set `AI_ASSESSMENT_MODE=message-only` in the FastAPI process to use the extractor through the authenticated `/v1/assess-sos` entry point. The default is `legacy`. The existing worker keeps its synthetic-report and local-database restrictions. This mode accepts the saved report and trusted evidence bundle, sends only the description to the model, computes count and depth conflicts in application code, and returns the existing saved assessment envelope.
+
+Provenance retains the `sos-v2` envelope family plus the explicit `message-extraction-v1` extraction contract and actual provider input hash. The worker verifies the full saved-input hash before persistence. A provider failure leaves the original review available.
+
+The message-only mode retains monitoring checks for Admin. It currently supplies no resource recommendations or text-derived priority signals. The trusted trapped-by-floodwater selection still establishes High. Other cases remain available for Admin priority review. This opt-in pilot requires controlled workflow acceptance before replacing the broader provider flow.
 
 ### When and where the API is called
 

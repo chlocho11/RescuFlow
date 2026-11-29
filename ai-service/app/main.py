@@ -8,7 +8,14 @@ from fastapi.responses import JSONResponse
 from app.assessment import AssessmentError, assess
 
 
-def create_app(*, token=None, expires_at=None, provider=None):
+def create_app(*, token=None, expires_at=None, provider=None, assessment_mode="legacy"):
+    if assessment_mode not in ("legacy", "message-only"):
+        raise ValueError("Unsupported assessment mode")
+    if assessment_mode == "message-only":
+        from app.saved_message_assessment import assess_saved_message
+        run_assessment = assess_saved_message
+    else:
+        run_assessment = assess
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     gate = asyncio.Semaphore(1)
 
@@ -42,7 +49,7 @@ def create_app(*, token=None, expires_at=None, provider=None):
             if gate.locked():
                 return JSONResponse({"detail":{"code":"service_busy"}}, status_code=503)
             async with gate:
-                return await assess(data, provider)
+                return await run_assessment(data, provider)
         except (json.JSONDecodeError, UnicodeDecodeError):
             return JSONResponse({"detail":{"code":"invalid_input"}}, status_code=422)
         except AssessmentError as error:
@@ -58,7 +65,8 @@ def from_environment():
         expires = datetime.fromisoformat(os.getenv("AI_SERVICE_TOKEN_EXPIRES_AT", "").replace("Z", "+00:00"))
     except ValueError:
         expires = None
-    return create_app(token=os.getenv("AI_SERVICE_TOKEN"), expires_at=expires, provider=configured_provider())
+    return create_app(token=os.getenv("AI_SERVICE_TOKEN"), expires_at=expires, provider=configured_provider(),
+                      assessment_mode=os.getenv("AI_ASSESSMENT_MODE", "legacy"))
 
 
 app = from_environment()
