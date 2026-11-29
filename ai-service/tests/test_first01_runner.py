@@ -36,6 +36,8 @@ def test_usage_survives_semantic_failure(valid):
     assert result["cost_usd"] == "0.001065"
     assert json.loads(result["returned_text"])["summary"] == summary
     assert result["status"] == ("validated_pending_human_review" if valid else "invalid_output")
+    assert result["duration_ms"] >= 0 and result["started_at"]
+    assert len(result["request_sha256"]) == 64
 
 
 def test_lost_acknowledgement_never_retried():

@@ -1,11 +1,14 @@
 """Run FIRST-01 once. Default is an offline request check. Live use needs owner approval."""
 import argparse
 import asyncio
+from datetime import datetime, timezone
 from decimal import Decimal
+import hashlib
 import json
 import os
 from pathlib import Path
 import sys
+import time
 
 import httpx
 from openai import AsyncOpenAI
@@ -53,6 +56,7 @@ class SingleRequest(httpx.AsyncBaseTransport):
             self.report["status"] = "preflight_blocked"
             raise ValueError("preflight_blocked")
         self.report.update(input_token_allowance=input_bound, estimated_max_usd=str(ceiling))
+        self.report["request_sha256"] = hashlib.sha256(raw).hexdigest()
         if self.upstream is None:
             self.report["status"] = "offline_preflight_passed"
             return httpx.Response(400, json={"error": {"message": "Offline preflight"}})
@@ -84,9 +88,11 @@ class SingleRequest(httpx.AsyncBaseTransport):
 
 
 async def evaluate(key=None, upstream=None):
+    started = time.monotonic()
     cases = json.loads((SERVICE / "evaluation/first-live.json").read_text(encoding="utf-8"))
     message = next(case["report"]["description"] for case in cases if case["id"] == "FIRST-01")
     guard = SingleRequest(message, upstream)
+    guard.report["started_at"] = datetime.now(timezone.utc).isoformat()
     if upstream is not None and not key:
         raise ValueError("Server-side OPENAI_API_KEY is required.")
     key = key or "offline-placeholder"
@@ -104,6 +110,8 @@ async def evaluate(key=None, upstream=None):
                 guard.report["status"] = exc.code
             elif "status" not in guard.report:
                 guard.report["status"] = "preflight_failed"
+        finally:
+            guard.report["duration_ms"] = int((time.monotonic() - started) * 1000)
     return guard.report
 
 
