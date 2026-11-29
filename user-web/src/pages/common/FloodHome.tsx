@@ -1,4 +1,4 @@
-import { Maximize2, ChevronRight, CloudRain, Info, MapPin, TriangleAlert, Waves } from "lucide-react";
+import { ChevronRight, CloudRain, Info, TriangleAlert, Waves } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
@@ -6,7 +6,6 @@ import { mapDestination, navigationOrigin } from "../../app/navigation";
 import { HomeWarnings } from "../citizen/HomeWarnings";
 import { useHomeWarningFeeds } from "../citizen/useHomeWarningFeeds";
 import { useSession } from "../../app/context";
-import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { homeAreas, homeDataSource } from "../citizen/homeData";
 import { useSelectedForecastArea } from "../citizen/selectedForecastArea";
 import { useHomeRequest } from "../citizen/useHomeRequest";
@@ -22,7 +21,6 @@ import { FavouritePlacesButton } from "../../components/navigation/FavouritePlac
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { QuickAccess } from "../../components/navigation/QuickAccess";
 
-const noMarkers: [] = [];
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
   day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur",
 });
@@ -171,14 +169,6 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>}
 
     {liveWarnings && <HomeWarnings area={area} currentFeed={official.feed} favourites={official.favourites} onRetry={official.retry} alertsPath={awarenessPath("/alerts")} />}
-    {!volunteer && <section className="home-map-section" aria-labelledby="home-map-title">
-      <div className="home-section-heading"><h2 id="home-map-title">Flood map</h2><Link state={navigationOrigin(location)} className="home-map-expand" aria-label="Open map" to={awarenessPath(mapDestination(area))}><Maximize2 size={20} aria-hidden="true" /></Link></div>
-      <div className="home-map-preview" aria-label={`Map preview of ${area}`}>
-        <GoogleBasemap items={noMarkers} onSelect={() => {}} zoom={12} center={homeAreas[area]} />
-      </div>
-      <div className="home-map-caption"><MapPin size={14} /><span>{area}, {area === "Kuala Lumpur" ? "Federal Territory of Kuala Lumpur" : "Selangor"}</span><span>Basemap</span></div>
-    </section>}
-
     <small className="home-shortcut-credit">Shortcut icons by <a href="https://icons8.com/" target="_blank" rel="noreferrer">Icons8</a></small>
   </div>;
 }

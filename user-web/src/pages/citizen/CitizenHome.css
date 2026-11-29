@@ -68,12 +68,6 @@
 .rf-home-screen .home-advisory a,.rf-home-screen .home-advisory button { display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:6px 0 0; border:0; background:transparent; color:inherit; font-size:14px; font-weight:600; text-decoration:underline; }
 .rf-home-screen .home-advisory .home-alert-button { margin-top:12px; padding:4px 8px; min-height:44px; border-radius:8px; background:#000000; color:#fff; text-decoration:none; }
 .rf-home-screen .home-advisory .home-alert-button:hover { background:#a9474f; }
-.rf-home-screen .home-map-section { margin:0 0 16px; }
-.rf-home-screen .home-map-preview { position:relative; isolation:isolate; height:176px; border-radius:8px; overflow:hidden; background:#e9eef0; }
-.rf-home-screen .home-map-preview .rf-google-map { position:absolute; inset:0; }
-.rf-home-screen .home-map-preview .rf-google-map-status { top:56px; left:12px; right:12px; padding:12px; font-size:12px; line-height:1.4; box-shadow:none; }
-.rf-home-screen .home-map-caption { display:flex; flex-wrap:wrap; align-items:center; gap:5px; padding:8px 2px 0; color:var(--home-muted); font-size:11px; line-height:1.4; }
-.rf-home-screen .home-map-caption > span:last-child { margin-left:auto; }
 .rf-home-screen .home-request-row { display:flex; align-items:flex-start; gap:12px; padding:18px; border:0; border-radius:20px; background:#fff; text-decoration:none; color:#1c1c1e; }
 .rf-home-screen .home-row-icon { width:34px; min-width:34px; min-height:36px; display:flex; justify-content:center; align-items:center; color:var(--rf-blue-strong); }
 .rf-home-screen .home-row-copy { min-width:0; flex:1; }
@@ -90,8 +84,6 @@
 .rf-home-screen ::selection { background:#dbe7ef; color:#1c1c1e; }
 @media(min-width:700px) {
   .rf-home-screen .rf-main { padding:0 32px 40px; }
-
-  .rf-home-screen .home-map-preview { height:224px; }
 }
 .home-quick-panel, .home-measured-reading {
   background:white; border:1px solid #dedede; border-radius:20px; padding:16px; margin:12px 0;
@@ -128,8 +120,7 @@
 .rf-home-screen .home-nearby-group,
 .rf-home-screen .home-request-row,
 .rf-home-screen .home-river-observation,
-.rf-home-screen .home-advisory,
-.rf-home-screen .home-map-preview { box-shadow:var(--home-box-shadow); }
+.rf-home-screen .home-advisory { box-shadow:var(--home-box-shadow); }
 .nearby-view-all { min-height:44px; margin-top:10px; padding:10px 16px; border:1px solid #cbd6df; border-radius:10px; background:white; color:var(--rf-blue-strong); font:inherit; cursor:pointer; }
 .nearby-view-all:focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:3px; }
 .home-location-message { position:absolute; left:12px; right:12px; top:100%; margin:0; padding:10px 14px; border:1px solid #cad9e3; border-radius:12px; background:#fff; color:var(--rf-blue-strong); font-size:13px; line-height:1.45; box-shadow:0 4px 16px #0001; z-index:20; overflow-wrap:anywhere; }
@@ -157,7 +148,6 @@
 .rf-home-screen .home-shortcut { padding:5px 0; scroll-snap-align:start; border:0; background:transparent; font:inherit; cursor:pointer; }
 .rf-home-screen .home-shortcut-icon { background:#eceef0; color:#191b20; }
 .rf-home-screen .home-shortcut strong { overflow-wrap:break-word; font-size:.875rem; text-align:center; }
-.rf-home-screen .home-map-expand { display:grid; place-items:center; width:44px; height:44px; color:inherit; }
 
 /* One outer gutter and one section rhythm throughout Home. */
 .rf-app.rf-home-screen { --rf-page-gutter:clamp(16px, 5.33vw, 32px); }
@@ -165,8 +155,8 @@
 .rf-home-screen .home-page { gap:16px; padding-top:16px; }
 .rf-home-screen .home-page > :is(section,details,p,a) { margin-block:0; min-width:0; }
 .rf-home-screen .home-daily-forecast > summary { margin:0; }
-.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-map-section) { padding:16px; }
-.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-map-section,.home-daily-forecast) {
+.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups) { padding:16px; }
+.rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-daily-forecast) {
   background:white; border:1px solid #ddd; border-radius:20px; box-shadow:none;
 }
 .rf-home-screen .home-page :is(.home-quick-panel,.home-rainfall-panel,.home-warning-groups,.home-section-heading,.volunteer-dashboard) h2,

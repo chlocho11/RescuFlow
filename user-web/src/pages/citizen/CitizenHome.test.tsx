@@ -23,11 +23,9 @@ describe("Citizen Home integration boundary", () => {
     render(<MemoryRouter><CitizenHome /></MemoryRouter>);
     const alert = await screen.findByRole("heading", { name: "Heavy rain warning" });
     const forecast = screen.getByRole("heading", { name: "Rainfall data & forecast" });
-    const map = screen.getByRole("heading", { name: "Flood map" });
+    expect(screen.queryByRole("heading", { name: "Flood map" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Nearby warnings" })).toBeNull();
     expect(alert.compareDocumentPosition(forecast) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(alert.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(forecast.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole("link", { name: "Alarm" })).toHaveAttribute("href", "/alarm");
     expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
     expect(screen.getByText("4.20 m")).toBeInTheDocument();
@@ -109,11 +107,13 @@ describe("Citizen Home integration boundary", () => {
     expect(screen.queryByText("PRIVATE")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "SOS" })).toHaveAttribute("href", "/sos");
   });
-  it('labels Kuala Lumpur as its federal territory instead of Selangor', async () => {
+  it('keeps the Map shortcut pointed at the selected town without an embedded preview', async () => {
     localStorage.setItem('rescuflow:forecast-area', 'Kuala Lumpur');
     const dataSource: HomeDataSource = { load: async () => ({ awareness: { status: 'unavailable' }, request: { status: 'empty' } }) };
     const view = render(<MemoryRouter><CitizenHome dataSource={dataSource} /></MemoryRouter>);
-    expect(await screen.findByText('Kuala Lumpur, Federal Territory of Kuala Lumpur')).toBeVisible();
+    const shortcut = await screen.findByRole('link', { name: 'Map' });
+    expect(new URL(shortcut.getAttribute('href')!, 'https://rescuflow.test').searchParams.get('area')).toBe('Kuala Lumpur');
+    expect(screen.queryByLabelText(/Map preview of/)).toBeNull();
     view.unmount(); localStorage.clear();
   });
 });
