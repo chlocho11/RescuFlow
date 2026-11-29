@@ -1,0 +1,9 @@
+{
+  "case": "FIRST-01",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "validation": "invalid_output",
+  "input_tokens": 1228,
+  "output_tokens": 398,
+  "returned_summary": "Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+  "returned_water_level": "Air smpai lutut"
+}

@@ -1,3 +1,7 @@
+# FIRST-01 revised live rerun — 29 November 2026
+
+One call, no retries. HTTP 200, 1,228 uncached input and 398 output tokens, US$0.002712 before tax. Fact evidence IDs were correct. The returned summary echoed the mixed-language report, the depth fact remained “Air smpai lutut”, and the model flagged a compatible form range as conflicting. It also cited the report as monitoring context despite an empty evidence bundle. The validator rejected the response. The local Admin evaluation preview at `?case=FIRST-01-live` shows the rejected summary and source depths separately from the offline example.
+
 # FIRST-01 offline correction — 29 November 2026
 
 Replayed the recorded failure and verified the wrong evidence ID, copied mixed-language summary, and widened message depth each cause rejection independently. A controlled correction passed validation; all 70 offline Python tests passed. At 375 × 812 the Admin card displayed “Knee-deep” under Citizen message and “Knee to waist” under Form selection, alongside the English cleanup and expandable original. The preview uses an authored example. Improved live model performance remains unverified.

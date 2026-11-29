@@ -6,6 +6,7 @@ import { MessageReview, type ReviewReport } from "../features/ai/MessageReview";
 import fixture from "../../../dev-mocks/panic-review.json";
 import firstLiveCases from "../../../ai-service/evaluation/first-live.json";
 import corrected from "../../../dev-mocks/first-01-corrected.json";
+import rerun from "../../../ai-service/evaluation/first-01-rerun-review.json";
 import "../features/ai/AssessmentPanel.css";
 
 import { PriorityPanel, PrioritySelection, type AssignedPriority } from "../features/ai/PriorityReview";
@@ -14,6 +15,23 @@ export default function PanicReviewPreview() {
   const [snapshot, setSnapshot] = useState("example");
   const [override, setOverride] = useState<AssignedPriority | "">("");
   const [reason, setReason] = useState("");
+  if (new URLSearchParams(window.location.search).get("case") === "FIRST-01-live") {
+    const form = firstLiveCases.find(entry => entry.id === rerun.case)!.report;
+    return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
+      <h1>FIRST-01 · Live evaluation</h1>
+      <section className="ai-message-review">
+        <h2>Assessment rejected</h2>
+        <p>The model copied the mixed-language report. No cleaned English message was accepted.</p>
+        <div className="ai-cleaned"><h3>Actual returned summary</h3><p>{rerun.returned_summary}</p></div>
+        <h3>Water depth</h3>
+        <dl className="ai-rescue-details">
+          <div><dt>Message depth returned by model</dt><dd>{rerun.returned_water_level}</dd></div>
+          <div><dt>Form selection</dt><dd>{form.water_level}</dd></div>
+        </dl>
+        <p>Reviewer interpretation: the message says the water reached knee level, within the selected range.</p>
+      </section>
+    </main>;
+  }
   const first = new URLSearchParams(window.location.search).get("case") === "FIRST-01"
     ? firstLiveCases.find(entry => entry.id === "FIRST-01") : undefined;
   const { description, people, emergency, water_level, extra_help, reported_urgency } = first?.report ?? fixture.report;
