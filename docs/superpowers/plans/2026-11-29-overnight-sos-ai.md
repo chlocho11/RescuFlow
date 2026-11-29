@@ -1,13 +1,42 @@
-# Overnight SOS AI pilot implementation plan
+# Overnight SOS AI pilot work queue
 
-The milestone for 29–30 November is a repeatable evaluation of the message-only SOS contract. The source of truth is the [pilot specification](../../../ai-service/README.md) and the [four existing synthetic cases](../../../ai-service/evaluation/first-live.json). The saved-SOS worker still uses the broader assessment contract.
+Work window is 30 November 2026 through 05:30 MYT. Continue local implementation and verification without requesting routine decisions between tasks. The morning report must distinguish the live attempt, offline replay and saved-SOS integration.
 
-| Order | Work | Acceptance |
-| --- | --- | --- |
-| 1 | Replay FIRST-01 offline through the message-only adapter. Exercise the one-call runner with controlled success and failure. | The model receives the redacted SOS alone. The application checks form selections. The runner defaults to offline, bounds spend before transmission and never automatically resends a failed or uncertain request. |
-| 2 | Exercise the three remaining prepared cases with controlled outputs while live testing awaits approval. | FIRST-02 preserves five reported versus three selected, upstairs and limited mobility. FIRST-03 keeps the ambiguous shop and unknown depth. FIRST-04 preserves secondhand rising water and the explicit absence of injury. Record these as fixture checks. |
-| 3 | Verify the Admin result and regressions. | At phone width, FIRST-01 shows four people including one child, the English summary, original message, and both depths with the application comparison. Run the AI suite and Admin AI tests. Record results and local commits. |
-| 4 | With fresh owner approval, run FIRST-01 once live using the simplified contract. | Agree model, maximum cost, call count and retry policy before sending. Record output, excerpts, validation, latency and cost. A copied summary, invented fact, lost uncertainty, or false conflict fails acceptance. |
-| 5 | Decide from the live result. | On failure, preserve the response and reproduce it offline. Fix the smallest demonstrated cause, rerun regressions and obtain fresh approval before another paid attempt. On success, propose a bounded FIRST-02 to FIRST-04 live batch. |
+Sources are the [AI specification](../../../ai-service/README.md), [verification ledger](../../RESCUE_FLOW_CHECKLIST.md) and [prepared reports](../../../ai-service/evaluation/first-live.json).
 
-Continue fixing local failures through verification. Keep the original SOS and existing rescue approval, evidence, priority and chat flows intact. Real multilingual quality and end-to-end saved-SOS integration require their own evidence before marking the AI milestone complete.
+## Current state
+
+The simplified FIRST-01 call was consumed. It returned a faithful English summary but failed the initial count validation. The exact response passed after a source-checked offline normalization fix. Actual cost was US$0.00078825 before tax. The preview is available at /admin/dev/panic-review?case=FIRST-01-simple-live.
+
+## Execution rules
+
+1. Inspect current source, outstanding edits and prior verification before starting each task.
+2. Implement the smallest complete fix justified by a reproduced failure.
+3. Run the relevant regression and normal entry point. Keep failures visible until the corrected check passes.
+4. Update the ledger and make a focused local commit after a verified increment. Proceed to the next independent item automatically.
+5. On a failed check, preserve the result, diagnose the cause and retry offline. A blocked item must not prevent independent local work.
+6. Preserve original SOS content, confirmed submission location and server-owned rescue decisions. Use synthetic reports and rollback database checks.
+7. Paid tests require a fresh bounded owner approval. A failed or uncertain paid attempt consumes its allowance. Provider spending, deployment and pushing stay approval-gated.
+8. Stop once this queue is verified or requires external approval. The morning report records remaining work explicitly. Repeatedly running passing checks does not add acceptance evidence.
+
+## Work queue
+
+- [x] Record the single simplified FIRST-01 response and actual usage. Preserve its original failure status.
+- [x] Replay the exact response offline and verify four people including one child.
+- [x] Audit headcount normalization against unsupported child counts, negation, conflicting totals and missing group totals. Fix demonstrated defects and verify the recorded response still passes.
+- [x] Audit the evaluator's single-attempt guard, failure capture, cost reporting and preview labels. Correct demonstrated local defects.
+- [x] Recheck Admin at phone width. Show the actual cleaned message, original, four people, one included child, knee-deep from the message and knee-to-waist from the form. The app computes compatibility.
+- [x] Run the combined AI and relevant Admin regressions. Exercise the existing local saved-assessment rollback path if current environment permits.
+- [x] Save the morning report with observed output, live pass/fail, offline result, cost, commits, preview link and remaining acceptance work.
+
+## Pending external acceptance
+
+FIRST-02 through FIRST-04 have controlled offline examples. Fresh model inference requires a separately approved batch. The message-only extractor remains an evaluation path. Replacing the broader saved-SOS assessment requires a coordinated contract migration and worker integration followed by end-to-end acceptance.
+
+## Resume point
+
+Start at the first incomplete work-queue item. Read the newest ledger entry first. At 05:30 MYT, report completed and incomplete work with its evidence. A passing fixture establishes local behavior, while live quality requires actual model output.
+
+## Latest checkpoint
+
+The local queue passed on 30 November before the morning deadline. Headcount normalization and rejected-run provenance were corrected. The AI suite passed 86 checks and the Admin suite passed 25 using a local rollback export. See [the morning report](../../reports/2026-11-30-ai-pilot-morning.md). Resume at pending external acceptance when a fresh live-call allowance is available.
