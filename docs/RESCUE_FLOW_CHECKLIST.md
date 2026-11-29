@@ -1,3 +1,9 @@
+# FIRST-02 live acceptance — 30 November 2026
+
+The approved single call to `gpt-5.4-mini-2026-03-17` returned HTTP 200 and passed validation. Usage was 312 uncached input and 101 output tokens, US$0.0006885 before tax, with no retry. The exact summary retained five people upstairs and the elderly woman's walking difficulty. Water depth remained unknown. The structured output did not include the upstairs clue as a separate fact.
+
+The captured response then passed through the local worker, authenticated FastAPI, PostgreSQL and private reviewer read with rollback. Admin showed 3–5 people and Group size differs using the unchanged form selection of three. The preview is `/admin/dev/panic-review?case=FIRST-02-live`. Its monitoring snapshot is synthetic. This establishes this example's acceptance, while broader model reliability remains under evaluation.
+
 # Message-mode urgency and reviewed preparation — 30 November 2026
 
 The message-only adapter now reuses the existing approved urgency-signal vocabulary through a single source-checked helper. The database remains the priority engine. Application preparation rules map direct reported needs to the existing resource categories, with confirmation required and exact excerpts retained. Qualified, negated and secondhand reports are handled conservatively.

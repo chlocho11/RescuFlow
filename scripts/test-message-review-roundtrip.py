@@ -26,7 +26,11 @@ def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
 
 
-def model_result(case):
+def model_result(case, recorded_output=None):
+    if recorded_output:
+        captured = read(recorded_output)
+        assert captured["case"] == case, "Captured response belongs to a different test case"
+        return json.loads(captured["returned_text"])
     if case == "FIRST-01":
         return json.loads(read("ai-service/evaluation/first-01-simple-live.json")["returned_text"])
     assessment = read("dev-mocks/first-batch-offline.json")[case]
@@ -35,7 +39,7 @@ def model_result(case):
         for fact in assessment["reported_facts"]]}
 
 
-def run(case="FIRST-01", fail=False):
+def run(case="FIRST-01", fail=False, recorded_output=None):
     helper = load_module("review_test_helper", ROOT / "scripts/test-ai-review-roundtrip.py")
     worker = load_module("message_review_worker", ROOT / "scripts/ai-local-worker.py")
     database = worker.validate_local_dsn(os.environ["AI_LOCAL_DATABASE_URL"])
@@ -46,7 +50,7 @@ def run(case="FIRST-01", fail=False):
         "waterLevel": form["water_level"], "extraHelp": form["extra_help"],
         "reportedUrgency": form["reported_urgency"], "location": evidence["location"],
     }
-    generated = model_result(case)
+    generated = model_result(case, recorded_output)
     if fail:
         generated["summary"] = form["description"]
     provider = FixtureProvider(generated)
@@ -108,9 +112,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=["FIRST-01", "FIRST-02", "FIRST-03", "FIRST-04"], default="FIRST-01")
     parser.add_argument("--failed-output", action="store_true")
+    parser.add_argument("--recorded-output", type=Path, help="Replay a recorded synthetic provider response without a model call")
     parser.add_argument("--output", type=Path, help="Write a new synthetic reviewer export")
     args = parser.parse_args()
-    exported = run(args.case, args.failed_output)
+    exported = run(args.case, args.failed_output, args.recorded_output)
     if args.output:
         with args.output.open("x", encoding="utf-8") as destination:
             json.dump(exported, destination, ensure_ascii=False, indent=2)

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AssessmentPanel } from "../features/ai/AssessmentPanel";
 import { parseAssessment } from "../features/ai/assessmentData";
 import missionReview from "../../../dev-mocks/message-mission-reviewed.json";
+import secondLive from "../../../dev-mocks/first-02-saved-live.json";
 import { EvidenceReview } from "../features/ai/EvidenceReview";
 import { parseEvidenceChecks } from "../features/ai/assessmentData";
 import snapshotExamples from "../../../dev-mocks/panic-evidence.json";
@@ -17,11 +18,19 @@ import "../features/ai/AssessmentPanel.css";
 
 import { PriorityPanel, PrioritySelection, type AssignedPriority } from "../features/ai/PriorityReview";
 const missionSource = async () => parseAssessment(missionReview.high_case.assessment);
+const secondLiveSource = async () => parseAssessment(secondLive.assessment);
 
 export default function PanicReviewPreview() {
   const [snapshot, setSnapshot] = useState("example");
   const [override, setOverride] = useState<AssignedPriority | "">("");
   const [reason, setReason] = useState("");
+  if (new URLSearchParams(window.location.search).get("case") === "FIRST-02-live") {
+    return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
+      <h1>FIRST-02 · Actual model output</h1>
+      <p>Captured live response · Synthetic SOS and monitoring snapshot · Local database replay</p>
+      <AssessmentPanel reference="synthetic-first02-live" source={secondLiveSource} report={secondLive.original} />
+    </main>;
+  }
   if (new URLSearchParams(window.location.search).get("case") === "MISSION-reviewed") {
     return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
       <h1>Reviewed mission preparation</h1>

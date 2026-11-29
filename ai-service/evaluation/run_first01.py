@@ -1,4 +1,4 @@
-"""Run FIRST-01 once. Default is an offline request check. Live use needs owner approval."""
+"""Run a selected prepared SOS once. Default is an offline check. Live use needs owner approval."""
 import argparse
 import asyncio
 from datetime import datetime, timezone
@@ -31,11 +31,11 @@ def cost(input_tokens, output_tokens, cached_tokens=0):
 
 
 class SingleRequest(httpx.AsyncBaseTransport):
-    def __init__(self, message, upstream=None):
+    def __init__(self, message, upstream=None, case_id="FIRST-01"):
         self.message = message
         self.upstream = upstream
         self.used = False
-        self.report = {"case": "FIRST-01", "model": MODEL, "attempts": 0, "cost_usd": "0"}
+        self.report = {"case": case_id, "model": MODEL, "attempts": 0, "cost_usd": "0"}
 
     async def handle_async_request(self, request):
         if self.used:
@@ -66,7 +66,7 @@ class SingleRequest(httpx.AsyncBaseTransport):
         self.report["http_status"] = response.status_code
         try:
             data = json.loads(await response.aread())
-            # Only the fixed synthetic FIRST-01 request can reach this transport.
+            # Only the selected fixed synthetic request can reach this transport.
             # Keep its returned text available for offline replay after rejection.
             returned = [part["text"] for item in data.get("output", []) for part in item.get("content", [])
                         if part.get("type") == "output_text" and isinstance(part.get("text"), str)]
@@ -87,11 +87,13 @@ class SingleRequest(httpx.AsyncBaseTransport):
             await self.upstream.aclose()
 
 
-async def evaluate(key=None, upstream=None):
+async def evaluate(key=None, upstream=None, *, case_id="FIRST-01"):
     started = time.monotonic()
     cases = json.loads((SERVICE / "evaluation/first-live.json").read_text(encoding="utf-8"))
-    message = next(case["report"]["description"] for case in cases if case["id"] == "FIRST-01")
-    guard = SingleRequest(message, upstream)
+    if case_id not in ("FIRST-01", "FIRST-02"):
+        raise ValueError("unsupported_evaluation_case")
+    message = next(case["report"]["description"] for case in cases if case["id"] == case_id)
+    guard = SingleRequest(message, upstream, case_id)
     guard.report["started_at"] = datetime.now(timezone.utc).isoformat()
     if upstream is not None and not key:
         raise ValueError("Server-side OPENAI_API_KEY is required.")
@@ -117,13 +119,15 @@ async def evaluate(key=None, upstream=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=["FIRST-01", "FIRST-02"], default="FIRST-01")
     parser.add_argument("--approved-live-budget-usd", choices=["0.03"],
                         help="Only after separate approval for ONE call up to USD 0.03, without retries.")
-    live = parser.parse_args().approved_live_budget_usd is not None
+    args = parser.parse_args()
+    live = args.approved_live_budget_usd is not None
     if live and not os.environ.get("OPENAI_API_KEY"):
         parser.error("Set OPENAI_API_KEY in the server process for this approved invocation.")
     result = asyncio.run(evaluate(os.environ.get("OPENAI_API_KEY") if live else None,
-                                  httpx.AsyncHTTPTransport(retries=0) if live else None))
+                                  httpx.AsyncHTTPTransport(retries=0) if live else None, case_id=args.case))
     print(json.dumps(result, ensure_ascii=True, indent=2))
     return 0 if result["status"] in ("offline_preflight_passed", "validated_pending_human_review") else 1
 

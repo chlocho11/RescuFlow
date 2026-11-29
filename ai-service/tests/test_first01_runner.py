@@ -13,6 +13,12 @@ def test_default_captures_offline_without_key():
     assert report["attempts"] == 0 and report["cost_usd"] == "0"
 
 
+def test_second_case_preflight_is_bounded_and_stays_offline():
+    report = asyncio.run(evaluate(case_id="FIRST-02"))
+    assert report["case"] == "FIRST-02" and report["status"] == "offline_preflight_passed"
+    assert report["attempts"] == 0 and report["cost_usd"] == "0"
+
+
 @pytest.mark.parametrize("valid", [True, False])
 def test_usage_survives_semantic_failure(valid):
     fixture = json.loads((SERVICE.parent / "dev-mocks/first-01-corrected.json").read_text())

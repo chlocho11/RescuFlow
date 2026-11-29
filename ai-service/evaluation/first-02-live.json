@@ -1,0 +1,60 @@
+{
+  "case": "FIRST-02",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "attempts": 1,
+  "cost_usd": "0.0006885",
+  "started_at": "2026-11-29T21:34:53.242690+00:00",
+  "input_token_allowance": 2761,
+  "estimated_max_usd": "0.02457075",
+  "request_sha256": "0976824aa95482871033b341763c0eb3ba2d375429b08a9b5b9b814b94a6ef25",
+  "status": "validated_pending_human_review",
+  "http_status": 200,
+  "returned_text": "{\"summary\":\"Please help, there are 5 people on the upper floor. An elderly woman has difficulty walking. They need evacuation.\",\"reported_facts\":[{\"field\":\"people\",\"value\":\"5 people\",\"excerpts\":[\"5ppl\"]},{\"field\":\"extra_help\",\"value\":\"An elderly woman has difficulty walking.\",\"excerpts\":[\"Nenek susah jln\"]},{\"field\":\"emergency\",\"value\":\"They need evacuation.\",\"excerpts\":[\"Need evac\"]}]}",
+  "input_tokens": 312,
+  "output_tokens": 101,
+  "cached_tokens": 0,
+  "assessment": {
+    "summary": "Please help, there are 5 people on the upper floor. An elderly woman has difficulty walking. They need evacuation.",
+    "reported_facts": [
+      {
+        "field": "people",
+        "value": "5",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "5ppl"
+        ]
+      },
+      {
+        "field": "extra_help",
+        "value": "An elderly woman has difficulty walking.",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "Nenek susah jln"
+        ]
+      },
+      {
+        "field": "emergency",
+        "value": "They need evacuation.",
+        "evidence_ids": [
+          "report:description"
+        ],
+        "excerpts": [
+          "Need evac"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "unknowns": [],
+    "clarification_questions": [],
+    "context_assessment": [],
+    "resource_recommendations": [],
+    "limitations": [
+      "No current monitoring evidence."
+    ]
+  },
+  "duration_ms": 7655
+}
