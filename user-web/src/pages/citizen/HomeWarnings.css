@@ -24,5 +24,15 @@
 .warning-badge { padding:2px 9px; border-radius:999px; background:#ffd45b; color:#241800; font-size:.875rem; font-weight:700; }
 .home-warning-town li+li { margin-top:8px; }
 .home-warning-town small { display:block; }
-.home-warning-groups a,.home-warning-groups button { display:inline-flex; align-items:center; gap:4px; min-height:44px; font:inherit; font-weight:600; color:inherit; background:none; border:0; text-decoration:underline; cursor:pointer; }
+.home-warning-groups a { display:inline-flex; align-items:center; gap:4px; min-height:44px; font:inherit; font-weight:600; color:inherit; }
+.home-warning-heading { display:flex; align-items:center; gap:4px; }
+.home-warning-refresh { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:#283642; cursor:pointer; }
+.home-warning-refresh:disabled { cursor:wait; }
+@media(hover:hover) { .home-warning-refresh:hover:not(:disabled) { background:#edf3f7; } }
+@media(prefers-reduced-motion:no-preference) {
+  .home-warning-refresh { transition:background-color 160ms ease,transform 140ms ease; }
+  .home-warning-refresh:active:not(:disabled) { transform:scale(.92); }
+  .home-warning-refresh[aria-busy=true] svg { animation:home-warning-spin .85s linear infinite; }
+  @keyframes home-warning-spin { to { transform:rotate(1turn); } }
+}
 .home-warning-groups p,.home-warning-groups small { color:#171717; line-height:1.45; }

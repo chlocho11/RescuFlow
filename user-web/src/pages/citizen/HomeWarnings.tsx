@@ -1,4 +1,4 @@
-import { ChevronRight, CircleAlert, CloudLightning, CloudRain, MapPin, Star } from "lucide-react";
+import { ChevronRight, CircleAlert, CloudLightning, CloudRain, MapPin, RefreshCw, Star } from "lucide-react";
 import { Link } from "react-router";
 import type { HomeArea } from "./homeAreas";
 import type { OfficialWarningFeed } from "./officialWeatherWarnings";
@@ -31,15 +31,24 @@ function TownWarnings({town,feed}: TownFeed) {
 
 export function HomeWarnings({area,currentFeed,favourites,onRetry,alertsPath="/alerts"}: Props) {
   return <section className="home-warning-groups" aria-label="Warnings">
-    <header><h2><CircleAlert size={19} aria-hidden="true" /> Weather warnings</h2><Link to={`${alertsPath}?area=${encodeURIComponent(area)}`}>View more <ChevronRight size={17} aria-hidden="true"/></Link></header>
+    <header>
+      <div className="home-warning-heading">
+        <h2><CircleAlert size={19} aria-hidden="true" /> Weather warnings</h2>
+        <button className="home-warning-refresh" type="button"
+          aria-label="Refresh weather warnings" aria-busy={!!currentFeed?.refreshing}
+          disabled={currentFeed?.refreshing} onClick={onRetry}>
+          <RefreshCw size={18} aria-hidden="true" />
+        </button>
+      </div>
+      <Link to={`${alertsPath}?area=${encodeURIComponent(area)}`}>View more <ChevronRight size={17} aria-hidden="true"/></Link>
+    </header>
     <section aria-label="Current location warnings"><h3><MapPin size={18} aria-hidden="true"/>Current location</h3>
       <TownWarnings town={area} feed={currentFeed}/>
     </section>
     <section aria-label="Favourite location warnings"><h3><Star size={18} aria-hidden="true"/>Favourite locations</h3>
       {favourites.length ? favourites.map(item => <TownWarnings key={item.town} {...item}/>) : <p>No favourite locations saved.</p>}
     </section>
-    <footer><small>MET Malaysia{currentFeed?.fetchedAt && <> · Checked {notificationTime(currentFeed.fetchedAt)}</>}</small>
-      <button type="button" onClick={onRetry} disabled={currentFeed?.refreshing}>{currentFeed?.refreshing ? "Refreshing…" : "Refresh"}</button></footer>
+    <footer><small>MET Malaysia{currentFeed?.fetchedAt && <> · Checked {notificationTime(currentFeed.fetchedAt)}</>}</small></footer>
     {currentFeed?.refreshError && <p role="status">{currentFeed.refreshError}</p>}
   </section>;
 }
