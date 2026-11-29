@@ -10,7 +10,8 @@ it("shows unavailable current data and empty favourites without an all-clear", (
   expect(screen.getByText("Official warnings are unavailable.")).toBeVisible();
   expect(screen.getByText("No favourite locations saved.")).toBeVisible();
   expect(screen.queryByText("No active official warnings.")).toBeNull();
-  expect(screen.getByRole("link",{name:"View more"})).toHaveAttribute("href","/alerts?area=Kajang");
+  expect(screen.queryByRole("link",{name:"View more"})).toBeNull();
+  expect(screen.getByRole("button",{name:"Refresh weather warnings"})).toBeVisible();
 });
 
 it("derives both groups from one upstream district cache and shows only matching warnings", async () => {

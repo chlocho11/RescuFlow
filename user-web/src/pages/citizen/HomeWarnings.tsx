@@ -1,5 +1,4 @@
-import { ChevronRight, CircleAlert, CloudLightning, CloudRain, MapPin, RefreshCw, Star } from "lucide-react";
-import { Link } from "react-router";
+import { CircleAlert, CloudLightning, CloudRain, MapPin, RefreshCw, Star } from "lucide-react";
 import type { HomeArea } from "./homeAreas";
 import type { OfficialWarningFeed } from "./officialWeatherWarnings";
 import { notificationTime } from "./notificationData";
@@ -11,7 +10,6 @@ type Props = {
   currentFeed: OfficialWarningFeed | null;
   favourites: TownFeed[];
   onRetry(): void;
-  alertsPath?: string;
 };
 
 function TownWarnings({town,feed}: TownFeed) {
@@ -29,7 +27,7 @@ function TownWarnings({town,feed}: TownFeed) {
   </div>;
 }
 
-export function HomeWarnings({area,currentFeed,favourites,onRetry,alertsPath="/alerts"}: Props) {
+export function HomeWarnings({area,currentFeed,favourites,onRetry}: Props) {
   return <section className="home-warning-groups" aria-label="Warnings">
     <header>
       <div className="home-warning-heading">
@@ -40,7 +38,6 @@ export function HomeWarnings({area,currentFeed,favourites,onRetry,alertsPath="/a
           <RefreshCw size={18} aria-hidden="true" />
         </button>
       </div>
-      <Link to={`${alertsPath}?area=${encodeURIComponent(area)}`}>View more <ChevronRight size={17} aria-hidden="true"/></Link>
     </header>
     <section aria-label="Current location warnings"><h3><MapPin size={18} aria-hidden="true"/>Current location</h3>
       <TownWarnings town={area} feed={currentFeed}/>

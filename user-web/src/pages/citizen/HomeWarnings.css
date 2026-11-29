@@ -24,7 +24,6 @@
 .warning-badge { padding:2px 9px; border-radius:999px; background:#ffd45b; color:#241800; font-size:.875rem; font-weight:700; }
 .home-warning-town li+li { margin-top:8px; }
 .home-warning-town small { display:block; }
-.home-warning-groups a { display:inline-flex; align-items:center; gap:4px; min-height:44px; font:inherit; font-weight:600; color:inherit; }
 .home-warning-heading { display:flex; align-items:center; gap:4px; }
 .home-warning-refresh { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:#283642; cursor:pointer; }
 .home-warning-refresh:disabled { cursor:wait; }
