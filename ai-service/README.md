@@ -80,7 +80,7 @@ Set `AI_ASSESSMENT_MODE=message-only` in the FastAPI process to use the extracto
 
 Provenance retains the `sos-v2` envelope family plus the explicit `message-extraction-v1` extraction contract and actual provider input hash. The worker verifies the full saved-input hash before persistence. A provider failure leaves the original review available.
 
-The message-only mode retains monitoring checks for Admin. It currently supplies no resource recommendations or text-derived priority signals. The trusted trapped-by-floodwater selection still establishes High. Other cases remain available for Admin priority review. This opt-in pilot requires controlled workflow acceptance before replacing the broader provider flow.
+The message-only mode retains monitoring checks for Admin. Application rules now derive the previously approved urgency signals from explicit source statements, and the existing database engine ranks them. Vague, qualified or unrecognised statements remain unassessed. Source-backed preparation options require Admin review before the assigned Volunteer can read them. The local workflow tests cover these boundaries. Fresh model evaluation and real-user acceptance remain pending.
 
 ### When and where the API is called
 

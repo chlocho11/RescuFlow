@@ -7,6 +7,8 @@ from pydantic import ValidationError
 from app.assessment import AssessmentError, PROMPT_VERSION, canonical_hash, redact, validate_assessment
 from app.contracts import AssessmentRequest
 from app.message_extraction import assess_message
+from app.urgency import supported_urgency_facts
+from app.preparation import preparation_suggestions
 
 
 def water_range(value):
@@ -45,6 +47,9 @@ async def assess_saved_message(data, provider):
         raise AssessmentError("invalid_input") from None
     result = await assess_message(request.report.description, provider)
     assessment = result["assessment"]
+    assessment["reported_facts"].extend(supported_urgency_facts(request.report.description))
+    assessment["resource_recommendations"] = preparation_suggestions(
+        request.report.description, assessment["reported_facts"])
     compare_selections(assessment, request.report)
     assessment["limitations"] = list(request.evidence_bundle.limitations)
     if request.evidence_bundle.items:
