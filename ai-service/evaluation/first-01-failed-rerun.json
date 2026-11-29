@@ -1,0 +1,95 @@
+{
+  "summary": "Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+  "reported_facts": [
+    {
+      "field": "people",
+      "value": "4",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "kami 4 org"
+      ]
+    },
+    {
+      "field": "emergency",
+      "value": "Trapped by floodwater",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "trperang dlm rumah"
+      ]
+    },
+    {
+      "field": "water_level",
+      "value": "Air smpai lutut",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "Air smpai lutut"
+      ]
+    },
+    {
+      "field": "extra_help",
+      "value": "Child",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "One kid with us"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "field": "water_level",
+      "description": "Reported water level in the message is knee-depth, which conflicts with the selected range knee to waist if that selection is being treated as a specific value rather than a range; the message itself is narrower.",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "Air smpai lutut"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Whether any reported urgency applies beyond being trapped by floodwater.",
+    "Whether additional help is needed beyond the presence of a child."
+  ],
+  "clarification_questions": [
+    "Do you need any extra help besides the child with you?",
+    "Is there any current urgency you want to report beyond being trapped in the house?"
+  ],
+  "context_assessment": [
+    {
+      "statement": "A child is with the reporting group.",
+      "evidence_ids": [
+        "report:description"
+      ]
+    },
+    {
+      "statement": "The group is inside a house during flooding.",
+      "evidence_ids": [
+        "report:description"
+      ]
+    }
+  ],
+  "resource_recommendations": [
+    {
+      "resource": "Water rescue team",
+      "reason": "The group reports being trapped in a house by floodwater.",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "trperang dlm rumah"
+      ],
+      "confirmation_needed": true
+    }
+  ],
+  "limitations": [
+    "No current monitoring evidence."
+  ]
+}

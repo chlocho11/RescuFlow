@@ -18,6 +18,25 @@ const labels: Record<string, string> = {
 const icons = { location_clue: MapPin, people: Users, emergency: Waves, water_level: Droplets, extra_help: HandHeart, reported_urgency: Flag };
 const key = (value: string) => value.trim().toLowerCase();
 
+// Compare only complete, unqualified depth descriptions. Free text such as
+// "formerly knee-deep" or "between ankle and waist" needs human interpretation.
+function compareWaterDepth(values: string[], selection: string) {
+  const ranges: Record<string, readonly [number, number]> = {
+    "ankle": [1, 1], "ankle deep": [1, 1],
+    "knee": [2, 2], "knee deep": [2, 2], "knee to waist": [2, 3],
+    "waist": [3, 3], "waist deep": [3, 3],
+    "above waist": [4, Infinity], "chest deep": [4, 4], "neck deep": [5, 5],
+  };
+  const normalize = (s: string) => key(s).replace(/[-\s]+/g, " ");
+  const form = normalize(selection);
+  const bounds = ["ankle deep", "knee to waist", "above waist"].includes(form) && ranges[form];
+  const message = values.length === 1 && Object.hasOwn(ranges, normalize(values[0])) && ranges[normalize(values[0])];
+  if (!bounds || !message) return "Depth comparison unavailable";
+  if (message[0] >= bounds[0] && message[1] <= bounds[1]) return "Within selected range";
+  if (message[1] < bounds[0] || message[0] > bounds[1]) return "Outside selected range";
+  return "Depth comparison unavailable";
+}
+
 export function MessageReview({ assessment, report }: { assessment: Interpretation; report: ReviewReport }) {
   const selections: Record<string, string[]> = {
     people: [String(report.people)], emergency: [report.emergency], water_level: [report.waterLevel],
@@ -41,19 +60,27 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
       const conflicts = assessment.conflicts.filter(c => c.field === field);
       const counts = field === "people" ? [...selected, ...values].filter(v => /^\d+$/.test(v)).map(Number) : [];
       const countRange = new Set(counts).size > 1 ? `${Math.min(...counts)}–${Math.max(...counts)} people` : "";
-      const conflict = !countRange && conflicts.length > 0;
+      const depthComparison = field === "water_level" && selected.length && values.length
+        ? compareWaterDepth(values, selected[0]) : undefined;
+      const pendingDepthConflict = depthComparison === "Depth comparison unavailable" && conflicts.length > 0;
+      const conflict = depthComparison ? depthComparison === "Outside selected range" || pendingDepthConflict : !countRange && conflicts.length > 0;
       const combined = field === "extra_help" ? [...values, ...selected.filter(s =>
         !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : values.length ? values : selected;
       if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
       const value = combined.join(", ");
-      const showDepthSources = field === "water_level" && !conflict && values.length > 0 &&
+      const showDepthSources = !!depthComparison &&
         selected.some(choice => !values.some(v => key(v) === key(choice)));
       const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
       return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
-        <dd>{showDepthSources ? <dl className="ai-depth-sources">
+        <dd>{showDepthSources ? <><dl className="ai-depth-sources">
           <div><dt>Citizen message</dt><dd>{value}</dd></div>
           <div><dt>Form selection</dt><dd>{selected.join(", ")}</dd></div>
-        </dl> : countRange || (conflict ? <details className="ai-discrepancy">
+        </dl><span className="ai-depth-comparison">{depthComparison}</span>
+          {pendingDepthConflict && <details className="ai-discrepancy">
+            <summary>Review reported discrepancy</summary>
+            {conflicts.map((c, i) => <p key={i}>{c.description}</p>)}
+          </details>}
+        </> : countRange || (conflict ? <details className="ai-discrepancy">
           <summary>{[...new Set([...selected, ...values])].join(" or ")} · {field === "people" ? "Confirm count" : "Needs confirmation"}</summary>
           {selected.length > 0 && <p>Form selection: {selected.join(", ")}</p>}
           {values.length > 0 && <p>Citizen message: {values.join(", ")}</p>}

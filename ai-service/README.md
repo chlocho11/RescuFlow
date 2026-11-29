@@ -72,6 +72,8 @@ The first live call correctly counted four people including one child. It copied
 
 The [controlled correction](../dev-mocks/first-01-corrected.json) is an offline acceptance example. Admin can compare the two source-labelled depths at `/admin/dev/panic-review?case=FIRST-01`. The message describes knee-deep water and the form records the broader knee-to-waist category. The two are compatible. A fresh model-quality check requires another separately approved live call.
 
+The [failed live rerun](evaluation/first-01-failed-rerun.json) also copied the mixed-language text and incorrectly flagged the depth range. FIRST-01 now uses a dedicated message-only evaluation path. Its model input contains the redacted message. Its output contains a cleaned English summary and facts with supporting excerpts. The application assigns the message evidence ID after validation and compares depth with the saved form selection. The broader saved-SOS worker retains its current assessment contract.
+
 ### When and where the API is called
 
 1. **Citizen submits:** The application saves the original SOS, selected buttons and confirmed location in Supabase and returns the receipt. AI processing happens after this save so Citizen receipt and manual review can proceed independently.
@@ -157,7 +159,7 @@ Installed model compatibility has not been checked through a paid request.
 
 ### First live evaluation proposal (awaiting owner approval)
 
-Use the four fresh synthetic reports in [the first evaluation set](evaluation/first-live.json). Send only the report, standard pilot instructions/schema and an empty evidence bundle with its limitation. The check strings stay with the evaluator. Run the cases sequentially, one attempted provider request per case. Start with FIRST-01, inspect the result and actual usage, and stop on an error, a material unsupported claim or a budget overrun risk. Count failed or timed-out attempts against the four-call limit; no automatic retries. Leave these examples out of a later held-out set.
+Use the four fresh synthetic reports in [the first evaluation set](evaluation/first-live.json). For FIRST-01 use the message-only extraction entry point exercised by preflight_first01.py. The saved form selections stay with the application and evaluator. The check strings stay with the evaluator. Run the cases sequentially, one attempted provider request per case. Start with FIRST-01, inspect the result and actual usage, and stop on an error, a material unsupported claim or a budget overrun risk. Count failed or timed-out attempts against the four-call limit; no automatic retries. Leave these examples out of a later held-out set.
 
 Proposed snapshot: gpt-5.4-mini-2026-03-17. Proposed ceiling: four calls and USD 0.12 total at standard rates. Allow up to 6,000 input and 5,000 output tokens per call for budgeting; verify the full serialized request fits the input allowance before sending. At USD 0.75 per million input and USD 4.50 per million output, four such calls cost up to USD 0.108 before tax. Record validation result, omitted or invented facts, conflict handling, latency, token usage and actual cost. Grading is human/offline. [Model documentation and pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 

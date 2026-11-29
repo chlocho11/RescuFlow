@@ -40,7 +40,7 @@ export default function PanicReviewPreview() {
   return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
     <header>
       <h1>SOS review</h1>
-      <p>{first ? "FIRST-01 · Corrected offline example" : "Local pilot · Synthetic report, simulated monitoring data and controlled AI response"}</p>
+      <p>{first ? "FIRST-01 · Offline message extraction and app comparison" : "Local pilot · Synthetic report, simulated monitoring data and controlled AI response"}</p>
       {!first && <label>Monitoring snapshot <select value={snapshot} onChange={e => setSnapshot(e.target.value)}>
         <option value="example">Example observations</option><option value="missing">No monitoring data</option>
       </select></label>}

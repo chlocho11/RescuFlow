@@ -15,16 +15,36 @@ it('shows the corrected FIRST-01 message depth alongside its broader form select
   window.history.replaceState(null, '', '?case=FIRST-01');
   try {
     render(<PanicReviewPreview />);
-    expect(screen.getByText('FIRST-01 · Corrected offline example')).toBeVisible();
+    expect(screen.getByText('FIRST-01 · Offline message extraction and app comparison')).toBeVisible();
     const depth = screen.getByText('Water depth').parentElement!;
     expect(within(depth).getByText('Citizen message').nextElementSibling).toHaveTextContent(/^knee-deep$/i);
     expect(within(depth).getByText('Form selection').nextElementSibling).toHaveTextContent('Knee to waist');
+    expect(within(depth).getByText('Within selected range')).toBeVisible();
     expect(within(depth).queryByText(/needs confirmation/i)).toBeNull();
     await userEvent.click(screen.getByText('View original message'));
     expect(screen.getByText(/Tolng, kami 4 org/)).toBeVisible();
   } finally {
     window.history.replaceState(null, '', previous);
   }
+});
+it.each([
+  ['Knee-deep', 'Knee to waist', 'Within selected range'],
+  ['Waist-deep', 'Above waist', 'Outside selected range'],
+  ['Chest-deep', 'Above waist', 'Within selected range'],
+  ['Ankle-deep', 'Knee to waist', 'Outside selected range'],
+  ['Previously knee-deep', 'Knee to waist', 'Depth comparison unavailable'],
+  ['Knee-deep', 'Not sure', 'Depth comparison unavailable'],
+])('compares %s with %s independently of model conflict text', (message, selection, verdict) => {
+  const evidence = { evidence_ids: ['report:description'], excerpts: [message] };
+  const report = {description:message, people:4, emergency:'', waterLevel:selection, extraHelp:[]};
+  const assessment = {...fixture.assessment, reported_facts:[{field:'water_level',value:message,...evidence}],
+    conflicts:[{field:'water_level',description:'Untrusted model comparison.',...evidence}]};
+  render(<MessageReview report={report} assessment={assessment} />);
+  expect(screen.getByText(verdict)).toBeVisible();
+  if (verdict === 'Depth comparison unavailable') {
+    expect(screen.getByText('Review reported discrepancy')).toBeVisible();
+    expect(screen.getByText('Untrusted model comparison.')).toBeInTheDocument();
+  } else expect(screen.queryByText('Untrusted model comparison.')).toBeNull();
 });
 it('summarizes the mixed SOS discrepancies once without repeating the draft chat questions', async () => {
   const {description, people, emergency, water_level, extra_help} = fixture.report;

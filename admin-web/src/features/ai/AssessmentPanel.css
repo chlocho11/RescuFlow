@@ -66,3 +66,4 @@
 .admin-priority-badge[data-level="high"] { background: #ffe5e5; color: #951f27; }
 .admin-priority-badge[data-level="medium"] { background: #fff0cf; color: #714500; }
 .admin-priority-badge[data-level="low"] { background: #e3f4e9; color: #235e3d; }
+.ai-depth-comparison { display: block; margin-top: .4rem; font-weight: 600; }

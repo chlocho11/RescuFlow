@@ -1,3 +1,7 @@
+# FIRST-01 message-only offline evaluation — 29 November 2026
+
+The evaluation adapter sent only the synthetic SOS text to a mock transport. Its structured response allows an English summary and excerpt-backed facts. The full rejected rerun and isolated translation, citation and extra-field failures passed regression checks. The accepted controlled output matched the Admin fixture. At 375 × 812, Admin showed “Knee-deep”, “Knee to waist” and the app-computed “Within selected range” with no horizontal overflow. The Python suite passed 76 tests. No provider calls. Live quality of this simpler contract remains untested.
+
 # FIRST-01 revised live rerun — 29 November 2026
 
 One call, no retries. HTTP 200, 1,228 uncached input and 398 output tokens, US$0.002712 before tax. Fact evidence IDs were correct. The returned summary echoed the mixed-language report, the depth fact remained “Air smpai lutut”, and the model flagged a compatible form range as conflicting. It also cited the report as monitoring context despite an empty evidence bundle. The validator rejected the response. The local Admin evaluation preview at `?case=FIRST-01-live` shows the rejected summary and source depths separately from the offline example.
