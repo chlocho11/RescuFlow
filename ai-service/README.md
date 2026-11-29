@@ -46,6 +46,14 @@ In this synthetic example the form says 6 and the message says “8ppl”. Expan
 
 **Development sequence:** Verify the UI and contracts with the controlled fixture → verify the full worker/database path locally → approve a model and numeric test budget → connect the server-side key and evaluate fresh synthetic multilingual messages → review accuracy, unsupported details, latency and cost before considering deployment. No key is required for the controlled fixture or to design the combined card.
 
+### Local database verification — 29 November 2026
+
+Using the same mixed-language example, the rollback test inserted a labelled synthetic SOS into the local PostgreSQL database, enqueued the same input twice, claimed one job, called FastAPI over authenticated loopback HTTP with a controlled provider, persisted the assessment and retrieved it using a synthetic authorised reviewer's database claims. It verified the original was intact and rolled back the case. The exported RPC result then passed through the real Admin response parser and Rescue details component in an integration test using a replayed RPC response. This check starts at a saved SOS and does not exercise Firebase sign-in, the Citizen submit screen, automatic queueing or live model quality.
+
+To repeat, configure the local database DSN described below. Run the worker verification with a fresh temporary JSON output path, then set RESCUFLOW_TEST_REVIEW_EXPORT to that path when running the Admin AI Vitest suite. The fixture provider runs offline; the developer preview remains separately available after rollback.
+
+A possible future landmark check would search a places directory near the Citizen-confirmed map pin and show candidate names and distances for Admin to verify. An abbreviation such as “KK” stays unresolved until confirmed. No place search runs in the current pilot.
+
 ## Multilingual SOS review (local pilot)
 
 Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. Expand Confirm count to inspect the disagreement, or View original message to read the submitted text. The example supplies a controlled response and performs no provider or database writes.

@@ -170,7 +170,6 @@ Open-source repositories for the references above are [Motion](https://github.co
 - [ ] **Admin review and AI:** Confirm what the supervisor means by “AI in and out.” Use the local pilot to demonstrate multilingual SOS extraction alongside the original report for Admin and a reviewed brief for the assigned Volunteer. Measure extraction accuracy, unsupported claims and latency. Hosted AI and provider spending require separate approval.
 - [ ] **Web Push:** On an authorised HTTPS test deployment, start with **A volunteer has been assigned to your SOS**. Verify actual receipt with the app open and closed on Android Chrome and an iPhone Home Screen installation. Verify that tapping the notification opens the correct signed-in report.
 - [ ] **Later, if time allows:** Add foreground Volunteer location sharing during **En route**, visible only to the Citizen linked to that SOS. Show a timestamped last position when sharing pauses and stop sharing when the mission closes.
-  - Local Admin pilot: structured message facts, form selections, discrepancy flags, faithful multilingual cleanup and original excerpts. [Controlled example and setup](../ai-service/README.md). Fresh provider evaluation and database-backed end-to-end verification remain pending.
 - [ ] **Before the demo:** Verify narrow screens and physical phones, including location denial, slow loading and stale-case acceptance. Record local, deployed and physical-device evidence separately.
 
 ## Local redesign commits

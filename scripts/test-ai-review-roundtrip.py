@@ -1,0 +1,101 @@
+"""Exercise the local TEST ONLY SOS → worker → FastAPI → Admin read path; roll back all rows."""
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+import importlib.util
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import sys
+import threading
+import time
+import uuid
+
+import psycopg
+from psycopg.types.json import Jsonb
+import uvicorn
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "ai-service"))
+from app.main import create_app
+from tests.helpers import FixtureProvider
+
+
+@contextmanager
+def local_service(provider):
+    token = secrets.token_urlsafe(32)
+    app = create_app(token=token, expires_at=datetime.now(timezone.utc) + timedelta(minutes=2),
+                     provider=provider)
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        sock.listen()
+        server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False))
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+        thread.start()
+        try:
+            deadline = time.monotonic() + 8
+            while thread.is_alive() and not server.started and time.monotonic() < deadline:
+                time.sleep(.02)
+            if not server.started:
+                raise RuntimeError("Loopback FastAPI startup failed")
+            yield f"http://127.0.0.1:{sock.getsockname()[1]}", token
+        finally:
+            server.should_exit = True
+            thread.join(timeout=8)
+
+
+def run():
+    spec = importlib.util.spec_from_file_location("local_worker", ROOT / "scripts/ai-local-worker.py")
+    worker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker)
+    database = worker.validate_local_dsn(os.environ["AI_LOCAL_DATABASE_URL"])
+    fixture = json.loads((ROOT / "dev-mocks/panic-review.json").read_text(encoding="utf-8"))
+    form = fixture["report"]
+    reference = uuid.uuid4()
+    reviewer = f"TEST-ONLY-reviewer-{reference}"
+    original = {
+        "description": "TEST ONLY — " + form["description"], "people": form["people"],
+        "emergency": form["emergency"], "waterLevel": form["water_level"],
+        "extraHelp": form["extra_help"], "reportedUrgency": form["reported_urgency"],
+    }
+    provider = FixtureProvider(fixture["assessment"])
+    with psycopg.connect(**database, autocommit=True, connect_timeout=5) as db:
+        with db.transaction(force_rollback=True), local_service(provider) as (url, token):
+            db.execute("insert into public.sos_reviewers(uid) values (%s)", (reviewer,))
+            db.execute("insert into public.citizen_sos_requests(reference, uid, submission_key, original) "
+                       "values (%s, %s, %s, %s)", (reference, "TEST-ONLY-citizen", uuid.uuid4(), Jsonb(original)))
+            store = worker.PostgresStore(db)
+            assert store.enqueue(str(reference)) == store.enqueue(str(reference))
+            outcome = worker.run_once(store, [str(reference)], token, worker.http_transport(url))
+            assert outcome["state"] == "succeeded", outcome
+            assert len(provider.payloads) == 1
+            db.execute("set local role authenticated")
+            claims = {"sub": reviewer, "aud": "rescuflow", "iss": "https://securetoken.google.com/rescuflow",
+                      "email_verified": True}
+            db.execute("select set_config('request.jwt.claims', %s, true)", (json.dumps(claims),))
+            assert db.execute("select public.can_review_citizen_sos()").fetchone()[0]
+            stored = db.execute("select original from public.citizen_sos_requests where reference=%s",
+                                (reference,)).fetchone()[0]
+            result = db.execute("select public.get_sos_ai_assessment(%s)", (reference,)).fetchone()[0]
+            assert stored == original
+            assert result["state"] == "succeeded" and result["assessment_id"] == outcome["assessment_id"]
+            assert result["assessment"] == fixture["assessment"]
+            assert result["provenance"]["prompt_version"] == "sos-v2"
+            assert not result["resources_reviewed"]
+        assert not db.execute("select exists(select 1 from public.citizen_sos_requests where reference=%s)",
+                              (reference,)).fetchone()[0]
+    return {"original": stored, "assessment": result}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Optional new JSON file for this synthetic Admin view")
+    args = parser.parse_args()
+    evidence = run()
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as dest:
+            json.dump(evidence, dest, ensure_ascii=False, indent=2)
+    print("Passed: loopback FastAPI, worker persistence, authenticated Admin read, original integrity, rollback.")
