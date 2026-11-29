@@ -12,6 +12,7 @@ export default defineConfig({
       '@testing-library/user-event': fileURLToPath(new URL('../../../../user-web/node_modules/@testing-library/user-event', import.meta.url)),
       '@testing-library/jest-dom': fileURLToPath(new URL('../../../../user-web/node_modules/@testing-library/jest-dom', import.meta.url)),
       'react': fileURLToPath(new URL('../../../../user-web/node_modules/react', import.meta.url)),
+      'lucide-react': fileURLToPath(new URL('../../../../user-web/node_modules/lucide-react', import.meta.url)),
       'react-dom': fileURLToPath(new URL('../../../../user-web/node_modules/react-dom', import.meta.url)),
     },
   },

@@ -1,3 +1,4 @@
+import { MapPin, Users, Waves, Droplets, HandHeart, Flag, ClipboardList } from "lucide-react";
 import type { Assessment } from "./assessmentData";
 
 type Interpretation = Extract<Assessment, { state: "succeeded" }>["assessment"];
@@ -14,6 +15,7 @@ const labels: Record<string, string> = {
   location_clue: "Location", people: "People needing help", emergency: "Situation",
   water_level: "Water depth", extra_help: "Extra help", reported_urgency: "Reported urgency",
 };
+const icons = { location_clue: MapPin, people: Users, emergency: Waves, water_level: Droplets, extra_help: HandHeart, reported_urgency: Flag };
 const key = (value: string) => value.trim().toLowerCase();
 
 export function MessageReview({ assessment, report }: { assessment: Interpretation; report: ReviewReport }) {
@@ -34,7 +36,8 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
         !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : values.length ? values : selected;
       if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
       const value = combined.join(", ");
-      return <div key={field}><dt>{labels[field] || field.replaceAll("_", " ")}</dt>
+      const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
+      return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
         <dd>{conflict ? <details className="ai-discrepancy">
           <summary>{[...new Set([...selected, ...values])].join(" or ")} · {field === "people" ? "Confirm count" : "Needs confirmation"}</summary>
           {selected.length > 0 && <p>Form selection: {selected.join(", ")}</p>}
@@ -43,7 +46,7 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
         </details> : !value || key(value) === "not sure" ? "Unknown" : value}</dd>
       </div>;
     })}</dl>
-    <h3>Cleaned message</h3><p>{assessment.summary}</p>
+    <div className="ai-cleaned"><h3>Cleaned message</h3><p>{assessment.summary}</p></div>
     <details><summary>View original message</summary><p className="ai-original">{report.description}</p></details>
     {(assessment.unknowns.length > 0 || assessment.clarification_questions.length > 0) && <details>
       <summary>Clarification</summary>
