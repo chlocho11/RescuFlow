@@ -14,11 +14,27 @@ const layers: unknown[] = [];
 let tilesLoaded: () => void;
 const mapConstructor = vi.fn(function () {
   return {
-    setZoom, setOptions, fitBounds, panTo: vi.fn(),
+    setZoom, setOptions, fitBounds, panTo: vi.fn(), addListener: vi.fn(() => ({ remove: vi.fn() })),
     overlayMapTypes: { push: (layer: unknown) => layers.push(layer), getArray: () => layers, removeAt: (index: number) => layers.splice(index, 1) },
   };
 });
 const props = { items: [], onSelect: vi.fn(), zoom: 9 };
+
+it('fits the nationwide overview on entry and does not refit during manual zoom', async () => {
+  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+  const overviewBounds = { south: 0.8, west: 98.8, north: 7.6, east: 119.6 };
+  const { rerender } = render(<GoogleBasemap {...props} />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+  act(() => tilesLoaded());
+  const overview = { ...props, overviewBounds };
+  rerender(<GoogleBasemap {...overview} />);
+  expect(fitBounds).toHaveBeenCalledWith(overviewBounds, { top: 24, right: 56, bottom: 24, left: 72 });
+  rerender(<GoogleBasemap {...overview} zoom={7} />);
+  expect(fitBounds).toHaveBeenCalledOnce();
+  rerender(<GoogleBasemap {...props} />);
+  rerender(<GoogleBasemap {...overview} />);
+  expect(fitBounds).toHaveBeenCalledTimes(2);
+});
 
 it('loads Forecast only when enabled and disposes its controller when switching to radar', async () => {
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');

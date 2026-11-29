@@ -262,6 +262,10 @@
 .citizen-map-radar .radar-reload { align-self:end; margin-left:auto; }
 .forecast-player-heading strong { margin-right:auto; }
 .map-playback-sheet { grid-row:2; min-width:0; z-index:6; background:#fff; border-radius:20px 20px 0 0; overflow:hidden; box-shadow:0 -3px 12px #172d4214; }
+.map-flash-flood-sheet { padding:12px 16px; }
+.map-flash-flood-sheet h2 { margin:0; font-size:1rem; }
+.map-flash-flood-sheet p { margin:4px 0; }
+.map-flash-flood-sheet small { color:#46525d; }
 .map-playback-sheet .citizen-map-sheet-toggle,.citizen-map-sheet .citizen-map-sheet-toggle { touch-action:none; min-height:44px; justify-content:center; }
 .playback-content { display:grid; grid-template-rows:1fr; transition:grid-template-rows .2s ease-out; }
 .playback-content[data-expanded=false] { grid-template-rows:0fr; }

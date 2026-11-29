@@ -7,6 +7,7 @@ import type { CitizenMapRecord } from './citizenMapData';
 import { configureMaps, listenForMapAuthFailure } from "./mapsLoader";
 import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
 import { createRainForecast, type RainForecastController, type RainForecastState } from './rainForecast';
+import type { FlashFloodZone } from './flashFloodForecast';
 const unavailable = "Google Maps could not load. Map layers and available records can still be opened from the list.";
 
 class BasemapBoundary extends Component<{ children: ReactNode; onRetry: () => void }, { failed: boolean }> {
@@ -32,7 +33,7 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
   return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
 }
 
-function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom }: {
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom, flashFloodZones, onFlashFloodSelect, overviewBounds, onOverviewZoom }: {
   items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
   onSelect: (id: string) => void;
   zoom: number;
@@ -52,6 +53,10 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   onForecastState?: (state: RainForecastState) => void;
   forecastControllerRef?: RefObject<RainForecastController | null>;
   onForecastZoom?: (zoom: number) => void;
+  flashFloodZones?: FlashFloodZone[];
+  onFlashFloodSelect?: (id: string) => void;
+  overviewBounds?: google.maps.LatLngBoundsLiteral;
+  onOverviewZoom?: (zoom: number) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -63,6 +68,25 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   const forecastStateCallback = useRef(onForecastState);
   useEffect(() => { forecastStateCallback.current = onForecastState; }, [onForecastState]);
   const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const currentMap = map.current;
+    if (!ready || !currentMap || !flashFloodZones?.length) return;
+    const layer = new google.maps.Data({ map: currentMap });
+    layer.setStyle(feature => ({
+      fillColor: feature.getProperty("likelihood") === "Highly likely" ? "#ea5548" : "#ffac53",
+      fillOpacity: 0.4,
+      strokeColor: feature.getProperty("likelihood") === "Highly likely" ? "#ae3028" : "#ac490f",
+      strokeWeight: 2,
+    }));
+    for (const zone of flashFloodZones) {
+      layer.add({ id: zone.id, properties: { likelihood: zone.likelihood }, geometry: new google.maps.Data.MultiPolygon(zone.polygons) });
+    }
+    const listener = layer.addListener("click", (event: google.maps.Data.MouseEvent) => {
+      const id = event.feature.getId();
+      if (typeof id === "string") onFlashFloodSelect?.(id);
+    });
+    return () => { listener.remove(); layer.setMap(null); };
+  }, [ready, flashFloodZones, onFlashFloodSelect]);
   const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
   const [status, setStatus] = useState(key ? 'Loading Google Maps…' : 'Google Maps is not configured. The map item list is still available.');
   useEffect(() => { select.current = onSelect; }, [onSelect]);
@@ -157,11 +181,21 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
       map.current.setOptions({ minZoom: limit, maxZoom: limit });
     }
     map.current.setZoom(zoom);
-  }, [zoom, ready, radarMode, forecastMode]);
-  useEffect(() => { if (ready && center) {
+  }, [zoom, ready, radarMode, forecastMode, overviewBounds]);
+  useEffect(() => { if (ready && center && !overviewBounds) {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) map.current?.setCenter(center);
     else map.current?.panTo(center);
-  } }, [center, ready]);
+  } }, [center, ready, overviewBounds]);
+  useEffect(() => {
+    const current = map.current;
+    if (!ready || !current || !overviewBounds) return;
+    const listener = current.addListener('zoom_changed', () => {
+      const nextZoom = current.getZoom();
+      if (nextZoom !== undefined) onOverviewZoom?.(nextZoom);
+    });
+    current.fitBounds(overviewBounds, { top: 24, right: 56, bottom: 24, left: 72 });
+    return () => listener.remove();
+  }, [ready, overviewBounds, onOverviewZoom]);
   useEffect(() => {
     if (!fitItems || !ready || !map.current || radarMode || forecastMode) return;
     const points = items.map(item => item.position).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));

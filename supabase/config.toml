@@ -448,6 +448,11 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/location-forecast/index.ts"
 
+[functions.flash-flood-forecast]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/flash-flood-forecast/index.ts"
+
 [functions.flood-hub]
 enabled = true
 verify_jwt = false

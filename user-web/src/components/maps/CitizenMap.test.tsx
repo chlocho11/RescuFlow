@@ -11,6 +11,7 @@ import { CitizenMap } from "./CitizenMap";
 
 import type { CitizenMapSource, CitizenMapRecord } from "./citizenMapData";
 import { loadRadarFrames, readRadarCoverage } from "./rainViewer";
+import type { FlashFloodZone } from "./flashFloodForecast";
 
 vi.mock("./rainViewer", async importOriginal => ({
   ...await importOriginal<typeof import("./rainViewer")>(),
@@ -19,9 +20,9 @@ vi.mock("./rainViewer", async importOriginal => ({
 }));
 
 
-vi.mock("./GoogleBasemap", () => ({ GoogleBasemap: ({ items, onSelect, zoom, radarFrame }: { items: CitizenMapRecord[]; onSelect(id: string): void; zoom: number; radarFrame?: { time: number } }) =>
+vi.mock("./GoogleBasemap", () => ({ GoogleBasemap: ({ items, onSelect, zoom, radarFrame, flashFloodZones, onFlashFloodSelect }: { items: CitizenMapRecord[]; onSelect(id: string): void; zoom: number; radarFrame?: { time: number }; flashFloodZones?: FlashFloodZone[]; onFlashFloodSelect?(id: string): void }) =>
 
-  <div aria-label="Test map" data-zoom={zoom} data-radar-time={radarFrame?.time}>{items.map(item => <button key={item.id} onClick={() => onSelect(item.id)}>Pin {item.title}</button>)}</div> }));
+  <div aria-label="Test map" data-zoom={zoom} data-radar-time={radarFrame?.time}>{items.map(item => <button key={item.id} onClick={() => onSelect(item.id)}>Pin {item.title}</button>)}{flashFloodZones?.map(zone => <button key={zone.id} onClick={() => onFlashFloodSelect?.(zone.id)}>Forecast zone {zone.id}</button>)}</div> }));
 
 const records: CitizenMapRecord[] = [
 
@@ -43,6 +44,30 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it("shows flash flood polygon details in MYT and removes the selected polygon at expiry", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-30T12:33:59Z"));
+    vi.stubEnv("VITE_SUPABASE_URL", "https://forecast.example.test");
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json([{
+      id: "test-zone", likelihood: "Likely", expiresAt: "2026-11-30T12:34:00Z",
+      kml: "<kml><Polygon><outerBoundaryIs><LinearRing><coordinates>101.3,3.0 101.4,3.0 101.4,3.1 101.3,3.0</coordinates></LinearRing></outerBoundaryIs></Polygon></kml>",
+    }])));
+    try {
+      await open();
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Flash flood forecast" })); });
+      fireEvent.click(screen.getByRole("button", { name: "Forecast zone test-zone" }));
+      const forecast = within(screen.getByRole("region", { name: "Flash flood forecast" }));
+      expect(forecast.getByRole("heading", { name: "Likely flash flood" })).toBeVisible();
+      expect(forecast.getByText(/8:34.*MYT/i)).toHaveAttribute("datetime", "2026-11-30T12:34:00Z");
+      await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+      expect(screen.queryByRole("button", { name: "Forecast zone test-zone" })).toBeNull();
+      expect(forecast.getByText("No active flash flood forecast areas.")).toBeVisible();
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      vi.useRealTimers();
+    }
+  });
   it.each(['/map', '/volunteer/map'])('opens Forecast playback inside the shared map on %s', async path => {
     render(<MemoryRouter initialEntries={[path]}><CitizenMap dataSource={source} /></MemoryRouter>);
     const layers = screen.getByRole('group', { name: 'Flood map layers' });
