@@ -9,6 +9,8 @@ Area briefings and provider-quality evaluation remain unimplemented in this slic
 
 **Build first:** Turn a multilingual, panic-typed SOS and its form selections into one readable case review. One assessment produces a faithful English cleanup and structured facts. Preserve uncertainty, group counts and ambiguous landmarks. Keep the Citizen's original wording available to Admin.
 
+**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → one AI pass cleans the message and extracts urgency signals → a trusted rules engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, the case remains available for manual review with priority unassessed.
+
 ### One Rescue details card (requested design)
 
 Show one row per category. Merge matching facts into one value. Include details supplied only by the message or only by a form selection. Use ordinary labels and values; hide provenance badges, quotations and evidence IDs in the default view. Preserve supporting evidence internally for review. Below the rows, show **Cleaned message** and a collapsed **View original message**. The local Admin preview uses this combined card.
@@ -26,7 +28,7 @@ In this synthetic example the form says 6 and the message says “8ppl”. The c
 
 ### Implemented and verified locally with controlled AI output
 
-- **Citizen SOS → Admin review.** One assessment cleans multilingual panic typing and extracts the people, situation, location clues, water depth and support needs. The app merges those details with form selections. Admin can expand the original wording. Missing information and suggested clarification questions are supported.
+- **Citizen SOS → Admin review.** One assessment cleans multilingual panic typing and extracts the people, situation, location clues, water depth and support needs. The app merges those details with form selections. Admin can expand the original wording. The current pilot can display unknowns and reviewer prompts. These are internal to Admin.
 - **Admin flood context.** The pilot selects supplied timestamped evidence and displays its freshness and limitations. Coverage still depends on the evidence supplied to the worker.
 - **Admin → assigned Volunteer.** The assessment can suggest preparation and explain why. After Admin explicitly reviews it, the assigned Volunteer can open those suggestions in the mission. Opening the saved guidance requires no additional model call.
 
@@ -34,10 +36,9 @@ In this synthetic example the form says 6 and the message says “8ppl”. The c
 
 | Where | Next capability |
 | --- | --- |
-| Admin landmark suggestions | Lead with a concrete candidate when a place search around the confirmed SOS pin supports it. For “in front of KK”, a returned nearby KK Mart could appear as **Possible match · KK Mart, [branch] · [distance] from pin**. Show the actual returned name and distance. Keep the Citizen's wording and pin intact. If several branches fit, show the nearest plausible options. If none fits or search is unavailable, fall back to one targeted question. |
+| Admin landmark suggestions | Lead with a concrete candidate when a place search around the confirmed SOS pin supports it. For “in front of KK”, a returned nearby KK Mart could appear as **Possible match · KK Mart, [branch] · [distance] from pin**. Show the actual returned name and distance. Keep the Citizen's wording and pin intact. If several branches fit, show the nearest plausible options. If none fits or search is unavailable, show “Landmark unconfirmed” and continue review using the submitted pin. |
 | Admin flood context | Connect the worker to the forecast and official-warning caches. |
-| Admin queue | Use extracted urgency signals with approved, explainable ranking rules and evaluate the suggested order. |
-| Admin → Citizen | Offer an editable clarification draft, e.g. “Are you in front of [candidate branch]?” Admin chooses whether to send it. |
+| Admin queue | Assign a proposed priority from extracted urgency signals using one trusted, explainable rules engine. Show the reasons alongside the approval action. Priority rules and their evaluation remain pending. |
 | Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
 | Citizen submission integration | Automatically queue saved submissions. The current pilot explicitly queues synthetic reports. |
 
@@ -68,7 +69,7 @@ A possible future landmark check would search a places directory near the Citize
 
 Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. The card shows 6–8 people. Expand View original message to read the submitted text. The example supplies a controlled response and performs no provider or database writes.
 
-For new assessments, prompt version `sos-v2` returns a faithful English cleanup in the existing `summary` payload field. Admin sees message-derived facts and submitted selections together, explicit discrepancies, unknowns and follow-up questions. Historical v1 results retain the AI summary label. Apply the local v2 migration before exercising the database-backed worker. Actual language quality must be evaluated using fresh model outputs.
+For new assessments, prompt version `sos-v2` returns a faithful English cleanup in the existing `summary` payload field. Admin sees message-derived facts and submitted selections together, explicit discrepancies, unknowns and internal reviewer prompts. Historical v1 results retain the AI summary label. Apply the local v2 migration before exercising the database-backed worker. Actual language quality must be evaluated using fresh model outputs.
 
 A server-side OpenAI key and chosen model are needed when running paid inference on new reports. Agree the model and a bounded call budget before enabling the provider. The browser and the controlled example do not need that key.
 
