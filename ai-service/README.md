@@ -5,9 +5,50 @@ OpenAI Python SDK. It does not change SOS approval, priority, assignment or miss
 No real provider request was made during the 24 November 2026 controlled tests.
 Area briefings and provider-quality evaluation remain unimplemented in this slice.
 
+## AI feature scope and Admin design — 29 November 2026
+
+**Build first:** Turn a multilingual, panic-typed SOS and its form selections into one readable case review. One assessment produces a faithful English cleanup and structured facts. Preserve uncertainty, group counts and ambiguous landmarks. Keep the Citizen's original wording available to Admin.
+
+### One Rescue details card (requested design)
+
+Show one row per category. Merge matching facts into one value. Include details supplied only by the message or only by a form selection. Use ordinary labels and values; hide provenance badges, quotations and evidence IDs in the default view. Preserve supporting evidence internally for review. Below the rows, show **Cleaned message** and a collapsed **View original message**. The local Admin preview uses this combined card.
+
+| Rescue details | Example Admin display |
+| --- | --- |
+| Location | In front of “KK” · exact landmark unconfirmed. Show the confirmed rescue pin when available. |
+| People needing help | 6 or 8 · **Confirm count** |
+| Situation | Trapped by floodwater |
+| Water depth | Unknown |
+| Extra help | 1 older adult and 1 child |
+| Reported urgency | Show the selected or explicitly reported value when available. |
+
+In this synthetic example the form says 6 and the message says “8ppl”. Expanding **Confirm count** reveals both inputs. Keep the disagreement visible until a human clarifies it. Two matching mentions of a child produce one entry; the child and older adult are already included in the group total. A confirmed pin and a vague landmark can coexist. A nearby river reading cannot supply a missing household water depth.
+
+### Other AI functions and their status
+
+| Function | Scope and status |
+| --- | --- |
+| Missing details and discrepancies | Part of the first assessment. Suggest targeted questions, such as the full landmark name or actual group count. |
+| Location, weather and warning checks | Partially implemented. Trusted rules select time-stamped evidence; Admin sees its freshness, coverage and limitations. Complete the forecast and warning cache wiring. |
+| Volunteer preparation | Local pilot supports suggested resources, explicit Admin review and an assigned-Volunteer preparation view. Case approval and preparation review are separate decisions. |
+| Queue priority | Proposed. Define and approve the ranking rules and evaluate them before using a suggested priority in the queue. |
+| Admin reply suggestions | Proposed. An editable draft could turn a clarification question into a Citizen message. Admin chooses whether to send it. |
+| District briefing | Later. Private storage and read access exist; aggregation, generation and screens remain pending. |
+
+### When and where the API is called
+
+1. **Citizen submits:** The application saves the original SOS, selected buttons and confirmed location in Supabase and returns the receipt. AI processing happens after this save so Citizen receipt and manual review can proceed independently.
+2. **Queue the assessment:** The current local worker explicitly enqueues a labelled synthetic report and its input version. Automatic enqueue after a real submission is a future integration step. A trusted process gathers permitted context and claims the job.
+3. **Worker calls FastAPI:** The worker sends the minimized report and evidence over authenticated HTTP to the private local endpoint documented below. The worker uses the RescuFlow service token for this connection.
+4. **FastAPI calls OpenAI:** This is the paid step. The server-side Python adapter sends one structured-output request for the assessment, including cleanup, extracted fields and discrepancies. Configure the chosen model and provider key only on the AI server when a bounded evaluation is approved. The browser never receives either service credential.
+5. **Validate and save:** FastAPI checks the response schema and evidence. The worker verifies the result belongs to the claimed input version and saves it through the trusted database command. A failed assessment leaves the original case available for manual review.
+6. **Admin opens the case:** The Admin app reads the saved assessment through the protected Supabase RPC. Opening, refreshing or expanding the card uses the saved result and incurs no new model call. The assigned Volunteer can later read explicitly reviewed preparation guidance through a separate protected RPC.
+
+**Development sequence:** Verify the UI and contracts with the controlled fixture → verify the full worker/database path locally → approve a model and numeric test budget → connect the server-side key and evaluate fresh synthetic multilingual messages → review accuracy, unsupported details, latency and cost before considering deployment. No key is required for the controlled fixture or to design the combined card.
+
 ## Multilingual SOS review (local pilot)
 
-Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. Select an excerpt to highlight it in the original. The example supplies a controlled response and performs no provider or database writes.
+Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. Expand Confirm count to inspect the disagreement, or View original message to read the submitted text. The example supplies a controlled response and performs no provider or database writes.
 
 For new assessments, prompt version `sos-v2` returns a faithful English cleanup in the existing `summary` payload field. Admin sees message-derived facts and submitted selections together, explicit discrepancies, unknowns and follow-up questions. Historical v1 results retain the AI summary label. Apply the local v2 migration before exercising the database-backed worker. Actual language quality must be evaluated using fresh model outputs.
 

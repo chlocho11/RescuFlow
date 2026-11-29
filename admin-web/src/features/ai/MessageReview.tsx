@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Assessment } from "./assessmentData";
 
 type Interpretation = Extract<Assessment, { state: "succeeded" }>["assessment"];
@@ -12,46 +11,43 @@ export type ReviewReport = {
 };
 
 const labels: Record<string, string> = {
-  people: "People", emergency: "Emergency", water_level: "Water depth",
-  reported_urgency: "Reported urgency", extra_help: "Extra help",
-  location_clue: "Location clue", situation: "Situation",
+  location_clue: "Location", people: "People needing help", emergency: "Situation",
+  water_level: "Water depth", extra_help: "Extra help", reported_urgency: "Reported urgency",
 };
-
-const normalized = (value: string) => value.trim().toLowerCase();
+const key = (value: string) => value.trim().toLowerCase();
 
 export function MessageReview({ assessment, report }: { assessment: Interpretation; report: ReviewReport }) {
-  const [quote, setQuote] = useState("");
-  const [open, setOpen] = useState(false);
-  const selections: Record<string, string> = {
-    people: String(report.people), emergency: report.emergency, water_level: report.waterLevel,
-    reported_urgency: report.reportedUrgency || "", extra_help: report.extraHelp.join(", "),
+  const selections: Record<string, string[]> = {
+    people: [String(report.people)], emergency: [report.emergency], water_level: [report.waterLevel],
+    reported_urgency: [report.reportedUrgency || ""], extra_help: report.extraHelp,
   };
-  const fields = [...new Set([...assessment.reported_facts.map(f => f.field), ...Object.keys(selections), ...assessment.conflicts.map(c => c.field)])];
-  const start = quote ? report.description.indexOf(quote) : -1;
-  return <section className="ai-message-review" aria-label="Citizen message review">
-    <h3>Reported details</h3>
-    <ul className="ai-fact-list">{fields.map(field => {
-      const facts = assessment.reported_facts.filter(f => f.field === field);
+  const fields = new Set([...Object.keys(labels), ...assessment.reported_facts.map(f => f.field), ...assessment.conflicts.map(c => c.field)]);
+  return <section className="ai-message-review" aria-label="Rescue details">
+    <h3>Rescue details</h3>
+    <dl className="ai-rescue-details">{Array.from(fields, field => {
+      const values = [...new Set(assessment.reported_facts.filter(f => f.field === field).map(f => f.value))];
+      const selected = (selections[field] || []).filter(Boolean);
       const conflicts = assessment.conflicts.filter(c => c.field === field);
-      const selectedValues = field === "extra_help" ? report.extraHelp : [selections[field] || ""];
-      const matched = facts.length > 0 && selectedValues.length > 0 && selectedValues.every(v => facts.some(f => normalized(f.value) === normalized(v))) && facts.every(f => selectedValues.some(v => normalized(v) === normalized(f.value)));
-      const countMismatch = field === "people" && report.people !== "" && facts.some(f => /^\d+$/.test(f.value.trim()) && Number(f.value) !== report.people);
-      return <li key={field}>
-        <strong>{labels[field] || field.replaceAll("_", " ")}</strong>
-        {facts.map((fact, i) => <div key={i}>Message · {fact.value}
-          {fact.excerpts.filter(q => q && report.description.includes(q)).map((q, j) =>
-            <button type="button" className="ai-quote" key={j} aria-label={`Show “${q}” in original message`} onClick={() => { setQuote(q); setOpen(true); }}>“{q}”</button>)}</div>)}
-        {Object.hasOwn(selections, field) && <div className="ai-muted">Form · {selections[field] || "No selection recorded"}</div>}
-        {matched && !conflicts.length && !countMismatch && <small>Matches form selection</small>}
-        {!matched && !conflicts.length && !countMismatch && facts.length > 0 && selections[field] && <small>Compare message and selection</small>}
-        {!!(conflicts.length || countMismatch) && <p className="ai-caution"><strong>Needs confirmation</strong> · {conflicts.map(c => c.description).join(" ") || "The message and form give different counts."}</p>}
-      </li>;
-    })}</ul>
+      const countMismatch = field === "people" && report.people !== "" && values.some(v => /^\d+$/.test(v) && Number(v) !== report.people);
+      const conflict = conflicts.length > 0 || countMismatch;
+      const combined = field === "extra_help" ? [...values, ...selected.filter(s =>
+        !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : values.length ? values : selected;
+      if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
+      const value = combined.join(", ");
+      return <div key={field}><dt>{labels[field] || field.replaceAll("_", " ")}</dt>
+        <dd>{conflict ? <details className="ai-discrepancy">
+          <summary>{[...new Set([...selected, ...values])].join(" or ")} · {field === "people" ? "Confirm count" : "Needs confirmation"}</summary>
+          {selected.length > 0 && <p>Form selection: {selected.join(", ")}</p>}
+          {values.length > 0 && <p>Citizen message: {values.join(", ")}</p>}
+          {conflicts.map((c,i) => <p key={i}>{c.description}</p>)}
+        </details> : !value || key(value) === "not sure" ? "Unknown" : value}</dd>
+      </div>;
+    })}</dl>
     <h3>Cleaned message</h3><p>{assessment.summary}</p>
-    <details open={open} onToggle={e => setOpen(e.currentTarget.open)}><summary>View original message</summary>
-      <p className="ai-original">{start < 0 ? report.description : <>{report.description.slice(0, start)}<mark>{quote}</mark>{report.description.slice(start + quote.length)}</>}</p>
-    </details>
-    {assessment.unknowns.length > 0 && <><h3>Unknown information</h3><ul>{assessment.unknowns.map((u, i) => <li key={i}>{u}</li>)}</ul></>}
-    {assessment.clarification_questions.length > 0 && <><h3>Questions for Admin</h3><ul>{assessment.clarification_questions.map((q, i) => <li key={i}>{q}</li>)}</ul></>}
+    <details><summary>View original message</summary><p className="ai-original">{report.description}</p></details>
+    {(assessment.unknowns.length > 0 || assessment.clarification_questions.length > 0) && <details>
+      <summary>Clarification</summary>
+      <ul>{[...assessment.unknowns, ...assessment.clarification_questions].map((text, i) => <li key={i}>{text}</li>)}</ul>
+    </details>}
   </section>;
 }

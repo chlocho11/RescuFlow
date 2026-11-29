@@ -35,7 +35,7 @@
       },
       {
         "field": "extra_help",
-        "value": "Older adult",
+        "value": "1 older adult",
         "evidence_ids": [
           "report:description"
         ],
@@ -45,7 +45,7 @@
       },
       {
         "field": "extra_help",
-        "value": "Child",
+        "value": "1 child",
         "evidence_ids": [
           "report:description"
         ],
