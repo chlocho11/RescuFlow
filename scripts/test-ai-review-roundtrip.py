@@ -62,7 +62,7 @@ def synthetic_monitoring_root(worker):
         yield
 
 
-def run(without_monitoring=False, conflicting_location=False):
+def run(without_monitoring=False, conflicting_location=False, landmark=None):
     spec = importlib.util.spec_from_file_location("local_worker", ROOT / "scripts/ai-local-worker.py")
     worker = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(worker)
@@ -98,11 +98,23 @@ def run(without_monitoring=False, conflicting_location=False):
             outcome = worker.run_once(store, [str(reference)], token, worker.http_transport(url))
             assert outcome["state"] == "succeeded", outcome
             assert len(provider.payloads) == 1
+            if landmark:
+                example = json.loads((ROOT / "dev-mocks/kk-landmarks.json").read_text(encoding="utf-8"))[landmark]
+                places = [
+                    {"place_id": letter, "brand": "KK Mart", "name": f"KK Mart on Jalan Contoh {letter}",
+                     "lat": latitude, "lng": 101.442338}
+                    for letter, latitude in [("A", 3.042582), ("B", 3.043582)][:{"none": 0, "one": 1, "multiple": 2}[landmark]]
+                ]
+                db.execute("insert into public.sos_landmark_snapshots(assessment_id, places) values (%s,%s)",
+                           (outcome["assessment_id"], Jsonb(places)))
             db.execute("set local role authenticated")
             claims = {"sub": reviewer, "aud": "rescuflow", "iss": "https://securetoken.google.com/rescuflow",
                       "email_verified": True}
             db.execute("select set_config('request.jwt.claims', %s, true)", (json.dumps(claims),))
             assert db.execute("select public.can_review_citizen_sos()").fetchone()[0]
+            if landmark:
+                actual = db.execute("select public.get_sos_landmark_check(%s)", (reference,)).fetchone()[0]
+                assert actual["status"] == example["status"] and actual["candidates"] == example["candidates"], actual
             priority, reason = db.execute(
                 "select public.priority_level(r), public.priority_reason(r) "
                 "from public.citizen_sos_requests r where reference=%s", (reference,)
@@ -132,11 +144,12 @@ def run(without_monitoring=False, conflicting_location=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Optional new JSON file for this synthetic Admin view")
+    parser.add_argument("--landmark", choices=["one", "multiple", "none"], help="Compare the Admin preview to a saved local place snapshot")
     scenario = parser.add_mutually_exclusive_group()
     scenario.add_argument("--conflicting-location", action="store_true", help="Verify a conflicting stated district still returns a cleaned assessment")
     scenario.add_argument("--without-monitoring", action="store_true", help="Verify the same SOS is summarized when all evidence checks are insufficient")
     args = parser.parse_args()
-    evidence = run(args.without_monitoring, args.conflicting_location)
+    evidence = run(args.without_monitoring, args.conflicting_location, args.landmark)
     if args.output:
         with args.output.open("x", encoding="utf-8") as dest:
             json.dump(evidence, dest, ensure_ascii=False, indent=2)

@@ -51,7 +51,7 @@ The local worker now evaluates location, cached warnings, rainfall and water lev
 
 ### Suggested rescue priority
 
-For an assigned rescue, the Volunteer chat can offer two optional questions derived from the current saved assessment. A reported people-count conflict enables the headcount question. An unresolved “KK” landmark enables a question about the shop or sign the Citizen can see. The Volunteer taps to send via the existing chat. The assigned-chat read returns only unsent questions and requires no model request. The Admin card keeps a short discrepancy note.
+For an assigned rescue, the Volunteer chat can offer two optional questions derived from the current saved assessment. A reported people-count conflict enables the headcount question. An unresolved “KK” clue is checked against a trusted place snapshot for this assessment. One nearby branch gives a named confirmation question. Multiple branches give a street-or-sign question, and an empty or unavailable lookup gives a generic shop-or-sign question. The Volunteer taps to send via the existing chat. The assigned-chat read returns only unsent questions and requires no model request. The Admin card keeps a short discrepancy note.
 
 The local Admin queue uses one PostgreSQL rule set. High applies to reported entrapment by floodwater, rising water with no exit, serious injury or breathing difficulty. Medium requires both a need for assistance and a safe place to wait. Low requires explicit safety and a nonurgent request. Other cases show **Needs Admin review**. The queue displays pending cases in this order: High, Needs Admin review, Medium, Low. Within each group the oldest submission comes first.
 
@@ -61,7 +61,7 @@ The Citizen's “Trapped by floodwater” selection establishes High even before
 
 | Where | Next capability |
 | --- | --- |
-| Admin landmark suggestions | Lead with a concrete candidate when a place search around the confirmed SOS pin supports it. For “in front of KK”, a returned nearby KK Mart could appear as **Possible match · KK Mart, [branch] · [distance] from pin**. Show the actual returned name and distance. Keep the Citizen's wording and pin intact. If several branches fit, show the nearest plausible options. If none fits or search is unavailable, show “Landmark unconfirmed” and continue review using the submitted pin. |
+| Live landmark directory | Connect a separately authorised place source. The offline pilot uses controlled place snapshots. |
 | Admin flood context | Extend cache coverage and integrate flood-risk coverage when available. |
 | Priority evaluation | Evaluate the pilot rules on held-out multilingual reports with reviewer-labelled urgency, including vague messages and under-prioritised cases. |
 | Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
@@ -69,7 +69,7 @@ The Citizen's “Trapped by floodwater” selection establishes High even before
 
 ### First real API check (pending budget approval)
 
-Start with FIRST-01 in the prepared evaluation set. Check that the cleaned English and structured facts preserve four people in total, one child within that group, knee-level water and being trapped at home. Verify supporting excerpts, valid schema, latency, usage and cost before continuing. FIRST-03 separately tests an ambiguous shop clue: without place results the model must preserve uncertainty. Test candidate-first landmark suggestions later with controlled place-search results for one match, multiple matches and no match.
+Start with FIRST-01 in the prepared evaluation set. Check that the cleaned English and structured facts preserve four people in total, one child within that group, knee-level water and being trapped at home. Verify supporting excerpts, valid schema, latency, usage and cost before continuing. FIRST-03 separately tests an ambiguous shop clue: without place results the model must preserve uncertainty. The local landmark pilot exercises one, multiple and zero matches independently of provider evaluation.
 
 ### When and where the API is called
 
@@ -88,7 +88,7 @@ Using the same mixed-language example, the rollback test inserted a labelled syn
 
 To repeat, configure the local database DSN described below. Run the worker verification with a fresh temporary JSON output path, then set RESCUFLOW_TEST_REVIEW_EXPORT to that path when running the Admin AI Vitest suite. The fixture provider runs offline; the developer preview remains separately available after rollback.
 
-A possible future landmark check would search a places directory near the Citizen-confirmed map pin and show candidate names and distances for Admin to verify. An abbreviation such as “KK” stays unresolved until confirmed. No place search runs in the current pilot.
+The local KK check compares the current saved assessment and confirmed pin against a private snapshot of place results. Its pilot radius is 500 m by straight-line distance. It requires the KK Mart brand, deduplicates place IDs and sorts by distance. A missing snapshot is unavailable. A valid empty snapshot has no nearby match. Branch names in the demo are fictional. No live directory or model call supplies those names.
 
 ## Multilingual SOS review (local pilot)
 

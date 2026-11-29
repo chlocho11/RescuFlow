@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
+import examples from "../../../dev-mocks/kk-landmarks.json";
 import { RescueCommunication } from "../features/rescue-communication/RescueCommunication";
 import type { ConversationMessage, ConversationSource } from "../features/rescue-communication/conversationData";
 
 // Controlled assigned-chat projection of the mixed-language KK pilot case.
-function previewConversation(): ConversationSource {
+function previewConversation(landmark: keyof typeof examples): ConversationSource {
   const messages = new Map<string, ConversationMessage>();
-  const questions = ["How many people need help right now?", "What shop or sign can you see near you?"];
+  const questions = ["How many people need help right now?", examples[landmark].question];
   return {
     async load(reference) {
       return { reference, status: "assigned", actorRole: "volunteer", canSend: true,
@@ -23,9 +25,23 @@ function previewConversation(): ConversationSource {
 }
 
 export function VolunteerQuestionsPreview() {
-  const [source] = useState(previewConversation);
+  const [params, setParams] = useSearchParams();
+  const value = params.get("landmark");
+  const landmark = value === "one" || value === "multiple" ? value : "none";
   return <div className="rf-app rf-volunteer"><main className="rf-main">
-    <RescueCommunication reference="DEMO-KK" actorUid="preview-volunteer" mode="chat" source={source}
-      back={{ to: "/dev/preview/volunteer-missions", label: "Missions" }} />
+    <label className="rf-preview-notice">Simulated landmark search
+      <select value={landmark} onChange={event => setParams({ landmark: event.target.value })}>
+        <option value="one">One nearby branch</option>
+        <option value="multiple">Multiple branches</option>
+        <option value="none">No match</option>
+      </select>
+    </label>
+    <PreviewChat key={landmark} landmark={landmark} />
   </main></div>;
+}
+
+function PreviewChat({ landmark }: { landmark: keyof typeof examples }) {
+  const [source] = useState(() => previewConversation(landmark));
+  return <RescueCommunication reference="DEMO-KK" actorUid="preview-volunteer" mode="chat" source={source}
+    back={{ to: "/dev/preview/volunteer-missions", label: "Missions" }} />;
 }
