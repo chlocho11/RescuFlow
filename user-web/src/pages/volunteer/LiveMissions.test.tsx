@@ -67,7 +67,13 @@ it('shows a lost claim in the open sheet and returns to available cases', async 
   expect(sheet.getByRole("alert")).toHaveTextContent("This mission is no longer available.");
   await userEvent.click(sheet.getByRole("button",{name:"Back to available cases"}));
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(await screen.findByText("No approved missions are available.")).toBeVisible();
+  const filters = within(screen.getByRole("group", { name: "Mission filters" }));
+  for (const tab of ["Waiting", "Ongoing", "Completed"]) {
+    await userEvent.click(filters.getByRole("button", { name: tab }));
+    expect(filters.getByRole("button", { name: tab })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: /Open mission/ })).toBeNull();
+    expect(screen.queryByText(/^No (approved|active|completed) missions/)).toBeNull();
+  }
 });
 
 it('opens a selected case inside the canonical workspace and keeps it open after accepting', async () => {

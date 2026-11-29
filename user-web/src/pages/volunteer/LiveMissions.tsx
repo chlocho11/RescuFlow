@@ -219,7 +219,6 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
       {error && !selected && <p role="alert">{error}</p>}
       {!shown && <LocationLoading>Loading missions…</LocationLoading>}
       {approvalRequired && <p>An approved Volunteer application is required. <Link to="/volunteer/application-status">Check application status</Link></p>}
-      {!approvalRequired && !error && shown?.length === 0 && <p className="volunteer-mission-card">{tab === "available" ? "No approved missions are available." : tab === "completed" ? "No completed missions yet." : "No active missions yet."}</p>}
       {shown?.map(mission => <article className="volunteer-mission-card mission-summary" key={mission.reference}>
         <span className="mission-summary-icon" aria-hidden="true"><QuickAccessIcon name={mission.status === "approved" ? "sos" : "checklist"} /></span>
         <div className="mission-summary-copy">
