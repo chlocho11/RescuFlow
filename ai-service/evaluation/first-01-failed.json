@@ -1,0 +1,67 @@
+{
+  "summary": "TEST ONLY - Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+  "reported_facts": [
+    {
+      "field": "people",
+      "value": "4",
+      "evidence_ids": [
+        "report"
+      ],
+      "excerpts": [
+        "kami 4 org trperang dlm rumah"
+      ]
+    },
+    {
+      "field": "emergency",
+      "value": "Trapped by floodwater",
+      "evidence_ids": [
+        "report"
+      ],
+      "excerpts": [
+        "trperang dlm rumah"
+      ]
+    },
+    {
+      "field": "water_level",
+      "value": "Knee to waist",
+      "evidence_ids": [
+        "report"
+      ],
+      "excerpts": [
+        "Air smpai lutut"
+      ]
+    },
+    {
+      "field": "extra_help",
+      "value": "Child",
+      "evidence_ids": [
+        "report"
+      ],
+      "excerpts": [
+        "One kid with us"
+      ]
+    },
+    {
+      "field": "situation",
+      "value": "Trapped in a house by floodwater; one child is with the group.",
+      "evidence_ids": [
+        "report"
+      ],
+      "excerpts": [
+        "kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "unknowns": [
+    "reported_urgency is not stated in the message."
+  ],
+  "clarification_questions": [
+    "What is the current urgency level for the group?"
+  ],
+  "context_assessment": [],
+  "resource_recommendations": [],
+  "limitations": [
+    "No current monitoring evidence."
+  ]
+}

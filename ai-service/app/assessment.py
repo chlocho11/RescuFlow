@@ -18,6 +18,11 @@ message. Interpret mixed languages, abbreviations and panic typos together. Keep
 every material detail, negation, uncertainty and count; never expand ambiguous
 landmarks (e.g. KK) into specific businesses. Do not add details from form
 selections, flood evidence or recommendations to the cleaned message.
+Translate the prose into natural English. Omit synthetic test prefixes. Only excerpts
+retain the source language and spelling. For instance, "air sampai buku lali" means
+"the water reaches our ankles" even if the selected form category spans ankle to knee.
+Never widen a specific reported depth to the limits of a form category. A point
+inside the selected range is compatible with it. Keep the narrower message fact.
 Extract concise, separately attributable points from the message into reported_facts:
 use people for the total group count, emergency, water_level, reported_urgency
 and extra_help for matching form categories, plus situation and location_clue when stated.
@@ -28,7 +33,8 @@ field key and both values for a clear disagreement. Omitted details, an unselect
 optional checkbox may call for unknowns or a clarification
 question. Keep a landmark as reported context. Do not suggest a branch lookup or ask for a landmark to identify the rescue destination. Never overwrite the original values.
 Every reported fact, conflict and resource suggestion requires report:description and
-an exact supporting description excerpt. Cite only unchanged, non-redacted fragments;
+an exact supporting description excerpt. For each reported_fact return evidence_ids
+exactly ["report:description"]. Cite only unchanged, non-redacted fragments;
 never quote [contact removed], [identifier removed], [email removed] or
 [location removed] markers as evidence. If no supporting fragment remains, report
 the detail as unknown instead. Context uses only supplied evidence IDs;
@@ -64,9 +70,31 @@ def numeric_tokens(text):
     return set(re.findall(r"\b\d+(?:\.\d+)?(?=\b|ppl\b)", text, re.I)) | {value for word,value in NUMBER_WORDS.items() if re.search(r"\b" + word + r"\b", text.lower())}
 
 
+def depth_markers(text):
+    return {height for height, pattern in (
+        ("ankle", r"\b(?:ankles?|buku\s+lali)\b"),
+        ("knee", r"\b(?:knees?|lutut)\b"),
+        ("waist", r"\b(?:waist|pinggang)\b"),
+        ("chest", r"\b(?:chest|dada)\b"),
+    ) if re.search(pattern, text, re.I)}
+
+
 def validate_assessment(result, request):
     assessment = Assessment.model_validate(result)
     desc = request.report.description
+    # A fluent English report may already be suitable verbatim. Check common
+    # untranslated panic-language phrases, allowing quoted place names to survive.
+    if re.search(r"\b(?:kami\s+\d+\s+(?:org|orang)|(?:trperang|terperangkap)\s+(?:dlm|dalam)|air\s+(?:smpai|sampai)\s+lutut)\b", assessment.summary, re.I):
+        raise ValueError("cleaned message retains untranslated SOS prose")
+    reported_depths = depth_markers(desc)
+    for depth_range in re.finditer(r"\b(?:ankle|knee|waist|chest)s?[-\s]+(?:to|and)[-\s]+(?:ankle|knee|waist|chest)s?\b", assessment.summary, re.I):
+        if reported_depths and depth_markers(depth_range.group()) - reported_depths:
+            raise ValueError("cleaned message introduces an unsupported depth range")
+    for fact in assessment.reported_facts:
+        if fact.field == "water_level":
+            cited = depth_markers(" ".join(fact.excerpts))
+            if cited and depth_markers(fact.value) - cited:
+                raise ValueError("water depth extends beyond cited message evidence")
     cleaned_numbers = numeric_tokens(assessment.summary)
     if not cleaned_numbers <= numeric_tokens(desc):
         raise ValueError("cleaned message contains a number absent from the description")
@@ -146,7 +174,7 @@ def validate_assessment(result, request):
         raise ValueError("unsupported number")
     people = [x for x in assessment.reported_facts if x.field == "people"]
     selected = request.report.people
-    count_pattern = r"\b(\d+|" + "|".join(NUMBER_WORDS) + r")\s*(?:ppl|people|persons?|orang)\b"
+    count_pattern = r"\b(\d+|" + "|".join(NUMBER_WORDS) + r")\s*(?:ppl|people|persons?|orang|org)\b"
     for fact in people:
         excerpt = " ".join(fact.excerpts)
         group_sizes = {NUMBER_WORDS.get(n.casefold(), n) for n in re.findall(count_pattern, excerpt, re.I)}

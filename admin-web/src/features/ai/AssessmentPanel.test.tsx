@@ -1,14 +1,31 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { AssessmentPanel } from './AssessmentPanel';
 import { StrictMode } from 'react';
 import fixture from '../../../../dev-mocks/panic-review.json';
 import { MessageReview } from './MessageReview';
+import PanicReviewPreview from '../../dev/PanicReviewPreview';
 
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('../../../../user-web/src/lib/supabase', () => ({ supabase: { rpc } }));
 const assessmentId = '00000000-0000-4000-8000-000000000001';
+it('shows the corrected FIRST-01 message depth alongside its broader form selection', async () => {
+  const previous = window.location.href;
+  window.history.replaceState(null, '', '?case=FIRST-01');
+  try {
+    render(<PanicReviewPreview />);
+    expect(screen.getByText('FIRST-01 · Corrected offline example')).toBeVisible();
+    const depth = screen.getByText('Water depth').parentElement!;
+    expect(within(depth).getByText('Citizen message').nextElementSibling).toHaveTextContent(/^knee-deep$/i);
+    expect(within(depth).getByText('Form selection').nextElementSibling).toHaveTextContent('Knee to waist');
+    expect(within(depth).queryByText(/needs confirmation/i)).toBeNull();
+    await userEvent.click(screen.getByText('View original message'));
+    expect(screen.getByText(/Tolng, kami 4 org/)).toBeVisible();
+  } finally {
+    window.history.replaceState(null, '', previous);
+  }
+});
 it('summarizes the mixed SOS discrepancies once without repeating the draft chat questions', async () => {
   const {description, people, emergency, water_level, extra_help} = fixture.report;
   render(<MessageReview assessment={fixture.assessment} report={{

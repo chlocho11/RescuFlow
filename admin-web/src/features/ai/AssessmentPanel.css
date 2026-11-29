@@ -27,6 +27,9 @@
 .ai-rescue-details dt { display:flex; align-items:center; gap:8px; color:#39434e; font-size:.9rem; font-weight:600; }
 .ai-rescue-details dt svg { flex:none; color:var(--rf-blue-strong,#24589a); }
 .ai-rescue-details dd { margin:6px 0 0; font-size:1.07rem; font-weight:600; }
+.ai-depth-sources { display:grid; gap:8px; margin:0; }
+.ai-depth-sources dt { font-size:.82rem; font-weight:400; }
+.ai-depth-sources dd { margin:2px 0 0; }
 .ai-rescue-details .ai-detail-conflict { border-color:#dfa653; background:#fff4dc; }
 .ai-detail-conflict dt svg,.ai-discrepancy summary { color:#724000; }
 .ai-assessment .ai-discrepancy { padding:0; border:0; }

@@ -46,9 +46,14 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
         !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : values.length ? values : selected;
       if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
       const value = combined.join(", ");
+      const showDepthSources = field === "water_level" && !conflict && values.length > 0 &&
+        selected.some(choice => !values.some(v => key(v) === key(choice)));
       const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
       return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
-        <dd>{countRange || (conflict ? <details className="ai-discrepancy">
+        <dd>{showDepthSources ? <dl className="ai-depth-sources">
+          <div><dt>Citizen message</dt><dd>{value}</dd></div>
+          <div><dt>Form selection</dt><dd>{selected.join(", ")}</dd></div>
+        </dl> : countRange || (conflict ? <details className="ai-discrepancy">
           <summary>{[...new Set([...selected, ...values])].join(" or ")} · {field === "people" ? "Confirm count" : "Needs confirmation"}</summary>
           {selected.length > 0 && <p>Form selection: {selected.join(", ")}</p>}
           {values.length > 0 && <p>Citizen message: {values.join(", ")}</p>}

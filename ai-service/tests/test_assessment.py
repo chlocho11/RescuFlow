@@ -226,3 +226,47 @@ def test_panic_typing_supports_trapped_signal():
               "evidence_ids": ["report:description"], "excerpts": ["tfaped water"]}
     result["reported_facts"].append(signal)
     assert signal in run(FixtureProvider(result), data)["assessment"]["reported_facts"]
+
+
+def first_01():
+    root = Path(__file__).resolve().parents[2]
+    cases = json.loads((root / "ai-service/evaluation/first-live.json").read_text(encoding="utf-8"))
+    data = request_data()
+    data["report"] = next(case["report"] for case in cases if case["id"] == "FIRST-01")
+    corrected = json.loads((root / "dev-mocks/first-01-corrected.json").read_text(encoding="utf-8"))
+    return data, corrected
+
+
+def test_first_01_recorded_response_rejected_and_offline_example_accepted():
+    data, corrected = first_01()
+    path = Path(__file__).resolve().parents[1] / "evaluation/first-01-failed.json"
+    failed = json.loads(path.read_text(encoding="utf-8"))
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        run(FixtureProvider(failed), data)
+    assert run(FixtureProvider(corrected), data)["assessment"] == corrected
+
+
+@pytest.mark.parametrize("fault", ["copied_summary", "wrong_id", "widened_fact", "widened_summary"])
+def test_first_01_individual_regressions(fault):
+    data, output = first_01()
+    fact = next(item for item in output["reported_facts"] if item["field"] == "water_level")
+    if fault == "copied_summary":
+        output["summary"] = data["report"]["description"].removeprefix("TEST ONLY - ")
+    elif fault == "wrong_id":
+        fact["evidence_ids"] = ["report"]
+    elif fault == "widened_fact":
+        fact["value"] = data["report"]["water_level"]
+    else:
+        output["summary"] += " The water is knee to waist deep."
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        run(FixtureProvider(output), data)
+
+
+def test_first_01_allows_genuine_knee_to_waist_range_in_the_description():
+    data, output = first_01()
+    excerpt = "Air smpai lutut hingga pinggang"
+    data["report"]["description"] = data["report"]["description"].replace("Air smpai lutut", excerpt)
+    fact = next(item for item in output["reported_facts"] if item["field"] == "water_level")
+    fact.update(value="Knee to waist", excerpts=[excerpt])
+    output["summary"] = "Please help. Four of us, including one child, are trapped at home. The water is knee to waist deep."
+    assert run(FixtureProvider(output), data)["assessment"] == output

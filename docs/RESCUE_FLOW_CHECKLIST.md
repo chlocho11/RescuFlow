@@ -1,3 +1,7 @@
+# FIRST-01 offline correction — 29 November 2026
+
+Replayed the recorded failure and verified the wrong evidence ID, copied mixed-language summary, and widened message depth each cause rejection independently. A controlled correction passed validation; all 70 offline Python tests passed. At 375 × 812 the Admin card displayed “Knee-deep” under Citizen message and “Knee to waist” under Form selection, alongside the English cleanup and expandable original. The preview uses an authored example. Improved live model performance remains unverified.
+
 # FIRST-01 real provider result — 29 November 2026
 
 One synthetic assessment call to `gpt-5.4-mini-2026-03-17` returned HTTP 200 in a 9.0-second assessment run. Usage was 1,122 uncached input and 269 output tokens, or US$0.002052 at standard pre-tax rates. No retries.

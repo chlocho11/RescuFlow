@@ -66,9 +66,11 @@ The Citizen's “Trapped by floodwater” selection establishes High even before
 | Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
 | Citizen submission integration | Automatically queue saved submissions. The current pilot explicitly queues synthetic reports. |
 
-### First real API check (pending budget approval)
+### FIRST-01 live result and offline regression
 
-Start with FIRST-01 in the prepared evaluation set. Check that the cleaned English and structured facts preserve four people in total, one child within that group, knee-level water and being trapped at home. Verify supporting excerpts, valid schema, latency, usage and cost before continuing. FIRST-03 separately tests an ambiguous shop clue: without place results the model must preserve uncertainty. Retain landmark wording as submitted.
+The first live call correctly counted four people including one child. It copied the mixed-language message into the English summary, widened the message depth to the selected form range, and returned invalid evidence IDs. RescuFlow rejected it. The exact assessment payload is preserved in [the failed response](evaluation/first-01-failed.json).
+
+The [controlled correction](../dev-mocks/first-01-corrected.json) is an offline acceptance example. Admin can compare the two source-labelled depths at `/admin/dev/panic-review?case=FIRST-01`. The message describes knee-deep water and the form records the broader knee-to-waist category. The two are compatible. A fresh model-quality check requires another separately approved live call.
 
 ### When and where the API is called
 

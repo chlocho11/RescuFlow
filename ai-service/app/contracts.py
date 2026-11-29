@@ -66,7 +66,7 @@ class AssessmentRequest(StrictModel):
 class ReportedFact(StrictModel):
     field: Short
     value: Text
-    evidence_ids: Ids
+    evidence_ids: Annotated[list[Literal["report:description"]], Field(min_length=1, max_length=1)]
     excerpts: Annotated[Texts, Field(min_length=1)]
 
 
