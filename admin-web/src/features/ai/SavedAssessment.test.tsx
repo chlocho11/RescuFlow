@@ -15,10 +15,7 @@ it.skipIf(!exportPath)("renders the saved worker result in the Admin assessment 
   expect(assessment.provenance.prompt_version).toBe("sos-v2");
   rpc.mockReturnValue({ abortSignal: async () => ({ data: assessment, error: null }) });
   render(<AssessmentPanel reference="synthetic-review-export" report={original} />);
-  const count = await screen.findByText("6 or 8 · Confirm count");
-  await userEvent.click(count);
-  expect(screen.getByText("Form selection: 6")).toBeVisible();
-  expect(screen.getByText("Citizen message: 8")).toBeVisible();
+  expect(await screen.findByText("6–8 people")).toBeVisible();
   expect(screen.getByText(assessment.assessment.summary)).toBeVisible();
   await userEvent.click(screen.getByText("View original message"));
   expect(screen.getByText(original.description)).toBeVisible();

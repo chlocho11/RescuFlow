@@ -155,9 +155,7 @@ it('compares v2 message facts with form selections and opens the exact supportin
   render(<AssessmentPanel reference="TEST-8" report={report} />);
   expect(await screen.findByText('Cleaned message')).toBeVisible();
   expect(screen.getAllByText('Trapped by floodwater')).toHaveLength(1);
-  await userEvent.click(screen.getByText('6 or 8 · Confirm count'));
-  expect(screen.getByText('Form selection: 6')).toBeVisible();
-  expect(screen.getByText('Citizen message: 8')).toBeVisible();
+  expect(await screen.findByText("6–8 people")).toBeVisible();
   expect(document.querySelector('.ai-original')).not.toBeVisible();
   await userEvent.click(screen.getByText('View original message'));
   expect(screen.getByText(report.description)).toBeVisible();

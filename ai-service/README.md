@@ -16,13 +16,13 @@ Show one row per category. Merge matching facts into one value. Include details 
 | Rescue details | Example Admin display |
 | --- | --- |
 | Location | In front of “KK” · exact landmark unconfirmed. Show the confirmed rescue pin when available. |
-| People needing help | 6 or 8 · **Confirm count** |
+| People needing help | 6–8 people |
 | Situation | Trapped by floodwater |
 | Water depth | Unknown |
 | Extra help | 1 older adult and 1 child |
 | Reported urgency | Show the selected or explicitly reported value when available. |
 
-In this synthetic example the form says 6 and the message says “8ppl”. Expanding **Confirm count** reveals both inputs. Keep the disagreement visible until a human clarifies it. Two matching mentions of a child produce one entry; the child and older adult are already included in the group total. A confirmed pin and a vague landmark can coexist. A nearby river reading cannot supply a missing household water depth.
+In this synthetic example the form says 6 and the message says “8ppl”. The card displays the lowest and highest reported counts as a single range. Two matching mentions of a child produce one entry; the child and older adult are already included in the group total. A confirmed pin and a vague landmark can coexist. A nearby river reading cannot supply a missing household water depth.
 
 ### Other AI functions and their status
 
@@ -56,7 +56,7 @@ A possible future landmark check would search a places directory near the Citize
 
 ## Multilingual SOS review (local pilot)
 
-Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. Expand Confirm count to inspect the disagreement, or View original message to read the submitted text. The example supplies a controlled response and performs no provider or database writes.
+Open the [controlled Admin example](http://127.0.0.1:5174/admin/dev/panic-review) with the Admin development server running. It uses the same message-review component as an authorised Admin case detail. The example deliberately selects 6 people while the mixed Malay–English report says “8ppl”. The card shows 6–8 people. Expand View original message to read the submitted text. The example supplies a controlled response and performs no provider or database writes.
 
 For new assessments, prompt version `sos-v2` returns a faithful English cleanup in the existing `summary` payload field. Admin sees message-derived facts and submitted selections together, explicit discrepancies, unknowns and follow-up questions. Historical v1 results retain the AI summary label. Apply the local v2 migration before exercising the database-backed worker. Actual language quality must be evaluated using fresh model outputs.
 

@@ -30,20 +30,21 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
       const values = [...new Set(assessment.reported_facts.filter(f => f.field === field).map(f => f.value))];
       const selected = (selections[field] || []).filter(Boolean);
       const conflicts = assessment.conflicts.filter(c => c.field === field);
-      const countMismatch = field === "people" && report.people !== "" && values.some(v => /^\d+$/.test(v) && Number(v) !== report.people);
-      const conflict = conflicts.length > 0 || countMismatch;
+      const counts = field === "people" ? [...selected, ...values].filter(v => /^\d+$/.test(v)).map(Number) : [];
+      const countRange = new Set(counts).size > 1 ? `${Math.min(...counts)}–${Math.max(...counts)} people` : "";
+      const conflict = !countRange && conflicts.length > 0;
       const combined = field === "extra_help" ? [...values, ...selected.filter(s =>
         !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : values.length ? values : selected;
       if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
       const value = combined.join(", ");
       const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
       return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
-        <dd>{conflict ? <details className="ai-discrepancy">
+        <dd>{countRange || (conflict ? <details className="ai-discrepancy">
           <summary>{[...new Set([...selected, ...values])].join(" or ")} · {field === "people" ? "Confirm count" : "Needs confirmation"}</summary>
           {selected.length > 0 && <p>Form selection: {selected.join(", ")}</p>}
           {values.length > 0 && <p>Citizen message: {values.join(", ")}</p>}
           {conflicts.map((c,i) => <p key={i}>{c.description}</p>)}
-        </details> : !value || key(value) === "not sure" ? "Unknown" : value}</dd>
+        </details> : !value || key(value) === "not sure" ? "Unknown" : value)}</dd>
       </div>;
     })}</dl>
     <div className="ai-cleaned"><h3>Cleaned message</h3><p>{assessment.summary}</p></div>
