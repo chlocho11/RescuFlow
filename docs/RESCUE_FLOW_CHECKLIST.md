@@ -1,3 +1,7 @@
+# FIRST-01 offline preflight — 29 November 2026
+
+Verified that the real assessment adapter serialized the exact FIRST-01 fixture with the pinned mini model, strict structured output, storage disabled and a 5,000-token output ceiling. The in-memory HTTP transport captured one 6,718-byte request. This measures bytes only. Actual model output, token usage, cost and quality are pending the live test.
+
 # Submitted rescue location — 29 November 2026
 
 The owner retired the KK lookup after the pilot below. The assigned Volunteer navigates to the saved submission coordinates. The SOS can retain a Citizen’s landmark description. Admin sees the group-size discrepancy and the Volunteer can ask about headcount in chat. The local retirement migration preserves historical records.
