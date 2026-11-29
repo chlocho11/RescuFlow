@@ -37,7 +37,7 @@ def normalize_group_fact(fact, message):
     total = re.fullmatch(r"(\d+)\s+(?:people|persons?)", fact.value.strip(), re.I)
     if total:
         return fact.model_copy(update={"value": total[1]})
-    subgroup = re.fullmatch(r"(\d+)\s+(?:child|children|kids?)", fact.value.strip(), re.I)
+    subgroup = re.fullmatch(r"(\d+)(?:\s+(?:child|children|kids?))?", fact.value.strip(), re.I)
     if subgroup:
         # Only accept an explicit statement that the children are with the group.
         # Keep the actual quote for normal source validation below.
@@ -45,7 +45,8 @@ def normalize_group_fact(fact, message):
             statement = re.fullmatch(r"(\w+)\s+(?:child|children|kids?)\s+with us", excerpt, re.I)
             if (statement and NUMBER_WORDS.get(statement[1].lower(), statement[1]) == subgroup[1]
                     and excerpt in [part.strip() for part in re.split(r"[.!?\n]", message)]):
-                return fact.model_copy(update={"field": "extra_help"})
+                label = "child" if subgroup[1] == "1" else "children"
+                return fact.model_copy(update={"field": "extra_help", "value": f"{subgroup[1]} {label}"})
     return fact
 
 
