@@ -22,4 +22,20 @@ The four prepared saved cases passed this complete local path with controlled ou
 
 Latest verification passed 98 Python tests, 28 Admin tests and the Admin production build. One separate legacy-export test skipped because this run supplied the message-only export. The [saved FIRST-01 preview](http://127.0.0.1:5174/admin/dev/panic-review?case=FIRST-01-saved) fitted a 375 × 812 touch viewport with no horizontal overflow.
 
-Local commits are `c2ed4f5` for the additional child-count correction, `a5b2a86` for the service adapter and `d115a27` for persistence and Admin verification. This work made zero further paid requests. The new mode supplies no resource-preparation suggestions or text urgency signals. The default broader mode remains available. Real-user automatic enqueue, live quality evaluation and hosted operation remain pending.
+Local commits are `c2ed4f5` for the additional child-count correction, `a5b2a86` for the service adapter and `d115a27` for persistence and Admin verification. This work made zero further paid requests. The follow-up below restores source-backed preparation and urgency in the simpler mode. Real-user automatic enqueue, live quality evaluation and hosted operation remain pending.
+
+## Completed priority and preparation follow-up
+
+The saved adapter now derives the approved urgency signals from explicit source statements and leaves ranking to the existing database engine. It preserves source excerpts and suppresses signals for unrecognised, negated, historical and secondhand statements. Source-backed preparation uses the existing categories and requires Admin review before assigned Volunteer access. The source rules cover a bounded set of direct English and Malay statements; ambiguous reports continue to manual review.
+
+Local rollback cases verified High, Medium, Low and Needs Admin review from saved text, Admin approval, Volunteer acceptance and original-data preservation. Guidance was unavailable before resource review, available afterward to the assignee and denied to outsiders. The script left no test records.
+
+Latest checks passed 136 Python tests, 28 Admin AI tests, 19 mission guidance tests and both production builds. One optional legacy Admin export test skipped in the message-only export run. At 375 × 812 both of these real-component previews fitted without horizontal overflow.
+
+- [Admin reviewed preparation](http://127.0.0.1:5174/admin/dev/panic-review?case=MISSION-reviewed)
+- [Assigned Volunteer preparation](http://127.0.0.1:5173/dev/preview/mission-preparation)
+- [Saved FIRST-01 and retained evidence](http://127.0.0.1:5174/admin/dev/panic-review?case=FIRST-01-saved)
+
+Follow-up local commits are `5ed7924` for the shared urgency rules, `9c81acc` for preparation and message-mode integration, and `d048eb0` for the priority-to-mission verification and previews. No additional paid API request was made. The original single simplified call cost US$0.00078825 before tax.
+
+The owner clarified that completed authorised work should finish early. The local queue is complete and the agent can stop. Next acceptance requires a separately budgeted live FIRST-02 test. The current increment verifies local integration using recorded or controlled model output and preserves the original report after failure.

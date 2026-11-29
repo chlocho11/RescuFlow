@@ -1,10 +1,16 @@
+# Message-mode urgency and reviewed preparation — 30 November 2026
+
+The message-only adapter now reuses the existing approved urgency-signal vocabulary through a single source-checked helper. The database remains the priority engine. Application preparation rules map direct reported needs to the existing resource categories, with confirmation required and exact excerpts retained. Qualified, negated and secondhand reports are handled conservatively.
+
+The controlled local mission roundtrip verified High, Medium, Low and unassessed outcomes, Admin approval, idempotent Volunteer acceptance and guidance visibility before/after Admin resource review. Unrelated Volunteer and Citizen reads were denied. Records rolled back. The 136-test AI suite and 19 mission guidance checks passed. Admin and assigned Volunteer previews both fit 375 × 812 with no horizontal overflow. This increment made no provider requests.
+
 # Local saved-SOS message integration — 30 November 2026
 
 Optional authenticated FastAPI mode `AI_ASSESSMENT_MODE=message-only` now connects the simpler extractor to the existing worker and private Admin RPC. Application comparisons generate count and water-depth discrepancies while retaining the trusted evidence snapshot and original SOS. Provenance distinguishes the extraction contract from the saved-review envelope.
 
 Four synthetic saved cases and one failed-output case passed through loopback HTTP and local PostgreSQL with rollback. A second worker pass was idle after both success and failure. The 98-test Python suite passed. Admin rendered the database export in its normal assessment component; 28 tests passed and one unrelated optional legacy export check skipped. The Admin production build passed. The saved FIRST-01 preview fit 375 × 812 with no horizontal overflow.
 
-The new mode is explicit opt-in. It retains form-based High and otherwise manual priority review. Text urgency signals and resource-preparation suggestions remain in the broader mode. Real-user enqueue and hosted deployment are pending. This increment made no provider calls.
+The new mode is explicit opt-in. The follow-up above restores source-backed text signals and preparation within this mode. Real-user enqueue and hosted deployment are pending. This increment made no provider calls.
 
 # Simplified FIRST-01 live evaluation — 30 November 2026
 

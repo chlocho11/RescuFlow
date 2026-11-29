@@ -58,4 +58,19 @@ Start at the first incomplete work-queue item. Read the newest ledger entry firs
 
 ## Latest checkpoint
 
+## Remaining local AI continuity
+
+Continue the following work as part of the owner's automatic overnight instruction.
+
+- [x] Reuse the existing approved, source-backed urgency-signal rules in the message-only saved adapter. Keep the trusted database engine as the sole priority ranker.
+- [x] Restore preparation suggestions from explicit reported needs. Require Admin review before assigned Volunteer access.
+- [x] Verify High, Medium, Low and unassessed outcomes without provider calls, including qualified/negated reports.
+- [x] Verify the assigned Volunteer receives reviewed preparation while an unrelated Volunteer cannot.
+- [x] Run focused security, failure and regression checks, show the result at phone width, and update local commits and the morning report.
+
 The local queue passed on 30 November before the morning deadline. Headcount normalization and rejected-run provenance were corrected. The AI suite passed 86 checks and the Admin suite passed 25 using a local rollback export. See [the morning report](../../reports/2026-11-30-ai-pilot-morning.md). Resume at pending external acceptance when a fresh live-call allowance is available.
+
+
+## Completion condition confirmed by owner
+
+The authorised local implementation and verification queue is complete. Finish the morning report and stop immediately when done, even before 05:30 MYT. Continue only while meaningful authorised work remains. Latest evidence is 136 Python checks, 28 Admin AI checks, 19 mission guidance checks, both frontend builds, and local rollback checks for priority, approval, assignment and reviewed guidance. Fresh model-quality evaluation and hosted processing remain approval-gated.
