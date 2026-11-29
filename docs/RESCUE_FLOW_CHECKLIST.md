@@ -1,3 +1,11 @@
+# Local saved-SOS message integration — 30 November 2026
+
+Optional authenticated FastAPI mode `AI_ASSESSMENT_MODE=message-only` now connects the simpler extractor to the existing worker and private Admin RPC. Application comparisons generate count and water-depth discrepancies while retaining the trusted evidence snapshot and original SOS. Provenance distinguishes the extraction contract from the saved-review envelope.
+
+Four synthetic saved cases and one failed-output case passed through loopback HTTP and local PostgreSQL with rollback. A second worker pass was idle after both success and failure. The 98-test Python suite passed. Admin rendered the database export in its normal assessment component; 28 tests passed and one unrelated optional legacy export check skipped. The Admin production build passed. The saved FIRST-01 preview fit 375 × 812 with no horizontal overflow.
+
+The new mode is explicit opt-in. It retains form-based High and otherwise manual priority review. Text urgency signals and resource-preparation suggestions remain in the broader mode. Real-user enqueue and hosted deployment are pending. This increment made no provider calls.
+
 # Simplified FIRST-01 live evaluation — 30 November 2026
 
 The approved single request returned HTTP 200, used 313 uncached input and 123 output tokens, and cost US$0.00078825 before tax. The English summary and knee-level depth were faithful. Live validation failed on the total formatted as “4 people” and a child subgroup labelled as another total. After a source-checked normalization change, replay of the exact saved output passed offline. All 85 Python checks passed. The Admin preview at `/admin/dev/panic-review?case=FIRST-01-simple-live` displayed four people, one child, both depth sources and their compatibility at 375 × 812 with no horizontal overflow. No paid retry or deployment.

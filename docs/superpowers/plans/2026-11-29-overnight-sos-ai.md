@@ -37,9 +37,22 @@ The simplified FIRST-01 call was consumed. It returned a faithful English summar
 - [x] Verify each case at phone width. Check the 3–5 people range, ambiguous shop with unknown depth, and secondhand rising water with no reported injury.
 - [x] Run relevant regressions, update the morning report and commit the completed increment locally.
 
-FIRST-02 through FIRST-04 have controlled offline examples. Fresh model inference requires a separately approved batch. The message-only extractor remains an evaluation path. Replacing the broader saved-SOS assessment requires a coordinated contract migration and worker integration followed by end-to-end acceptance.
+FIRST-02 through FIRST-04 have controlled offline examples. Fresh model inference requires a separately approved batch. The optional message-only service now passes the local saved-worker path. Real-user automatic enqueue, hosted operation and fresh model-quality evaluation remain pending.
 
 ## Resume point
+
+## Automatic implementation increment authorised on 30 November
+
+Continue the remaining local saved-SOS integration while the owner is away. Advance each task through implementation, verification and local commit. Report completed work when the queue finishes or a concrete external dependency blocks it.
+
+- [x] Add an explicit message-only assessment mode at the authenticated FastAPI endpoint.
+- [x] Compare the extracted facts with the saved form using application rules and preserve the trusted evidence snapshot.
+- [x] Persist the result through the existing local worker and authorised Admin read, with explicit extraction-contract provenance.
+- [x] Verify saved FIRST-01 using the exact real response. Verify FIRST-02 to FIRST-04 with controlled outputs.
+- [x] Exercise missing/failed AI output, count discrepancies and original-data preservation.
+- [x] Review the combined contracts, update setup instructions and the morning report, and commit the verified local increment.
+
+Paid evaluation allowances have been consumed. This increment uses recorded and synthetic outputs. Hosted deployment and real-user automatic processing remain separate acceptance steps.
 
 Start at the first incomplete work-queue item. Read the newest ledger entry first. At 05:30 MYT, report completed and incomplete work with its evidence. A passing fixture establishes local behavior, while live quality requires actual model output.
 
