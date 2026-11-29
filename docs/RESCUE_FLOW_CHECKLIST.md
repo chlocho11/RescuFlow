@@ -1,3 +1,9 @@
+# Volunteer chat questions — 29 November 2026
+
+- [x] Local pilot. The Admin card flags the count discrepancy and unresolved landmark. In the assigned Volunteer’s chat, one tap sends a suggested question through the existing message command. The local database test verified both messages in the Citizen conversation, removal after send and restricted access. Test records rolled back.
+- [x] At 375 × 812 in a touch-emulated browser, the controlled KK example showed both questions above the composer. Each tap added one outgoing bubble and removed its suggestion. Open the user app at `/dev/preview/volunteer-questions` to repeat the in-memory demonstration.
+- [ ] Signed-in two-device acceptance. Nearby branch search remains a separate increment.
+
 # Admin rescue priority — 29 November 2026
 
 - [x] Local pilot. The Admin queue ranks pending SOS cases by proposed urgency and then submission time. Admin can keep the suggestion, record a reason for an override, or review an unassessed report.

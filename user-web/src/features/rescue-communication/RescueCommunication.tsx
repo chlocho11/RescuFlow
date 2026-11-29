@@ -27,8 +27,10 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
  }, [lastMessage, mode, loadError]);
  const lifetime = useRef<AbortController | null>(null), pending = useRef<{ text: string; id: string } | null>(null);
  const acknowledgedRevision = useRef(0);
+ const [questions, setQuestions] = useState<string[]>([]);
+ const questionKeys = useRef(new Map<string, string>()), sending = useRef(false);
  useEffect(() => {
-  const controller = new AbortController(); lifetime.current = controller;
+  const controller = new AbortController(); lifetime.current = controller; sending.current = false;
   let timer: number | undefined, loading = false;
   const schedule = () => { window.clearTimeout(timer); if (!controller.signal.aborted && document.visibilityState === 'visible') timer = window.setTimeout(read,5000); };
   async function read() {
@@ -40,6 +42,10 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
     // A poll started before a send acknowledgement may contain an older message list.
     // Still apply server permissions immediately; the next poll reconciles messages.
     setSnapshot(previous => previous && startedRevision !== acknowledgedRevision.current ? { ...result, messages: previous.messages } : result); setLoadError(false);
+    if (mode === 'chat' && !completed && result.actorRole === 'volunteer' && result.canSend && source.questions) {
+     const available = await source.questions(reference, { actorUid: uid, signal: controller.signal }).catch(() => []);
+     if (!controller.signal.aborted) setQuestions(available);
+    } else setQuestions([]);
    } }
    catch { if (!controller.signal.aborted) { setSnapshot(undefined); setLoadError(true); } }
    finally { loading = false; schedule(); }
@@ -47,21 +53,31 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
   const resume = () => { window.clearTimeout(timer); if (document.visibilityState === 'visible') void read(); };
   void read(); document.addEventListener('visibilitychange',resume); window.addEventListener('online',resume);
   return () => { controller.abort(); window.clearTimeout(timer); document.removeEventListener('visibilitychange',resume); window.removeEventListener('online',resume); };
- },[reference,source,uid,attempt]);
- async function send() {
-  const controller = lifetime.current, clean = text.trim();
-  if (!uid || !snapshot?.canSend || completed || busy || !clean || [...clean].length > 2000 || !controller || controller.signal.aborted) return;
-  if (!pending.current || pending.current.text !== clean) pending.current = { text: clean, id: crypto.randomUUID() };
+ },[reference,source,uid,attempt,mode,completed]);
+ async function send(question?: string) {
+  const controller = lifetime.current, clean = question ?? text.trim();
+  if (!uid || !snapshot?.canSend || completed || sending.current || !clean || [...clean].length > 2000 || !controller || controller.signal.aborted) return;
+  let id: string;
+  if (question) {
+   id = questionKeys.current.get(question) ?? crypto.randomUUID();
+   questionKeys.current.set(question, id);
+  } else {
+   if (!pending.current || pending.current.text !== clean) pending.current = { text: clean, id: crypto.randomUUID() };
+   id = pending.current.id;
+  }
+  sending.current = true;
   restoreComposerFocus.current = !!composer.current?.contains(document.activeElement);
   setBusy(true); setError('');
   try {
-   const saved = await source.send(reference,pending.current.id,clean,{ actorUid: uid, signal: controller.signal });
+   const saved = await source.send(reference,id,clean,{ actorUid: uid, signal: controller.signal });
    if (controller.signal.aborted) return;
    acknowledgedRevision.current += 1;
    setSnapshot(previous => previous && ({ ...previous, messages: [...previous.messages.filter(item => item.id !== saved.id),saved].slice(-100) }));
-   pending.current = null; followLatest.current = true; setText('');
-  } catch { if (!controller.signal.aborted) setError('Message could not be confirmed. Your text is kept; retry to check the same send.'); }
-  finally { if (!controller.signal.aborted) setBusy(false); }
+   if (question) setQuestions(items => items.filter(item => item !== question));
+   else { pending.current = null; setText(''); }
+   followLatest.current = true;
+  } catch { if (!controller.signal.aborted) setError(question ? 'Sending could not be confirmed. Tap the question to retry.' : 'Message could not be confirmed. Your text is kept; retry to check the same send.'); }
+  finally { if (!controller.signal.aborted) { sending.current = false; setBusy(false); } }
  }
  const canSend = !completed && !!snapshot?.canSend && !loadError;
  useEffect(() => {
@@ -84,6 +100,9 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
  const chatState = { ...origin, returnState: snapshot?.actorRole === 'citizen' && location.pathname === '/track' ? { ...(location.state ?? {}), requestReference: reference } : location.state };
  const call = phone && <a className="rescue-chat-icon" href={phone} aria-label={`Call ${partnerRole}`} title={`Call ${partnerRole}`}><Phone size={21} aria-hidden="true" /></a>;
  const unavailable = !uid || loadError;
+ const availableQuestions = snapshot?.actorRole === 'volunteer' && canSend ? questions.filter(question =>
+  !snapshot.messages.some(message => message.senderRole === 'volunteer' && message.text === question)
+ ) : [];
  const recovery = unavailable ? <div className="rescue-chat-state" role="status"><p>Conversation unavailable.</p>{uid && <button type="button" onClick={() => { setAttempt(value => value + 1); setLoadError(false); setBusy(false); }}>Retry conversation</button>}</div> : !snapshot ? <p className="rescue-chat-state" role="status">Loading conversation…</p> : null;
  if (mode !== 'chat') return <section className="rescue-contact-entry" aria-label="Rescue communication">
   {recovery || <>{mode === "summary" && <div className="rescue-contact-person"><strong>{partnerName}</strong><span>{partnerRole}</span></div>}<div className="rescue-contact-actions"><Link className="rescue-contact-message" to={`${snapshot?.actorRole === 'volunteer' ? '/volunteer' : ''}/chat/${encodeURIComponent(reference)}`} state={chatState}><MessageCircle size={19} aria-hidden="true" />{finished ? 'View conversation' : 'Message'}</Link>{call}</div></>}
@@ -109,6 +128,12 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
    </div>
    {!canSend ? <p className="rescue-chat-readonly">{finished ? 'Mission completed · Read-only' : 'This conversation is read-only.'}</p> : <form ref={composer} className="rescue-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
     {error && <p className="rescue-chat-error" role="alert">{error}</p>}
+    {availableQuestions.length > 0 && <div className="rescue-chat-questions" role="group" aria-label="Suggested questions">
+     <strong>Suggested questions</strong>
+     {availableQuestions.map(question => <button type="button" key={question} disabled={busy} onClick={() => void send(question)}>
+      <span>{question}</span><Send size={16} aria-hidden="true" />
+     </button>)}
+    </div>}
     <div className="rescue-chat-compose-row"><label className="rescue-chat-sr" htmlFor="rescue-chat-input">Message</label><textarea ref={input} id="rescue-chat-input" placeholder="Message…" rows={1} maxLength={2000} required value={text} readOnly={busy} aria-busy={busy} onChange={event => setText(event.target.value)} /><button type="submit" aria-label={busy ? 'Sending message' : 'Send message'} disabled={busy || !text.trim()} onPointerDown={event => { if (event.button === 0 && document.activeElement === input.current) event.preventDefault(); }}><Send size={20} aria-hidden="true" /></button></div>
    </form>}
   </>}

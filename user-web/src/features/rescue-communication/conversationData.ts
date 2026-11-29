@@ -3,7 +3,11 @@ import { supabase } from '../../lib/supabase';
 export type ConversationMessage = { id: string; senderRole: 'citizen' | 'volunteer'; text: string; at: string };
 export type Conversation = { reference: string; status: 'assigned' | 'en_route' | 'assistance_in_progress' | 'completed'; actorRole: 'citizen' | 'volunteer'; canSend: boolean; partner: { name: string | null; phone: string | null }; messages: ConversationMessage[]; hasOlder: boolean };
 export type ConversationContext = { actorUid?: string; signal: AbortSignal };
-export interface ConversationSource { load(reference: string, context: ConversationContext): Promise<Conversation>; send(reference: string, clientId: string, text: string, context: ConversationContext): Promise<ConversationMessage> }
+export interface ConversationSource {
+ load(reference: string, context: ConversationContext): Promise<Conversation>;
+ send(reference: string, clientId: string, text: string, context: ConversationContext): Promise<ConversationMessage>;
+ questions?(reference: string, context: ConversationContext): Promise<string[]>;
+}
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const failure = () => new Error('Conversation could not be confirmed. Try again.');
 function owner({ actorUid, signal }: ConversationContext) { if (signal.aborted || !actorUid || auth.currentUser?.uid !== actorUid || !auth.currentUser.emailVerified) throw failure(); }
@@ -35,6 +39,12 @@ async function command(name: string, args: Record<string, string>, context: Conv
  } finally { window.clearTimeout(timeout); if (cancel) signal.removeEventListener('abort', cancel); }
 }
 export const conversationSource: ConversationSource = {
+ async questions(reference, context) {
+  if (!uuid.test(reference)) throw failure();
+  const result = await command('get_mission_chat_questions', { p_reference: reference }, context);
+  if (!Array.isArray(result) || result.length > 2 || !result.every(item => typeof item === 'string' && item.trim() && item.length <= 2000)) throw failure();
+  return [...new Set<string>(result)];
+ },
  async load(reference, context) { if (!uuid.test(reference)) throw failure(); return conversation(await command('sos_conversation', { p_reference: reference }, context), reference); },
  async send(reference, clientId, text, context) {
   const clean = text.trim(); if (!uuid.test(reference) || !uuid.test(clientId) || !clean || [...clean].length > 2000) throw failure();

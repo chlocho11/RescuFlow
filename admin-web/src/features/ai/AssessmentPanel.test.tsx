@@ -3,10 +3,24 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { AssessmentPanel } from './AssessmentPanel';
 import { StrictMode } from 'react';
+import fixture from '../../../../dev-mocks/panic-review.json';
+import { MessageReview } from './MessageReview';
 
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('../../../../user-web/src/lib/supabase', () => ({ supabase: { rpc } }));
 const assessmentId = '00000000-0000-4000-8000-000000000001';
+it('summarizes the mixed SOS discrepancies once without repeating the draft chat questions', async () => {
+  const {description, people, emergency, water_level, extra_help} = fixture.report;
+  render(<MessageReview assessment={fixture.assessment} report={{
+    description, people, emergency, waterLevel:water_level, extraHelp:extra_help,
+  }} />);
+  expect(screen.getByText('Group size differs · Landmark unconfirmed')).toBeVisible();
+  expect(screen.getByText('6–8 people')).toBeVisible();
+  expect(screen.getByText(fixture.assessment.summary)).toBeVisible();
+  for (const question of fixture.assessment.clarification_questions) expect(screen.queryByText(question)).toBeNull();
+  await userEvent.click(screen.getByText('View original message'));
+  expect(screen.getByText(description)).toBeVisible();
+});
 function result(overrides: Record<string, unknown> = {}) {
   return {
     state: 'succeeded', assessment_id: assessmentId, input_version: 1,

@@ -25,6 +25,14 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
   };
   const fields = new Set([...Object.keys(labels), ...assessment.reported_facts.map(f => f.field), ...assessment.conflicts.map(c => c.field)]);
   fields.delete("urgency_signal");
+  const counts = [report.people, ...assessment.reported_facts.filter(f => f.field === "people").map(f => f.value)]
+    .filter(value => /^\d+$/.test(String(value))).map(Number);
+  const clarification = new Set<string>();
+  if (new Set(counts).size > 1 || assessment.conflicts.some(c => c.field === "people")) clarification.add("Group size differs");
+  for (const unknown of assessment.unknowns) {
+    if (/\b(landmark|branch)\b/i.test(unknown)) clarification.add("Landmark unconfirmed");
+    else if (!/\bwater (depth|level)\b/i.test(unknown)) clarification.add(unknown);
+  }
   return <section className="ai-message-review" aria-label="Rescue details">
     <h3>Rescue details</h3>
     <dl className="ai-rescue-details">{Array.from(fields, field => {
@@ -50,9 +58,6 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
     })}</dl>
     <div className="ai-cleaned"><h3>Cleaned message</h3><p>{assessment.summary}</p></div>
     <details><summary>View original message</summary><p className="ai-original">{report.description}</p></details>
-    {(assessment.unknowns.length > 0 || assessment.clarification_questions.length > 0) && <details>
-      <summary>Clarification</summary>
-      <ul>{[...assessment.unknowns, ...assessment.clarification_questions].map((text, i) => <li key={i}>{text}</li>)}</ul>
-    </details>}
+    {clarification.size > 0 && <div className="ai-cleaned"><h3>Clarification</h3><p>{[...clarification].join(" · ")}</p></div>}
   </section>;
 }

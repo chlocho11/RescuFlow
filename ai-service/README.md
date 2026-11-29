@@ -51,6 +51,8 @@ The local worker now evaluates location, cached warnings, rainfall and water lev
 
 ### Suggested rescue priority
 
+For an assigned rescue, the Volunteer chat can offer two optional questions derived from the current saved assessment. A reported people-count conflict enables the headcount question. An unresolved “KK” landmark enables a question about the shop or sign the Citizen can see. The Volunteer taps to send via the existing chat. The assigned-chat read returns only unsent questions and requires no model request. The Admin card keeps a short discrepancy note.
+
 The local Admin queue uses one PostgreSQL rule set. High applies to reported entrapment by floodwater, rising water with no exit, serious injury or breathing difficulty. Medium requires both a need for assistance and a safe place to wait. Low requires explicit safety and a nonurgent request. Other cases show **Needs Admin review**. The queue displays pending cases in this order: High, Needs Admin review, Medium, Low. Within each group the oldest submission comes first.
 
 The Citizen's “Trapped by floodwater” selection establishes High even before enrichment. Text-based signals require supported excerpts from the current assessment. Headcount and monitoring checks remain visible separately. For the pilot example, Admin sees High alongside 6–8 people and the unconfirmed landmark “KK”. An approval records the suggested and confirmed levels. Changing the suggestion requires a reviewer reason. Approval stays available when urgency is unassessed.

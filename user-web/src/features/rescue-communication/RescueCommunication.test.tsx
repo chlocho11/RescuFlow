@@ -9,6 +9,32 @@ const current = (): Conversation => ({ reference, status: 'assigned', actorRole:
 const uid = vi.hoisted(() => ({ value: 'citizen' }));
 
 function renderChat(ui: React.ReactElement) { return render(ui, { wrapper: MemoryRouter }); }
+it('sends a suggested question on tap, retries with the same ID and preserves a separate draft', async () => {
+ const questions = ['How many people need help right now?', 'What shop or sign can you see near you?'];
+ const send = vi.fn<ConversationSource['send']>().mockRejectedValueOnce(new Error('offline'))
+  .mockImplementation(async (_, id, text) => ({ id, text, senderRole: 'volunteer', at: '2026-11-29T01:00:00Z' }));
+ const source: ConversationSource = { load: async () => ({ ...current(), actorRole: 'volunteer' }), send, questions: async () => questions };
+ renderChat(<RescueCommunication reference={reference} actorUid="assigned-volunteer" source={source} mode="chat" />);
+ const people = await screen.findByRole('button', { name: questions[0] });
+ await userEvent.type(screen.getByRole('textbox'), 'My draft');
+ await userEvent.click(people);
+ expect(await screen.findByRole('alert')).toHaveTextContent('retry');
+ await userEvent.click(people);
+ expect(send.mock.calls[0][1]).toBe(send.mock.calls[1][1]);
+ expect(await screen.findByText(questions[0], { selector: 'article p' })).toBeVisible();
+ expect(screen.queryByRole('button', { name: questions[0] })).toBeNull();
+ await userEvent.click(screen.getByRole('button', { name: questions[1] }));
+ expect(await screen.findByText(questions[1], { selector: 'article p' })).toBeVisible();
+ expect(screen.getByRole('textbox')).toHaveValue('My draft');
+ expect(screen.queryByRole('group', { name: 'Suggested questions' })).toBeNull();
+});
+it.each(['citizen', 'completed'] as const)('omits suggested questions for %s chat', async role => {
+ const questions = vi.fn(async () => ['TEST question?']);
+ const data: Conversation = role === 'citizen' ? current() : { ...current(), actorRole: 'volunteer', status: 'completed', canSend: false };
+ renderChat(<RescueCommunication reference={reference} actorUid="test" source={{ load: async () => data, send: vi.fn(), questions }} mode="chat" />);
+ await screen.findByRole('log');
+ expect(questions).not.toHaveBeenCalled();
+});
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 it('opens real messages and safe phone link, preserving text and idempotency on uncertain retry', async () => {
  const send = vi.fn<ConversationSource['send']>().mockRejectedValueOnce(new Error('Unknown outcome')).mockImplementation(async (_, __, text) => ({ id: 'TEST-message', senderRole: 'citizen', text, at: '2026-11-22T00:00:00Z' }));
