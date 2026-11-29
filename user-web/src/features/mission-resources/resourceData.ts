@@ -32,7 +32,7 @@ function timestamp(value: unknown): string {
       !Number.isFinite(Date.parse(result)) || Date.parse(result) > Date.now() + 120_000) throw failure();
   return result;
 }
-function snapshot(value: unknown): MissionResourceSnapshot {
+export function parseResourceSnapshot(value: unknown): MissionResourceSnapshot {
   const row = object(value);
   if (row.state === 'unavailable') {
     if (row.assessment_id !== null || row.reviewed_at !== null || !Array.isArray(row.resources) || row.resources.length) throw failure();
@@ -69,7 +69,7 @@ export const resourceSource: MissionResourceSource = {
       ]);
       owner(context);
       if (signal.aborted || result.error) throw failure();
-      return snapshot(result.data);
+      return parseResourceSnapshot(result.data);
     } finally {
       window.clearTimeout(timeout);
       if (cancel) signal.removeEventListener('abort', cancel);

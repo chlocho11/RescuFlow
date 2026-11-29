@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "priority": "high",
+      "resource_count": 1,
+      "assignment": "verified",
+      "guidance_review": "verified"
+    },
+    {
+      "priority": "medium",
+      "resource_count": 1,
+      "assignment": "verified",
+      "guidance_review": "verified"
+    },
+    {
+      "priority": "low",
+      "resource_count": 0,
+      "assignment": "verified",
+      "guidance_review": "verified"
+    },
+    {
+      "priority": "unassessed",
+      "resource_count": 0,
+      "assignment": "verified",
+      "guidance_review": "verified"
+    }
+  ],
+  "high_case": {
+    "original": {
+      "description": "TEST ONLY - We are trapped by floodwater.",
+      "people": 2,
+      "emergency": "Evacuation help",
+      "waterLevel": "Not sure",
+      "extraHelp": [],
+      "reportedUrgency": null,
+      "location": {
+        "confirmed": true,
+        "address": "TEST ONLY Klang",
+        "point": {
+          "lat": 3.041582,
+          "lng": 101.442338
+        }
+      }
+    },
+    "assessment": {
+      "state": "succeeded",
+      "assessment": {
+        "summary": "We are trapped by floodwater.",
+        "unknowns": [],
+        "conflicts": [],
+        "limitations": [
+          "No current applicable monitoring evidence is available; conditions are unknown.",
+          "Local river_level observations unavailable or invalid.",
+          "Local rainfall observations unavailable or invalid.",
+          "No local forecast or official warning cache supplied; no new feed retrieval was attempted."
+        ],
+        "reported_facts": [
+          {
+            "field": "emergency",
+            "value": "Trapped by floodwater",
+            "excerpts": [
+              "We are trapped by floodwater"
+            ],
+            "evidence_ids": [
+              "report:description"
+            ]
+          },
+          {
+            "field": "urgency_signal",
+            "value": "trapped_by_floodwater",
+            "excerpts": [
+              "We are trapped by floodwater"
+            ],
+            "evidence_ids": [
+              "report:description"
+            ]
+          }
+        ],
+        "context_assessment": [],
+        "clarification_questions": [],
+        "resource_recommendations": [
+          {
+            "reason": "The message reports being trapped by floodwater.",
+            "excerpts": [
+              "We are trapped by floodwater"
+            ],
+            "resource": "Water rescue team",
+            "evidence_ids": [
+              "report:description"
+            ],
+            "confirmation_needed": true
+          }
+        ]
+      },
+      "error_code": null,
+      "provenance": {
+        "model": "controlled-fixture",
+        "provider": "openai",
+        "input_hash": "a8030a6f15109b649dc9b375b5bafafc89245a159db68d0c150162719eba5f48",
+        "duration_ms": 0,
+        "token_usage": {
+          "input_tokens": 10,
+          "total_tokens": 30,
+          "output_tokens": 20
+        },
+        "evidence_ids": [],
+        "generated_at": "2026-11-29T16:43:27.033550+00:00",
+        "prompt_version": "sos-v2",
+        "schema_version": "1",
+        "extraction_contract": "message-extraction-v1",
+        "provider_input_hash": "b8281b6d1aeb71c81bc6862604f2b270ff53de8728515006f8e8625ca7f062fb"
+      },
+      "assessment_id": "5193dff2-934e-4d49-909a-8d1bb238246a",
+      "input_version": 1,
+      "evidence_stale": false,
+      "evidence_bundle": {
+        "items": [],
+        "checks": [
+          {
+            "kind": "location",
+            "detail": "Citizen-confirmed rescue pin saved. No district comparison available.",
+            "status": "insufficient",
+            "sources": []
+          },
+          {
+            "kind": "warning",
+            "detail": "No applicable report-time evidence available.",
+            "status": "insufficient",
+            "sources": []
+          },
+          {
+            "kind": "rainfall",
+            "detail": "No applicable report-time evidence available.",
+            "status": "insufficient",
+            "sources": []
+          },
+          {
+            "kind": "water_level",
+            "detail": "No applicable report-time evidence available.",
+            "status": "insufficient",
+            "sources": []
+          }
+        ],
+        "limitations": [
+          "No current applicable monitoring evidence is available; conditions are unknown.",
+          "Local river_level observations unavailable or invalid.",
+          "Local rainfall observations unavailable or invalid.",
+          "No local forecast or official warning cache supplied; no new feed retrieval was attempted."
+        ]
+      },
+      "resources_reviewed": true
+    },
+    "volunteer_guidance": {
+      "state": "succeeded",
+      "resources": [
+        {
+          "reason": "The message reports being trapped by floodwater.",
+          "excerpts": [
+            "We are trapped by floodwater"
+          ],
+          "resource": "Water rescue team",
+          "evidence_ids": [
+            "report:description"
+          ],
+          "confirmation_needed": true
+        }
+      ],
+      "limitations": [
+        "No current applicable monitoring evidence is available; conditions are unknown.",
+        "Local river_level observations unavailable or invalid.",
+        "Local rainfall observations unavailable or invalid.",
+        "No local forecast or official warning cache supplied; no new feed retrieval was attempted."
+      ],
+      "reviewed_at": "2026-11-29T16:43:27.369498+00:00",
+      "generated_at": "2026-11-29T16:43:27.033550+00:00",
+      "assessment_id": "5193dff2-934e-4d49-909a-8d1bb238246a",
+      "evidence_stale": false
+    }
+  },
+  "records": "rolled_back",
+  "provider_calls": 0
+}

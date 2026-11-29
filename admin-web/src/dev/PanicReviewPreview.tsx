@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { AssessmentPanel } from "../features/ai/AssessmentPanel";
+import { parseAssessment } from "../features/ai/assessmentData";
+import missionReview from "../../../dev-mocks/message-mission-reviewed.json";
 import { EvidenceReview } from "../features/ai/EvidenceReview";
 import { parseEvidenceChecks } from "../features/ai/assessmentData";
 import snapshotExamples from "../../../dev-mocks/panic-evidence.json";
@@ -13,11 +16,19 @@ import rerun from "../../../ai-service/evaluation/first-01-rerun-review.json";
 import "../features/ai/AssessmentPanel.css";
 
 import { PriorityPanel, PrioritySelection, type AssignedPriority } from "../features/ai/PriorityReview";
+const missionSource = async () => parseAssessment(missionReview.high_case.assessment);
 
 export default function PanicReviewPreview() {
   const [snapshot, setSnapshot] = useState("example");
   const [override, setOverride] = useState<AssignedPriority | "">("");
   const [reason, setReason] = useState("");
+  if (new URLSearchParams(window.location.search).get("case") === "MISSION-reviewed") {
+    return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
+      <h1>Reviewed mission preparation</h1>
+      <p>Captured synthetic database result · No live model call</p>
+      <AssessmentPanel reference="synthetic-mission" source={missionSource} report={missionReview.high_case.original} />
+    </main>;
+  }
   if (new URLSearchParams(window.location.search).get("case") === "FIRST-01-live") {
     const form = firstLiveCases.find(entry => entry.id === rerun.case)!.report;
     return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>

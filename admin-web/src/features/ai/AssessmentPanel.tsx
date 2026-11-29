@@ -5,8 +5,8 @@ import type { Assessment } from './assessmentData';
 import { MessageReview, type ReviewReport } from './MessageReview';
 import './AssessmentPanel.css';
 
-export function AssessmentPanel({ reference, report, revision = 0 }: { reference: string; report?: ReviewReport; revision?: number }) {
-  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} />;
+export function AssessmentPanel({ reference, report, revision = 0, source = loadAssessment }: { reference: string; report?: ReviewReport; revision?: number; source?: typeof loadAssessment }) {
+  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} source={source} />;
 }
 function Lines({ items }: { items: string[] }) {
   return items.length ? <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="ai-muted">None provided.</p>;
@@ -14,18 +14,18 @@ function Lines({ items }: { items: string[] }) {
 function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] }) {
   return <div className="ai-sources">{excerpts.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}{ids.length > 0 && <small>Evidence: {ids.join(', ')}</small>}</div>;
 }
-function AssessmentContent({ reference, report }: { reference: string; report?: ReviewReport }) {
+function AssessmentContent({ reference, report, source }: { reference: string; report?: ReviewReport; source: typeof loadAssessment }) {
   const [data, setData] = useState<Assessment>();
   const [refresh, setRefresh] = useState(0), [busy, setBusy] = useState(false), [reviewError, setReviewError] = useState(''), [note, setNote] = useState('');
   const noteId = useId();
   useEffect(() => {
     const controller = new AbortController();
     setData(undefined);
-    void loadAssessment(reference, AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]))
+    void source(reference, AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]))
       .then(result => { if (!controller.signal.aborted) setData(result); })
       .catch(() => { if (!controller.signal.aborted) setData({ state: 'unavailable' }); });
     return () => controller.abort();
-  }, [reference, refresh]);
+  }, [reference, refresh, source]);
   useEffect(() => {
     if (!data || (data.state !== 'queued' && data.state !== 'processing')) return;
     const timer = window.setTimeout(() => { if (document.visibilityState !== 'hidden') setRefresh(value => value + 1); }, 15_000);
