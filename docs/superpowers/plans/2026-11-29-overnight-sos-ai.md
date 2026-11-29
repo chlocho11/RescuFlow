@@ -31,6 +31,12 @@ The simplified FIRST-01 call was consumed. It returned a faithful English summar
 
 ## Pending external acceptance
 
+## Resumed local verification, 30 November
+
+- [x] Share the controlled FIRST-02 to FIRST-04 extraction results between Python checks and Admin previews.
+- [x] Verify each case at phone width. Check the 3–5 people range, ambiguous shop with unknown depth, and secondhand rising water with no reported injury.
+- [x] Run relevant regressions, update the morning report and commit the completed increment locally.
+
 FIRST-02 through FIRST-04 have controlled offline examples. Fresh model inference requires a separately approved batch. The message-only extractor remains an evaluation path. Replacing the broader saved-SOS assessment requires a coordinated contract migration and worker integration followed by end-to-end acceptance.
 
 ## Resume point

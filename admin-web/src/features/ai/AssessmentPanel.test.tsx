@@ -10,6 +10,33 @@ import PanicReviewPreview from '../../dev/PanicReviewPreview';
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('../../../../user-web/src/lib/supabase', () => ({ supabase: { rpc } }));
 const assessmentId = '00000000-0000-4000-8000-000000000001';
+it.each([
+  ['FIRST-02', '3–5 people', 'Five people are upstairs', 'Pls hlep, ada 5ppl'],
+  ['FIRST-03', 'In front of shop M', 'We cannot tell how deep the water is', 'Dua org tunggu'],
+  ['FIRST-04', 'No one is hurt', 'A neighbour says the water outside is rising, but I cannot see it', 'Kami 3 org. Jiran msg'],
+])('shows %s as a controlled offline extraction with original evidence', async (id, detail, summary, original) => {
+  const previous = window.location.href;
+  window.history.replaceState(null, '', `?case=${id}`);
+  try {
+    render(<PanicReviewPreview />);
+    expect(screen.getByText(`${id} · Controlled offline example · Model inference pending`)).toBeVisible();
+    const review = screen.getByRole('region', { name: 'Rescue details' });
+    expect(within(review).getAllByText(new RegExp(detail)).length).toBeGreaterThan(0);
+    expect(within(review).getByText(new RegExp(summary))).toBeVisible();
+    expect(screen.getByText('Needs Admin review')).toBeVisible();
+    expect(screen.queryByRole('region', { name: 'Evidence check' })).toBeNull();
+    if (id === 'FIRST-02') expect(screen.getByText('Group size differs')).toBeVisible();
+    if (id === 'FIRST-03') {
+      const depth = within(review).getByText('Water depth').parentElement!;
+      expect(within(depth).getByText('Unknown')).toBeVisible();
+      expect(within(depth).getByText('Depth comparison unavailable')).toBeVisible();
+    }
+    await userEvent.click(screen.getByText('View original message'));
+    expect(screen.getByText(new RegExp(original))).toBeVisible();
+  } finally {
+    window.history.replaceState(null, '', previous);
+  }
+});
 it('shows the corrected FIRST-01 message depth alongside its broader form selection', async () => {
   const previous = window.location.href;
   window.history.replaceState(null, '', '?case=FIRST-01');

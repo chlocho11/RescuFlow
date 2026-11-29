@@ -1,0 +1,141 @@
+{
+  "FIRST-02": {
+    "summary": "Please help. Five people are upstairs. Grandmother has difficulty walking. We need evacuation.",
+    "reported_facts": [
+      {
+        "field": "people",
+        "value": "5",
+        "excerpts": [
+          "5ppl"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "location_clue",
+        "value": "Upstairs",
+        "excerpts": [
+          "tingkat atas"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "extra_help",
+        "value": "Grandmother has difficulty walking",
+        "excerpts": [
+          "Nenek susah jln"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "emergency",
+        "value": "Evacuation",
+        "excerpts": [
+          "Need evac"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "unknowns": [],
+    "resource_recommendations": [],
+    "context_assessment": [],
+    "clarification_questions": [],
+    "limitations": [
+      "No current monitoring evidence."
+    ]
+  },
+  "FIRST-03": {
+    "summary": "Two people are waiting in front of shop M. We cannot tell how deep the water is. The sign is unclear.",
+    "reported_facts": [
+      {
+        "field": "people",
+        "value": "2",
+        "excerpts": [
+          "Dua org"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "location_clue",
+        "value": "In front of shop M",
+        "excerpts": [
+          "dpn kedai M"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "water_level",
+        "value": "Unknown",
+        "excerpts": [
+          "Cant tell how deep"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "unknowns": [],
+    "resource_recommendations": [],
+    "context_assessment": [],
+    "clarification_questions": [],
+    "limitations": [
+      "No current monitoring evidence."
+    ]
+  },
+  "FIRST-04": {
+    "summary": "There are three of us. A neighbour says the water outside is rising, but I cannot see it from here. No one is hurt.",
+    "reported_facts": [
+      {
+        "field": "people",
+        "value": "3",
+        "excerpts": [
+          "Kami 3 org"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "situation",
+        "value": "A neighbour reports rising water outside. The reporter cannot see it.",
+        "excerpts": [
+          "Jiran msg air luar naik, tapi sy tak nampak dari sini"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      },
+      {
+        "field": "situation",
+        "value": "No one is hurt",
+        "excerpts": [
+          "No one hurt"
+        ],
+        "evidence_ids": [
+          "report:description"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "unknowns": [],
+    "resource_recommendations": [],
+    "context_assessment": [],
+    "clarification_questions": [],
+    "limitations": [
+      "No current monitoring evidence."
+    ]
+  }
+}
