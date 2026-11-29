@@ -81,7 +81,7 @@ function AssessmentContent({ reference, report }: { reference: string; report?: 
         {reviewError && <p role="alert">{reviewError}</p>}
       </div>
       <div><h3>Limitations</h3><Lines items={ready.assessment.limitations} /></div>
-      <details><summary>Generation details</summary><p>{ready.provenance.provider} · {ready.provenance.model}</p><p>Generated: <time dateTime={ready.provenance.generated_at}>{ready.provenance.generated_at}</time></p><p>Report version {ready.input_version} · Schema {ready.provenance.schema_version} · Prompt {ready.provenance.prompt_version}</p><p>Duration: {ready.provenance.duration_ms} ms · Tokens: {ready.provenance.token_usage.total_tokens ?? 'Unavailable'}</p><small>Input hash: {ready.provenance.input_hash}</small></details>
+      <details><summary>Generation details</summary>{ready.provenance.extraction_contract && <p>Extraction contract: {ready.provenance.extraction_contract}</p>}<p>{ready.provenance.provider} · {ready.provenance.model}</p><p>Generated: <time dateTime={ready.provenance.generated_at}>{ready.provenance.generated_at}</time></p><p>Report version {ready.input_version} · Schema {ready.provenance.schema_version} · Prompt {ready.provenance.prompt_version}</p><p>Duration: {ready.provenance.duration_ms} ms · Tokens: {ready.provenance.token_usage.total_tokens ?? 'Unavailable'}</p><small>Input hash: {ready.provenance.input_hash}</small></details>
     </>}
     <button type="button" className="ai-refresh" onClick={() => { setReviewError(''); setRefresh(value => value + 1); }} disabled={busy}>Refresh assessment</button>
   </section>;

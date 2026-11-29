@@ -27,10 +27,11 @@ from tests.helpers import FixtureProvider
 
 
 @contextmanager
-def local_service(provider):
+def local_service(provider, assessment_mode=None):
     token = secrets.token_urlsafe(32)
+    options = {"assessment_mode": assessment_mode} if assessment_mode else {}
     app = create_app(token=token, expires_at=datetime.now(timezone.utc) + timedelta(minutes=2),
-                     provider=provider)
+                     provider=provider, **options)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         sock.listen()

@@ -1,0 +1,183 @@
+{
+  "original": {
+    "description": "TEST ONLY - Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+    "people": 4,
+    "emergency": "Trapped by floodwater",
+    "waterLevel": "Knee to waist",
+    "extraHelp": [
+      "Child"
+    ],
+    "reportedUrgency": null,
+    "location": {
+      "address": "Klang, Selangor",
+      "confirmed": true,
+      "point": {
+        "lat": 3.041582,
+        "lng": 101.442338
+      }
+    }
+  },
+  "assessment": {
+    "state": "succeeded",
+    "assessment": {
+      "summary": "Help, we are 4 people trapped inside a house. The water is up to our knees. One child is with us.",
+      "unknowns": [],
+      "conflicts": [],
+      "limitations": [
+        "Local river_level observations unavailable or invalid.",
+        "Local rainfall observations unavailable or invalid.",
+        "Monitoring evidence is retained for Admin review. The model processes only the SOS message."
+      ],
+      "reported_facts": [
+        {
+          "field": "people",
+          "value": "4",
+          "excerpts": [
+            "4 org"
+          ],
+          "evidence_ids": [
+            "report:description"
+          ]
+        },
+        {
+          "field": "water_level",
+          "value": "knee-deep",
+          "excerpts": [
+            "Air smpai lutut"
+          ],
+          "evidence_ids": [
+            "report:description"
+          ]
+        },
+        {
+          "field": "extra_help",
+          "value": "1 child",
+          "excerpts": [
+            "One kid with us"
+          ],
+          "evidence_ids": [
+            "report:description"
+          ]
+        },
+        {
+          "field": "situation",
+          "value": "trapped inside a house",
+          "excerpts": [
+            "trperang dlm rumah"
+          ],
+          "evidence_ids": [
+            "report:description"
+          ]
+        }
+      ],
+      "context_assessment": [],
+      "clarification_questions": [],
+      "resource_recommendations": []
+    },
+    "error_code": null,
+    "provenance": {
+      "model": "controlled-fixture",
+      "provider": "openai",
+      "input_hash": "1986526d3fd2acbda37df88a46974a935235e8b3a7caa752e6079bd0a2614250",
+      "duration_ms": 0,
+      "token_usage": {
+        "input_tokens": 10,
+        "total_tokens": 30,
+        "output_tokens": 20
+      },
+      "evidence_ids": [
+        "TEST-river",
+        "TEST-rain",
+        "TEST-warning"
+      ],
+      "generated_at": "2026-11-29T16:23:38.190258+00:00",
+      "prompt_version": "sos-v2",
+      "schema_version": "1",
+      "extraction_contract": "message-extraction-v1",
+      "provider_input_hash": "8affd45cb2db6c34b204ee19aac1f74efd2df50166051313d9c9f415611bfc64"
+    },
+    "assessment_id": "3782518c-dea2-4114-a6ad-0258d84bf599",
+    "input_version": 1,
+    "evidence_stale": true,
+    "evidence_bundle": {
+      "items": [
+        {
+          "id": "TEST-river",
+          "kind": "river_level",
+          "unit": "m",
+          "scope": "Klang",
+          "value": 4.4,
+          "source": "Synthetic river gauge",
+          "issued_at": null,
+          "fetched_at": "2026-11-29T02:41:00Z",
+          "historical": false,
+          "observed_at": "2026-11-29T02:39:00Z",
+          "valid_until": null
+        },
+        {
+          "id": "TEST-rain",
+          "kind": "rainfall",
+          "unit": "mm/hour",
+          "scope": "Klang",
+          "value": 34.0,
+          "source": "Synthetic rain gauge",
+          "issued_at": null,
+          "fetched_at": "2026-11-29T02:41:00Z",
+          "historical": false,
+          "observed_at": "2026-11-29T02:38:00Z",
+          "valid_until": null
+        },
+        {
+          "id": "TEST-warning",
+          "kind": "warning",
+          "unit": null,
+          "scope": "Klang",
+          "value": "Heavy rain warning",
+          "source": "Synthetic weather bulletin",
+          "issued_at": "2026-11-29T02:30:00Z",
+          "fetched_at": "2026-11-29T02:40:00Z",
+          "historical": false,
+          "observed_at": null,
+          "valid_until": "2026-11-29T03:30:00Z"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "location",
+          "detail": "Citizen-confirmed rescue pin saved. No district comparison available.",
+          "status": "insufficient",
+          "sources": []
+        },
+        {
+          "kind": "warning",
+          "detail": "Heavy rain warning · Klang",
+          "status": "supporting",
+          "sources": [
+            "Synthetic weather bulletin · 2026-11-29T02:30:00Z to 2026-11-29T03:30:00Z"
+          ]
+        },
+        {
+          "kind": "rainfall",
+          "detail": "34 mm/hour measured nearby · supports nearby rainfall only",
+          "status": "supporting",
+          "sources": [
+            "Synthetic rain gauge · TEST-rain · 0.6 km · 2026-11-29T02:38:00Z"
+          ]
+        },
+        {
+          "kind": "water_level",
+          "detail": "4.4 m measured nearby · below station warning level 4.5 m",
+          "status": "insufficient",
+          "sources": [
+            "Synthetic river gauge · TEST-river · 0.3 km · 2026-11-29T02:39:00Z"
+          ]
+        }
+      ],
+      "limitations": [
+        "Local river_level observations unavailable or invalid.",
+        "Local rainfall observations unavailable or invalid."
+      ]
+    },
+    "resources_reviewed": false
+  }
+}

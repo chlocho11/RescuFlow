@@ -67,6 +67,8 @@ function completed(row: Record<string, unknown>) {
       resource_recommendations: list(ai.resource_recommendations, resource), limitations: texts(ai.limitations),
     },
     provenance: {
+      extraction_contract: provenance.extraction_contract === undefined ? undefined : text(provenance.extraction_contract, 100),
+      provider_input_hash: provenance.provider_input_hash === undefined ? undefined : text(provenance.provider_input_hash, 200),
       provider: text(provenance.provider, 100), model: text(provenance.model, 200), schema_version: text(provenance.schema_version, 100), prompt_version: text(provenance.prompt_version, 100), input_hash: text(provenance.input_hash, 200), evidence_ids: texts(provenance.evidence_ids), generated_at: timestamp(provenance.generated_at), duration_ms: count(provenance.duration_ms),
       token_usage: { input_tokens: usage.input_tokens === null ? null : count(usage.input_tokens), output_tokens: usage.output_tokens === null ? null : count(usage.output_tokens), total_tokens: usage.total_tokens === null ? null : count(usage.total_tokens) },
     },
