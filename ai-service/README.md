@@ -9,7 +9,7 @@ Area briefings and provider-quality evaluation remain unimplemented in this slic
 
 **Build first:** Turn a multilingual, panic-typed SOS and its form selections into one readable case review. One assessment produces a faithful English cleanup and structured facts. Preserve uncertainty, group counts and ambiguous landmarks. Keep the Citizen's original wording available to Admin.
 
-**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → one AI pass cleans the message and extracts urgency signals → a trusted rules engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, the case remains available for manual review with priority unassessed.
+**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → trusted checks gather local flood evidence → one AI pass cleans the message, extracts urgency signals and explains how the evidence aligns → a trusted rules engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, the case remains available for manual review with priority unassessed.
 
 ### One Rescue details card (requested design)
 
@@ -26,6 +26,21 @@ Show one row per category. Merge matching facts into one value. Include details 
 
 In this synthetic example the form says 6 and the message says “8ppl”. The card displays the lowest and highest reported counts as a single range. Two matching mentions of a child produce one entry; the child and older adult are already included in the group total. A confirmed pin and a vague landmark can coexist. A nearby river reading cannot supply a missing household water depth.
 
+### Report validity review before Admin approval (planned)
+
+Help Admin identify possible false or mistaken reports by comparing the SOS with independent evidence at the submitted pin and report time. Trusted code checks distance, geographic coverage and time windows; the AI summarises the findings for the approval card.
+
+| Check | What Admin should see |
+| --- | --- |
+| Reported location | Compare an identifiable place in the message with the submitted pin. Show a concrete discrepancy when reliable location data places them in different areas. An ambiguous landmark such as “KK” remains unconfirmed. |
+| Official flood or heavy-rain warning | Check whether an official warning covers the pin and was active when the SOS was submitted. Include its area and validity period. |
+| Rainfall and river observations | Show relevant nearby measured rainfall or a river warning-threshold crossing, with station distance and observation time. Keep forecasts separately labelled. River readings cannot establish water depth at a house. |
+| Flood-risk coverage | When an authorised risk layer is available, show whether the pin falls inside a mapped risk area. Treat mapped susceptibility as background context; current flooding needs separate evidence. |
+
+Show a short **Evidence check** beside the approval action. Use **Supporting evidence** for relevant corroboration, **Discrepancy to review** for a specific opposing fact, and **Insufficient evidence** for missing, stale or inconclusive coverage. Keep mixed findings visible together. For example, “Heavy rain measured nearby; landmark unconfirmed.” Let Admin expand the sources and timestamps.
+
+A warning or heavy rain can support local plausibility without verifying the individual SOS. Flash flooding can occur outside mapped risk areas and before a warning is issued. An absent warning, dry nearby gauge or missing feed must never label a report fake, automatically reject it or lower rescue priority. Keep urgency separate from corroboration. Admin makes the approval decision in the same one-way flow.
+
 ### Implemented and verified locally with controlled AI output
 
 - **Citizen SOS → Admin review.** One assessment cleans multilingual panic typing and extracts the people, situation, location clues, water depth and support needs. The app merges those details with form selections. Admin can expand the original wording. The current pilot can display unknowns and reviewer prompts. These are internal to Admin.
@@ -37,7 +52,7 @@ In this synthetic example the form says 6 and the message says “8ppl”. The c
 | Where | Next capability |
 | --- | --- |
 | Admin landmark suggestions | Lead with a concrete candidate when a place search around the confirmed SOS pin supports it. For “in front of KK”, a returned nearby KK Mart could appear as **Possible match · KK Mart, [branch] · [distance] from pin**. Show the actual returned name and distance. Keep the Citizen's wording and pin intact. If several branches fit, show the nearest plausible options. If none fits or search is unavailable, show “Landmark unconfirmed” and continue review using the submitted pin. |
-| Admin flood context | Connect the worker to the forecast and official-warning caches. |
+| Admin flood context | Complete the location-and-time evidence checks above, connect forecast and official-warning caches, and integrate flood-risk coverage when available. |
 | Admin queue | Assign a proposed priority from extracted urgency signals using one trusted, explainable rules engine. Show the reasons alongside the approval action. Priority rules and their evaluation remain pending. |
 | Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
 | Citizen submission integration | Automatically queue saved submissions. The current pilot explicitly queues synthetic reports. |
