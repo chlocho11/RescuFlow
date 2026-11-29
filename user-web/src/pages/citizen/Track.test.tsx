@@ -22,7 +22,8 @@ it("clears the previous person's records as soon as the UID changes", async () =
   view.rerender(<MemoryRouter><Track dataSource={source} /></MemoryRouter>);
   expect(screen.queryByText("First account request")).not.toBeInTheDocument();
   await act(async () => resolve.get("B")!({ status: "ready", records: [] }));
-  expect(screen.getByText("No active request")).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: "Request filters" })).toBeVisible();
+  expect(screen.queryByText("No active request")).toBeNull();
 });
 
 it("shows new requests and each stored mission stage automatically", async () => {
@@ -37,7 +38,8 @@ it("shows new requests and each stored mission stage automatically", async () =>
   readRequests.mockResolvedValue({ data: [], error: null });
   const view = render(<MemoryRouter><Track /></MemoryRouter>);
   await act(async () => {});
-  expect(screen.getByText("No active request")).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: "Request filters" })).toBeVisible();
+  expect(screen.queryByRole("link", { name: "Request rescue" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Refresh requests" })).not.toBeInTheDocument();
   readRequests.mockImplementation(async () => ({ data: [row], error: null }));
   const advance = () => act(async () => { await vi.advanceTimersByTimeAsync(trackingUpdateIntervalMs); });

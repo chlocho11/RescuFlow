@@ -15,10 +15,7 @@
 .track-status.is-cancelled { color:#424c54; background:#e9ecef; }
 .track-request-row > svg { flex-shrink:0; color:#526674; }
 .track-empty { text-align:center; padding:34px 8px; }
-.track-empty > svg { color:#65717c; margin-bottom:18px; }
-.track-empty h2 { font-size:22px; margin:0 0 12px; }
 .track-empty p { font-size:15px; line-height:1.5; color:#46535d; margin-bottom:24px; }
-.track-empty .sos-submit { text-decoration:none; }
 .track-page button:focus-visible,.track-page a:focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:3px; }
 @media(max-width:350px) { .track-page { padding-inline:16px; } .track-request-row { padding:14px; gap:7px; } .track-status { max-width:80px; font-size:10px; } }
 

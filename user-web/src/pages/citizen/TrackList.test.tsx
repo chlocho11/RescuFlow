@@ -13,4 +13,8 @@ it("filters history without hiding active requests and opens the selected record
   expect(screen.getByText("Awaiting Volunteer")).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: /Active example/ }));
   expect(onOpen).toHaveBeenCalledWith(records[0]);
+  await userEvent.click(screen.getByRole("button", { name: "Rejected" }));
+  expect(screen.getByRole("button", { name: "Rejected" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByText("No matching requests")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Request rescue" })).toBeNull();
 });
