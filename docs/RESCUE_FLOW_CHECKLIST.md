@@ -1,3 +1,9 @@
+# FIRST-01 real provider result — 29 November 2026
+
+One synthetic assessment call to `gpt-5.4-mini-2026-03-17` returned HTTP 200 in a 9.0-second assessment run. Usage was 1,122 uncached input and 269 output tokens, or US$0.002052 at standard pre-tax rates. No retries.
+
+**Failed acceptance.** The model extracted four people, a child and entrapment, with no count conflict. It copied the panic-typed message into the cleaned summary, substituted the form’s “Knee to waist” for the message’s knee-level depth, and cited `report` instead of `report:description`. Semantic validation rejected the output. This was an evaluation run without a saved rescue case. Next: reproduce the failure offline and check cleanup, citation constraints and separation of form selections from extracted facts before requesting a second live run.
+
 # FIRST-01 offline preflight — 29 November 2026
 
 Verified that the real assessment adapter serialized the exact FIRST-01 fixture with the pinned mini model, strict structured output, storage disabled and a 5,000-token output ceiling. The in-memory HTTP transport captured one 6,718-byte request. This measures bytes only. Actual model output, token usage, cost and quality are pending the live test.
