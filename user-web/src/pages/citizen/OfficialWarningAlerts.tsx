@@ -1,5 +1,4 @@
 import { CircleAlert, MapPin, RefreshCw } from "lucide-react";
-import { useId } from 'react';
 import type { OfficialWarningFeed } from './officialWeatherWarnings';
 import { homeAreas, type HomeArea } from './homeAreas';
 import { notificationTime } from './notificationData';
@@ -13,7 +12,6 @@ function warningPriority(title: string) {
 }
 
 export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeArea; feed: OfficialWarningFeed | null; onRetry(): void }) {
-  const historyHeading = useId();
   const district = area === 'Kuala Lumpur' ? 'Kuala Lumpur' : homeAreas[area].district;
   const refreshLabel = feed?.refreshing ? "Refreshing…" : feed?.status === "unavailable" ? "Retry official warnings" : "Refresh latest";
   return <section className="official-weather-section" aria-label="Official weather warnings">
@@ -36,15 +34,6 @@ export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeAre
       </li>)}</ul>}
     <small>MET Malaysia · data.gov.my</small>
     <UpdatedAt value={feed?.fetchedAt} />
-    </div>
-    <div className="official-weather-history">
-      <h3 id={historyHeading}>Previous warnings</h3>
-      {feed?.previousEntries?.length ? <ul aria-labelledby={historyHeading}>
-        {feed.previousEntries.map(warning => <li key={warning.id}>
-          <strong>{/^continuous rain/i.test(warning.title) ? 'Continuous rain warning' : 'Thunderstorms warning'}</strong>
-          <small>{area} · Valid until <time dateTime={warning.validTo}>{notificationTime(warning.validTo)}</time></small>
-        </li>)}
-      </ul> : feed?.status === 'ready' && <p className="official-weather-status">No previous warnings recorded.</p>}
     </div>
   </section>;
 }
