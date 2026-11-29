@@ -18,6 +18,8 @@
 .side-navigation footer button { border:0; background:transparent; font-family:inherit; cursor:pointer; text-align:left; }
 .side-navigation footer a,.side-navigation footer button { width:100%; margin-bottom:8px; padding-inline:14px; border:1px solid #dedede; border-radius:14px; background:#fff; }
 .side-navigation footer .side-navigation-signout { color:var(--rf-blue-strong); }
+.side-navigation footer a[href="tel:999"] { color:#fff; background:#b72435; border-color:#b72435; font-weight:700; }
+.side-navigation footer a[href="tel:999"]:is(:hover,:active) { background:#971d2b; border-color:#971d2b; }
 .side-navigation footer button:disabled { opacity:.65; cursor:wait; }
 .side-navigation footer p { font-size:1rem; line-height:1.5; color:#242424; }
 .side-navigation :is(a,button):focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:2px; border-radius:8px; }

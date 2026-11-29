@@ -1,7 +1,6 @@
-import { Backpack, ChevronRight, HeartPulse, Waves } from "lucide-react";
+import { Backpack, HeartPulse, Waves } from "lucide-react";
 import { useState } from "react";
-import { navigationOrigin } from "../../app/navigation";
-import { Link, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import { MobilePage } from "../../app/layouts/MobilePage";
 
 const stages = [
@@ -38,7 +37,6 @@ export function Preparedness() {
     <section className="preparedness-guidance" id="preparedness-guidance" aria-labelledby="preparedness-stage">
       <h2 className="ios-prepared-title" id="preparedness-stage">{stage} a flood</h2>
       <ul className="ios-inset-group ios-guidance">{content[stage].map((item, index) => <li key={item}><span aria-hidden="true">{index + 1}</span><p>{item}</p></li>)}</ul>
-      <Link className="ios-prepared-contact" to={volunteer ? "/volunteer/contacts" : "/contacts"} state={navigationOrigin(location)}>Emergency contacts <ChevronRight size={18} /></Link>
       <p className="ios-footer-copy">General draft guidance. Content and official references require verification before release. This is not a recovery or aid application.</p>
     </section>
   </MobilePage>;

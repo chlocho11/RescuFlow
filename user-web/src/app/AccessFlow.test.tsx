@@ -227,11 +227,11 @@ it("preserves Profile through guest role selection", async () => {
   expect(screen.getByRole("link", { name: "Sign up" })).toHaveAttribute("href", expect.stringContaining("returnTo=%2Fprofile"));
 });
 
-it("keeps Volunteer navigation on shared information destinations", async () => {
+it("keeps Volunteer navigation on Preparedness without an Emergency contacts link", async () => {
   open("/volunteer/preparedness");
-  await userEvent.click(await screen.findByRole("link", { name: "Emergency contacts" }));
+  expect(await screen.findByRole("heading", { name: "Preparedness" })).toBeInTheDocument();
   expect(screen.getByRole("navigation", { name: "Volunteer navigation" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Back to Preparedness" })).toHaveAttribute("href", "/volunteer/preparedness");
+  expect(screen.queryByRole("link", { name: "Emergency contacts" })).not.toBeInTheDocument();
 });
 
 it.each([['pending', 'Application submitted'], ['rejected', 'Application not approved']])('keeps %s Volunteers out of Home after sign-in', async (status, heading) => {
