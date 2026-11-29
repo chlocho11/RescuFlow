@@ -6,6 +6,7 @@ import { MessageReview, type ReviewReport } from "../features/ai/MessageReview";
 import fixture from "../../../dev-mocks/panic-review.json";
 import firstLiveCases from "../../../ai-service/evaluation/first-live.json";
 import corrected from "../../../dev-mocks/first-01-corrected.json";
+import replay from "../../../dev-mocks/first-01-simple-replay.json";
 import rerun from "../../../ai-service/evaluation/first-01-rerun-review.json";
 import "../features/ai/AssessmentPanel.css";
 
@@ -32,7 +33,9 @@ export default function PanicReviewPreview() {
       </section>
     </main>;
   }
-  const first = new URLSearchParams(window.location.search).get("case") === "FIRST-01"
+  const selected = new URLSearchParams(window.location.search).get("case");
+  const liveReplay = selected === "FIRST-01-simple-live";
+  const first = liveReplay || selected === "FIRST-01"
     ? firstLiveCases.find(entry => entry.id === "FIRST-01") : undefined;
   const { description, people, emergency, water_level, extra_help, reported_urgency } = first?.report ?? fixture.report;
   const report: ReviewReport = { description, people, emergency, waterLevel: water_level,
@@ -40,14 +43,14 @@ export default function PanicReviewPreview() {
   return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
     <header>
       <h1>SOS review</h1>
-      <p>{first ? "FIRST-01 · Offline message extraction and app comparison" : "Local pilot · Synthetic report, simulated monitoring data and controlled AI response"}</p>
+      <p>{liveReplay ? "FIRST-01 · Live response rejected at submission · Offline replay passed" : first ? "FIRST-01 · Offline message extraction and app comparison" : "Local pilot · Synthetic report, simulated monitoring data and controlled AI response"}</p>
       {!first && <label>Monitoring snapshot <select value={snapshot} onChange={e => setSnapshot(e.target.value)}>
         <option value="example">Example observations</option><option value="missing">No monitoring data</option>
       </select></label>}
     </header>
     <PriorityPanel level="high" reason={"The Citizen selected \u201cTrapped by floodwater\u201d."} />
     <section className="ai-assessment" aria-label="AI case assessment">
-      <MessageReview report={report} assessment={first ? corrected : fixture.assessment} />
+      <MessageReview report={report} assessment={liveReplay ? replay : first ? corrected : fixture.assessment} />
       {!first && <EvidenceReview checks={parseEvidenceChecks(snapshot === "missing" ? snapshotExamples.unavailable_checks : snapshotExamples.checks)} />}
     </section>
     <section className="admin-priority-panel" aria-label="Preview review controls">

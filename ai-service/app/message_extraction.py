@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, ValidationError
 
-from app.assessment import AssessmentError, canonical_hash, redact, validate_assessment
+from app.assessment import AssessmentError, NUMBER_WORDS, canonical_hash, redact, validate_assessment
 from app.contracts import AssessmentRequest, StrictModel, Text, Texts
 
 
@@ -31,6 +31,24 @@ For example, "air sampai buku lali" supports "ankle-deep" with excerpt "air samp
 Omit unstated fields. Return only the summary and reported facts."""
 
 
+def normalize_group_fact(fact, message):
+    if fact.field != "people":
+        return fact
+    total = re.fullmatch(r"(\d+)\s+(?:people|persons?)", fact.value.strip(), re.I)
+    if total:
+        return fact.model_copy(update={"value": total[1]})
+    subgroup = re.fullmatch(r"(\d+)\s+(?:child|children|kids?)", fact.value.strip(), re.I)
+    if subgroup:
+        # Only accept an explicit statement that the children are with the group.
+        # Keep the actual quote for normal source validation below.
+        for excerpt in fact.excerpts:
+            statement = re.fullmatch(r"(\w+)\s+(?:child|children|kids?)\s+with us", excerpt, re.I)
+            if (statement and NUMBER_WORDS.get(statement[1].lower(), statement[1]) == subgroup[1]
+                    and excerpt in [part.strip() for part in re.split(r"[.!?\n]", message)]):
+                return fact.model_copy(update={"field": "extra_help"})
+    return fact
+
+
 async def assess_message(description, provider):
     started = time.monotonic()
     if not isinstance(description, str) or not description.strip() or len(description) > 6000:
@@ -52,6 +70,7 @@ async def assess_message(description, provider):
         result = MessageExtraction.model_validate(raw)
         facts = []
         for fact in result.reported_facts:
+            fact = normalize_group_fact(fact, message)
             if not all(quote.strip() for quote in fact.excerpts):
                 raise ValueError("empty excerpt")
             if fact.field == "water_level" and re.search(r"\b(?:air\s+s[a]?mpai|lutut|pinggang|buku\s+lali|dada)\b", fact.value, re.I):

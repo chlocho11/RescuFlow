@@ -26,6 +26,19 @@ def message():
                 if row["id"] == "FIRST-01")
 
 
+def test_simplified_live_output_replay():
+    raw = json.loads(read("ai-service/evaluation/first-01-simple-live.json")["returned_text"])
+    card = asyncio.run(assess_message(message(), FixtureProvider(raw)))["assessment"]
+    assert card["summary"] == raw["summary"]
+    assert [(f["field"], f["value"]) for f in card["reported_facts"]] == [
+        ("people", "4"), ("water_level", "knee-deep"), ("extra_help", "1 child"),
+        ("situation", "trapped inside a house")]
+    assert card == read("dev-mocks/first-01-simple-replay.json")
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        asyncio.run(assess_message(message().replace("One kid with us", "There is no One kid with us"),
+                                   FixtureProvider(raw)))
+
+
 def test_message_only_request_and_card_shape():
     corrected = read("dev-mocks/first-01-corrected.json")
     provider = FixtureProvider(model_projection(corrected))

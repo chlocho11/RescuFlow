@@ -1,0 +1,53 @@
+{
+  "summary": "Help, we are 4 people trapped inside a house. The water is up to our knees. One child is with us.",
+  "reported_facts": [
+    {
+      "field": "people",
+      "value": "4",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "4 org"
+      ]
+    },
+    {
+      "field": "water_level",
+      "value": "knee-deep",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "Air smpai lutut"
+      ]
+    },
+    {
+      "field": "extra_help",
+      "value": "1 child",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "One kid with us"
+      ]
+    },
+    {
+      "field": "situation",
+      "value": "trapped inside a house",
+      "evidence_ids": [
+        "report:description"
+      ],
+      "excerpts": [
+        "trperang dlm rumah"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "unknowns": [],
+  "clarification_questions": [],
+  "context_assessment": [],
+  "resource_recommendations": [],
+  "limitations": [
+    "No current monitoring evidence."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "case": "FIRST-01",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "attempts": 1,
+  "cost_usd": "0.00078825",
+  "input_token_allowance": 2768,
+  "estimated_max_usd": "0.024576",
+  "status": "invalid_output",
+  "http_status": 200,
+  "returned_text": "{\"summary\":\"Help, we are 4 people trapped inside a house. The water is up to our knees. One child is with us.\",\"reported_facts\":[{\"field\":\"people\",\"value\":\"4 people\",\"excerpts\":[\"4 org\"]},{\"field\":\"water_level\",\"value\":\"knee-deep\",\"excerpts\":[\"Air smpai lutut\"]},{\"field\":\"people\",\"value\":\"1 child\",\"excerpts\":[\"One kid with us\"]},{\"field\":\"situation\",\"value\":\"trapped inside a house\",\"excerpts\":[\"trperang dlm rumah\"]}]}",
+  "input_tokens": 313,
+  "output_tokens": 123,
+  "cached_tokens": 0
+}

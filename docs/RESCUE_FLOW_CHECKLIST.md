@@ -1,3 +1,7 @@
+# Simplified FIRST-01 live evaluation — 30 November 2026
+
+The approved single request returned HTTP 200, used 313 uncached input and 123 output tokens, and cost US$0.00078825 before tax. The English summary and knee-level depth were faithful. Live validation failed on the total formatted as “4 people” and a child subgroup labelled as another total. After a source-checked normalization change, replay of the exact saved output passed offline. All 85 Python checks passed. The Admin preview at `/admin/dev/panic-review?case=FIRST-01-simple-live` displayed four people, one child, both depth sources and their compatibility at 375 × 812 with no horizontal overflow. No paid retry or deployment.
+
 # Overnight AI pilot verification — 29–30 November 2026
 
 Steps 1–3 of the [overnight plan](superpowers/plans/2026-11-29-overnight-sos-ai.md) passed offline. The single-call runner’s default preflight made zero attempts and estimated US$0.024576 maximum at the pilot rates. Controlled FIRST-02 through FIRST-04 cases passed. The combined Python suite passed 84 checks, and all 25 Admin AI checks passed using the local rollback export. FIRST-01’s depth comparison and English example were visible at 375 × 812. Live validation of the simplified contract awaits a fresh one-call budget.
