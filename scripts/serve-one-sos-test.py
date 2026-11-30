@@ -56,8 +56,35 @@ class OneTestProvider:
 
 class BrowserTestStore(SupabaseSubmissionStore):
     reference=None
+    async def read(self,path,params):
+        # Only harmless reads recover automatically. A lost command reply must
+        # never cause a second claim, inference or result write.
+        for attempt in range(3):
+            try:
+                response=await self.client.get(path,params=params)
+                if response.status_code<500:return response
+            except httpx.TransportError:
+                pass
+            if attempt<2:await asyncio.sleep(.25*(attempt+1))
+        raise StoreError('queue_read_connection_unavailable')
+
+    async def pause_intake(self):
+        # Setting false is idempotent, including after a lost HTTP reply.
+        for attempt in range(3):
+            try:
+                response=await self.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton':'eq.true'},
+                    json={'enabled':False},headers={'Prefer':'return=representation'})
+                if response.status_code==200:
+                    rows=response.json()
+                    if isinstance(rows,list) and len(rows)==1 and rows[0].get('enabled') is False:return True
+                if response.status_code in (401,403):return False
+            except (httpx.TransportError,ValueError):
+                pass
+            if attempt<2:await asyncio.sleep(.25*(attempt+1))
+        return False
+
     async def claim(self):
-        response=await self.client.get('/rest/v1/sos_ai_jobs',params={
+        response=await self.read('/rest/v1/sos_ai_jobs',params={
             'select':'reference,report','origin':'eq.submission','state':'eq.queued',
             'order':'created_at.asc,id.asc','limit':'1'})
         if response.status_code!=200:raise StoreError('queue_unavailable')
@@ -106,10 +133,11 @@ async def session(args):
                 if server.started:break
                 await asyncio.sleep(.02)
             if not server.started:raise StoreError('local_service_unavailable')
-            settings=await store.client.get('/rest/v1/sos_ai_submission_settings',params={'select':'enabled','singleton':'eq.true'})
-            pending=await store.client.get('/rest/v1/sos_ai_jobs',params={'select':'id','origin':'eq.submission','state':'in.(queued,processing)','limit':'1'})
+            settings=await store.read('/rest/v1/sos_ai_submission_settings',params={'select':'enabled','singleton':'eq.true'})
+            pending=await store.read('/rest/v1/sos_ai_jobs',params={'select':'id','origin':'eq.submission','state':'in.(queued,processing)','limit':'1'})
             if settings.status_code!=200 or settings.json()!=[{'enabled':False}] or pending.status_code!=200 or pending.json():
                 raise StoreError('existing_processing_requires_review')
+            activated=True  # Also pause if activation succeeds but its reply is lost.
             enabled=await store.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton':'eq.true','enabled':'eq.false'},
                 json={'enabled':True},headers={'Prefer':'return=representation'})
             if enabled.status_code!=200 or len(enabled.json())!=1 or not enabled.json()[0]['enabled']:
@@ -126,15 +154,12 @@ async def session(args):
                     break
                 await asyncio.sleep(5)
             else:state['state']='timed_out'
-        except Exception:
-            state.update(state='stopped',reason='configuration_or_queue_unavailable_no_automatic_retry')
+        except Exception as exc:
+            code=str(exc) if isinstance(exc,StoreError) else type(exc).__name__
+            state.update(state='stopped',reason=code if re.fullmatch(r'[A-Za-z_]{1,80}',code) else 'unexpected_failure')
         finally:
             if activated:
-                try:
-                    paused=await store.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton':'eq.true'},
-                        json={'enabled':False},headers={'Prefer':'return=representation'})
-                    state['intake_paused']=paused.status_code==200 and paused.json()[0]['enabled'] is False
-                except Exception:state['intake_paused']=False
+                state['intake_paused']=await store.pause_intake()
             else:state['intake_paused']=True
             if provider.guard:
                 state['provider']={k:v for k,v in provider.guard.report.items() if k!='returned_text'}

@@ -64,3 +64,77 @@ def test_oversized_trial_request_is_blocked_before_any_paid_attempt():
         finally:
             await provider.close()
     asyncio.run(run())
+
+
+def test_queue_read_recovers_from_transient_disconnect_without_claiming():
+    module=runner()
+    calls=[]
+    async def upstream(request):
+        calls.append(request.method)
+        if len(calls)==1:raise httpx.ReadError('controlled disconnect')
+        return httpx.Response(200,json=[])
+    async def run():
+        async with module.BrowserTestStore('https://test.supabase.co','TEST',project_ref='test',
+                transport=httpx.MockTransport(upstream)) as store:
+            assert await store.claim() is None
+    asyncio.run(run())
+    assert calls==['GET','GET']
+
+
+def test_queue_auth_failure_is_not_retried():
+    module=runner()
+    calls=[]
+    def upstream(request):
+        calls.append(request.method)
+        return httpx.Response(401,json={})
+    async def run():
+        async with module.BrowserTestStore('https://test.supabase.co','TEST',project_ref='test',
+                transport=httpx.MockTransport(upstream)) as store:
+            with pytest.raises(module.StoreError):await store.claim()
+    asyncio.run(run())
+    assert calls==['GET']
+
+
+def test_intake_pause_recovers_from_disconnect_and_confirms_state():
+    module=runner()
+    calls=[]
+    def upstream(request):
+        calls.append(request.method)
+        if len(calls)<3:raise httpx.ReadError('controlled disconnect')
+        return httpx.Response(200,json=[{'enabled':False}])
+    async def run():
+        async with module.BrowserTestStore('https://test.supabase.co','TEST',project_ref='test',
+                transport=httpx.MockTransport(upstream)) as store:
+            assert await store.pause_intake() is True
+    asyncio.run(run())
+    assert calls==['PATCH','PATCH','PATCH']
+
+
+def test_lost_claim_reply_is_never_retried():
+    module=runner()
+    calls=[]
+    def upstream(request):
+        calls.append(request.method)
+        if request.method=='GET':
+            return httpx.Response(200,json=[{'reference':'test','report':{'description':'TEST ONLY help'}}])
+        raise httpx.ReadError('controlled lost command reply')
+    async def run():
+        async with module.BrowserTestStore('https://test.supabase.co','TEST',project_ref='test',
+                transport=httpx.MockTransport(upstream)) as store:
+            with pytest.raises(module.StoreError):await store.claim()
+    asyncio.run(run())
+    assert calls==['GET','POST']
+
+
+def test_pause_failure_is_explicit_and_bounded():
+    module=runner()
+    calls=[]
+    def upstream(request):
+        calls.append(request.method)
+        return httpx.Response(503,json={})
+    async def run():
+        async with module.BrowserTestStore('https://test.supabase.co','TEST',project_ref='test',
+                transport=httpx.MockTransport(upstream)) as store:
+            assert await store.pause_intake() is False
+    asyncio.run(run())
+    assert calls==['PATCH']*3
