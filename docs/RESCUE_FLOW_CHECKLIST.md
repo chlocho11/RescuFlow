@@ -1,3 +1,9 @@
+# FIRST evaluation set completed — 30 November 2026
+
+FIRST-04 ran once under the proposed US$0.03 ceiling, costing US$0.0008835 before tax for 356 input and 137 output tokens. Its summary preserved source attribution and no reported injury. Offline application normalization corrected the structured rising-water trend and negative injury classification. Water depth now stays unknown while the neighbour's unconfirmed report remains visible under Reported conditions.
+
+All four latest captured responses passed the saved-adapter and Admin regression checks. Full results, original-output limitations, costs and preview links are in the [FIRST results report](reports/2026-11-30-first-set-results.md). The Python suite passed 149 checks. Admin passed 31 tests, with two optional standalone exports skipped. No additional paid request was made after FIRST-04.
+
 # FIRST-04 ready for live approval — 30 November 2026
 
 The runner now supports the fourth prepared case. Eleven offline runner and controlled-message checks passed. The default CLI preflight made zero provider attempts and estimated a maximum US$0.0247815 before tax. Acceptance requires three people, the neighbour as the source of rising water, the Citizen's inability to confirm it, explicit absence of injury, and unknown water depth. A new live call needs separate owner approval.
