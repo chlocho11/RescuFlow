@@ -1,0 +1,1 @@
+update public.sos_ai_submission_settings set enabled=false where singleton; select enabled as intake_enabled from public.sos_ai_submission_settings where singleton;

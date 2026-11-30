@@ -1,6 +1,6 @@
 # Local RescuFlow AI service
 
-**Latest hosted intake checkpoint:** the new queue migration is now applied, intake is paused, and server configuration is prepared. The first guarded live saved-submission request cost US$0.00075075 but failed strict output validation on a combined total/child field. Its offline correction passed; no paid retry ran. This is not a successful fresh-model acceptance or always-on activation. [Actual result and architecture](../docs/reports/2026-11-30-intake-activation-and-live-test.md).
+**Latest hosted intake checkpoint:** a separately approved corrected live request passed validation, persistence, signed-in Admin display and approval, costing US$0.000792 before tax for one call. The earlier failure remains preserved. Intake is paused after the allowance and no permanent worker is running. [Actual successful response and acceptance boundaries](../docs/reports/2026-11-30-corrected-live-sos-success.md).
 
 **30 November saved-submission increment:** automatic durable intake, a private saved-SOS worker and the requested Admin assessment layout are implemented and tested locally. The new intake migration is **not hosted or activated**; paid calls remain disabled for this increment. See [flow, setup and activation boundaries](SAVED_SOS_SETUP.md). Existing hosted synthetic cases still use their previously saved controlled results.
 

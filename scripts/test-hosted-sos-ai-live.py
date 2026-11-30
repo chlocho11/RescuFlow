@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import socket
@@ -145,7 +146,12 @@ async def live():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute-approved-one',action='store_true')
+    parser.add_argument('--run-id',default='initial',help='A separately approved run; old evidence is never overwritten')
     args=parser.parse_args()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,31}',args.run_id):
+        parser.error('Use a short lowercase run ID with letters, digits and hyphens')
+    if args.run_id!='initial':
+        FOLDER=FOLDER/args.run_id
     FOLDER.mkdir(parents=True,exist_ok=True)
     if args.execute_approved_one:
         asyncio.run(live())

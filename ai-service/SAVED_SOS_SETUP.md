@@ -1,6 +1,6 @@
 # Saved SOS → AI → Admin setup
 
-**Latest update, 30 November:** `202611300001` is now applied to hosted with intake paused. Server-only local configuration has been prepared. One approved live request reached OpenAI and returned a combined count format that failed validation; a source-bound normalization fix subsequently passed offline. No paid retry ran. The temporary service stopped, provider/worker flags remain false, and no general automatic processing is active. See [actual setup/test result](../docs/reports/2026-11-30-intake-activation-and-live-test.md). Earlier checkpoint text below records the state when the implementation was first prepared.
+**Latest update, 30 November:** `202611300001` is applied and server-only configuration is prepared. Following the preserved first failure and offline correction, a **separately approved** real request passed saved-result validation and signed-in Admin approval for US$0.000792 before tax. [Successful live acceptance](../docs/reports/2026-11-30-corrected-live-sos-success.md). Intake is paused after that one-call allowance; the temporary service stopped and no general ongoing processing is active. Earlier checkpoint text below records the original prepared state.
 
 Implementation checkpoint: 30 November 2026. **Prepared and verified locally; not activated for hosted Citizen submissions.** No new provider request was made for this increment.
 
@@ -25,7 +25,7 @@ Implementation checkpoint: 30 November 2026. **Prepared and verified locally; no
 
 ## Activation requirements — separate approval
 
-The owner subsequently approved and applied the fourth migration and one synthetic live call on 30 November. That call has been consumed without retries. Intake is paused; future provider runs require a fresh numeric allowance.
+The owner subsequently approved and applied the fourth migration and two separate one-call synthetic live allowances on 30 November. The latest passed. Both allowances are consumed; intake is paused and further provider runs require a fresh numeric allowance.
 
 1. Completed: applied **only `202611300001`** to the intended project. It defaults to disabled and performs no historical enqueue or provider call. Existing chat/retired-landmark migrations remain excluded. Do not reapply it.
 2. Configure the trusted local/server worker with the following **server-side** environment names. Never use `VITE_*`, print values or commit real credentials:

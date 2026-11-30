@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-11-30T14:29:37.912147+00:00",
+  "reference": "f081b40d-c190-41c0-9a4d-c765900dcde0",
+  "outcome": {
+    "state": "succeeded",
+    "assessment_id": "500ecf9e-2567-418d-9a3f-caad6bf41ad7"
+  },
+  "submission_method": "Trusted command with synthetic claims; not Firebase Citizen browser",
+  "max_calls": 1,
+  "max_cost_usd": "0.03",
+  "paid_retries": 0,
+  "original": {
+    "description": "TEST ONLY - Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+    "people": 4,
+    "emergency": "Trapped by floodwater",
+    "waterLevel": "Knee to waist",
+    "extraHelp": [
+      "Child"
+    ],
+    "reportedUrgency": null,
+    "location": {
+      "address": "TEST ONLY live automatic-intake check — synthetic Klang location",
+      "confirmed": true,
+      "point": {
+        "lat": 3.041582,
+        "lng": 101.442338
+      }
+    }
+  },
+  "second_pass": {
+    "state": "idle"
+  },
+  "intake_paused": true,
+  "provider": {
+    "case": "SAVED-SOS-LIVE-01",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "attempts": 1,
+    "cost_usd": "0.000792",
+    "input_token_allowance": 3531,
+    "estimated_max_usd": "0.02514825",
+    "request_sha256": "35a326b5461f029ebc06ccfdd4374066514733fbed88baef71849781c5db188c",
+    "status": "outcome_unknown",
+    "http_status": 200,
+    "returned_text": "{\"summary\":\"They are trapped inside a house with 4 people total. The water is up to their knees. One child is with them.\",\"reported_facts\":[{\"field\":\"people\",\"value\":\"4\",\"excerpts\":[\"kami 4 org\"]},{\"field\":\"water_level\",\"value\":\"knee-deep\",\"excerpts\":[\"Air smpai lutut\"]},{\"field\":\"extra_help\",\"value\":\"1 child\",\"excerpts\":[\"One kid with us\"]}]}",
+    "input_tokens": 450,
+    "output_tokens": 101,
+    "cached_tokens": 0
+  }
+}
