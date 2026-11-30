@@ -1,0 +1,1 @@
+select (select jsonb_agg(version order by version) from supabase_migrations.schema_migrations) as versions, to_regclass('public.sos_ai_submission_settings') is null as settings_absent, pg_get_functiondef('public.claim_sos_ai_job(uuid[])'::regprocedure) as legacy_claim_checkpoint;
