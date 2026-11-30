@@ -1,3 +1,9 @@
+# FIRST-03 live content review — 30 November 2026
+
+One authorised call returned HTTP 200. Usage was 308 uncached input and 108 output tokens, US$0.000717 before tax, with zero retries. Automated validation passed. Human content acceptance failed because the cleaned message attributed unknown water depth to the blurry signboard with “because”, although the original did not establish that relationship. The shop remained “shop M”, two people were retained and no depth measurement was invented.
+
+The exact captured response passed the local saved worker/database replay with original integrity and transaction rollback. Admin displays “in front of shop M”, message depth “cannot tell how deep”, form “Not sure” and “Depth comparison unavailable”. The evaluation page flags the content failure and preserves the unedited model summary. Verified at 375 × 812. Review link is `/admin/dev/panic-review?case=FIRST-03-live`. Next work is an offline faithfulness regression before any separately approved retry.
+
 # FIRST-02 live acceptance — 30 November 2026
 
 The approved single call to `gpt-5.4-mini-2026-03-17` returned HTTP 200 and passed validation. Usage was 312 uncached input and 101 output tokens, US$0.0006885 before tax, with no retry. The exact summary retained five people upstairs and the elderly woman's walking difficulty. Water depth remained unknown. The structured output did not include the upstairs clue as a separate fact.

@@ -1,0 +1,8 @@
+{
+  "case": "FIRST-03",
+  "automated_validation": "passed",
+  "content_acceptance": "failed",
+  "reason": "The summary links unknown water depth to the blurry signboard using because. The original message reports these separately and does not establish that causal relationship.",
+  "preserved": ["two people", "in front of shop M", "unknown water depth", "blurry signboard"],
+  "invented": ["the blurry signboard caused inability to determine water depth"]
+}
