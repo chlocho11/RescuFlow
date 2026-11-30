@@ -1,3 +1,7 @@
+# Hosted AI/Admin migration audit — 30 November 2026
+
+Read-only hosted history and catalog inspection confirmed that the AI tables/RPC and priority functions are absent, rather than merely hidden by a stale cache. Existing rescue/reviewer prerequisites are present and their relevant baseline function bodies match local. The proposed selective application set is `202611240001_sos_ai`, `202611280002_sos_ai_cleaned_message`, then `202611290001_sos_review_priority`. Exclude the pending chat/retired-landmark chain from this increment. No migration was applied and no paid API was called. Populated-card testing will additionally require a separately authorised controlled saved assessment; schema application alone leaves existing cases AI-unavailable. [Exact scope, effects, hashes and verification plan](reports/2026-11-30-hosted-ai-migration-audit.md).
+
 # Signed-in Admin acceptance checkpoint — 30 November 2026
 
 The owner signed in through the normal Admin entry. Actual Firebase identity, verified email and trusted SOS reviewer access passed. Basic hosted SOS reads work, but the queue fails because its priority field is not exposed (`42703`); the private AI assessment RPC is also unavailable in the hosted API cache (`PGRST202`). At 375 × 812 the queue shows its load error without horizontal overflow. Actual browser coverage, approval/override, audit, refresh and duplicate-decision acceptance remain blocked pending a hosted migration/API exposure audit and separately approved deployment. No hosted report was created or changed.
