@@ -24,6 +24,9 @@ create table public.sos_ai_cloud_wake_settings (
   enabled boolean not null default false,
   budget_id text references public.sos_ai_runtime_budgets(id),
   endpoint_secret_name text check(length(endpoint_secret_name) between 1 and 100),
+  -- This Vault entry is the project's PUBLIC anon JWT, never the private
+  -- Cloud Run dispatch token or a service-role credential. The Edge forwarder
+  -- owns private Cloud Run authentication entirely server-side.
   dispatch_token_secret_name text check(length(dispatch_token_secret_name) between 1 and 100),
   last_wake_at timestamptz
 );
@@ -95,21 +98,10 @@ begin
   update public.sos_ai_runtime_reservations set amount=p_actual_usd,settled=true where id=reservation.id;
 end $$;
 
--- pg_net persists bearer headers until delivery. Tighten only its private
--- transport tables when already installed; never install an extension here.
-do $$
-begin
-  if to_regclass('net.http_request_queue') is not null then
-    execute 'revoke all on net.http_request_queue from public,anon,authenticated';
-  end if;
-  if to_regclass('net._http_response') is not null then
-    execute 'revoke all on net._http_response from public,anon,authenticated';
-  end if;
-end $$;
-
 create function public.wake_sos_ai_cloud_runtime() returns bigint
 language plpgsql security definer set search_path='' as $$
 declare config public.sos_ai_cloud_wake_settings%rowtype; endpoint text; token text; request_id bigint;
+  project_ref text; encoded_payload text; claims jsonb;
 begin
   select * into config from public.sos_ai_cloud_wake_settings where singleton for update skip locked;
   if not found or not config.enabled or config.budget_id is null
@@ -124,17 +116,23 @@ begin
       and j.input_version=v.input_version and j.original_hash=v.original_hash
       and (j.state='queued' or (j.state='processing' and j.lease_until<=clock_timestamp()))) then return null; end if;
   if to_regclass('net.http_request_queue') is null or to_regclass('vault.decrypted_secrets') is null then return null; end if;
-  -- Also fail closed if an extension is installed later with broad defaults.
-  if has_table_privilege('anon','net.http_request_queue','select')
-    or has_table_privilege('authenticated','net.http_request_queue','select')
-    or exists(select 1 from pg_catalog.pg_class c,
-      lateral pg_catalog.aclexplode(coalesce(c.relacl,pg_catalog.acldefault('r',c.relowner))) a
-      where c.oid='net.http_request_queue'::regclass and a.grantee=0 and a.privilege_type='SELECT') then return null; end if;
   execute 'select decrypted_secret from vault.decrypted_secrets where name=$1' into endpoint using config.endpoint_secret_name;
   execute 'select decrypted_secret from vault.decrypted_secrets where name=$1' into token using config.dispatch_token_secret_name;
-  if endpoint is null or endpoint !~ '^https://[a-z][a-z0-9-]*-[a-z0-9]+[.][a-z0-9-]+[.]run[.]app/internal/process-one$'
-    or token is null or length(token) not between 32 and 512 or token ~ '[[:space:]]' then return null; end if;
-  -- pg_net sends only after transaction commit; no SOS/identity/location data.
+  if endpoint is null or endpoint !~ '^https://[a-z0-9]{20}[.]supabase[.]co/functions/v1/sos-ai-wake$'
+    or token is null or length(token) not between 32 and 4096
+    or token !~ '^[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+$' then return null; end if;
+  project_ref=substring(endpoint from '^https://([a-z0-9]{20})[.]supabase[.]co/');
+  encoded_payload=split_part(token,'.',2);
+  claims=convert_from(decode(translate(encoded_payload,'-_','+/') ||
+    repeat('=',(4-length(encoded_payload)%4)%4),'base64'),'UTF8')::jsonb;
+  if jsonb_typeof(claims) is distinct from 'object' or claims->>'role' is distinct from 'anon'
+    or claims->>'ref' is distinct from project_ref then return null; end if;
+  -- Payload inspection prevents accidentally placing a private credential in
+  -- pg_net's transport queue. The Edge gateway verifies the JWT signature;
+  -- this public anon token is not private Cloud Run authentication.
+  -- Leave extension-owned ACLs untouched: the queue contains only this public
+  -- credential, a fixed Edge URL and {}. No SOS/identity/location data is sent.
+  -- pg_net sends only after transaction commit.
   execute 'select net.http_post(url := $1, headers := $2, body := $3, timeout_milliseconds := 120000)'
     into request_id using endpoint,jsonb_build_object('Content-Type','application/json','Authorization','Bearer '||token),'{}'::jsonb;
   update public.sos_ai_cloud_wake_settings set last_wake_at=clock_timestamp() where singleton;

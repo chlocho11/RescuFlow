@@ -96,27 +96,48 @@ create table net.http_request_queue(id bigint generated always as identity,url t
 create function net.http_post(url text,headers jsonb,body jsonb,timeout_milliseconds integer) returns bigint language sql as $$
  insert into net.http_request_queue(url,headers,body,timeout_ms) values(url,headers,body,timeout_milliseconds) returning id;
 $$;
-select vault.create_secret('https://test-service-abc123.asia-southeast1.run.app/internal/process-one','TEST-ONLY-runtime-endpoint');
-select vault.create_secret('TEST-ONLY-dispatch-token-01234567890123456789','TEST-ONLY-runtime-token');
+create function pg_temp.public_wake_jwt(role_name text,project_ref text) returns text language sql as $$
+ select 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' ||
+ translate(rtrim(replace(encode(convert_to(jsonb_build_object('role',role_name,'ref',project_ref)::text,'UTF8'),'base64'),E'\n',''),'='),'+/','-_') || '.TEST_ONLY_SIGNATURE';
+$$;
+select vault.create_secret('https://abcdefghijklmnopqrst.supabase.co/functions/v1/sos-ai-wake','TEST-ONLY-runtime-endpoint');
+select vault.create_secret(pg_temp.public_wake_jwt('anon','abcdefghijklmnopqrst'),'TEST-ONLY-runtime-token');
 update public.sos_ai_cloud_wake_settings set endpoint_secret_name='TEST-ONLY-runtime-endpoint',dispatch_token_secret_name='TEST-ONLY-runtime-token';
 -- Add one genuine pending job through the normal insert/queue triggers.
 insert into public.citizen_sos_requests(uid,submission_key,original) values('TEST-ONLY-cloud-runtime',gen_random_uuid(),'{"description":"TEST ONLY wake trigger","people":1,"extraHelp":[]}'::jsonb);
 select pg_temp.assert((select count(*) from net.http_request_queue)=1,'insert trigger enqueues configured wake');
-select pg_temp.assert((select body='{}'::jsonb and timeout_ms=120000 and headers->>'Authorization'='Bearer TEST-ONLY-dispatch-token-01234567890123456789' from net.http_request_queue),'minimal authenticated wake request');
+select pg_temp.assert((select body='{}'::jsonb and timeout_ms=120000 and headers->>'Authorization'='Bearer '||pg_temp.public_wake_jwt('anon','abcdefghijklmnopqrst') from net.http_request_queue),'minimal public anon wake request');
 select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is null,'global throttle');
 update public.sos_ai_cloud_wake_settings set last_wake_at=clock_timestamp()-interval '6 seconds';
 grant select on net.http_request_queue to public;
-select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is null,'public queue exposure fails closed');
-revoke select on net.http_request_queue from public;
+select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is not null,'public transport queue contains only public credential');
+update public.sos_ai_cloud_wake_settings set last_wake_at=clock_timestamp()-interval '6 seconds';
 grant select on net.http_request_queue to authenticated;
-select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is null,'browser queue exposure fails closed');
-revoke select on net.http_request_queue from authenticated;
+select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is not null,'browser-readable transport does not block public wake');
+update public.sos_ai_cloud_wake_settings set last_wake_at=clock_timestamp()-interval '6 seconds';
+-- Private/malformed/wrong-project credentials must never reach pg_net.
+select vault.create_secret(pg_temp.public_wake_jwt('service_role','abcdefghijklmnopqrst'),'TEST-ONLY-runtime-service-role');
+select vault.create_secret(pg_temp.public_wake_jwt('anon','zyxwvutsrqponmlkjihg'),'TEST-ONLY-runtime-wrong-ref');
+select vault.create_secret('TEST-ONLY-private-cloud-token-0123456789012345','TEST-ONLY-runtime-malformed');
+select vault.create_secret('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.b.TEST_ONLY_SIGNATURE','TEST-ONLY-runtime-bad-base64');
+select vault.create_secret('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bm90LWpzb24.TEST_ONLY_SIGNATURE','TEST-ONLY-runtime-bad-json');
+select vault.create_secret(pg_temp.public_wake_jwt('authenticated','abcdefghijklmnopqrst'),'TEST-ONLY-runtime-user-role');
+do $$ declare secret_name text;
+begin
+ foreach secret_name in array array['TEST-ONLY-runtime-service-role','TEST-ONLY-runtime-wrong-ref','TEST-ONLY-runtime-malformed','TEST-ONLY-runtime-bad-base64','TEST-ONLY-runtime-bad-json','TEST-ONLY-runtime-user-role'] loop
+  update public.sos_ai_cloud_wake_settings set dispatch_token_secret_name=secret_name;
+  perform pg_temp.assert(public.wake_sos_ai_cloud_runtime() is null,'private or malformed token rejected');
+  perform pg_temp.assert((select count(*) from net.http_request_queue)=3,'rejected token never enqueued');
+ end loop;
+end $$;
+update public.sos_ai_cloud_wake_settings set dispatch_token_secret_name='TEST-ONLY-runtime-token';
 select vault.create_secret('https://example.com/internal/process-one','TEST-ONLY-runtime-invalid');
 update public.sos_ai_cloud_wake_settings set endpoint_secret_name='TEST-ONLY-runtime-invalid';
 select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is null,'untrusted endpoint blocked');
 update public.sos_ai_cloud_wake_settings set endpoint_secret_name='TEST-ONLY-runtime-endpoint';
 select pg_temp.assert(public.wake_sos_ai_cloud_runtime() is not null,'private recovery wake');
-select pg_temp.assert((select count(*) from net.http_request_queue)=2,'only valid wakes recorded');
+select pg_temp.assert((select count(*) from net.http_request_queue)=4,'only valid public anon wakes recorded');
+select pg_temp.assert((select bool_and(headers->>'Authorization'='Bearer '||pg_temp.public_wake_jwt('anon','abcdefghijklmnopqrst')) from net.http_request_queue),'no private credential in transport');
 -- Wake failure cannot abort an original SOS insert.
 create or replace function net.http_post(url text,headers jsonb,body jsonb,timeout_milliseconds integer) returns bigint language plpgsql as $$
 begin raise exception 'TEST ONLY transport unavailable'; end $$;
@@ -141,7 +162,7 @@ def run():
     if result.returncode:
         raise SystemExit(result.stderr)
     assert 'CLEAN' in result.stdout, 'Rollback cleanup not confirmed'
-    print('PASS: private RPCs/tables, disabled defaults, lease/version/review guards, unknown reserve, settlement, duplicate/call/dollar/expiry limits, configured wake recording stub, URL/queue privacy/throttle guards, failed wake original preservation, rollback. No HTTP, secrets or test records retained.')
+    print('PASS: private RPCs/tables, disabled defaults, lease/version/review guards, unknown reserve, settlement, duplicate/call/dollar/expiry limits, public Edge wake recording stub, JWT role/project/format/URL/throttle guards, failed wake original preservation, rollback. No HTTP, secrets or test records retained.')
 
 
 if __name__ == '__main__':

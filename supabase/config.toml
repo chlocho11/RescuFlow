@@ -462,3 +462,8 @@ entrypoint = "./functions/flood-hub/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/citizen-push/index.ts"
+
+[functions.sos-ai-wake]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/sos-ai-wake/index.ts"
