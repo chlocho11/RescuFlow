@@ -1,5 +1,7 @@
 # Local RescuFlow AI service
 
+**30 November saved-submission increment:** automatic durable intake, a private saved-SOS worker and the requested Admin assessment layout are implemented and tested locally. The new intake migration is **not hosted or activated**; paid calls remain disabled for this increment. See [flow, setup and activation boundaries](SAVED_SOS_SETUP.md). Existing hosted synthetic cases still use their previously saved controlled results.
+
 This private FastAPI service implements validated SOS assessment using the official
 OpenAI Python SDK. PostgreSQL determines suggested rescue priority and Admin confirms the review decision.
 No real provider request was made during the 24 November 2026 controlled tests.
@@ -9,7 +11,7 @@ Area briefings and provider-quality evaluation remain unimplemented in this slic
 
 **Build first:** Turn a multilingual, panic-typed SOS and its form selections into one readable case review. One assessment produces a faithful English cleanup and structured facts. Preserve uncertainty, group counts and ambiguous landmarks. Keep the Citizen's original wording available to Admin.
 
-**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → trusted checks gather local flood evidence → one AI pass cleans the message, extracts urgency signals and explains how the evidence aligns → a trusted rules engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, Admin can still review the case. A trusted entrapment selection establishes High. Reports without a supported signal remain unassessed.
+**Agreed target workflow:** Citizen submits once → original SOS and pin are saved → trusted checks gather local flood evidence and show alignment → one AI pass cleans the message and extracts source-backed facts → application rules derive supported urgency signals → the trusted database engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, Admin can still review the case. A trusted entrapment selection establishes High. Reports without a supported signal remain unassessed.
 
 ### One Rescue details card (requested design)
 
@@ -68,7 +70,7 @@ Admin evidence now includes a source-backed coverage percentage. It counts suffi
 | Admin flood context | Extend cache coverage and integrate flood-risk coverage when available. |
 | Priority evaluation | Evaluate the pilot rules on held-out multilingual reports with reviewer-labelled urgency, including vague messages and under-prioritised cases. |
 | Area briefing | Generate separate district summaries for Admin and Volunteer from trusted aggregates. Private storage and read access exist. |
-| Citizen submission integration | Automatically queue saved submissions. The current pilot explicitly queues synthetic reports. |
+| Citizen submission integration | Automatic queue/worker code and controlled normal-submit roundtrip are implemented locally. Deployment, intake activation, server configuration and paid-model acceptance are pending. The existing hosted pilot cases retain controlled saved results. |
 
 ### FIRST-01 live result and offline regression
 
@@ -89,7 +91,7 @@ The message-only mode retains monitoring checks for Admin. Application rules now
 ### When and where the API is called
 
 1. **Citizen submits:** The application saves the original SOS, selected buttons and confirmed location in Supabase and returns the receipt. AI processing happens after this save so Citizen receipt and manual review can proceed independently.
-2. **Queue the assessment:** The current local worker explicitly enqueues a labelled synthetic report and its input version. Automatic enqueue after a real submission is a future integration step. A trusted process gathers permitted context and claims the job.
+2. **Queue the assessment:** The legacy pilot explicitly enqueues labelled synthetic reports. The new saved-submission integration adds a private activation setting and after-save queue, disabled by default and not yet applied to hosted. Once separately deployed and activated, a trusted worker gathers permitted context and claims each current-version job once.
 3. **Worker calls FastAPI:** The worker sends the minimized report and evidence over authenticated HTTP to the private local endpoint documented below. The worker uses the RescuFlow service token for this connection.
 4. **FastAPI calls OpenAI:** This is the paid step. The server-side Python adapter sends one structured-output request for the assessment, including cleanup, extracted fields and discrepancies. Configure the chosen model and provider key only on the AI server when a bounded evaluation is approved. The browser never receives either service credential.
 5. **Validate and save:** FastAPI checks the response schema and evidence. The worker verifies the result belongs to the claimed input version and saves it through the trusted database command. A failed assessment leaves the original case available for manual review.

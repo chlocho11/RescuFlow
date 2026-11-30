@@ -1,0 +1,250 @@
+{
+  "original": {
+    "description": "TEST ONLY - Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+    "people": 4,
+    "emergency": "Trapped by floodwater",
+    "waterLevel": "Knee to waist",
+    "extraHelp": [
+      "Child"
+    ],
+    "reportedUrgency": null,
+    "location": {
+      "address": "Klang, Selangor",
+      "confirmed": true,
+      "point": {
+        "lat": 3.041582,
+        "lng": 101.442338
+      }
+    },
+    "contact": {
+      "fullName": "TEST ONLY Citizen",
+      "phone": "TEST ONLY contact"
+    }
+  },
+  "assessment": {
+    "state": "failed",
+    "assessment": null,
+    "error_code": "invalid_output",
+    "provenance": null,
+    "assessment_id": null,
+    "input_version": 1,
+    "evidence_stale": true,
+    "evidence_bundle": {
+      "items": [
+        {
+          "id": "jps:river_level:3014080_",
+          "kind": "river_level",
+          "unit": "m",
+          "scope": "Klang",
+          "value": 1.14,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T07:54:47.382000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T15:15:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:river_level:3015089_",
+          "kind": "river_level",
+          "unit": "m",
+          "scope": "Klang",
+          "value": 1.77,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T07:54:46.543000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T15:15:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:river_level:PANDAMARAN",
+          "kind": "river_level",
+          "unit": "m",
+          "scope": "Klang",
+          "value": 0.48,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T07:54:49.437000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T15:45:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:river_level:DESAKEMUNING",
+          "kind": "river_level",
+          "unit": "m",
+          "scope": "Klang",
+          "value": 1.98,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T07:54:45.994000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T15:45:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:river_level:3015084_",
+          "kind": "river_level",
+          "unit": "m",
+          "scope": "Klang",
+          "value": 1.33,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T07:54:45.103000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T15:15:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:rainfall:SEL:3014080_",
+          "kind": "rainfall",
+          "unit": "mm/hour",
+          "scope": "Klang",
+          "value": 0.0,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T13:59:33.721000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T21:15:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:rainfall:SEL:27928",
+          "kind": "rainfall",
+          "unit": "mm/hour",
+          "scope": "Klang",
+          "value": 0.0,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T13:59:33.721000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T21:45:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:rainfall:SEL:28043",
+          "kind": "rainfall",
+          "unit": "mm/hour",
+          "scope": "Klang",
+          "value": 0.0,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T13:59:33.721000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T21:45:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:rainfall:SEL:KGRANTAUPANJANG",
+          "kind": "rainfall",
+          "unit": "mm/hour",
+          "scope": "Klang",
+          "value": 0.0,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T13:59:33.721000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T21:30:00+08:00",
+          "valid_until": null
+        },
+        {
+          "id": "jps:rainfall:SEL:27946",
+          "kind": "rainfall",
+          "unit": "mm/hour",
+          "scope": "Klang",
+          "value": 0.0,
+          "source": "JPS Public Infobanjir",
+          "issued_at": null,
+          "fetched_at": "2026-11-20T13:59:33.721000Z",
+          "historical": true,
+          "observed_at": "2026-11-20T21:45:00+08:00",
+          "valid_until": null
+        }
+      ],
+      "checks": [
+        {
+          "kind": "location",
+          "detail": "Citizen-confirmed rescue pin saved. No district comparison available.",
+          "status": "insufficient",
+          "sources": [],
+          "coverage": {
+            "reason": "No usable check data was available.",
+            "usable": false,
+            "sources": [],
+            "checked_at": "2026-11-30T08:56:41.905385Z",
+            "valid_until": "2026-11-30T08:56:41.905385Z"
+          }
+        },
+        {
+          "kind": "warning",
+          "detail": "No applicable report-time evidence available.",
+          "status": "insufficient",
+          "sources": [],
+          "coverage": {
+            "reason": "No usable check data was available.",
+            "usable": false,
+            "sources": [],
+            "checked_at": "2026-11-30T08:56:41.905385Z",
+            "valid_until": "2026-11-30T08:56:41.905385Z"
+          }
+        },
+        {
+          "kind": "rainfall",
+          "detail": "No applicable report-time evidence available.",
+          "status": "insufficient",
+          "sources": [],
+          "coverage": {
+            "reason": "The source data is stale or expired.",
+            "usable": false,
+            "sources": [
+              {
+                "name": "JPS Public Infobanjir · observed",
+                "timestamp": "2026-11-20T21:15:00+08:00"
+              },
+              {
+                "name": "JPS Public Infobanjir · fetched",
+                "timestamp": "2026-11-20T13:59:33.721000Z"
+              }
+            ],
+            "checked_at": "2026-11-30T08:56:41.905385Z",
+            "valid_until": "2026-11-20T21:45:00+08:00"
+          }
+        },
+        {
+          "kind": "water_level",
+          "detail": "No applicable report-time evidence available.",
+          "status": "insufficient",
+          "sources": [],
+          "coverage": {
+            "reason": "The source data is stale or expired.",
+            "usable": false,
+            "sources": [
+              {
+                "name": "JPS Public Infobanjir · observed",
+                "timestamp": "2026-11-20T15:15:00+08:00"
+              },
+              {
+                "name": "JPS Public Infobanjir · fetched",
+                "timestamp": "2026-11-20T07:54:47.382000Z"
+              }
+            ],
+            "checked_at": "2026-11-30T08:56:41.905385Z",
+            "valid_until": "2026-11-20T15:45:00+08:00"
+          }
+        }
+      ],
+      "limitations": [
+        "Some readings are historical (30 minutes or older); they do not establish current conditions.",
+        "No current applicable monitoring evidence is available; conditions are unknown.",
+        "No local forecast or official warning cache supplied; no new feed retrieval was attempted."
+      ]
+    },
+    "resources_reviewed": false
+  },
+  "decision": {
+    "suggested": "high",
+    "confirmed": "medium"
+  },
+  "verification": "Controlled local trusted submit, automatic queue, authenticated loopback FastAPI, saved Admin read, approval; rollback"
+}
