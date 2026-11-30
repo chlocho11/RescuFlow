@@ -29,6 +29,8 @@ Extract only facts in the message. Write each value in English; use decimal digi
 For field people, value must contain only the total digits, for example "4".
 Put included children in a separate extra_help fact; never combine a total and subgroup in people.value.
 Do not add an included child again to the reported total.
+House, unit and lot numbers identify a location, never the number of people.
+Qualitative water descriptions such as "not high" do not establish ankle or knee depth.
 Keep named places as written. Quote the original spelling and language exactly in excerpts.
 Keep separate uncertainties as separate statements. Never connect two facts with a cause
 or explanation unless the Citizen explicitly states that relationship. Adjacent clauses

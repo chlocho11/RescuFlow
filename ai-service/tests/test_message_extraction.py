@@ -4,8 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from app.assessment import AssessmentError
+from app.assessment import AssessmentError, identifier_number_tokens, numeric_tokens
 from app.message_extraction import assess_message
+from app.saved_message_assessment import assess_saved_message
 from tests.helpers import FixtureProvider
 
 
@@ -24,6 +25,70 @@ def model_projection(assessment):
 def message():
     return next(row["report"]["description"] for row in read("ai-service/evaluation/first-live.json")
                 if row["id"] == "FIRST-01")
+
+
+def address_cleanup():
+    return {
+        'summary':'We are at house No. 42. It is raining heavily, but we are safe and the water level is not high.',
+        'reported_facts':[
+            {'field':'location_clue','value':'house No. 42','excerpts':['rumah no42']},
+            {'field':'situation','value':'heavy rain','excerpts':['hujan lebat']},
+            {'field':'situation','value':'safe','excerpts':['but safe']},
+            {'field':'water_level','value':'not high','excerpts':['water lvl not high']},
+        ],
+    }
+
+
+def test_attached_house_identifier_can_be_cleaned_without_inventing_people():
+    raw=address_cleanup()
+    result=asyncio.run(assess_message('Kami dkt rumah no42, hujan lebat, but safe, water lvl not high',
+        FixtureProvider(raw)))['assessment']
+    assert result['summary']==raw['summary']
+    assert not any(fact['field']=='people' for fact in result['reported_facts'])
+
+
+@pytest.mark.parametrize('identifier', ['no42', 'No.42', 'number42', 'nombor42', 'unit42', 'lot42', '#42'])
+def test_supported_attached_location_identifiers_preserve_their_digits(identifier):
+    assert identifier_number_tokens(identifier) == {'42'}
+    assert numeric_tokens(identifier) == {'42'}
+
+
+def test_saved_form_count_stays_separate_from_house_identifier_and_qualitative_depth():
+    request = {
+        'request_reference': 'TEST-ONLY-HOUSE-42', 'input_version': 1, 'schema_version': '1',
+        'report': {'description': 'Kami dkt rumah no42, hujan lebat, but safe, water lvl not high',
+                   'people': 3, 'water_level': 'Ankle deep', 'emergency': 'Evacuation help',
+                   'extra_help': [], 'reported_urgency': 'Low'},
+        'evidence_bundle': {'items': [], 'limitations': []},
+    }
+    provider = FixtureProvider(address_cleanup())
+    card = asyncio.run(assess_saved_message(request, provider))['assessment']
+    assert provider.payloads == [{'message': request['report']['description']}]
+    assert not any(fact['field'] == 'people' for fact in card['reported_facts'])
+    assert [fact['value'] for fact in card['reported_facts'] if fact['field'] == 'water_level'] == ['not high']
+    assert card['conflicts'] == []
+
+
+def test_house_number_can_equal_an_explicit_people_count():
+    raw = address_cleanup()
+    raw['summary'] += ' There are 42 people.'
+    raw['reported_facts'].append({'field': 'people', 'value': '42', 'excerpts': ['42 people']})
+    result = asyncio.run(assess_message(
+        'Kami dkt rumah no42, hujan lebat, but safe, water lvl not high. 42 people',
+        FixtureProvider(raw)))['assessment']
+    assert any(fact['field'] == 'people' and fact['value'] == '42' for fact in result['reported_facts'])
+
+
+@pytest.mark.parametrize('fault',['people_fact','people_summary','wrong_identifier'])
+def test_house_identifier_is_not_a_victim_count_or_permission_to_change_numbers(fault):
+    raw=address_cleanup()
+    if fault=='people_fact':
+        raw['reported_facts'].append({'field':'people','value':'42','excerpts':['rumah no42']})
+        raw['summary']+=' There are 42 people.'
+    elif fault=='people_summary':raw['summary']+=' There are 42 people.'
+    else:raw['summary']=raw['summary'].replace('42','43')
+    with pytest.raises(AssessmentError):
+        asyncio.run(assess_message('Kami dkt rumah no42, hujan lebat, but safe, water lvl not high',FixtureProvider(raw)))
 
 
 def test_saved_intake_live_combined_total_and_included_child_replay():

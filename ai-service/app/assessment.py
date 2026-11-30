@@ -133,11 +133,16 @@ def quantity_count_tokens(text):
     return counts
 
 
+def identifier_number_tokens(text):
+    """House/unit identifiers may be attached to their prefix in panic typing."""
+    return set(re.findall(r"(?:\b(?:no\.?|number|nombor|unit|lot)\s*|#\s*)(\d+)\b", text, re.I))
+
+
 def numeric_tokens(text):
     prose = re.sub(r"\bno\s+one\b", "nobody", normalize_english_counts(text), flags=re.I)
     return (set(re.findall(r"\b\d+(?:\.\d+)?(?=\b|ppl\b)", prose, re.I))
             | {value for word, value in NUMBER_WORDS.items() if re.search(r"\b" + word + r"\b", prose.lower())}
-            | person_count_tokens(prose) | quantity_count_tokens(prose))
+            | person_count_tokens(prose) | quantity_count_tokens(prose) | identifier_number_tokens(prose))
 
 
 def depth_markers(text):
@@ -176,6 +181,9 @@ def validate_assessment(result, request):
     cleaned_numbers = numeric_tokens(assessment.summary)
     if not cleaned_numbers <= numeric_tokens(desc):
         raise ValueError("cleaned message contains a number absent from the description")
+    identifier_only = identifier_number_tokens(desc) - person_count_tokens(desc)
+    if person_count_tokens(assessment.summary) & identifier_only:
+        raise ValueError("location identifier cannot establish a people count")
     known = {item.id for item in request.evidence_bundle.items} | {"report:description"}
     if len(known) != len(request.evidence_bundle.items) + 1:
         raise ValueError("duplicate evidence")
@@ -244,7 +252,7 @@ def validate_assessment(result, request):
     for fact in people:
         excerpt = " ".join(fact.excerpts)
         group_sizes = person_count_tokens(excerpt)
-        if not group_sizes and (quantity_count_tokens(excerpt) or
+        if not group_sizes and (identifier_number_tokens(excerpt) or quantity_count_tokens(excerpt) or
                                 fact.value in quantity_count_tokens(desc) - person_count_tokens(desc)):
             raise ValueError("non-person quantity cannot establish the group total")
         if not fact.value.isdecimal() or fact.value not in (group_sizes or numeric_tokens(excerpt)):
