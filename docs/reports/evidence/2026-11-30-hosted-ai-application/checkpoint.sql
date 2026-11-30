@@ -1,0 +1,1 @@
+select pg_get_functiondef('public.review_citizen_sos(uuid,text,text)'::regprocedure) as original_review_definition;

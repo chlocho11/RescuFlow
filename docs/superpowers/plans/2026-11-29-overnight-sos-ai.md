@@ -80,7 +80,7 @@ The local queue passed on 30 November before the morning deadline. Headcount nor
 - [x] Verify actual Firebase sign-in and trusted SOS reviewer access after the owner signs in.
 - [x] Inspect the real queue failure without changing hosted reports: priority fields return `42703`, and the AI assessment RPC returns `PGRST202` from the hosted API. Basic SOS read succeeds.
 - [x] Rerun the three controlled normal-route tests and local transaction-rollback priority/audit suite. Preserve unrelated work and document notification readiness separately.
-- [ ] After a hosted migration/API exposure audit and separately approved deployment, verify coverage/details, low-coverage approval, required override reason, persisted audit, refresh and repeat-decision protection through the actual signed-in browser. No such browser decision was exercised in this checkpoint.
+- [x] Follow-up on 30 November: owner authorised exactly three hosted migrations and synthetic acceptance. Actual signed-in 375 px browser checks passed coverage/details, zero-coverage approval, reasoned override and reload persistence. Trusted reads confirmed audits; a separate hosted rollback-only check verified repeat-decision protection. No paid calls. See [hosted acceptance report](../../reports/2026-11-30-hosted-ai-admin-verification.md) for exact boundaries and test-record accounting.
 
 See [signed-in acceptance report](../../reports/2026-11-30-signed-in-admin-acceptance.md). No paid call, hosted write or deployment was performed.
 
