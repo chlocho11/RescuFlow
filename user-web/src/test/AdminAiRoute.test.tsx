@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import savedAssessment from '../../../dev-mocks/first-01-saved-message.json';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { LiveSos } from '../../../admin-web/src/pages/LiveSos';
@@ -52,4 +53,39 @@ it('shows the proposal and submits a separate private reason only with an explic
   await waitFor(() => expect(controlled.rpc).toHaveBeenCalledWith('review_citizen_sos_with_priority', {
     p_reference: reference, p_decision: 'approved', p_note: '', p_priority: 'medium', p_priority_reason: 'Group reached a safe waiting point.',
   }));
+});
+
+it('keeps approval available at zero evidence coverage and shows only the confirmed priority decision', async () => {
+  const initial = await controlled.abortSignal();
+  const row = { ...initial.data[0], original: savedAssessment.original };
+  let confirmed = false;
+  let confirm: (() => void) | undefined;
+  controlled.abortSignal.mockImplementation(async () => ({ error: null, data: [{
+    ...row, status: confirmed ? 'approved' : 'under_review',
+    priority_level: confirmed ? 'medium' : 'high',
+    priority_reason: confirmed ? 'TEST ONLY confirmed safe waiting point.' : row.priority_reason,
+  }] }));
+  const fallback = controlled.rpc.getMockImplementation()!;
+  controlled.rpc.mockImplementation((name: string, ...args: unknown[]) => {
+    if (name === 'get_sos_ai_assessment') return { abortSignal: async () => ({
+      error: null, data: { ...savedAssessment.assessment,
+        evidence_bundle: { items: [], checks: [], limitations: ['TEST ONLY missing monitoring'] } },
+    }) };
+    if (name === 'review_citizen_sos_with_priority') return new Promise(resolve => {
+      confirm = () => { confirmed = true; resolve({ error: null, data: null }); };
+    });
+    return fallback(name, ...args);
+  });
+  render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
+  expect(await screen.findByRole('progressbar', { name: 'Evidence coverage' })).toHaveAttribute('aria-valuenow', '0');
+  expect(within(screen.getByRole('region', { name: 'Suggested priority' })).getByText('High')).toBeVisible();
+  await userEvent.selectOptions(screen.getByLabelText('Priority decision'), 'medium');
+  await userEvent.type(screen.getByRole('textbox', { name: /Reason for changing priority/ }), 'TEST ONLY confirmed safe waiting point.');
+  await userEvent.click(screen.getByRole('button', { name: 'Approve request' }));
+  expect(screen.getByRole('button', { name: 'Approve request' })).toBeDisabled();
+  expect(screen.queryByRole('region', { name: 'Reviewed priority' })).toBeNull();
+  confirm!();
+  expect(await screen.findByRole('region', { name: 'Reviewed priority' })).toBeVisible();
+  expect(within(screen.getByRole('region', { name: 'Reviewed priority' })).getByText('Medium')).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Approve request' })).toBeNull();
 });

@@ -248,8 +248,9 @@ it('keeps the cleaned message visible beside adverse and missing evidence', asyn
   render(<AssessmentPanel reference="TEST-discrepancy" report={{description:"TEST ONLY",people:2,emergency:"Evacuation",waterLevel:"Not sure",extraHelp:[]}} />);
   expect(await screen.findByText("Cleaned message")).toBeVisible();
   expect(screen.getByText("TEST ONLY household requests assistance.")).toBeVisible();
+  await userEvent.click(screen.getByText("Show details"));
   expect(screen.getByText("Discrepancy to review")).toBeVisible();
-  expect(screen.getAllByText("Insufficient evidence")).toHaveLength(3);
+  expect(screen.getAllByText("Unavailable")).toHaveLength(3);
   await userEvent.click(screen.getByText("Source details"));
   expect(screen.getByText("Synthetic pin comparison")).toBeVisible();
 });

@@ -39,6 +39,23 @@ function evidenceItem(value: unknown) {
   if (!(row.value === null || typeof row.value === 'string' || (typeof row.value === 'number' && Number.isFinite(row.value)))) throw Error('Invalid evidence value');
   return { id: text(row.id, 200), kind, source: text(row.source), observed_at: nullableTime(row.observed_at), issued_at: nullableTime(row.issued_at), fetched_at: timestamp(row.fetched_at), valid_until: nullableTime(row.valid_until), value: typeof row.value === 'string' ? text(row.value) : row.value, unit: nullableText(row.unit), scope: nullableText(row.scope), historical: row.historical === undefined ? false : flag(row.historical) };
 }
+function coverageMetadata(value: unknown): import("./EvidenceReview").EvidenceCoverage | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return;
+  const row = value as Record<string, unknown>;
+  const date = (time: unknown): time is string => typeof time === "string" &&
+    /^\d{4}-\d\d-\d\dT/.test(time) && /(?:Z|[+-]\d\d:\d\d)$/.test(time) && Number.isFinite(Date.parse(time));
+  if (typeof row.usable !== "boolean" || !date(row.checked_at) || !date(row.valid_until) ||
+      (row.usable && Date.parse(row.valid_until) < Date.parse(row.checked_at)) ||
+      typeof row.reason !== "string" || !row.reason.trim() || row.reason.length > 4000 ||
+      !Array.isArray(row.sources) || row.sources.length > 50 || row.usable && row.sources.length === 0) return;
+  const sources: { name: string; timestamp: string }[] = [];
+  for (const source of row.sources) {
+    if (!source || typeof source !== "object" || typeof source.name !== "string" || !source.name.trim() ||
+        source.name.length > 4000 || !date(source.timestamp)) return;
+    sources.push({ name: source.name, timestamp: source.timestamp });
+  }
+  return { usable: row.usable, checked_at: row.checked_at, valid_until: row.valid_until, reason: row.reason, sources };
+}
 export function parseEvidenceChecks(value: unknown): import("./EvidenceReview").EvidenceCheck[] {
   // Evidence is advisory. Ignore an unreadable check while retaining the validated message.
   if (!Array.isArray(value) || value.length > 4) return [];
@@ -50,7 +67,8 @@ export function parseEvidenceChecks(value: unknown): import("./EvidenceReview").
     if (status !== "supporting" && status !== "discrepancy" && status !== "insufficient") continue;
     if (typeof detail !== "string" || !detail.trim() || detail.length > 4000 ||
         !Array.isArray(sources) || sources.length > 50 || !sources.every(s => typeof s === "string" && s.length <= 4000)) continue;
-    result.push({kind, status, detail, sources});
+    const coverage = coverageMetadata(entry.coverage);
+    result.push({kind, status, detail, sources, ...(coverage ? { coverage } : {})});
   }
   return result;
 }
