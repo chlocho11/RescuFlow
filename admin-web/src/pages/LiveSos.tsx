@@ -116,11 +116,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
           if (filter === "Approved") request.in("status", ["approved", ...missionStatuses]);
           if (filter === "Rejected") request.eq("status", "rejected");
         }
-        if (mode === "queue" && (filter === "All" || filter === "Pending")) {
-          request.order("priority_order").order("received_at").order("reference");
-        } else {
-          request.order("received_at", { ascending: false });
-        }
+        request.order("received_at", { ascending: false }).order("reference");
         request.limit(100);
       }
       const result = await request.abortSignal(signal);

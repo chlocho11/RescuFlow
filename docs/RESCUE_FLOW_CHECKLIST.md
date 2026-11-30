@@ -1,3 +1,7 @@
+# Admin SOS queue date order — 1 December 2026
+
+Owner requested date-first ordering. All queue filters now use submission time descending (newest first), with reference as a stable tie-breaker; urgency badges remain visible. Verified through the actual signed-in Admin queue: All and Pending put the 1 December 05:59 request first, above older High-priority requests. Admin production build/type check passed (existing chunk-size warning). No database writes or paid API calls. Preserved unrelated dashboard edits in the same source file.
+
 # SOS validation and Admin refresh fixes — 1 December 2026
 
 Owner's saved SOS reached AI once but ended `invalid_output`, with no saved assessment. Reproduced and fixed attached house-identifier validation offline without treating address numbers as people; 289 offline AI tests passed. Existing Cloud Run image updated to ready revision `rescuflow-sos-ai-00003-mbs`, health confirmed, allowance unchanged. Fixed Admin pending-card polling after hidden tabs/reconnect and retained content during refresh; 33 component tests, Admin build and lint passed (existing warnings remain). Actual signed-in Admin shows the affected report under review with explicit processing failure and enabled manual approval. No paid retry, new model call, synthetic assessment insertion or decision on the owner's case. Total allowance usage at check: two attempts / US$0.00196275. Failed case remains available for manual review; future output is still validated. [Cause, deployed fix and verification limits](reports/2026-12-01-sos-missing-ai-update.md).
