@@ -1,5 +1,5 @@
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, AwareDatetime, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, AwareDatetime, model_serializer, field_validator
 
 Text = Annotated[str, Field(min_length=1, max_length=1200)]
 Short = Annotated[str, Field(min_length=1, max_length=160)]
@@ -18,6 +18,13 @@ class Report(StrictModel):
     people: Annotated[int, Field(ge=1, le=1000)] | None
     extra_help: Annotated[list[Short], Field(max_length=20)]
     description: Annotated[str, Field(min_length=1, max_length=6000)]
+
+    @field_validator('reported_urgency', mode='before')
+    @classmethod
+    def blank_optional_urgency(cls, value):
+        # The Citizen form persists an unselected optional choice as "".
+        # Preserve the original record; its AI representation is unknown.
+        return None if value == '' else value
 
 
 class EvidenceItem(StrictModel):

@@ -105,6 +105,20 @@ def test_missing_monitoring_does_not_prevent_message_analysis():
     assert store.finished[0]['evidence_bundle']['limitations']
 
 
+def test_blank_optional_browser_urgency_is_unknown_and_original_is_preserved():
+    store=Store()
+    store.job['report']['reported_urgency']=''
+    original=deepcopy(store.job['report'])
+    payloads=[]
+    async def analyze(payload):
+        payloads.append(payload)
+        assert payload['report']['reported_urgency'] is None
+        return await assess_saved_message(payload,extractor())
+    assert asyncio.run(process_one(store,analyze))['state']=='succeeded'
+    assert len(payloads)==1 and original['reported_urgency']==''
+    assert not store.failed
+
+
 def test_trusted_freshness_policy_number_does_not_reject_valid_message():
     store=Store()
     notice='Some readings are historical (30 minutes or older); they do not establish current conditions.'

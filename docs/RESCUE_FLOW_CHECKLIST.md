@@ -1,3 +1,7 @@
+# Citizen-browser optional urgency fix — 1 December 2026
+
+Actual signed-in Citizen form receipt `026e0d09-abcf-4237-bea0-1dd87716db05` exposed blank optional urgency (`""`) failing the nullable AI contract before inference. Normalize that exact empty choice to unknown/null in the AI representation, preserving the original SOS. Regression reproduced the failure before the fix; the full offline AI suite now passes 227 tests. No paid attempt was made; intake confirmed paused. Browser retest and Admin acceptance remain pending.
+
 # One actual localhost Citizen-browser test prepared — 30 November 2026
 
 Owner clarified that ten calls are not required; prepare only one new SOS trial under the stricter US$0.03/no-retry limit. Added a temporary private worker that waits for an actual `TEST ONLY` Citizen form submission, binds its one-request guard to the submitted sentence, and pauses/stops after one processed case or timeout. No report is seeded by this runner. Three offline guards passed, and `browser-one-01` reached ready state. Actual user input/result remains pending; do not count readiness as browser acceptance. Session accounting stays ignored and contains no message text or secrets. [Window instructions and status boundary](reports/2026-11-30-one-browser-sos-test.md).
