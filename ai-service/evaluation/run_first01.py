@@ -90,7 +90,7 @@ class SingleRequest(httpx.AsyncBaseTransport):
 async def evaluate(key=None, upstream=None, *, case_id="FIRST-01"):
     started = time.monotonic()
     cases = json.loads((SERVICE / "evaluation/first-live.json").read_text(encoding="utf-8"))
-    if case_id not in ("FIRST-01", "FIRST-02", "FIRST-03"):
+    if case_id not in ("FIRST-01", "FIRST-02", "FIRST-03", "FIRST-04"):
         raise ValueError("unsupported_evaluation_case")
     message = next(case["report"]["description"] for case in cases if case["id"] == case_id)
     guard = SingleRequest(message, upstream, case_id)
@@ -119,7 +119,7 @@ async def evaluate(key=None, upstream=None, *, case_id="FIRST-01"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=["FIRST-01", "FIRST-02", "FIRST-03"], default="FIRST-01")
+    parser.add_argument("--case", choices=["FIRST-01", "FIRST-02", "FIRST-03", "FIRST-04"], default="FIRST-01")
     parser.add_argument("--approved-live-budget-usd", choices=["0.03"],
                         help="Only after separate approval for ONE call up to USD 0.03, without retries.")
     args = parser.parse_args()

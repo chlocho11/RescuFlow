@@ -1,3 +1,7 @@
+# FIRST-04 ready for live approval — 30 November 2026
+
+The runner now supports the fourth prepared case. Eleven offline runner and controlled-message checks passed. The default CLI preflight made zero provider attempts and estimated a maximum US$0.0247815 before tax. Acceptance requires three people, the neighbour as the source of rising water, the Citizen's inability to confirm it, explicit absence of injury, and unknown water depth. A new live call needs separate owner approval.
+
 # FIRST-03 requested retry — 30 November 2026
 
 Interpreted the owner's retry instruction as one new attempt under the previous US$0.03 ceiling. Tightened the message-only instructions and added an offline regression rejecting the previous unsupported causal explanation while preserving explicit source causes.

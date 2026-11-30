@@ -13,7 +13,7 @@ def test_default_captures_offline_without_key():
     assert report["attempts"] == 0 and report["cost_usd"] == "0"
 
 
-@pytest.mark.parametrize("case_id", ["FIRST-02", "FIRST-03"])
+@pytest.mark.parametrize("case_id", ["FIRST-02", "FIRST-03", "FIRST-04"])
 def test_prepared_case_preflight_is_bounded_and_stays_offline(case_id):
     report = asyncio.run(evaluate(case_id=case_id))
     assert report["case"] == case_id and report["status"] == "offline_preflight_passed"
