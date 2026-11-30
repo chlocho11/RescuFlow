@@ -113,13 +113,17 @@ def run(without_monitoring=False, conflicting_location=False):
                                 (reference,)).fetchone()[0]
             result = db.execute("select public.get_sos_ai_assessment(%s)", (reference,)).fetchone()[0]
             checks = result["evidence_bundle"]["checks"]
+            # Compare the original alignment contract separately from the newly
+            # structured coverage metadata, which has its own freshness checks.
+            alignment = [{key: value for key, value in check.items() if key != "coverage"} for check in checks]
+            assert all("coverage" in check for check in checks)
             if conflicting_location:
                 by_kind = {item["kind"]: item for item in checks}
                 assert by_kind["location"]["status"] == "discrepancy"
                 assert "Petaling" in by_kind["location"]["detail"] and "Klang" in by_kind["location"]["detail"]
-                assert [item for item in checks if item["kind"] != "location"] == [item for item in expected if item["kind"] != "location"]
+                assert [item for item in alignment if item["kind"] != "location"] == [item for item in expected if item["kind"] != "location"]
             else:
-                assert checks == expected, checks
+                assert alignment == expected, checks
             assert stored == original
             assert result["state"] == "succeeded" and result["assessment_id"] == outcome["assessment_id"]
             assert result["assessment"] == fixture["assessment"]

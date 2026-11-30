@@ -4,7 +4,7 @@ Coordinates are used only by the trusted selector; its resulting bundle has no
 precise rescue/station coordinates. No JPS or external network request is made.
 """
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import math
 from pathlib import Path
@@ -149,16 +149,50 @@ def build_evidence_bundle(original, now, repo_root, cache_candidates=None):
         *([] if cache_candidates else ['No local forecast or official warning cache supplied; no new feed retrieval was attempted.']),
     ]))
     selected['checks'] = alignment_checks(original, district, towns, selected['items'],
-                                          candidates['items'] + list(cache_candidates or []))
+                                          candidates['items'] + list(cache_candidates or []), now=now)
     return selected
 
 
-def alignment_checks(original, district, towns, selected, raw):
+def alignment_checks(original, district, towns, selected, raw, now=None):
     from app.evidence import distance_km
     checks = []
 
-    def add(kind, status, detail, sources=()):
-        checks.append(dict(kind=kind, status=status, detail=detail, sources=list(sources)))
+    def coverage(reason, source_times=(), expiry=None):
+        if now is None:
+            return None
+        eligible = expiry is not None and expiry > now and bool(source_times)
+        return dict(usable=eligible, checked_at=now.isoformat(),
+                    valid_until=(expiry if expiry is not None else now).isoformat(),
+                    reason=reason, sources=[dict(name=name, timestamp=stamp)
+                                            for name, stamp in source_times])
+
+    def reading_coverage(item):
+        if now is None:
+            return None
+        stamps = [('Fetched', item.get('fetched_at'))]
+        stamps.insert(0, ('Issued' if item['kind'] == 'warning' else 'Observed',
+                          item.get('issued_at') if item['kind'] == 'warning' else item.get('observed_at')))
+        if any(not _time(stamp) for _, stamp in stamps):
+            return coverage('A required source timestamp is missing.')
+        parsed = [datetime.fromisoformat(stamp.replace('Z', '+00:00')) for _, stamp in stamps]
+        if any(stamp > now + timedelta(minutes=2) for stamp in parsed):
+            return coverage('A source timestamp is in the future.')
+        expires = parsed[-1] + timedelta(minutes=30)
+        if item['kind'] == 'warning':
+            if not _time(item.get('valid_until')):
+                return coverage('Warning expiry is unavailable.')
+            expires = min(expires, datetime.fromisoformat(item['valid_until'].replace('Z', '+00:00')))
+        else:
+            expires = min(expires, parsed[0] + timedelta(minutes=30))
+        times = [(f"{item['source']} · {label.lower()}", stamp) for label, stamp in stamps]
+        return coverage('Applicable source data is available within its freshness window.'
+                        if expires > now else 'The source data is stale or expired.', times, expires)
+
+    def add(kind, status, detail, sources=(), data_coverage=None):
+        check = dict(kind=kind, status=status, detail=detail, sources=list(sources))
+        if now is not None:
+            check['coverage'] = data_coverage or coverage('No usable check data was available.')
+        checks.append(check)
 
     location = original.get('location', {})
     point = location.get('point') or {}
@@ -173,16 +207,23 @@ def alignment_checks(original, district, towns, selected, raw):
         clue = next(iter(clues))
         add('location', 'supporting' if clue == district else 'discrepancy',
             f'Reported locality is in {clue}; the submitted pin address indicates {district}.',
-            ['Citizen message and confirmed pin address (district comparison only).'])
+            ['Citizen message and confirmed pin address (district comparison only).'],
+            coverage('The reported locality was compared with the confirmed submission address.',
+                     [('Citizen SOS and confirmed submission address', now.isoformat())],
+                     now + timedelta(minutes=30)) if now is not None else None)
     else:
         add('location', 'insufficient', 'Citizen-confirmed rescue pin saved. No district comparison available.' if confirmed else 'Confirmed rescue pin unavailable.')
 
     by_id = {r.get('id'):r for r in raw}
     for kind, output in [('warning','warning'),('rainfall','rainfall'),('river_level','water_level')]:
         findings = []
+        unavailable_coverage = None
         if confirmed:
             for item in selected:
-                if item['kind'] != kind or item.get('historical'):
+                if item['kind'] != kind:
+                    continue
+                if item.get('historical'):
+                    unavailable_coverage = unavailable_coverage or reading_coverage(item)
                     continue
                 value = item['value']
                 if kind == 'warning':
@@ -191,7 +232,8 @@ def alignment_checks(original, district, towns, selected, raw):
                     if not re.search(r'\b(?:heavy rain|continuous rain|flood|thunderstorms?)\b', value, re.I) or re.search(r'cancel|withdraw|ended|lifted|no (?:active )?warning', value, re.I):
                         continue
                     findings.append((True, f"{value} · {item['scope']}",
-                                     f"{item['source']} · {item['issued_at']} to {item['valid_until']}"))
+                                     f"{item['source']} · {item['issued_at']} to {item['valid_until']}",
+                                     reading_coverage(item)))
                     continue
                 candidate = by_id[item['id']]
                 if not _number(value) or item['unit'] != ('m' if kind == 'river_level' else 'mm/hour'):
@@ -204,10 +246,12 @@ def alignment_checks(original, district, towns, selected, raw):
                     detail += f" · {'at or above' if support else 'below'} station warning level {threshold:g} m" if _number(threshold) else ' · warning level unavailable'
                 if kind == 'rainfall' and support:
                     detail += ' · supports nearby rainfall only'
-                findings.append((support, detail, f"{item['source']} · {item['id']} · {distance:.1f} km · {item['observed_at']}"))
+                findings.append((support, detail, f"{item['source']} · {item['id']} · {distance:.1f} km · {item['observed_at']}",
+                                 reading_coverage(item)))
         if findings:
-            support, detail, source = next((f for f in findings if f[0]), findings[0])
-            add(output, 'supporting' if support else 'insufficient', detail, [source])
+            support, detail, source, data_coverage = next((f for f in findings if f[0]), findings[0])
+            add(output, 'supporting' if support else 'insufficient', detail, [source], data_coverage)
         else:
-            add(output, 'insufficient', 'No applicable report-time evidence available.')
+            add(output, 'insufficient', 'No applicable report-time evidence available.',
+                data_coverage=unavailable_coverage)
     return checks

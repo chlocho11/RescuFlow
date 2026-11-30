@@ -34,11 +34,32 @@ class EvidenceItem(StrictModel):
     historical: bool = False
 
 
+class CoverageSource(StrictModel):
+    name: Text
+    timestamp: AwareDatetime
+
+
+class EvidenceCoverage(StrictModel):
+    usable: bool
+    checked_at: AwareDatetime
+    valid_until: AwareDatetime
+    reason: Text
+    sources: Annotated[list[CoverageSource], Field(max_length=10)]
+
+
 class EvidenceCheck(StrictModel):
     kind: Literal["location", "warning", "rainfall", "water_level"]
     status: Literal["supporting", "discrepancy", "insufficient"]
     detail: Text
     sources: Texts
+    coverage: EvidenceCoverage | None = None
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_check(self, handler):
+        data = handler(self)
+        if "coverage" not in self.model_fields_set:
+            data.pop("coverage", None)
+        return data
 
 
 class EvidenceBundle(StrictModel):

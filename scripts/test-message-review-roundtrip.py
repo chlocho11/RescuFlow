@@ -1,5 +1,6 @@
 """Saved synthetic SOS -> message extraction -> Admin RPC, using rollback and fixtures."""
 import argparse
+from datetime import datetime, timezone
 import importlib.util
 import json
 import os
@@ -39,12 +40,23 @@ def model_result(case, recorded_output=None):
         for fact in assessment["reported_facts"]]}
 
 
-def run(case="FIRST-01", fail=False, recorded_output=None):
+def run(case="FIRST-01", fail=False, recorded_output=None, fresh_evidence=False):
     helper = load_module("review_test_helper", ROOT / "scripts/test-ai-review-roundtrip.py")
     worker = load_module("message_review_worker", ROOT / "scripts/ai-local-worker.py")
     database = worker.validate_local_dsn(os.environ["AI_LOCAL_DATABASE_URL"])
     form = next(row["report"] for row in read("ai-service/evaluation/first-live.json") if row["id"] == case)
     evidence = read("dev-mocks/panic-evidence.json")
+    if fresh_evidence:
+        # Generate an explicitly synthetic monitoring scenario at this test time.
+        # Shift the source intervals together, keeping their original ages.
+        reported = datetime.fromisoformat(evidence["reported_at"])
+        now = datetime.now(timezone.utc)
+        shift = now - reported
+        evidence["reported_at"] = now.isoformat()
+        for item in evidence["candidates"]:
+            for key in ("issued_at", "observed_at", "fetched_at", "valid_until"):
+                if item.get(key):
+                    item[key] = (datetime.fromisoformat(item[key]) + shift).isoformat()
     original = {
         "description": form["description"], "people": form["people"], "emergency": form["emergency"],
         "waterLevel": form["water_level"], "extraHelp": form["extra_help"],
@@ -65,6 +77,7 @@ def run(case="FIRST-01", fail=False, recorded_output=None):
                        (reference, "TEST-ONLY-message-citizen", uuid.uuid4(), Jsonb(original), evidence["reported_at"]))
             store = worker.PostgresStore(db)
             job = store.enqueue(str(reference), cache_candidates=evidence["candidates"])
+            snapshot = db.execute("select evidence_bundle from public.sos_ai_jobs where id=%s", (job,)).fetchone()[0]
             assert store.enqueue(str(reference), cache_candidates=[]) == job
             outcome = worker.run_once(store, [str(reference)], token, worker.http_transport(url))
             assert outcome["state"] == ("failed" if fail else "succeeded"), outcome
@@ -85,7 +98,14 @@ def run(case="FIRST-01", fail=False, recorded_output=None):
             else:
                 assert result["assessment"]["summary"] == generated["summary"]
                 assert result["provenance"]["extraction_contract"] == "message-extraction-v1"
-                assert result["evidence_bundle"]["checks"] == evidence["checks"]
+                assert result["evidence_bundle"] == snapshot
+                if fresh_evidence:
+                    checks = result["evidence_bundle"]["checks"]
+                    assert sum(check["coverage"]["usable"] for check in checks) == 3
+                    assert checks[0]["kind"] == "location" and not checks[0]["coverage"]["usable"]
+                else:
+                    assert [{key: value for key, value in check.items() if key != "coverage"}
+                            for check in result["evidence_bundle"]["checks"]] == evidence["checks"]
                 assessment = result["assessment"]
                 if case == "FIRST-01":
                     assert [f["value"] for f in assessment["reported_facts"] if f["field"] == "people"] == ["4"]
@@ -113,9 +133,10 @@ if __name__ == "__main__":
     parser.add_argument("--case", choices=["FIRST-01", "FIRST-02", "FIRST-03", "FIRST-04"], default="FIRST-01")
     parser.add_argument("--failed-output", action="store_true")
     parser.add_argument("--recorded-output", type=Path, help="Replay a recorded synthetic provider response without a model call")
+    parser.add_argument("--fresh-evidence", action="store_true", help="Generate the synthetic monitoring scenario at the test time")
     parser.add_argument("--output", type=Path, help="Write a new synthetic reviewer export")
     args = parser.parse_args()
-    exported = run(args.case, args.failed_output, args.recorded_output)
+    exported = run(args.case, args.failed_output, args.recorded_output, args.fresh_evidence)
     if args.output:
         with args.output.open("x", encoding="utf-8") as destination:
             json.dump(exported, destination, ensure_ascii=False, indent=2)
