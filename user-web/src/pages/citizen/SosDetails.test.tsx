@@ -24,7 +24,13 @@ it("retains reported urgency separately and passes actual selected files to revi
   await userEvent.type(screen.getByLabelText("People needing help"), "3");
   await userEvent.type(screen.getByLabelText("Describe the situation"), "Water rising; need help leaving.");
   const file = new File(["picture"], "example.png", { type: "image/png" });
-  await userEvent.upload(screen.getByLabelText("Photos (optional)"), file);
+  const picker = screen.getByLabelText("Photos (optional)");
+  expect(picker).toHaveAccessibleDescription(/1 MB or smaller/);
+  const oversized = new File([new Uint8Array(1048577)], "too-large.png", { type: "image/png" });
+  await userEvent.upload(picker, [oversized, file]);
+  expect(screen.getByRole("alert")).toHaveTextContent("This photo is over 1 MB. Choose a smaller photo.");
+  expect(screen.getByText("1 photo added.")).toBeVisible();
+  expect(screen.queryByText("too-large.png")).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Review request" }));
   expect(review).toHaveBeenCalledWith(expect.objectContaining({ people: 3, reportedUrgency: "High", photos: [file] }));
 });

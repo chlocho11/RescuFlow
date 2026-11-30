@@ -7,9 +7,6 @@ export interface SosSubmissionService {
   submit(input: SosInput, command: { actorUid?: string; submissionKey: string; signal: AbortSignal }): Promise<SosReceipt>;
 }
 async function encodePhoto(file: File) {
-  if (!["image/jpeg", "image/png"].includes(file.type) || file.size < 1 || file.size > 1048576) {
-    throw new Error("Choose JPEG or PNG photos up to 1 MB each.");
-  }
   const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = "";
   for (let offset = 0; offset < bytes.length; offset += 8192) {
@@ -23,7 +20,6 @@ export const sosSubmissionService: SosSubmissionService = {
     const issue = validateSos(input);
     if (issue) throw new Error(issue);
     const { photos, ...original } = input;
-    if (photos.length > 2) throw new Error("Attach up to two photos.");
     const attachments = await Promise.all(photos.map(encodePhoto));
     signal.throwIfAborted();
     const { data, error } = await supabase.rpc("submit_citizen_sos", {
