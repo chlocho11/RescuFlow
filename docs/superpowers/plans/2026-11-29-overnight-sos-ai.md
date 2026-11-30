@@ -75,6 +75,15 @@ The local queue passed on 30 November before the morning deadline. Headcount nor
 
 ## Approved Evidence coverage increment
 
+### Signed-in acceptance follow-up — 30 November
+
+- [x] Verify actual Firebase sign-in and trusted SOS reviewer access after the owner signs in.
+- [x] Inspect the real queue failure without changing hosted reports: priority fields return `42703`, and the AI assessment RPC returns `PGRST202` from the hosted API. Basic SOS read succeeds.
+- [x] Rerun the three controlled normal-route tests and local transaction-rollback priority/audit suite. Preserve unrelated work and document notification readiness separately.
+- [ ] After a hosted migration/API exposure audit and separately approved deployment, verify coverage/details, low-coverage approval, required override reason, persisted audit, refresh and repeat-decision protection through the actual signed-in browser. No such browser decision was exercised in this checkpoint.
+
+See [signed-in acceptance report](../../reports/2026-11-30-signed-in-admin-acceptance.md). No paid call, hosted write or deployment was performed.
+
 - [x] Add per-check eligibility, source timestamps and expiry to the trusted evidence snapshot. Pin presence alone never makes location usable.
 - [x] Render Evidence coverage as usable fresh checks divided by four, separate from the alignment finding.
 - [x] Add Show details with actual sources, times and reasons, keyboard operation and 400 ms completed-result animation with instant reduced motion.

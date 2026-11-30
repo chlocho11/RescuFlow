@@ -1,3 +1,9 @@
+# Signed-in Admin acceptance checkpoint — 30 November 2026
+
+The owner signed in through the normal Admin entry. Actual Firebase identity, verified email and trusted SOS reviewer access passed. Basic hosted SOS reads work, but the queue fails because its priority field is not exposed (`42703`); the private AI assessment RPC is also unavailable in the hosted API cache (`PGRST202`). At 375 × 812 the queue shows its load error without horizontal overflow. Actual browser coverage, approval/override, audit, refresh and duplicate-decision acceptance remain blocked pending a hosted migration/API exposure audit and separately approved deployment. No hosted report was created or changed.
+
+Separately reran all three controlled normal-route tests and the local PostgreSQL priority/approval suite successfully. All seven synthetic SQL reports rolled back. No paid calls. [Detailed acceptance result and notification next steps](reports/2026-11-30-signed-in-admin-acceptance.md).
+
 # Multilingual preparation and Evidence coverage — 30 November 2026
 
 Prepared 50 draft synthetic reports, split into 30 development and 20 held-out cases across English, Malay, Chinese and mixed-language messages. The evaluator validates schemas and split isolation and keeps expected labels outside model input. Five selected development requests passed offline SDK budget preflight with zero provider attempts. Fixed demonstrated Chinese/Malay count grounding, idiomatic “no one” and Chinese depth/prose validation errors. The proposed live batch awaits a separate numeric approval.
