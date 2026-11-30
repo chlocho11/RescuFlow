@@ -9,6 +9,7 @@ export type ReviewReport = {
   waterLevel: string;
   reportedUrgency?: string | null;
   extraHelp: string[];
+  location?: { address: string; confirmed?: boolean };
 };
 
 const labels: Record<string, string> = {
@@ -39,6 +40,7 @@ function compareWaterDepth(values: string[], selection: string) {
 }
 
 export function MessageReview({ assessment, report }: { assessment: Interpretation; report: ReviewReport }) {
+  const confirmedAddress = report.location?.confirmed === true ? report.location.address.trim() : "";
   const selections: Record<string, string[]> = {
     people: [String(report.people)], emergency: [report.emergency], water_level: [report.waterLevel],
     reported_urgency: [report.reportedUrgency || ""], extra_help: report.extraHelp,
@@ -73,7 +75,9 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
         selected.some(choice => !values.some(v => key(v) === key(choice)));
       const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
       return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
-        <dd>{field === "situation" && combined.length > 1 ? <ul className="ai-condition-list">
+        <dd>{field === "location_clue" && confirmedAddress ? <>{confirmedAddress}
+          {values.filter(v => key(v) !== key(confirmedAddress)).map(v => <p key={v}>Citizen message: {v}</p>)}
+        </> : field === "situation" && combined.length > 1 ? <ul className="ai-condition-list">
           {combined.map(condition => <li key={condition}>{condition}</li>)}
         </ul> : showDepthSources ? <><dl className="ai-depth-sources">
           <div><dt>Citizen message</dt><dd>{value}</dd></div>
