@@ -30,6 +30,9 @@ Keep named places as written. Quote the original spelling and language exactly i
 Keep separate uncertainties as separate statements. Never connect two facts with a cause
 or explanation unless the Citizen explicitly states that relationship. Adjacent clauses
 do not establish causation. Preserve unknown water depth without guessing its reason.
+Keep who reported a circumstance and whether the Citizen can confirm it in each fact.
+Use situation for reported water movement or injury status. Reserve water_level for
+depth and emergency for the requested rescue need, preserving any uncertainty.
 For example, "air sampai buku lali" supports "ankle-deep" with excerpt "air sampai buku lali".
 Omit unstated fields. Return only the summary and reported facts."""
 
@@ -50,6 +53,30 @@ def normalize_group_fact(fact, message):
                 return fact.model_copy(update={"field": "extra_help", "value": f"{subgroup[1]} {label}"})
     if total:
         return fact.model_copy(update={"value": total[1]})
+    return fact
+
+
+def normalize_reported_context(fact, message):
+    statements = [part.strip() for part in re.split(r"[.!?\n]", message) if part.strip()]
+    if fact.field == "emergency" and re.fullmatch(r"(?:no one|nobody) (?:is )?(?:hurt|injured)", fact.value, re.I):
+        if all(any(re.fullmatch(r"(?:no one|nobody) (?:is )?(?:hurt|injured)", statement, re.I)
+                       and quote.rstrip(".!?") == statement for statement in statements)
+               for quote in fact.excerpts):
+            return fact.model_copy(update={"field": "situation"})
+    if fact.field != "water_level" or not re.fullmatch(
+            r"(?:the )?(?:water(?: outside)? (?:has risen|is rising)|rising water(?: outside)?)", fact.value, re.I):
+        return fact
+    for statement in statements:
+        qualified = re.fullmatch(
+            r"(?:jiran (?:msg|kata|beritahu) air (?:luar )?naik,? tapi (?:sy|saya) (?:tak|tidak) nampak(?: dari sini)?|"
+            r"(?:a |my )?neighbou?r (?:says|said|messaged) (?:that )?(?:the )?water outside (?:has risen|is rising),? "
+            r"but I cannot see it(?: from here)?)", statement, re.I)
+        if qualified and all(quote in statement for quote in fact.excerpts):
+            return fact.model_copy(update={
+                "field": "situation",
+                "value": "A neighbour reports rising water outside. The Citizen cannot confirm it.",
+                "excerpts": [statement],
+            })
     return fact
 
 
@@ -87,6 +114,7 @@ async def assess_message(description, provider):
                 excerpts.append(quote)
             fact = fact.model_copy(update={"excerpts": excerpts})
             fact = normalize_group_fact(fact, message)
+            fact = normalize_reported_context(fact, message)
             if not all(quote.strip() for quote in fact.excerpts):
                 raise ValueError("empty excerpt")
             if fact.field == "water_level" and re.search(r"\b(?:air\s+s[a]?mpai|lutut|pinggang|buku\s+lali|dada)\b", fact.value, re.I):
