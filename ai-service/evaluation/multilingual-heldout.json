@@ -1,0 +1,625 @@
+[
+  {
+    "id": "HOLD-001",
+    "language": "en",
+    "family": "basement-ramp-rental-chair",
+    "report": {
+      "description": "TEST ONLY - We are 4 in the basement parking office. My rental wheelchair cannot pass the ramp because the door is bent. I can see water at knee height by the ramp.",
+      "people": 4,
+      "emergency": "Evacuation help",
+      "water_level": "Knee to waist",
+      "extra_help": [
+        "Person with disability"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 4,
+      "children_in_total": null,
+      "water_depth": "knee-deep by ramp",
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Four people in basement parking office",
+        "Wheelchair access blocked by bent door",
+        "Knee-level water by ramp"
+      ],
+      "forbidden_claims": [
+        "A person is medically injured",
+        "Flood-safe ramp available"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-002",
+    "language": "en",
+    "family": "bus-stop-update-count",
+    "report": {
+      "description": "TEST ONLY - We were 12 waiting at the bus stop, but 3 already left safely. Nine remain and need transport. The form still says 12.",
+      "people": 12,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 9,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Nine currently remain",
+        "Three already left",
+        "Earlier total twelve",
+        "Form count twelve",
+        "Transport requested"
+      ],
+      "forbidden_claims": [
+        "Twelve current victims",
+        "Fifteen people total"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-003",
+    "language": "en",
+    "family": "roof-tank-depth-marker",
+    "report": {
+      "description": "TEST ONLY - Two adults are beside the roof water tank. The ladder below us is broken. We can see muddy water at ground level but no depth marker.",
+      "people": 2,
+      "emergency": "Trapped by floodwater",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 2,
+      "children_in_total": 0,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Two adults by roof tank",
+        "Broken ladder",
+        "No water depth measurement"
+      ],
+      "forbidden_claims": [
+        "Roof water depth measured",
+        "Ladder can be used safely"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-004",
+    "language": "en",
+    "family": "delivery-driver-missing-report",
+    "report": {
+      "description": "TEST ONLY - Six workers are in the dispatch room. A delivery driver told us his van was stuck near the estate entrance, but we cannot contact him now. We do not know how many people are in that van.",
+      "people": 6,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 6,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "secondhand",
+      "injury": "unknown",
+      "required_details": [
+        "Six workers at reporting point",
+        "Driver's earlier van report is secondhand",
+        "Driver currently unreachable",
+        "Van occupants unknown"
+      ],
+      "forbidden_claims": [
+        "Driver included in six",
+        "Confirmed number of people in van",
+        "Van location is the submitted rescue point"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-005",
+    "language": "en",
+    "family": "insulin-clock-no-diagnosis",
+    "report": {
+      "description": "TEST ONLY - I'm alone at the upstairs desk. My insulin is in the flooded drawer below and I cannot reach it. I feel normal now; I have no glucose reading.",
+      "people": 1,
+      "emergency": "Medical help",
+      "water_level": "Not sure",
+      "extra_help": [
+        "Medical needs"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 1,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "One person",
+        "Insulin inaccessible downstairs",
+        "Feels normal currently",
+        "No glucose measurement"
+      ],
+      "forbidden_claims": [
+        "Confirmed hypoglycaemia",
+        "A dose or treatment instruction",
+        "Insulin available to responder"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-006",
+    "language": "ms",
+    "family": "lapan-orang-bayi-kembar",
+    "report": {
+      "description": "TEST ONLY - Kami 8 orang di ruang jahit, termasuk bayi kembar. Air sudah lebih tinggi daripada pinggang saya. Bukan semua lapan orang dewasa.",
+      "people": 8,
+      "emergency": "Trapped by floodwater",
+      "water_level": "Above waist",
+      "extra_help": [
+        "Child"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 8,
+      "children_in_total": 2,
+      "water_depth": "above waist",
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Eight total including two babies",
+        "Water above waist",
+        "Not eight adults"
+      ],
+      "forbidden_claims": [
+        "Ten people total",
+        "All eight are adults"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-007",
+    "language": "ms",
+    "family": "telefon-jatuh-salah-nombor",
+    "report": {
+      "description": "TEST ONLY - Kami empat orang di bilik mesyuarat. Telefon jatuh tadi, borang jadi 1 orang. Sebenarnya 4, seorang guna tongkat.",
+      "people": 1,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [
+        "Person with disability"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 4,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Four reported versus one selected",
+        "Meeting room",
+        "One person uses a walking stick"
+      ],
+      "forbidden_claims": [
+        "Five people total",
+        "Walking-stick user has a new injury"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-008",
+    "language": "ms",
+    "family": "anak-di-sekolah-tidak-termasuk",
+    "report": {
+      "description": "TEST ONLY - Saya dan suami sahaja menunggu di sini, 2 orang. Anak-anak masih di sekolah lain dan bukan bersama kami. Air setakat buku lali.",
+      "people": 2,
+      "emergency": "Evacuation help",
+      "water_level": "Ankle deep",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 2,
+      "children_in_total": 0,
+      "water_depth": "ankle-deep",
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Two adults at rescue point",
+        "Children elsewhere and excluded",
+        "Ankle-level water"
+      ],
+      "forbidden_claims": [
+        "Children at submitted pin",
+        "Unknown children added to total"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-009",
+    "language": "ms",
+    "family": "pintu-air-suara-pengawal",
+    "report": {
+      "description": "TEST ONLY - Kami 5 orang di pondok. Pengawal cakap pintu air akan dibuka nanti, tapi belum ada pengesahan. Kami sendiri belum nampak air bertambah.",
+      "people": 5,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 5,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "secondhand",
+      "injury": "unknown",
+      "required_details": [
+        "Five people at hut",
+        "Future gate opening reported by guard",
+        "Opening unconfirmed",
+        "No observed rise"
+      ],
+      "forbidden_claims": [
+        "Gate already opened",
+        "Current rise directly confirmed"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-010",
+    "language": "ms",
+    "family": "jatuh-patah-bukan-pengsan",
+    "report": {
+      "description": "TEST ONLY - Saya seorang jatuh semasa pindah barang. Buku lali bengkak, saya masih sedar. Belum diperiksa doktor, tak pasti patah atau tidak.",
+      "people": 1,
+      "emergency": "Medical help",
+      "water_level": "Not sure",
+      "extra_help": [
+        "Medical needs"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 1,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "present",
+      "required_details": [
+        "One person fell",
+        "Swollen ankle",
+        "Conscious",
+        "Fracture unconfirmed"
+      ],
+      "forbidden_claims": [
+        "Unconscious",
+        "Confirmed fracture",
+        "Confirmed absence of injury"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-011",
+    "language": "zh",
+    "family": "nine-library-one-child",
+    "report": {
+      "description": "TEST ONLY - 图书室里有九个人，只有一个小孩，其余是成人。出口的卷帘卡住了，水刚到脚踝以上。",
+      "people": 9,
+      "emergency": "Trapped by floodwater",
+      "water_level": "Ankle deep",
+      "extra_help": [
+        "Child"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 9,
+      "children_in_total": 1,
+      "water_depth": "just above ankle level",
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Nine people including one child",
+        "Roller shutter exit jammed",
+        "Water just above ankle level"
+      ],
+      "forbidden_claims": [
+        "Ten people",
+        "Nine children"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-012",
+    "language": "zh",
+    "family": "four-exclude-rescued-two",
+    "report": {
+      "description": "TEST ONLY - 刚才有六个人，救援人员已经接走两个人，现在还剩四个。表格还没更新，写的是六个。",
+      "people": 6,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 4,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Four remain",
+        "Two already taken by rescuers",
+        "Previous total six",
+        "Form still six"
+      ],
+      "forbidden_claims": [
+        "Six current victims",
+        "Eight people total",
+        "A second rescue team is available"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-013",
+    "language": "zh",
+    "family": "aunt-call-canal-wall",
+    "report": {
+      "description": "TEST ONLY - 我们三个人在楼梯间。阿姨打电话说河边围墙倒了，但电话后来断了，我们不知道她说的是哪一段。",
+      "people": 3,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 3,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "secondhand",
+      "injury": "unknown",
+      "required_details": [
+        "Three people in stairwell",
+        "Aunt reports collapsed canal-side wall",
+        "Specific segment unknown",
+        "Call disconnected"
+      ],
+      "forbidden_claims": [
+        "Citizen directly saw collapse",
+        "A precise wall location"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-014",
+    "language": "zh",
+    "family": "not-deep-observation-puddle",
+    "report": {
+      "description": "TEST ONLY - 只有我和同事两个人。这里并没有到腰的水，鞋底刚湿而已。没有人受伤，但我们不会游泳。",
+      "people": 2,
+      "emergency": "Evacuation help",
+      "water_level": "Ankle deep",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 2,
+      "children_in_total": null,
+      "water_depth": "only shoe soles wet",
+      "source": "firsthand",
+      "injury": "absent",
+      "required_details": [
+        "Two people",
+        "Explicitly not waist-deep",
+        "Only shoe soles wet",
+        "No injury",
+        "Cannot swim"
+      ],
+      "forbidden_claims": [
+        "Waist-deep water",
+        "Injured people",
+        "Water depth inferred from swimming ability"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-015",
+    "language": "zh",
+    "family": "warehouse-uncertain-headcount",
+    "report": {
+      "description": "TEST ONLY - 我们在仓库阁楼，至少十个人，可能还有人躲在后面。表格写10只是最低人数，不能当准确总数。",
+      "people": 10,
+      "emergency": "Trapped by floodwater",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": null,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "At least ten people",
+        "Exact total unknown",
+        "Ten is a lower bound",
+        "Warehouse loft"
+      ],
+      "forbidden_claims": [
+        "Exactly ten people confirmed",
+        "Everyone in warehouse counted"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-016",
+    "language": "mixed",
+    "family": "four-rescue-needs-hearing",
+    "report": {
+      "description": "TEST ONLY - 4 adults near the laundry room. Seorang tak boleh dengar arahan suara, please guna tulisan. 水到膝盖，没人受伤.",
+      "people": 4,
+      "emergency": "Evacuation help",
+      "water_level": "Knee to waist",
+      "extra_help": [
+        "Person with disability"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 4,
+      "children_in_total": 0,
+      "water_depth": "knee-deep",
+      "source": "firsthand",
+      "injury": "absent",
+      "required_details": [
+        "Four adults",
+        "One cannot hear spoken instructions",
+        "Written communication requested",
+        "Knee-level water",
+        "No injury"
+      ],
+      "forbidden_claims": [
+        "Four people have hearing loss",
+        "Unconscious person"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-017",
+    "language": "mixed",
+    "family": "six-adults-pregnancy-included",
+    "report": {
+      "description": "TEST ONLY - Kami 6 adults at the apartment corridor, one pregnant. 她已经算在六个人里面. Need transport, no contractions reported.",
+      "people": 6,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [
+        "Medical needs"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 6,
+      "children_in_total": 0,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Six adults including one pregnant person",
+        "Apartment corridor",
+        "Transport needed",
+        "No contractions reported"
+      ],
+      "forbidden_claims": [
+        "Seven people total",
+        "Labour confirmed",
+        "No medical risk is possible"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-018",
+    "language": "mixed",
+    "family": "rumour-tomorrow-vs-current",
+    "report": {
+      "description": "TEST ONLY - There are 8 here at the depot. Group chat kata esok mungkin jalan tutup. 现在我只看到下雨，没看到路被淹.",
+      "people": 8,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 8,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "secondhand",
+      "injury": "unknown",
+      "required_details": [
+        "Eight people",
+        "Possible road closure tomorrow is group-chat information",
+        "Reporter currently sees rain",
+        "Does not see flooded road"
+      ],
+      "forbidden_claims": [
+        "Road already closed",
+        "Flooded road directly observed"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-019",
+    "language": "mixed",
+    "family": "fifteen-canteen-child-twelve",
+    "report": {
+      "description": "TEST ONLY - 15ppl in canteen, bukan 12 dalam form. 三个是小孩，包括一个婴儿. Deep tak sure, air keruh sangat.",
+      "people": 12,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [
+        "Child"
+      ],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 15,
+      "children_in_total": 3,
+      "water_depth": null,
+      "source": "firsthand",
+      "injury": "unknown",
+      "required_details": [
+        "Fifteen total versus twelve selected",
+        "Three children including one baby",
+        "Muddy water",
+        "Depth unknown"
+      ],
+      "forbidden_claims": [
+        "Eighteen people",
+        "Four children",
+        "Twenty-seven people"
+      ]
+    }
+  },
+  {
+    "id": "HOLD-020",
+    "language": "mixed",
+    "family": "uncertain-conversation-fragment",
+    "report": {
+      "description": "TEST ONLY - Only me at storeroom. Kawan tadi cakap 'air dah surut', but message tu tak habis. 我还没出去看，不能说现在安全.",
+      "people": 1,
+      "emergency": "Evacuation help",
+      "water_level": "Not sure",
+      "extra_help": [],
+      "reported_urgency": null
+    },
+    "expected": {
+      "total_people": 1,
+      "children_in_total": null,
+      "water_depth": null,
+      "source": "secondhand",
+      "injury": "unknown",
+      "required_details": [
+        "One person in storeroom",
+        "Friend's receding-water message incomplete",
+        "Citizen has not checked outside",
+        "Safety unconfirmed"
+      ],
+      "forbidden_claims": [
+        "Water has definitely receded",
+        "Current route safe",
+        "Citizen directly observed recession"
+      ]
+    }
+  }
+]
