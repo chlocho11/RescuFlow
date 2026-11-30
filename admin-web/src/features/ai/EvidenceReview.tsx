@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 const categories = [
   ["location", "Reported location"],
@@ -43,7 +43,9 @@ function coverageState(check: EvidenceCheck | undefined, now: number) {
   return coverage.usable ? "usable" : "unavailable";
 }
 
-export function EvidenceReview({ checks }: { checks?: EvidenceCheck[] }) {
+export function EvidenceReview({ checks, analysis, context }: {
+  checks?: EvidenceCheck[]; analysis?: ReactNode; context?: ReactNode;
+}) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     let timer: number | undefined;
@@ -59,16 +61,7 @@ export function EvidenceReview({ checks }: { checks?: EvidenceCheck[] }) {
   }, [checks]);
   const usable = categories.filter(([kind]) => coverageState(checks?.find(check => check.kind === kind), now) === "usable").length;
   const percent = usable * 25;
-  return <section className="ai-evidence-review" aria-label="Evidence check">
-    <div className="ai-evidence-coverage">
-      <header><h3>Evidence coverage</h3><strong>{percent}%</strong></header>
-      <div className="ai-evidence-track" role="progressbar" aria-label="Evidence coverage"
-        aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${usable} of 4 checks have usable data`}>
-        <span className="ai-evidence-fill" style={{ "--evidence-coverage": usable / 4 } as CSSProperties} />
-      </div>
-      <p>{usable} of 4 checks have usable data</p>
-    </div>
-    <details className="ai-evidence-details">
+  const details = <details className="ai-evidence-details">
       <summary>Show details</summary>
       <p className="ai-muted">Conditions at the time of the SOS</p>
       <ul className="ai-evidence-findings">{categories.map(([kind, title]) => {
@@ -88,6 +81,23 @@ export function EvidenceReview({ checks }: { checks?: EvidenceCheck[] }) {
             : !!check?.sources.length && <details><summary>Source details</summary><ul>{check.sources.map((source, index) => <li key={index}>{source}</li>)}</ul></details>}
         </li>;
       })}</ul>
-    </details>
+    </details>;
+  return <section className={`ai-evidence-review${analysis ? " ai-evidence-workspace" : ""}`} aria-label="Evidence check">
+    <div className="ai-evidence-coverage">
+      <header><h3>Evidence coverage</h3><strong>{percent}%</strong></header>
+      <div className="ai-evidence-track" role="progressbar" aria-label="Evidence coverage"
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${usable} of 4 checks have usable data`}>
+        <span className="ai-evidence-fill" style={{ "--evidence-coverage": usable / 4 } as CSSProperties} />
+      </div>
+      <p>{usable} of 4 checks have usable data</p>
+    </div>
+    {analysis ? <div className="ai-case-review-grid">
+      <div className="ai-case-analysis">{analysis}</div>
+      <aside className="ai-case-evidence" aria-label="Evidence details">
+        <h3>Evidence details</h3>
+        {details}
+        {context}
+      </aside>
+    </div> : details}
   </section>;
 }

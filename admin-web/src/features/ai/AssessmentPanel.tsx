@@ -55,6 +55,7 @@ function AssessmentContent({ reference, report, source }: { reference: string; r
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}
     {(data?.state === 'unavailable' || data?.state === 'failed') && <p role="status">AI assessment unavailable. Continue reviewing the original report.</p>}
     {ready && <>
+      <EvidenceReview checks={ready.evidence_bundle.checks} analysis={<>
       {ready.evidence_stale && <p className="ai-caution" role="status">Evidence is outdated. Treat this as a historical assessment; resource review is unavailable.</p>}
       {report && ready.provenance.prompt_version === "sos-v2" ? <MessageReview report={report} assessment={ready.assessment} /> : <><div><h3>AI summary</h3><p>{ready.assessment.summary}</p></div>
       <details open><summary>Reported facts and evidence</summary>
@@ -67,19 +68,20 @@ function AssessmentContent({ reference, report, source }: { reference: string; r
         <h4>Suggested questions for Admin</h4><Lines items={ready.assessment.clarification_questions} />
       </details>
       </>}
-      <EvidenceReview checks={ready.evidence_bundle.checks} />
+      </>} context={<>
       <details><summary>Flood context and sources</summary>
         {ready.assessment.context_assessment.length === 0 && <p>No location context available.</p>}
         {ready.assessment.context_assessment.map((item, i) => <div className="ai-entry" key={i}><p>{item.statement}</p><Sources ids={item.evidence_ids} /></div>)}
         {ready.evidence_bundle.items.map(item => <div className="ai-entry" key={item.id}><h4>{item.source} · {item.kind === 'forecast' ? 'Forecast' : item.kind.replaceAll('_', ' ')}</h4>{item.historical && <p className="ai-caution">Historical reading</p>}<p>Evidence: {item.id}</p><p>{item.value ?? 'Value unavailable'} {item.unit ?? ''}</p><small>{item.scope ?? 'Coverage unavailable'}<br />Observed: {item.observed_at ?? 'Not supplied'}<br />Issued: {item.issued_at ?? 'Not supplied'}<br />Fetched: {item.fetched_at}<br />Valid until: {item.valid_until ?? 'Not supplied'}</small></div>)}
         <Lines items={ready.evidence_bundle.limitations} />
       </details>
-      <div><h3>Resource suggestions</h3><p className="ai-muted">Advisory only. Confirm suitability, availability and operational clearance.</p>
+      </>} />
+      <section className="ai-case-preparation" aria-label="Resource review"><h3>Resource suggestions</h3><p className="ai-muted">Advisory only. Confirm suitability, availability and operational clearance.</p>
         {ready.assessment.resource_recommendations.length === 0 && <p>No resource suggestions available.</p>}
         {ready.assessment.resource_recommendations.map((item, i) => <div className="ai-entry" key={i}><h4>{item.resource}</h4><p>{item.reason}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /><p>{item.confirmation_needed ? 'Confirmation needed: verify suitability and availability with the response team.' : 'No additional confirmation flagged by this assessment. Follow response-team procedures.'}</p></div>)}
         {ready.resources_reviewed ? <p role="status">Resources reviewed for this assessment.</p> : !ready.evidence_stale && ready.assessment.resource_recommendations.length > 0 && <div className="ai-review"><label htmlFor={noteId}>Resource review note</label><textarea id={noteId} value={note} onChange={event => setNote(event.target.value)} maxLength={1000} disabled={busy} rows={2} /><p className="ai-muted">Confirming shares these suggestions with the assigned Volunteer. SOS approval is a separate action.</p><button type="button" onClick={() => void review()} disabled={busy}>{busy ? 'Confirming review…' : 'Confirm resource review'}</button></div>}
         {reviewError && <p role="alert">{reviewError}</p>}
-      </div>
+      </section>
       <div><h3>Limitations</h3><Lines items={ready.assessment.limitations} /></div>
       <details><summary>Generation details</summary>{ready.provenance.extraction_contract && <p>Extraction contract: {ready.provenance.extraction_contract}</p>}<p>{ready.provenance.provider} · {ready.provenance.model}</p><p>Generated: <time dateTime={ready.provenance.generated_at}>{ready.provenance.generated_at}</time></p><p>Report version {ready.input_version} · Schema {ready.provenance.schema_version} · Prompt {ready.provenance.prompt_version}</p><p>Duration: {ready.provenance.duration_ms} ms · Tokens: {ready.provenance.token_usage.total_tokens ?? 'Unavailable'}</p><small>Input hash: {ready.provenance.input_hash}</small></details>
     </>}

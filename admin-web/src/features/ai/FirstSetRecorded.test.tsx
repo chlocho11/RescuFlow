@@ -22,7 +22,7 @@ it.each([
   expect(details.getByText(count)).toBeVisible();
   if (id === "FIRST-01") expect(details.getByText("Within selected range")).toBeVisible();
   if (id === "FIRST-02") expect(details.getByText("Group size differs")).toBeVisible();
-  if (id === "FIRST-03") expect(details.getByText("in front of shop M")).toBeVisible();
+  if (id === "FIRST-03") expect(details.getByText("Citizen message: in front of shop M")).toBeVisible();
   if (id === "FIRST-04") {
     expect(details.getByText(/A neighbour reports rising water outside/)).toBeVisible();
     expect(details.getByText(/no one is hurt/)).toBeVisible();

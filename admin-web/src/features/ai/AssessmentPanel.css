@@ -82,3 +82,18 @@
 .ai-evidence-review .ai-evidence-sources { margin:6px 0 0; padding-left:18px; font-size:.88rem; color:#515860; }
 .ai-evidence-review .ai-evidence-sources li + li { margin-top:4px; }
 @media (prefers-reduced-motion:reduce) { .ai-evidence-fill { animation:none; } }
+.ai-assessment { container-name:ai-case; container-type:inline-size; }
+.ai-evidence-workspace { border-top:0; padding-top:0; }
+.ai-case-review-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-items:start; margin-top:18px; }
+.ai-case-analysis { min-width:0; display:grid; gap:14px; }
+.ai-case-evidence { min-width:0; padding:14px; border:1px solid #dfe4e8; border-radius:10px; background:#f8f9fa; overflow-wrap:anywhere; }
+.ai-case-evidence > h3 { font-size:1.05rem; margin:0; }
+.ai-case-evidence > details + details { margin-top:10px; padding-top:10px; border-top:1px solid #dfe4e8; }
+.ai-case-evidence .ai-evidence-details { margin-top:4px; }
+.ai-case-evidence .ai-evidence-findings { background:white; }
+.ai-case-preparation { border-top:1px solid #dfe4e8; padding-top:18px; min-width:0; }
+.ai-case-preparation > h3 { font-size:1.05rem; }
+@container ai-case (min-width:46rem) {
+  .ai-case-review-grid { grid-template-columns:minmax(0,1.55fr) minmax(17rem,1fr); gap:20px; }
+  .ai-case-analysis .ai-rescue-details { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
