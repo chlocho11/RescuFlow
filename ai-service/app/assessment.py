@@ -228,7 +228,16 @@ def validate_assessment(result, request):
         raise ValueError("unsupported operational claim")
     input_numbers = numeric_tokens(json.dumps(request.report.model_dump(), ensure_ascii=False))
     input_numbers |= numeric_tokens(" ".join(str(item.value) for item in request.evidence_bundle.items))
-    if not numeric_tokens(output_text) <= input_numbers:
+    # Trusted policy notices can contain freshness windows such as 30 minutes.
+    # They are not extracted victim counts. Exempt only exact supplied notices;
+    # summaries, facts and newly invented limitation text remain source-checked.
+    numeric_fields = [assessment.summary, *assessment.unknowns, *assessment.clarification_questions,
+                      *(text for text in assessment.limitations if text not in request.evidence_bundle.limitations)]
+    numeric_fields += [x.value for x in assessment.reported_facts]
+    numeric_fields += [x.description for x in assessment.conflicts]
+    numeric_fields += [x.statement for x in assessment.context_assessment]
+    numeric_fields += [x.resource + " " + x.reason for x in assessment.resource_recommendations]
+    if not numeric_tokens(" ".join(numeric_fields)) <= input_numbers:
         raise ValueError("unsupported number")
     people = [x for x in assessment.reported_facts if x.field == "people"]
     selected = request.report.people

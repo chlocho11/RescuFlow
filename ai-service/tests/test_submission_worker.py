@@ -1,0 +1,149 @@
+import asyncio
+from copy import deepcopy
+
+import httpx
+import pytest
+
+from app.assessment import AssessmentError
+from app.saved_message_assessment import assess_saved_message
+from app.submission_worker import SupabaseSubmissionStore, process_one
+from tests.helpers import FixtureProvider, request_data
+
+
+class Store:
+    def __init__(self):
+        payload = request_data()
+        self.job = dict(payload, id='00000000-0000-4000-8000-000000000001',
+                        lease_token='00000000-0000-4000-8000-000000000002',
+                        prompt_version='sos-v2', location={'confirmed':True,'address':'Private saved address'},
+                        received_at='2026-11-30T08:00:00Z', contact={'phone':'PRIVATE-CONTACT'})
+        self.finished = []
+        self.failed = []
+        self.sealed = []
+
+    async def claim(self):
+        job, self.job = self.job, None
+        return job
+
+    async def warnings(self):
+        return None
+
+    async def seal(self, job, bundle):
+        self.sealed.append(bundle)
+        return bundle
+
+    async def finish(self, job, result):
+        self.finished.append(result)
+        return {'state':'succeeded'}
+
+    async def fail(self, job, code):
+        self.failed.append(code)
+
+
+def extractor():
+    return FixtureProvider({'summary':'Two people need help. One cannot walk.', 'reported_facts':[
+        {'field':'people','value':'2','excerpts':['Two people']},
+        {'field':'extra_help','value':'One cannot walk','excerpts':['One cannot walk']}]})
+
+
+def test_normal_saved_message_processed_once_without_private_sidecars():
+    store, provider, payloads = Store(), extractor(), []
+    async def analyze(payload):
+        payloads.append(deepcopy(payload))
+        return await assess_saved_message(payload, provider)
+    async def run():
+        assert await process_one(store, analyze) == {'state':'succeeded'}
+        assert await process_one(store, analyze) == {'state':'idle'}
+    asyncio.run(run())
+    assert len(provider.payloads) == len(store.finished) == len(payloads) == 1
+    assert set(payloads[0]) == {'request_reference','input_version','schema_version','report','evidence_bundle'}
+    assert 'PRIVATE-CONTACT' not in str(payloads)
+    assert 'Private saved address' not in str(payloads)
+    assert store.failed == []
+
+
+@pytest.mark.parametrize('code',['invalid_output','provider_timeout','provider_unavailable'])
+def test_model_failure_is_terminal_without_retry(code):
+    store, attempts = Store(), []
+    async def analyze(payload):
+        attempts.append(payload)
+        raise AssessmentError(code)
+    result = asyncio.run(process_one(store, analyze))
+    assert result == {'state':'failed','error_code':code}
+    assert len(attempts) == 1 and store.finished == [] and store.failed == [code]
+
+
+def test_invalid_or_wrong_input_result_cannot_be_saved():
+    store = Store()
+    async def analyze(payload):
+        result = await assess_saved_message(payload, extractor())
+        result['provenance']['input_hash'] = '0'*64
+        return result
+    assert asyncio.run(process_one(store, analyze))['state'] == 'failed'
+    assert store.finished == [] and store.failed == ['invalid_output']
+
+
+def test_unsupported_urgency_signal_cannot_survive_result_validation():
+    store=Store()
+    async def analyze(payload):
+        result=await assess_saved_message(payload,extractor())
+        result['assessment']['reported_facts'].append({'field':'urgency_signal','value':'serious_injury',
+            'evidence_ids':['report:description'],'excerpts':['Two people']})
+        return result
+    assert asyncio.run(process_one(store,analyze))['state']=='failed'
+    assert store.finished==[]
+
+
+def test_missing_monitoring_does_not_prevent_message_analysis():
+    store = Store()
+    def broken_evidence(job, warnings):
+        raise ValueError('missing cache')
+    async def analyze(payload):
+        assert payload['evidence_bundle']['items'] == []
+        return await assess_saved_message(payload, extractor())
+    assert asyncio.run(process_one(store, analyze, evidence_builder=broken_evidence))['state'] == 'succeeded'
+    assert store.finished[0]['evidence_bundle']['limitations']
+
+
+def test_trusted_freshness_policy_number_does_not_reject_valid_message():
+    store=Store()
+    notice='Some readings are historical (30 minutes or older); they do not establish current conditions.'
+    async def analyze(payload):
+        return await assess_saved_message(payload,extractor())
+    assert asyncio.run(process_one(store,analyze,evidence_builder=lambda job,warnings:
+        {'items':[],'limitations':[notice]}))['state']=='succeeded'
+    assert store.finished[0]['assessment']['limitations'][0]==notice
+
+
+def test_uncertain_save_never_repeats_model_or_overwrites_success_with_failure():
+    store, attempts = Store(), []
+    async def finish(job,result):
+        raise TimeoutError()
+    store.finish = finish
+    async def analyze(payload):
+        attempts.append(payload)
+        return await assess_saved_message(payload, extractor())
+    assert asyncio.run(process_one(store, analyze)) == {'state':'uncertain','error_code':'result_uncertain'}
+    assert len(attempts) == 1 and store.failed == []
+
+
+def test_store_rejects_wrong_project_or_untrusted_transport():
+    for url in ['http://hakzfybequdjnkczexhy.supabase.co','https://other.supabase.co','https://hakzfybequdjnkczexhy.supabase.co/path']:
+        with pytest.raises(ValueError):
+            SupabaseSubmissionStore(url,'TEST-SECRET',project_ref='hakzfybequdjnkczexhy')
+
+
+def test_store_calls_only_private_commands_and_disables_retry_on_failure():
+    observed=[]
+    def handle(request):
+        observed.append(request)
+        return httpx.Response(204) if request.url.path.endswith('fail_sos_ai_job') else httpx.Response(200,content=b'null')
+    async def run():
+        async with SupabaseSubmissionStore('https://hakzfybequdjnkczexhy.supabase.co','TEST-SECRET',
+                project_ref='hakzfybequdjnkczexhy',transport=httpx.MockTransport(handle)) as store:
+            assert await store.claim() is None
+            await store.fail({'id':'test','lease_token':'test'},'invalid_output')
+    asyncio.run(run())
+    assert observed[0].url.path == '/rest/v1/rpc/claim_saved_sos_ai_job'
+    assert b'"p_retryable":false' in observed[1].content
+    assert all(r.headers['authorization']=='Bearer TEST-SECRET' for r in observed)
