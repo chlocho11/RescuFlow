@@ -1,3 +1,7 @@
+# New Citizen SOS live AI test passed — 1 December 2026
+
+Owner authorised one new call ≤US$0.03, no retries. Actual signed-in Citizen localhost form submitted one labelled synthetic house-no42 / three-person evacuation SOS with a confirmed public map pin. Hosted queue/Edge/Cloud Run saved one successful assessment on one attempt; actual signed-in Admin displays the cleaned English, structured facts, separate qualitative/message and ankle-depth/form values, and expandable original. Settled cost US$0.001155 (490 input / 175 output); total shared usage now three calls / US$0.00311775. Report retained under review; no approval/rejection or paid retry. Coverage stays 0/4 due stale/missing monitoring, independent of successful extraction; priority still requires Admin review. [Actual output, screenshot, cost and record](reports/2026-12-01-house-number-live.md).
+
 # Admin SOS queue date order — 1 December 2026
 
 Owner requested date-first ordering. All queue filters now use submission time descending (newest first), with reference as a stable tie-breaker; urgency badges remain visible. Verified through the actual signed-in Admin queue: All and Pending put the 1 December 05:59 request first, above older High-priority requests. Admin production build/type check passed (existing chunk-size warning). No database writes or paid API calls. Preserved unrelated dashboard edits in the same source file.
