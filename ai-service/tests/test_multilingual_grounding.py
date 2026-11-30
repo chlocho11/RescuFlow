@@ -82,3 +82,41 @@ def test_english_count_rendering_matches_chinese_source(phrase, english, number)
     result = extract(phrase + "等救援。", english + " people need help.",
                      [fact("people", number, phrase)])
     assert result["reported_facts"][0]["value"] == number
+
+
+def test_chinese_grandmother_classifier_supports_dev017_without_changing_total():
+    source = "我们五个人在阳台等，其中一个是奶奶。她走不了楼梯。楼下水到膝盖。"
+    result = extract(source, "Five people are waiting on the balcony, including one grandmother. She cannot use the stairs. The water downstairs is knee-deep.",
+                     [fact("people", "5", "五个人"), fact("extra_help", "1 grandmother", "其中一个是奶奶"),
+                      fact("water_level", "Knee-deep", "楼下水到膝盖")])
+    assert [item["value"] for item in result["reported_facts"] if item["field"] == "people"] == ["5"]
+
+
+@pytest.mark.parametrize(("source", "quote"), [
+    ("这里有三家商店。", "三家商店"), ("这里有3家商店。", "3"),
+    ("There are three shops here.", "three shops"),
+])
+def test_object_quantities_cannot_be_used_as_reported_people(source, quote):
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        extract(source, "Three people need help.", [fact("people", "3", quote)])
+
+
+def test_chinese_included_children_in_dev025_stay_within_eleven():
+    source = "11 ppl dekat loading bay, form tersalah 10. 两个小孩也算在11人里面. Water depth not sure."
+    result = extract(source, "Eleven people are at the loading bay, including two children. The form count of 10 was a mistake. The water depth is unknown.",
+                     [fact("people", "11", "11 ppl"), fact("people", "2", "两个小孩")])
+    assert [item["value"] for item in result["reported_facts"] if item["field"] == "people"] == ["11"]
+    assert [item["value"] for item in result["reported_facts"] if item["field"] == "extra_help"] == ["2 children"]
+
+
+def test_chinese_child_only_excerpt_needs_an_explicit_inclusion_statement():
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        extract("我们有11人。两个小孩在旁边。", "Eleven people need help. Two children are nearby.",
+                [fact("people", "11", "11人"), fact("people", "2", "两个小孩")])
+
+
+@pytest.mark.parametrize("membership", ["不算在", "不包含在", "不在"])
+def test_chinese_explicitly_excluded_children_are_not_reclassified_as_included(membership):
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        extract("我们有11人。其中两个小孩" + membership + "11人里面。", "Eleven people need help. Two children are excluded from that total.",
+                [fact("people", "11", "11人"), fact("people", "2", "两个小孩")])

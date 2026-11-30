@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, ValidationError
 
-from app.assessment import AssessmentError, NUMBER_WORDS, canonical_hash, redact, validate_assessment
+from app.assessment import AssessmentError, CHINESE_NUMERALS, NUMBER_WORDS, chinese_count, canonical_hash, redact, validate_assessment
 from app.contracts import AssessmentRequest, StrictModel, Text, Texts
 
 
@@ -42,6 +42,25 @@ def normalize_group_fact(fact, message):
         return fact
     total = re.fullmatch(r"(\d+)\s+(?:people|persons?)", fact.value.strip(), re.I)
     subgroup = re.fullmatch(r"(\d+)(?:\s+(?:child|children|kids?|people|persons?))?", fact.value.strip(), re.I)
+    if subgroup:
+        child_pattern = r"(?<![" + CHINESE_NUMERALS + r"\d])(\d+|[" + CHINESE_NUMERALS + r"]+)[个個]?(?:小孩|孩子|儿童|兒童)"
+        for excerpt in fact.excerpts:
+            for raw in re.findall(child_pattern, excerpt):
+                number = raw if raw.isdecimal() else chinese_count(raw)
+                if number != subgroup[1]:
+                    continue
+                for sentence in re.split(r"[.!?。！？\n]", message):
+                    if excerpt not in sentence:
+                        continue
+                    included = re.search(r"包括|其中|算在.*[里裡](?:面)?", sentence)
+                    excluded = re.search(
+                        r"不(?:算|包括|包含|计入|計入)|没(?:有)?(?:算|包括|包含|计入|計入)|"
+                        r"未(?:算|包括|包含|计入|計入)|不在.*[里裡]|另外|另有", sentence)
+                    if included and not excluded:
+                        label = "child" if number == "1" else "children"
+                        return fact.model_copy(update={"field": "extra_help", "value": f"{number} {label}",
+                                                       "excerpts": [sentence.strip()]})
+                raise ValueError("child-only excerpt does not establish the total")
     if subgroup:
         # Only accept an explicit statement that the children are with the group.
         # Keep the actual quote for normal source validation below.

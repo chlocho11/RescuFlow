@@ -121,11 +121,23 @@ def person_count_tokens(text):
     return counts
 
 
+def quantity_count_tokens(text):
+    pattern = (r"(?<![A-Za-z0-9第" + CHINESE_NUMERALS + r"])(\d+|" +
+               "|".join(NUMBER_WORDS) + "|[" + CHINESE_NUMERALS + r"]+)\s*" +
+               r"(?:[个個家辆輛栋棟层層间間条條只]|shops?\b|stores?\b|cars?\b|houses?\b|floors?\b|rooms?\b)")
+    counts = set()
+    for raw in re.findall(pattern, normalize_english_counts(text), re.I):
+        number = raw if raw.isdecimal() else NUMBER_WORDS.get(raw.casefold()) or chinese_count(raw)
+        if number is not None:
+            counts.add(number)
+    return counts
+
+
 def numeric_tokens(text):
     prose = re.sub(r"\bno\s+one\b", "nobody", normalize_english_counts(text), flags=re.I)
     return (set(re.findall(r"\b\d+(?:\.\d+)?(?=\b|ppl\b)", prose, re.I))
             | {value for word, value in NUMBER_WORDS.items() if re.search(r"\b" + word + r"\b", prose.lower())}
-            | person_count_tokens(prose))
+            | person_count_tokens(prose) | quantity_count_tokens(prose))
 
 
 def depth_markers(text):
@@ -223,6 +235,9 @@ def validate_assessment(result, request):
     for fact in people:
         excerpt = " ".join(fact.excerpts)
         group_sizes = person_count_tokens(excerpt)
+        if not group_sizes and (quantity_count_tokens(excerpt) or
+                                fact.value in quantity_count_tokens(desc) - person_count_tokens(desc)):
+            raise ValueError("non-person quantity cannot establish the group total")
         if not fact.value.isdecimal() or fact.value not in (group_sizes or numeric_tokens(excerpt)):
             raise ValueError("message count needs a supporting excerpt")
         if fact.value not in cleaned_numbers:
