@@ -48,6 +48,31 @@ def test_message_only_request_and_card_shape():
     assert result["provenance"]["prompt_version"] == "message-extraction-v1"
 
 
+def test_first03_rejects_introduced_cause_and_accepts_independent_uncertainties():
+    description = next(case["report"]["description"] for case in read("ai-service/evaluation/first-live.json")
+                       if case["id"] == "FIRST-03")
+    raw = json.loads(read("ai-service/evaluation/first-03-live.json")["returned_text"])
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        asyncio.run(assess_message(description, FixtureProvider(raw)))
+    raw["summary"] = "Two people are waiting in front of shop M. They cannot tell how deep the water is. The signboard is blurry."
+    assert asyncio.run(assess_message(description, FixtureProvider(raw)))["assessment"]["summary"] == raw["summary"]
+    description += " They cannot read the depth because the signboard is blurry."
+    raw["summary"] = "Two people are waiting in front of shop M. They cannot read the depth because the signboard is blurry."
+    assert asyncio.run(assess_message(description, FixtureProvider(raw)))["assessment"]["summary"] == raw["summary"]
+
+
+def test_first03_retry_unwraps_only_quotes_around_exact_source_fragments():
+    description = next(case["report"]["description"] for case in read("ai-service/evaluation/first-live.json")
+                       if case["id"] == "FIRST-03")
+    raw = json.loads(read("ai-service/evaluation/first-03-retry-1.json")["returned_text"])
+    result = asyncio.run(assess_message(description, FixtureProvider(raw)))["assessment"]
+    assert result["summary"] == raw["summary"]
+    assert all(quote in description for fact in result["reported_facts"] for quote in fact["excerpts"])
+    raw["reported_facts"][0]["excerpts"] = ['"Three people"']
+    with pytest.raises(AssessmentError, match="invalid_output"):
+        asyncio.run(assess_message(description, FixtureProvider(raw)))
+
+
 @pytest.mark.parametrize("fault", ["entire_rerun", "copied_summary", "untranslated_depth", "model_conflict", "unsupported_excerpt"])
 def test_failed_rerun_and_independent_faults(fault):
     rerun = read("ai-service/evaluation/first-01-failed-rerun.json")

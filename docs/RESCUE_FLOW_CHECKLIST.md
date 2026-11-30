@@ -1,3 +1,11 @@
+# FIRST-03 requested retry — 30 November 2026
+
+Interpreted the owner's retry instruction as one new attempt under the previous US$0.03 ceiling. Tightened the message-only instructions and added an offline regression rejecting the previous unsupported causal explanation while preserving explicit source causes.
+
+The new response was faithful: “Two people are waiting in front of shop M. The water depth cannot be told. The signboard is blurry.” Initial live validation failed because the model wrapped every excerpt in quotation characters absent from the source. An offline normalization now removes a single matching wrapper only when the inner text occurs exactly in the original report. The unchanged captured summary and normalized source excerpts then passed the saved-worker/database replay with rollback.
+
+Usage was 352 uncached input and 130 output tokens, US$0.000849 before tax. There was one provider attempt and no automatic retry. All 140 offline AI checks and the Admin build passed. At 375 × 812 Admin showed shop M, two people, unknown depth, Not sure and unavailable depth comparison without horizontal overflow. Preview is `/admin/dev/panic-review?case=FIRST-03-retry`. This proves this recorded example after source-checked normalization, while broader faithfulness remains under evaluation.
+
 # FIRST-03 live content review — 30 November 2026
 
 One authorised call returned HTTP 200. Usage was 308 uncached input and 108 output tokens, US$0.000717 before tax, with zero retries. Automated validation passed. Human content acceptance failed because the cleaned message attributed unknown water depth to the blurry signboard with “because”, although the original did not establish that relationship. The shop remained “shop M”, two people were retained and no depth measurement was invented.

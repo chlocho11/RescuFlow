@@ -5,6 +5,7 @@ import missionReview from "../../../dev-mocks/message-mission-reviewed.json";
 import secondLive from "../../../dev-mocks/first-02-saved-live.json";
 import thirdLive from "../../../dev-mocks/first-03-saved-live.json";
 import thirdReview from "../../../ai-service/evaluation/first-03-review.json";
+import thirdRetry from "../../../dev-mocks/first-03-saved-retry.json";
 import { EvidenceReview } from "../features/ai/EvidenceReview";
 import { parseEvidenceChecks } from "../features/ai/assessmentData";
 import snapshotExamples from "../../../dev-mocks/panic-evidence.json";
@@ -22,11 +23,20 @@ import { PriorityPanel, PrioritySelection, type AssignedPriority } from "../feat
 const missionSource = async () => parseAssessment(missionReview.high_case.assessment);
 const secondLiveSource = async () => parseAssessment(secondLive.assessment);
 const thirdLiveSource = async () => parseAssessment(thirdLive.assessment);
+const thirdRetrySource = async () => parseAssessment(thirdRetry.assessment);
 
 export default function PanicReviewPreview() {
   const [snapshot, setSnapshot] = useState("example");
   const [override, setOverride] = useState<AssignedPriority | "">("");
   const [reason, setReason] = useState("");
+  if (new URLSearchParams(window.location.search).get("case") === "FIRST-03-retry") {
+    return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
+      <h1>FIRST-03 · Actual retry output</h1>
+      <p>Content review passed · Evidence quotation formatting corrected offline</p>
+      <p>Captured model wording · Synthetic SOS and monitoring snapshot · Local database replay</p>
+      <AssessmentPanel reference="synthetic-first03-retry" source={thirdRetrySource} report={thirdRetry.original} />
+    </main>;
+  }
   if (new URLSearchParams(window.location.search).get("case") === "FIRST-03-live") {
     return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
       <h1>FIRST-03 · Actual model output</h1>
