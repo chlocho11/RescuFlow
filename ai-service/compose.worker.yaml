@@ -1,0 +1,35 @@
+# Preparation only. No service starts without the named profile or an explicit
+# service command, approved environment, existing initialized ledger and --run.
+services:
+  sos-ai-worker:
+    profiles: [approved-ai]
+    build:
+      context: ..
+      dockerfile: ai-service/Dockerfile
+    command: [--run]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 90s
+    env_file:
+      - .env
+    environment:
+      AI_RUNTIME_ENABLED: ${AI_RUNTIME_ENABLED:-false}
+      AI_BUDGET_PATH: /var/lib/rescuflow/budget.json
+      AI_BUDGET_ID: ${AI_BUDGET_ID:-}
+      AI_BUDGET_USD: ${AI_BUDGET_USD:-}
+      AI_BUDGET_MAX_CALLS: ${AI_BUDGET_MAX_CALLS:-}
+      AI_BUDGET_EXPIRES_AT: ${AI_BUDGET_EXPIRES_AT:-}
+      AI_POLL_SECONDS: ${AI_POLL_SECONDS:-30}
+    volumes:
+      - ai-budget:/var/lib/rescuflow
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 0.5
+    # Deliberately no ports, public HTTP server, Docker socket or source bind.
+volumes:
+  ai-budget:
