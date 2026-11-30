@@ -1,5 +1,7 @@
 # Saved SOS → AI → Admin setup
 
+**1 December current state:** actual signed-in Citizen browser submission and signed-in Admin approval/Track passed using one guarded live call. The intake migration is hosted; earlier not-hosted statements below are historical. Intake is currently paused. See [continuous worker setup and budget options](CONTINUOUS_WORKER.md) before activating ongoing operation.
+
 **Latest update, 30 November:** `202611300001` is applied and server-only configuration is prepared. Following the preserved first failure and offline correction, a **separately approved** real request passed saved-result validation and signed-in Admin approval for US$0.000792 before tax. [Successful live acceptance](../docs/reports/2026-11-30-corrected-live-sos-success.md). Intake is paused after that one-call allowance; the temporary service stopped and no general ongoing processing is active. Earlier checkpoint text below records the original prepared state.
 
 Implementation checkpoint: 30 November 2026. **Prepared and verified locally; not activated for hosted Citizen submissions.** No new provider request was made for this increment.

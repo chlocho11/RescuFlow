@@ -1,8 +1,10 @@
-# Local RescuFlow AI service
+# RescuFlow AI service
 
-**Latest hosted intake checkpoint:** a separately approved corrected live request passed validation, persistence, signed-in Admin display and approval, costing US$0.000792 before tax for one call. The earlier failure remains preserved. Intake is paused after the allowance and no permanent worker is running. [Actual successful response and acceptance boundaries](../docs/reports/2026-11-30-corrected-live-sos-success.md).
+**1 December:** the actual signed-in Citizen form → hosted queue → one live AI call → signed-in Admin approval → Citizen Track flow passed. Cost US$0.0009525 before tax; intake is paused after that one-call allowance. The owner selected request-triggered Cloud Run free-tier preparation; [CLOUD_RUN_SETUP.md](CLOUD_RUN_SETUP.md) records the exact prospective deployment, costs and unapproved allowance. [CONTINUOUS_WORKER.md](CONTINUOUS_WORKER.md) retains the optional free local fallback. No continuous activation or new hosting subscription is implied. [Actual browser acceptance](../docs/reports/2026-12-01-citizen-ai-browser-success.md).
 
-**30 November saved-submission increment:** automatic durable intake, a private saved-SOS worker and the requested Admin assessment layout are implemented and tested locally. The new intake migration is **not hosted or activated**; paid calls remain disabled for this increment. See [flow, setup and activation boundaries](SAVED_SOS_SETUP.md). Existing hosted synthetic cases still use their previously saved controlled results.
+**Historical hosted intake checkpoint (superseded by 1 December below):** a separately approved corrected live request passed validation, persistence, signed-in Admin display and approval, costing US$0.000792 before tax for one call. The earlier failure remains preserved. Intake is paused after the allowance and no permanent worker is running. [Actual successful response and acceptance boundaries](../docs/reports/2026-11-30-corrected-live-sos-success.md).
+
+**Historical prepared state, 30 November (superseded):** automatic durable intake, a private saved-SOS worker and the requested Admin assessment layout are implemented and tested locally. The new intake migration is **not hosted or activated**; paid calls remain disabled for this increment. See [flow, setup and activation boundaries](SAVED_SOS_SETUP.md). Existing hosted synthetic cases still use their previously saved controlled results.
 
 This private FastAPI service implements validated SOS assessment using the official
 OpenAI Python SDK. PostgreSQL determines suggested rescue priority and Admin confirms the review decision.

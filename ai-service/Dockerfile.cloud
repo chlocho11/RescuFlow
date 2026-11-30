@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/opt/rescuflow/ai-service
+WORKDIR /opt/rescuflow
+COPY ai-service/pyproject.toml ai-service/pyproject.toml
+COPY ai-service/app ai-service/app
+RUN python -m pip install --no-cache-dir ./ai-service \
+    && groupadd --gid 10001 rescuflow \
+    && useradd --uid 10001 --gid 10001 --no-create-home rescuflow
+
+# Existing approved manual snapshots retain their actual timestamps. No JPS
+# fetching, generated readings, contact data or secrets are copied into image.
+COPY scripts/ai-local-evidence.py scripts/ai-local-evidence.py
+COPY supabase/functions/_shared/homeAreas.ts supabase/functions/_shared/homeAreas.ts
+COPY user-web/src/components/maps/selangorJpsStations.json user-web/src/components/maps/selangorJpsStations.json
+COPY user-web/src/components/maps/jpsRainfallStations.json user-web/src/components/maps/jpsRainfallStations.json
+COPY user-web/public/data/jps-water-levels.json user-web/public/data/jps-water-levels.json
+COPY user-web/public/data/jps-rainfall.json user-web/public/data/jps-rainfall.json
+
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["python", "-m", "app.cloud_worker"]
+CMD ["--check"]
