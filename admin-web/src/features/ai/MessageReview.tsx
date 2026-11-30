@@ -14,6 +14,7 @@ export type ReviewReport = {
 const labels: Record<string, string> = {
   location_clue: "Location", people: "People needing help", emergency: "Situation",
   water_level: "Water depth", extra_help: "Extra help", reported_urgency: "Reported urgency",
+  situation: "Reported conditions",
 };
 const icons = { location_clue: MapPin, people: Users, emergency: Waves, water_level: Droplets, extra_help: HandHeart, reported_urgency: Flag };
 const key = (value: string) => value.trim().toLowerCase();
@@ -72,7 +73,9 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
         selected.some(choice => !values.some(v => key(v) === key(choice)));
       const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
       return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
-        <dd>{showDepthSources ? <><dl className="ai-depth-sources">
+        <dd>{field === "situation" && combined.length > 1 ? <ul className="ai-condition-list">
+          {combined.map(condition => <li key={condition}>{condition}</li>)}
+        </ul> : showDepthSources ? <><dl className="ai-depth-sources">
           <div><dt>Citizen message</dt><dd>{value}</dd></div>
           <div><dt>Form selection</dt><dd>{selected.join(", ")}</dd></div>
         </dl><span className="ai-depth-comparison">{depthComparison}</span>
