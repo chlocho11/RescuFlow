@@ -16,21 +16,65 @@ function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] })
 }
 function AssessmentContent({ reference, report, source }: { reference: string; report?: ReviewReport; source: typeof loadAssessment }) {
   const [data, setData] = useState<Assessment>();
+  const [loadError, setLoadError] = useState(false);
   const [refresh, setRefresh] = useState(0), [busy, setBusy] = useState(false), [reviewError, setReviewError] = useState(''), [note, setNote] = useState('');
   const noteId = useId();
   useEffect(() => {
-    const controller = new AbortController();
-    setData(undefined);
-    void source(reference, AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]))
-      .then(result => { if (!controller.signal.aborted) setData(result); })
-      .catch(() => { if (!controller.signal.aborted) setData({ state: 'unavailable' }); });
-    return () => controller.abort();
+    let disposed = false, pending = false, inFlight = false;
+    let pollTimer: number | undefined, timeoutTimer: number | undefined;
+    let request: AbortController | undefined;
+    const active = () => document.visibilityState !== 'hidden' && navigator.onLine !== false;
+    const clearPoll = () => { window.clearTimeout(pollTimer); pollTimer = undefined; };
+    function unavailable() {
+      pending = false;
+      setLoadError(true);
+      setData({ state: 'unavailable' });
+    }
+    async function read() {
+      if (disposed || inFlight) return;
+      clearPoll();
+      inFlight = true;
+      const controller = new AbortController();
+      request = controller;
+      timeoutTimer = window.setTimeout(() => {
+        controller.abort();
+        if (!disposed) { inFlight = false; unavailable(); }
+      }, 12_000);
+      try {
+        const result = await source(reference, controller.signal);
+        if (disposed || controller.signal.aborted) return;
+        setLoadError(false);
+        setData(result);
+        pending = result.state === 'queued' || result.state === 'processing';
+      } catch {
+        if (!disposed && !controller.signal.aborted) unavailable();
+      } finally {
+        // A timed-out request may resolve after a manual refresh has started.
+        if (request === controller) {
+          window.clearTimeout(timeoutTimer);
+          inFlight = false;
+          if (!disposed && pending && active()) pollTimer = window.setTimeout(() => void read(), 15_000);
+        }
+      }
+    }
+    function recover() {
+      if (!active()) { clearPoll(); return; }
+      if (pending) void read();
+    }
+    document.addEventListener('visibilitychange', recover);
+    window.addEventListener('online', recover);
+    window.addEventListener('offline', recover);
+    void read();
+    return () => {
+      disposed = true;
+      clearPoll();
+      window.clearTimeout(timeoutTimer);
+      request?.abort();
+      document.removeEventListener('visibilitychange', recover);
+      window.removeEventListener('online', recover);
+      window.removeEventListener('offline', recover);
+    };
   }, [reference, refresh, source]);
-  useEffect(() => {
-    if (!data || (data.state !== 'queued' && data.state !== 'processing')) return;
-    const timer = window.setTimeout(() => { if (document.visibilityState !== 'hidden') setRefresh(value => value + 1); }, 15_000);
-    return () => window.clearTimeout(timer);
-  }, [data]);
   const reviewLifetime = useRef<AbortController | null>(null);
   useEffect(() => { const controller = new AbortController(); reviewLifetime.current = controller; return () => controller.abort(); }, []);
   async function review() {
@@ -53,7 +97,8 @@ function AssessmentContent({ reference, report, source }: { reference: string; r
     {!data && <p role="status">Loading AI assessment…</p>}
     {data?.state === 'queued' && <p role="status">Assessment queued. The original report can still be reviewed.</p>}
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}
-    {(data?.state === 'unavailable' || data?.state === 'failed') && <p role="status">AI assessment unavailable. Continue reviewing the original report.</p>}
+    {data?.state === 'failed' && <p role="status">AI assessment unavailable because processing failed. Continue reviewing the original report.</p>}
+    {data?.state === 'unavailable' && <p role="status">{loadError ? 'AI assessment unavailable: it could not be loaded. Refresh the assessment to try again.' : 'AI assessment unavailable.'} Continue reviewing the original report.</p>}
     {ready && <>
       <EvidenceReview checks={ready.evidence_bundle.checks} analysis={<>
       {ready.evidence_stale && <p className="ai-caution" role="status">Evidence is outdated. Treat this as a historical assessment; resource review is unavailable.</p>}

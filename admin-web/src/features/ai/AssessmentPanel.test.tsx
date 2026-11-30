@@ -103,7 +103,79 @@ function result(overrides: Record<string, unknown> = {}) {
   };
 }
 beforeEach(() => { rpc.mockReset(); rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result(), error: null }) })); });
-afterEach(() => vi.useRealTimers());
+afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
+
+it.each(['failed', 'succeeded'])('automatically reads queued work through %s and stops after the terminal result', async state => {
+  vi.useFakeTimers();
+  let reads = 0;
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: ++reads === 1 ? { state: 'queued' } : state === 'succeeded' ? result() : { state }, error: null }) }));
+  render(<AssessmentPanel reference="TEST-auto" />);
+  await act(async () => {});
+  expect(screen.getByText(/Assessment queued/)).toBeVisible();
+  await act(async () => { await vi.advanceTimersByTimeAsync(15_000); });
+  expect(screen.getByText(state === 'succeeded' ? 'TEST ONLY household requests assistance.' : /AI assessment unavailable/)).toBeVisible();
+  await act(async () => { await vi.advanceTimersByTimeAsync(60_000); window.dispatchEvent(new Event('online')); document.dispatchEvent(new Event('visibilitychange')); });
+  expect(reads).toBe(2);
+});
+
+it('resumes pending assessment reads when a hidden or offline Admin returns', async () => {
+  vi.useFakeTimers();
+  const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+  const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+  let reads = 0;
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: ++reads < 3 ? { state: 'processing' } : result(), error: null }) }));
+  render(<AssessmentPanel reference="TEST-resume" />);
+  await act(async () => {});
+  visibility.mockReturnValue('hidden');
+  await act(async () => { document.dispatchEvent(new Event('visibilitychange')); await vi.advanceTimersByTimeAsync(30_000); });
+  expect(reads).toBe(1);
+  visibility.mockReturnValue('visible');
+  await act(async () => { document.dispatchEvent(new Event('visibilitychange')); });
+  expect(reads).toBe(2);
+  online.mockReturnValue(false);
+  await act(async () => { window.dispatchEvent(new Event('offline')); await vi.advanceTimersByTimeAsync(30_000); });
+  expect(reads).toBe(2);
+  online.mockReturnValue(true);
+  await act(async () => { window.dispatchEvent(new Event('online')); });
+  expect(screen.getByText('TEST ONLY household requests assistance.')).toBeVisible();
+});
+
+it('preserves expanded details and draft review notes while an unchanged assessment is refreshed', async () => {
+  render(<AssessmentPanel reference="TEST-preserve" />);
+  await screen.findByRole('button', { name: 'Confirm resource review' });
+  await userEvent.type(screen.getByRole('textbox', { name: 'Resource review note' }), 'TEST ONLY draft');
+  await userEvent.click(screen.getByText('Show details'));
+  let finish!: (value: unknown) => void;
+  rpc.mockImplementationOnce(() => ({ abortSignal: () => new Promise(resolve => { finish = resolve; }) }));
+  await userEvent.click(screen.getByRole('button', { name: 'Refresh assessment' }));
+  expect(screen.getByRole('textbox', { name: 'Resource review note' })).toHaveValue('TEST ONLY draft');
+  await act(async () => finish({ data: result(), error: null }));
+  expect(screen.getByRole('textbox', { name: 'Resource review note' })).toHaveValue('TEST ONLY draft');
+  expect(screen.getByText('Show details').closest('details')).toHaveAttribute('open');
+});
+
+it('cancels a timed-out read and ignores its eventual private result', async () => {
+  vi.useFakeTimers();
+  let finish!: (value: unknown) => void;
+  let requestSignal!: AbortSignal;
+  rpc.mockImplementationOnce(() => ({ abortSignal: (signal: AbortSignal) => { requestSignal = signal; return new Promise(resolve => { finish = resolve; }); } }));
+  render(<AssessmentPanel reference="TEST-timeout" />);
+  await act(async () => { await vi.advanceTimersByTimeAsync(12_000); });
+  expect(requestSignal.aborted).toBe(true);
+  expect(screen.getByText(/could not be loaded/i)).toBeVisible();
+  await act(async () => finish({ data: result(), error: null }));
+  expect(screen.queryByText('TEST ONLY household requests assistance.')).toBeNull();
+});
+
+it('aborts an active assessment read and clears its timeout on unmount', async () => {
+  vi.useFakeTimers();
+  let requestSignal!: AbortSignal;
+  rpc.mockImplementationOnce(() => ({ abortSignal: (signal: AbortSignal) => { requestSignal = signal; return new Promise(() => {}); } }));
+  const view = render(<AssessmentPanel reference="TEST-cancel" />);
+  view.unmount();
+  expect(requestSignal.aborted).toBe(true);
+  expect(vi.getTimerCount()).toBe(0);
+});
 
 it('shows separately labelled interpretations, source excerpts, conflicts, unknowns and provenance', async () => {
   render(<AssessmentPanel reference="TEST-case" />);
