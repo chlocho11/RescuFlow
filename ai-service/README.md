@@ -59,6 +59,10 @@ The Citizen's “Trapped by floodwater” selection establishes High even before
 
 ### Proposed or unfinished
 
+The multilingual evaluation now has 30 development and 20 held-out reports across English, Malay, Chinese and mixed messages. Expected labels are draft reviewer rubrics. Offline dataset and SDK request preflights passed, and source-grounding regressions cover the new language boundaries. The first proposed five-case batch and its budget are in [the evaluation document](evaluation/MULTILINGUAL_EVALUATION.md). No provider inference has run on these 50 cases.
+
+Admin evidence now includes a source-backed coverage percentage. It counts sufficiently fresh usable checks across location, warning, rainfall and water level. The supporting/discrepancy/inconclusive findings stay independently visible under Show details. Missing coverage keeps manual approval and priority override available. See [the local verification report](../docs/reports/2026-11-30-multilingual-and-coverage.md).
+
 | Where | Next capability |
 | --- | --- |
 | Admin flood context | Extend cache coverage and integrate flood-risk coverage when available. |

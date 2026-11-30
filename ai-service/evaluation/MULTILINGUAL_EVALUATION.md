@@ -27,3 +27,37 @@ This is a proposed budget. The current preparation authorises no new provider re
 ## Acceptance evidence
 
 Report pass/fail by case and language, count accuracy, missing facts, unsupported claims, preserved negation and uncertainty, schema failures, end-to-end Admin rendering, latency, usage and actual cost. Keep the original reports and raw responses. Human scoring remains pending until responses are available.
+
+## Proposed five-report batch
+
+### DEV-001 (en)
+
+> TEST ONLY - Pls hlep. We are 7 in the attic, 2 are children. The hatch is jammed. Water downstairs reaches my ankles.
+
+Check Seven people total, including two children. Attic hatch is jammed. Ankle-level water downstairs.
+
+### DEV-010 (ms)
+
+> TEST ONLY - Kami lima orang dekat gerai kosong, bukan enam macam dalam borang. Semua dewasa. Air sampai buku lali.
+
+Check Five reported people versus six selected. All adults. Vacant stall. Ankle-level water.
+
+### DEV-017 (zh)
+
+> TEST ONLY - 我们五个人在阳台等，其中一个是奶奶。她走不了楼梯。楼下水到膝盖。
+
+Check Five people including grandmother. Grandmother cannot use stairs. Knee-level water downstairs.
+
+### DEV-025 (mixed)
+
+> TEST ONLY - 11 ppl dekat loading bay, form tersalah 10. 两个小孩也算在11人里面. Water depth not sure.
+
+Check Eleven total versus ten selected. Two children included in eleven. Loading bay. Depth unknown.
+
+### DEV-027 (mixed)
+
+> TEST ONLY - We are 9 staff upstairs. Orang share video kata depan bangunan banjir teruk, but video tu maybe lama. 我们看不到外面.
+
+Check Nine staff upstairs. Severe flooding claim comes from shared video. Video may be old. Cannot see outside.
+
+Offline SDK serialization passed for all five with zero provider attempts. The conservative combined ceiling from the captured request sizes is US$0.12495075 before tax, within the proposed US$0.15 budget. Recheck request guards at dispatch because instruction changes alter request size.

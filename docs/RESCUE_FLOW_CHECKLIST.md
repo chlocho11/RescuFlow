@@ -1,3 +1,11 @@
+# Multilingual preparation and Evidence coverage — 30 November 2026
+
+Prepared 50 draft synthetic reports, split into 30 development and 20 held-out cases across English, Malay, Chinese and mixed-language messages. The evaluator validates schemas and split isolation and keeps expected labels outside model input. Five selected development requests passed offline SDK budget preflight with zero provider attempts. Fixed demonstrated Chinese/Malay count grounding, idiomatic “no one” and Chinese depth/prose validation errors. The proposed live batch awaits a separate numeric approval.
+
+Added source freshness metadata and the approved Evidence coverage percentage with keyboard Show details. At 375 × 812 the fresh synthetic case displayed 75% from three usable checks. Location stayed excluded despite a confirmed pin. Actual source times and reasons were visible, and reduced motion disabled the 400 ms animation. The snapshot ages normally.
+
+The combined Python suite passed 203 checks, Admin passed 38 (two optional standalone exports skipped), and all three normal Admin-route tests passed. Controlled route tests verified zero-coverage approval, required override reason and display only after confirmed response. Local transactional SQL tests verified approval and priority auditing. The normal Firebase browser sign-in flow was outside this verification. The Admin production build and both local saved-review modes passed. No paid calls. [Report and preview](reports/2026-11-30-multilingual-and-coverage.md).
+
 # FIRST evaluation set completed — 30 November 2026
 
 FIRST-04 ran once under the proposed US$0.03 ceiling, costing US$0.0008835 before tax for 356 input and 137 output tokens. Its summary preserved source attribution and no reported injury. Offline application normalization corrected the structured rising-water trend and negative injury classification. Water depth now stays unknown while the neighbour's unconfirmed report remains visible under Reported conditions.

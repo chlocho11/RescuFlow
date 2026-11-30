@@ -73,4 +73,12 @@ The local queue passed on 30 November before the morning deadline. Headcount nor
 
 ## Completion condition confirmed by owner
 
+## Approved Evidence coverage increment
+
+- [x] Add per-check eligibility, source timestamps and expiry to the trusted evidence snapshot. Pin presence alone never makes location usable.
+- [x] Render Evidence coverage as usable fresh checks divided by four, separate from the alignment finding.
+- [x] Add Show details with actual sources, times and reasons, keyboard operation and 400 ms completed-result animation with instant reduced motion.
+- [x] Verify missing, stale, failed and conflicting evidence through the normal Admin component and at phone width. Low coverage keeps manual review and trusted priority available.
+- [x] Update the checklist and commit the verified increment. Make no paid calls.
+
 The authorised local implementation and verification queue is complete. Finish the morning report and stop immediately when done, even before 05:30 MYT. Continue only while meaningful authorised work remains. Latest evidence is 136 Python checks, 28 Admin AI checks, 19 mission guidance checks, both frontend builds, and local rollback checks for priority, approval, assignment and reviewed guidance. Fresh model-quality evaluation and hosted processing remain approval-gated.
