@@ -1,3 +1,7 @@
+# Actual Citizen browser AI flow passed — 1 December 2026
+
+Signed-in Citizen SOS form → durable hosted receipt/queue → authenticated local worker/FastAPI → one live AI call → validated saved assessment → signed-in Admin approval → Citizen Track Approved passed. Blank optional urgency regression fixed. All 227 offline AI tests passed. Actual cost US$0.0009525 before tax, no retries. Admin at 375 × 812 had no horizontal overflow; original expansion and approval/reload verified. Trusted reads confirmed one succeeded attempt/assessment and approval. Intake is paused and the temporary worker stopped; always-on hosted service and ongoing spend remain separate. Two new labelled test reports retained (one pre-provider failure, one success). [Actual response, screenshots, limitations and preview](reports/2026-12-01-citizen-ai-browser-success.md).
+
 # Citizen-browser optional urgency fix — 1 December 2026
 
 Actual signed-in Citizen form receipt `026e0d09-abcf-4237-bea0-1dd87716db05` exposed blank optional urgency (`""`) failing the nullable AI contract before inference. Normalize that exact empty choice to unknown/null in the AI representation, preserving the original SOS. Regression reproduced the failure before the fix; the full offline AI suite now passes 227 tests. No paid attempt was made; intake confirmed paused. Browser retest and Admin acceptance remain pending.
