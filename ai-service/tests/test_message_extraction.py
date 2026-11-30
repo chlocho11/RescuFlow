@@ -26,6 +26,27 @@ def message():
                 if row["id"] == "FIRST-01")
 
 
+def test_saved_intake_live_combined_total_and_included_child_replay():
+    recorded=read('docs/reports/evidence/2026-11-30-intake-activation/live-result.json')
+    raw=json.loads(recorded['provider']['returned_text'])
+    result=asyncio.run(assess_message(recorded['original']['description'],FixtureProvider(raw)))['assessment']
+    assert result['summary']==raw['summary']
+    assert [(f['field'],f['value']) for f in result['reported_facts']]==[
+        ('people','4'),('extra_help','1 child'),('water_level','knee-deep')]
+
+
+@pytest.mark.parametrize('change',['missing_group_quote','unsupported_child','excluded_child'])
+def test_combined_people_fact_cannot_invent_total_or_child_membership(change):
+    recorded=read('docs/reports/evidence/2026-11-30-intake-activation/live-result.json')
+    raw=json.loads(recorded['provider']['returned_text'])
+    description=recorded['original']['description']
+    if change=='missing_group_quote': raw['reported_facts'][0]['excerpts']=['One kid with us']
+    if change=='unsupported_child': raw['reported_facts'][0]['value']='4 people total, including 2 children'
+    if change=='excluded_child': description=description.replace('One kid with us','One kid nearby, not with us')
+    with pytest.raises(AssessmentError,match='invalid_output'):
+        asyncio.run(assess_message(description,FixtureProvider(raw)))
+
+
 def test_simplified_live_output_replay():
     raw = json.loads(read("ai-service/evaluation/first-01-simple-live.json")["returned_text"])
     card = asyncio.run(assess_message(message(), FixtureProvider(raw)))["assessment"]

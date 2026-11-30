@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, ValidationError
 
-from app.assessment import AssessmentError, CHINESE_NUMERALS, NUMBER_WORDS, chinese_count, canonical_hash, redact, validate_assessment
+from app.assessment import AssessmentError, CHINESE_NUMERALS, NUMBER_WORDS, chinese_count, canonical_hash, person_count_tokens, redact, validate_assessment
 from app.contracts import AssessmentRequest, StrictModel, Text, Texts
 
 
@@ -99,6 +99,26 @@ def normalize_reported_context(fact, message):
     return fact
 
 
+def split_included_group(fact, message):
+    if fact.field!='people':
+        return [fact]
+    match=re.fullmatch(r'(\d+)\s+(?:people|persons?)\s+total,\s+including\s+(\d+)\s+(?:child|children)',fact.value.strip(),re.I)
+    if not match:
+        return [fact]
+    total,children=match.groups()
+    group_quotes=[quote for quote in fact.excerpts if total in person_count_tokens(quote)]
+    if not group_quotes or not 0<int(children)<=int(total):
+        raise ValueError('compound total lacks source evidence')
+    # Reuse the existing strict source-membership check; a nearby or excluded
+    # child cannot become an included subgroup merely because the model says so.
+    child_quotes=[quote for quote in fact.excerpts if quote not in group_quotes]
+    candidate=fact.model_copy(update={'value':children+' child','excerpts':child_quotes})
+    child=normalize_group_fact(candidate,message)
+    if not child_quotes or child.field!='extra_help':
+        raise ValueError('compound subgroup lacks explicit inclusion evidence')
+    return [fact.model_copy(update={'value':total,'excerpts':group_quotes}),child]
+
+
 async def assess_message(description, provider):
     started = time.monotonic()
     if not isinstance(description, str) or not description.strip() or len(description) > 6000:
@@ -138,7 +158,8 @@ async def assess_message(description, provider):
                 raise ValueError("empty excerpt")
             if fact.field == "water_level" and re.search(r"\b(?:air\s+s[a]?mpai|lutut|pinggang|buku\s+lali|dada)\b", fact.value, re.I):
                 raise ValueError("untranslated depth value")
-            facts.append({**fact.model_dump(), "evidence_ids": ["report:description"]})
+            facts.extend({**part.model_dump(), "evidence_ids": ["report:description"]}
+                         for part in split_included_group(fact,message))
         checked = validate_assessment({
             "summary": result.summary, "reported_facts": facts, "conflicts": [], "unknowns": [],
             "resource_recommendations": [], "context_assessment": [], "clarification_questions": [],

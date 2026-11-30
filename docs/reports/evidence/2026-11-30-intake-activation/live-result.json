@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-11-30T09:52:42.933329+00:00",
+  "reference": "c3e29e38-dcd0-4833-ab17-21ab4fb890a3",
+  "outcome": {
+    "state": "failed",
+    "error_code": "invalid_output"
+  },
+  "submission_method": "Trusted command with synthetic claims; not Firebase Citizen browser",
+  "max_calls": 1,
+  "max_cost_usd": "0.03",
+  "paid_retries": 0,
+  "original": {
+    "description": "TEST ONLY - Tolng, kami 4 org trperang dlm rumah. Air smpai lutut. One kid with us.",
+    "people": 4,
+    "emergency": "Trapped by floodwater",
+    "waterLevel": "Knee to waist",
+    "extraHelp": [
+      "Child"
+    ],
+    "reportedUrgency": null,
+    "location": {
+      "address": "TEST ONLY live automatic-intake check — synthetic Klang location",
+      "confirmed": true,
+      "point": {
+        "lat": 3.041582,
+        "lng": 101.442338
+      }
+    }
+  },
+  "second_pass": {
+    "state": "idle"
+  },
+  "intake_paused": true,
+  "provider": {
+    "case": "SAVED-SOS-LIVE-01",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "attempts": 1,
+    "cost_usd": "0.00075075",
+    "input_token_allowance": 3286,
+    "estimated_max_usd": "0.0249645",
+    "request_sha256": "302a7ad46a181608732a85920235ac7b4e671efd0cd3e813faaf45a5b27b7e32",
+    "status": "outcome_unknown",
+    "http_status": 200,
+    "returned_text": "{\"summary\":\"The citizen says they are trapped in a house with 4 people total, including one child. The water is knee-deep.\",\"reported_facts\":[{\"field\":\"people\",\"value\":\"4 people total, including 1 child\",\"excerpts\":[\"kami 4 org trperang dlm rumah\",\"One kid with us\"]},{\"field\":\"water_level\",\"value\":\"knee-deep\",\"excerpts\":[\"Air smpai lutut\"]}]}",
+    "input_tokens": 401,
+    "output_tokens": 100,
+    "cached_tokens": 0
+  }
+}
