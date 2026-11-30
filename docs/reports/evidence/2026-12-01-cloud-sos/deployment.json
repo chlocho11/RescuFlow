@@ -1,0 +1,19 @@
+{
+  "project": "rescuflow",
+  "region": "us-central1",
+  "url": "https://rescuflow-sos-ai-wajcrsdqua-uc.a.run.app",
+  "revision": "rescuflow-sos-ai-00002-zg2",
+  "image": "us-central1-docker.pkg.dev/rescuflow/rescuflow-ai/sos-ai@sha256:744534100cfe94fc4abf69b0c551f702ce521221b1379a6ddb7c0ba2ba2ca381",
+  "service_account": "rescuflow-sos-worker@rescuflow.iam.gserviceaccount.com",
+  "minimum_instances": 0,
+  "maximum_instances": 1,
+  "concurrency": 1,
+  "request_cpu": true,
+  "timeout_seconds": 120,
+  "runtime_enabled": true,
+  "scoped_secret_names": [
+    "rescuflow-openai-key",
+    "rescuflow-supabase-service-role",
+    "rescuflow-ai-dispatch-token"
+  ]
+}

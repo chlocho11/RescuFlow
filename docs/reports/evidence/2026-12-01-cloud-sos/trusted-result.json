@@ -1,0 +1,381 @@
+{
+  "assessment": [
+    {
+      "id": "c2205f30-cbf5-4260-a4e1-fdd47098d1d6",
+      "result": {
+        "assessment": {
+          "clarification_questions": [],
+          "conflicts": [],
+          "context_assessment": [],
+          "limitations": [
+            "Some readings are historical (30 minutes or older); they do not establish current conditions.",
+            "No current applicable monitoring evidence is available; conditions are unknown.",
+            "No local forecast or official warning cache supplied; no new feed retrieval was attempted.",
+            "Monitoring evidence is retained for Admin review. The model processes only the SOS message."
+          ],
+          "reported_facts": [
+            {
+              "evidence_ids": [
+                "report:description"
+              ],
+              "excerpts": [
+                "rumah"
+              ],
+              "field": "location_clue",
+              "value": "in a house"
+            },
+            {
+              "evidence_ids": [
+                "report:description"
+              ],
+              "excerpts": [
+                "4 org semua incl 1 budak"
+              ],
+              "field": "people",
+              "value": "4"
+            },
+            {
+              "evidence_ids": [
+                "report:description"
+              ],
+              "excerpts": [
+                "4 org semua incl 1 budak"
+              ],
+              "field": "extra_help",
+              "value": "1 child"
+            },
+            {
+              "evidence_ids": [
+                "report:description"
+              ],
+              "excerpts": [
+                "air paras lutut"
+              ],
+              "field": "water_level",
+              "value": "knee-deep"
+            },
+            {
+              "evidence_ids": [
+                "report:description"
+              ],
+              "excerpts": [
+                "need rescue pls"
+              ],
+              "field": "emergency",
+              "value": "need rescue"
+            }
+          ],
+          "resource_recommendations": [],
+          "summary": "The caller says they are trapped in a house. There are 4 people in total, including 1 child. The water is knee-deep. They need rescue.",
+          "unknowns": []
+        },
+        "evidence_bundle": {
+          "checks": [
+            {
+              "coverage": {
+                "checked_at": "2026-11-30T21:34:04.193044Z",
+                "reason": "No usable check data was available.",
+                "sources": [],
+                "usable": false,
+                "valid_until": "2026-11-30T21:34:04.193044Z"
+              },
+              "detail": "Citizen-confirmed rescue pin saved. No district comparison available.",
+              "kind": "location",
+              "sources": [],
+              "status": "insufficient"
+            },
+            {
+              "coverage": {
+                "checked_at": "2026-11-30T21:34:04.193044Z",
+                "reason": "No usable check data was available.",
+                "sources": [],
+                "usable": false,
+                "valid_until": "2026-11-30T21:34:04.193044Z"
+              },
+              "detail": "No applicable report-time evidence available.",
+              "kind": "warning",
+              "sources": [],
+              "status": "insufficient"
+            },
+            {
+              "coverage": {
+                "checked_at": "2026-11-30T21:34:04.193044Z",
+                "reason": "The source data is stale or expired.",
+                "sources": [
+                  {
+                    "name": "JPS Public Infobanjir \u00c2\u00b7 observed",
+                    "timestamp": "2026-11-20T21:45:00+08:00"
+                  },
+                  {
+                    "name": "JPS Public Infobanjir \u00c2\u00b7 fetched",
+                    "timestamp": "2026-11-20T13:59:33.721000Z"
+                  }
+                ],
+                "usable": false,
+                "valid_until": "2026-11-20T22:15:00+08:00"
+              },
+              "detail": "No applicable report-time evidence available.",
+              "kind": "rainfall",
+              "sources": [],
+              "status": "insufficient"
+            },
+            {
+              "coverage": {
+                "checked_at": "2026-11-30T21:34:04.193044Z",
+                "reason": "The source data is stale or expired.",
+                "sources": [
+                  {
+                    "name": "JPS Public Infobanjir \u00c2\u00b7 observed",
+                    "timestamp": "2026-11-20T15:45:00+08:00"
+                  },
+                  {
+                    "name": "JPS Public Infobanjir \u00c2\u00b7 fetched",
+                    "timestamp": "2026-11-20T07:55:07.261000Z"
+                  }
+                ],
+                "usable": false,
+                "valid_until": "2026-11-20T16:15:00+08:00"
+              },
+              "detail": "No applicable report-time evidence available.",
+              "kind": "water_level",
+              "sources": [],
+              "status": "insufficient"
+            }
+          ],
+          "items": [
+            {
+              "fetched_at": "2026-11-20T07:55:07.261000Z",
+              "historical": true,
+              "id": "jps:river_level:3016080_",
+              "issued_at": null,
+              "kind": "river_level",
+              "observed_at": "2026-11-20T15:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "m",
+              "valid_until": null,
+              "value": 10.17
+            },
+            {
+              "fetched_at": "2026-11-20T07:55:08.950000Z",
+              "historical": true,
+              "id": "jps:river_level:3115083_",
+              "issued_at": null,
+              "kind": "river_level",
+              "observed_at": "2026-11-20T15:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "m",
+              "valid_until": null,
+              "value": 14.15
+            },
+            {
+              "fetched_at": "2026-11-20T07:55:08.152000Z",
+              "historical": true,
+              "id": "jps:river_level:3015001_",
+              "issued_at": null,
+              "kind": "river_level",
+              "observed_at": "2026-11-20T15:30:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "m",
+              "valid_until": null,
+              "value": 5.08
+            },
+            {
+              "fetched_at": "2026-11-20T07:55:10.688000Z",
+              "historical": true,
+              "id": "jps:river_level:3015083_",
+              "issued_at": null,
+              "kind": "river_level",
+              "observed_at": "2026-11-20T15:30:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "m",
+              "valid_until": null,
+              "value": 3.88
+            },
+            {
+              "fetched_at": "2026-11-20T07:54:45.103000Z",
+              "historical": true,
+              "id": "jps:river_level:3015084_",
+              "issued_at": null,
+              "kind": "river_level",
+              "observed_at": "2026-11-20T15:15:00+08:00",
+              "scope": "Klang",
+              "source": "JPS Public Infobanjir",
+              "unit": "m",
+              "valid_until": null,
+              "value": 1.33
+            },
+            {
+              "fetched_at": "2026-11-20T13:59:33.721000Z",
+              "historical": true,
+              "id": "jps:rainfall:SEL:27877",
+              "issued_at": null,
+              "kind": "rainfall",
+              "observed_at": "2026-11-20T21:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "mm/hour",
+              "valid_until": null,
+              "value": 0
+            },
+            {
+              "fetched_at": "2026-11-20T13:59:33.721000Z",
+              "historical": true,
+              "id": "jps:rainfall:SEL:27900",
+              "issued_at": null,
+              "kind": "rainfall",
+              "observed_at": "2026-11-20T21:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "mm/hour",
+              "valid_until": null,
+              "value": 0
+            },
+            {
+              "fetched_at": "2026-11-20T13:59:33.721000Z",
+              "historical": true,
+              "id": "jps:rainfall:SEL:3016080_",
+              "issued_at": null,
+              "kind": "rainfall",
+              "observed_at": "2026-11-20T21:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "mm/hour",
+              "valid_until": null,
+              "value": 0
+            },
+            {
+              "fetched_at": "2026-11-20T13:59:33.721000Z",
+              "historical": true,
+              "id": "jps:rainfall:SEL:28431",
+              "issued_at": null,
+              "kind": "rainfall",
+              "observed_at": "2026-11-20T21:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "mm/hour",
+              "valid_until": null,
+              "value": 0
+            },
+            {
+              "fetched_at": "2026-11-20T13:59:33.721000Z",
+              "historical": true,
+              "id": "jps:rainfall:SEL:27395",
+              "issued_at": null,
+              "kind": "rainfall",
+              "observed_at": "2026-11-20T21:45:00+08:00",
+              "scope": "Petaling",
+              "source": "JPS Public Infobanjir",
+              "unit": "mm/hour",
+              "valid_until": null,
+              "value": 0
+            }
+          ],
+          "limitations": [
+            "Some readings are historical (30 minutes or older); they do not establish current conditions.",
+            "No current applicable monitoring evidence is available; conditions are unknown.",
+            "No local forecast or official warning cache supplied; no new feed retrieval was attempted."
+          ]
+        },
+        "provenance": {
+          "duration_ms": 9774,
+          "evidence_ids": [
+            "jps:river_level:3016080_",
+            "jps:river_level:3115083_",
+            "jps:river_level:3015001_",
+            "jps:river_level:3015083_",
+            "jps:river_level:3015084_",
+            "jps:rainfall:SEL:27877",
+            "jps:rainfall:SEL:27900",
+            "jps:rainfall:SEL:3016080_",
+            "jps:rainfall:SEL:28431",
+            "jps:rainfall:SEL:27395"
+          ],
+          "extraction_contract": "message-extraction-v1",
+          "generated_at": "2026-11-30T21:45:29.199297+00:00",
+          "input_hash": "39b39ceec27241563e42cfda4796de6b169f39c02f8bef11d6ea84f82c92e5a7",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "prompt_version": "sos-v2",
+          "provider": "openai",
+          "provider_input_hash": "7c31c0318f456a54b9af3691a9888b522ef17ac673fa6b7ce0d748b5ec5f29e8",
+          "schema_version": "1",
+          "token_usage": {
+            "input_tokens": 454,
+            "output_tokens": 163,
+            "total_tokens": 617
+          }
+        }
+      }
+    }
+  ],
+  "budget": {
+    "attempts": 1,
+    "available": true,
+    "committed_usd": "0.001074",
+    "enabled": true,
+    "expires_at": "2027-01-28T15:59:00+00:00",
+    "limit_usd": "1",
+    "max_calls": 100
+  },
+  "cron": [
+    {
+      "active": true,
+      "name": "rescuflow-sos-ai-recovery",
+      "schedule": "* * * * *"
+    }
+  ],
+  "intake": true,
+  "job": {
+    "attempts": 1,
+    "error_code": null,
+    "state": "succeeded"
+  },
+  "latest_recovery": {
+    "end": "2026-11-30T21:48:00.031463+00:00",
+    "start": "2026-11-30T21:48:00.021787+00:00",
+    "status": "succeeded"
+  },
+  "migration_versions": [
+    "202611040001",
+    "202611090001",
+    "202611090002",
+    "202611090003",
+    "202611090004",
+    "202611100001",
+    "202611100002",
+    "202611100003",
+    "202611100004",
+    "202611100005",
+    "202611100006",
+    "202611100007",
+    "202611100008",
+    "202611100009",
+    "202611100010",
+    "202611100011",
+    "202611210001",
+    "202611220001",
+    "202611220002",
+    "202611240001",
+    "202611280001",
+    "202611280002",
+    "202611290001",
+    "202611300001",
+    "202612010001"
+  ],
+  "request": {
+    "status": "approved"
+  },
+  "reservation": [
+    {
+      "amount": 0.001074,
+      "settled": true
+    }
+  ],
+  "wake": {
+    "enabled": true,
+    "last_wake_at": "2026-11-30T21:45:15.030077+00:00"
+  }
+}

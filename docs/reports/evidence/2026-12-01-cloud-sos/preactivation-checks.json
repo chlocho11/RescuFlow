@@ -1,0 +1,30 @@
+[
+  {
+    "check": "health",
+    "status": 200,
+    "body": {
+      "status": "configuration_ready"
+    }
+  },
+  {
+    "check": "unauthenticated",
+    "status": 401,
+    "body": {
+      "state": "unauthorized"
+    }
+  },
+  {
+    "check": "invalid_body",
+    "status": 400,
+    "body": {
+      "state": "invalid_input"
+    }
+  },
+  {
+    "check": "disabled_budget",
+    "status": 200,
+    "body": {
+      "state": "budget_limit"
+    }
+  }
+]

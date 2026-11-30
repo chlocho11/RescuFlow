@@ -1,6 +1,6 @@
 # Saved SOS → AI → Admin setup
 
-**1 December current state:** actual signed-in Citizen browser submission and signed-in Admin approval/Track passed using one guarded live call. The intake migration is hosted; earlier not-hosted statements below are historical. Intake is currently paused. See [continuous worker setup and budget options](CONTINUOUS_WORKER.md) before activating ongoing operation.
+**1 December current state:** hosted SOS processing is active through Cloud Run and the JWT-verified Edge forwarder. The approved US$1 / 100-call allowance expires 28 January 2027 at 23:59 MYT, with no paid retries. The same saved Citizen case passed cloud inference, signed-in Admin approval/reload and Citizen Track. Earlier paused/local-only statements below are historical. [Current operational guide](CLOUD_RUN_SETUP.md) · [Actual acceptance](../docs/reports/2026-12-01-cloud-sos-live.md).
 
 **Latest update, 30 November:** `202611300001` is applied and server-only configuration is prepared. Following the preserved first failure and offline correction, a **separately approved** real request passed saved-result validation and signed-in Admin approval for US$0.000792 before tax. [Successful live acceptance](../docs/reports/2026-11-30-corrected-live-sos-success.md). Intake is paused after that one-call allowance; the temporary service stopped and no general ongoing processing is active. Earlier checkpoint text below records the original prepared state.
 

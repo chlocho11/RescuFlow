@@ -1,143 +1,52 @@
-# SOS-triggered Cloud Run: ready for deployment review, not activated
+# Cloud Run SOS AI — active deployment
 
-1 December 2026. Owner selected Cloud Run's free tier. This preparation does not
-approve deployment, a hosted migration, scheduler activation or ongoing API use.
+Updated 1 December 2026 after owner approval and live acceptance.
 
-## What will happen after activation
+The backend is deployed in Google Cloud project `rescuflow`, `us-central1`, service `rescuflow-sos-ai`. Citizen and Admin continue using the existing hosted Supabase database from their localhost frontends. **No local Python worker is needed.**
 
-Citizen on localhost submits → hosted Supabase saves the original and queues AI
-work → after commit, a private database wake calls authenticated Cloud Run →
-the worker claims the saved case → authenticated internal FastAPI cleans and
-extracts the SOS → app rules compare form selections → Supabase saves the
-validated result → signed-in Admin sees it and approves/rejects normally.
+## Current flow
 
-The browser never calls OpenAI or the Python endpoint. Your laptop only needs
-to run the frontends; the cloud worker runs independently. Cloud Run processes
-the request fully before responding and scales to zero when idle. It is not an
-always-polling daemon and needs no disk or additional application database.
+Citizen saves original SOS → private Supabase queue → post-commit wake with public project anon JWT → JWT-verified `sos-ai-wake` Edge forwarder → private bearer-authenticated Cloud Run worker → authenticated internal FastAPI message extraction → app comparisons → validated saved assessment → Admin review/approve/reject.
 
-A new queue entry requests a wake immediately. A separate once-a-minute
-Supabase recovery job handles throttled bursts and missed/cold-start wake-ups.
-Repeated delivery cannot repeat a paid assessment: existing job claims permit
-one attempt, and each job can reserve paid usage only once. A failed/uncertain
-provider request is never automatically retried. Manual Admin review remains
-available. Wakes contain `{}` only, never the Citizen report or location.
+The wake body is `{}` and contains no report/location/contact data. Supabase's pg_net queue is platform-owned and publicly readable by database roles, so it must contain only the intentionally public anon JWT. The private Cloud Run dispatch token and Supabase service key stay in server environments. SQL rejects non-anon/mismatched-project tokens; the Edge gateway verifies the JWT signature. Edge uses `SOS_AI_PUBLIC_ANON_JWT` explicitly, since its platform anon alias may differ.
 
-## Costs and proposed allowance
+The minute recovery job `rescuflow-sos-ai-recovery` checks missed wakes, throttled bursts and expired leases. One attempt per saved input version and a unique reservation per job prevent paid retries. Opening/refreshing Admin reads saved results without a model request. Failed AI never removes the original or blocks manual review.
 
-| Item | Expected cost for light testing | Proposed limit |
-| --- | --- | --- |
-| Cloud Run request-based compute | Within free allowance; no fixed monthly service fee | Minimum 0, maximum 1 instance, concurrency 1, 1 CPU / 512 MiB, 120-second request timeout |
-| Builds, image storage, secrets, networking | Often covered by free allowances; small charges remain possible | One small image/service and three secrets; check shared project/account usage before deployment |
-| OpenAI gpt-5.4-mini | Last real call US$0.0009525; 100 similar messages roughly US$0.10 | Proposed US$1 total before tax, at most 100 calls, expiry 28 January 2027 at 23:59 MYT (15:59 UTC), no renewal |
+## Approved allowance
 
-The API limit is a proposal, **not yet approved**. The runtime reserves US$0.03
-in a locked Supabase transaction before contacting the provider. Known usage
-replaces the reservation with its calculated charge. Unknown/lost replies keep
-the full reservation. Processing stops when another US$0.03 cannot be reserved,
-the call cap is reached or the allowance expires. A successful Admin refresh
-reads saved results without a model request. Other clients/scripts/keys and tax
-are outside this runtime's allowance.
+- US$1 total before tax, **100 calls maximum**, expiry **28 January 2027 at 23:59 MYT** (`2027-01-28T15:59Z`), whichever stops first. No automatic renewal or paid retries.
+- Model pinned to `gpt-5.4-mini-2026-03-17`.
+- Supabase atomically reserves US$0.03 before provider HTTP. Known usage replaces that reservation; unknown usage retains the full amount. Another request is blocked if it cannot reserve US$0.03, if the call cap is reached, or after expiry.
+- First cloud test: US$0.001074, 454 input / 163 output tokens, one call. Balance at verification: US$0.998926 and 99 calls. Later owner tests change that balance.
+- This guards only this runtime's calls, not tax, other API clients/keys or hosting charges.
 
-Cloud Run's request-based free tier currently includes 2 million requests,
-180,000 vCPU-seconds and 360,000 GiB-seconds per month, shared by billing account.
-For illustration, 100 requests using a whole 75 seconds each would consume
-7,500 CPU-seconds and about 3,750 GiB-seconds at 512 MiB. This is an estimate,
-not a zero-cost guarantee: starts, recovery requests and other workloads count
-too. `us-central1` is the proposed region to align with the documented free-tier
-and North American network allowance. No region has been deployed.
+## Hosting and resources
 
-Official sources checked 1 December:
-[Cloud Run rates/free allowance](https://cloud.google.com/run/pricing),
-[free-tier billing requirement](https://docs.cloud.google.com/free/docs/free-cloud-features),
-[model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini),
-[request CPU settings](https://docs.cloud.google.com/run/docs/configuring/services/cpu),
-[database webhooks](https://supabase.com/docs/guides/database/webhooks),
-[Supabase Cron](https://supabase.com/docs/guides/cron).
+Request-based CPU, minimum 0 / maximum 1 instance, concurrency 1, CPU 1 / 512 MiB, request timeout 120 seconds, processing deadline 75 seconds, no persistent disk. A dedicated runtime service account has scoped access to three Google server secrets. The Edge forwarder has separate namespaced server configuration.
 
-## Read-only prerequisite audit
+Cloud Run's compute should stay within the shared free allowance at this capstone volume. Build, image storage, secret access or network charges remain possible; actual hosting cost is not guaranteed zero. See [Cloud Run pricing](https://cloud.google.com/run/pricing) and [model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini). No paid Render subscription was created.
 
-- Existing Google Cloud project `rescuflow` (RescuFlow), distinct from Maps
-  project `flood-mobileapp` and the unrelated current CLI default. Every eventual
-  command must explicitly target `--project=rescuflow`.
-- Billing is already enabled. Cloud Run, Cloud Build and Artifact Registry APIs
-  are already enabled. This audit did not enable/change any service or billing.
-- Secret Manager was not in the enabled prerequisites list and needs enabling
-  only after deployment approval.
-- Hosted Supabase already has `pg_net`, `pg_cron` and `supabase_vault`. The new
-  runtime budget tables are absent and intake is confirmed disabled. No hosted
-  schema, secret, cron or activation setting was changed during preparation.
+Only hosted migration **202612010001** and its approved transport correction were applied. History contains 25 versions; unrelated chat/retired-landmark migrations remain untouched. The correction is appended to the same migration's execution history, preserving the original statement. Only `sos-ai-wake` was added; other Edge functions were not redeployed.
 
-## Exact proposed deployment increment (approval required)
+The checked-in `cloudrun.service.yaml` remains an inactive reusable template. Actual reviewed deployment settings are recorded in the linked evidence below; do not blindly replace a running service with an unresolved template. `Dockerfile.cloud` runs the cloud endpoint; the separate local polling Dockerfile is an optional inactive fallback.
 
-1. Apply **only** `202612010001_sos_ai_cloud_runtime.sql` to hosted Supabase.
-   This adds private budget/reservation tables and service-only commands, a
-   disabled wake configuration and an after-insert queue wake. It also removes
-   browser/public access from pg_net request/response transport tables if they
-   exist, because pending HTTP headers contain the dispatch credential. The
-   unrelated pending chat/retired-landmark migrations must stay untouched.
-2. In project `rescuflow`, enable Secret Manager; create one dedicated runtime
-   service account, one image repository if needed, and three server secrets:
-   provider key, Supabase service-role key and a newly generated dispatch token.
-   Grant that service account access to **only those three secrets**, without
-   broad project Editor access. Never print/commit values or use `VITE_*`.
-3. Build with **`ai-service/Dockerfile.cloud`**, not the local polling Dockerfile.
-   Push the reviewed image and use its immutable digest in
-   `cloudrun.service.yaml`. The template explicitly runs `app.cloud_worker`.
-   First deploy disabled with minimum 0 / maximum 1 instance and request-based
-   CPU, no disk. There is no frontend deployment or code/key change needed.
-4. The database must be able to reach the HTTPS service over the network. The
-   application requires the private bearer token before accepting a wake or
-   reading its body. There is no browser CORS or anonymous processing, and
-   responses contain only state. Review the service's network/IAM exposure at
-   deployment; network reachability does not replace this token check.
-5. Store the exact HTTPS wake endpoint and matching token in Supabase Vault.
-   Configure the private wake settings with those **Vault names**, budget ID
-   and disabled state. Create the explicit approved budget as disabled.
-6. With wake disabled, install the named minute recovery job using
-   `scripts/activate-sos-ai-cloud-recovery.sql`. It enables nothing. Audit that
-   no older worker is active and no unapproved pending jobs would be processed.
-7. Only after the numeric allowance and deployment are approved: enable the
-   cloud runtime, budget, wake and submission intake in the reviewed order.
-   Submit one labelled synthetic Citizen SOS through localhost, verify one
-   reservation/one model request/one saved analysis, then inspect Admin and
-   Citizen Track. That first live test counts toward the approved allowance.
+## Try it
 
-Application spending is global across request instances because reservation
-and settlement use row locks in Supabase, not an ephemeral file. An expired
-job, stale original, reviewed case, wrong lease or duplicate reservation cannot
-reach inference. A settlement connection failure retains its full reserved
-ceiling without discarding an otherwise valid response.
+1. Sign in as Citizen at [localhost SOS](http://localhost:5173/sos).
+2. For tests, use a public test location, dummy contact details and a description starting `TEST ONLY —`. Confirm the location and submit once. Ordinary SOS text is supported as well.
+3. Open the signed-in [Admin queue](http://127.0.0.1:5174/admin/sos), select the reference and read the saved cleaned message, combined facts and expandable original. Refresh the assessment if the page was already open.
+4. Review and approve/reject normally. Citizen Track reflects the confirmed decision.
 
-## Prepared files and verified boundaries
+The first request after idle may require a cold start; recovery checks missed wakes once a minute. The one accepted cloud test used the same queued case after the transport correction, without resubmission or paid retry. Future model messages can still fail validation and require manual review.
 
-- `app/cloud_worker.py`: authenticated/bounded HTTP wake, one job, internal
-  authenticated ASGI FastAPI assessment, 75-second processing deadline, no
-  background work after the response.
-- `app/cloud_store.py`: private budget read/reserve/settle commands bound to the
-  claimed job and lease.
-- `app/runtime_budget.py`: pinned model, request-size/token/cost preflight,
-  durable reservation before provider HTTP, actual usage accounting and retry 0.
-- `Dockerfile.cloud` and matching allowlist: no credentials, `.git` or broad
-  repository copy. Local built image is not pushed or deployed.
-- Migration plus rollback tests: private access, disabled defaults, lease/input
-  guards, reservation/call/dollar/expiry/duplicate controls and wake behaviour
-  with a recording SQL stub. No real HTTP was sent by these SQL tests.
+[Actual cloud acceptance report, output, cost and phone screenshots](../docs/reports/2026-12-01-cloud-sos-live.md).
 
-The full AI suite, local rollback tests and offline container smoke tests are
-predeployment verification. They do **not** establish live Cloud Run delivery,
-cold-start latency, real cloud bill, simultaneous database-session race testing,
-or an activated self-testing allowance. The existing successful Citizen-browser
-test used the previous temporary local service and remains separate evidence.
+## Operational controls
 
-## Stop and inspect after activation
+Never place provider/service credentials in `VITE_*`, Git or browser storage. Cloud secrets contain the provider key, Supabase service-role key and private dispatch token. Edge namespaced settings are `SOS_AI_CLOUD_URL` (base origin), `SOS_AI_BUDGET_ID`, `SOS_AI_DISPATCH_TOKEN` and the intentionally public `SOS_AI_PUBLIC_ANON_JWT`. Keep Edge `verify_jwt=true`.
 
-Disable private wake and intake to stop new scheduling/claims, then disable the
-budget and cloud runtime. A request already sent to OpenAI cannot be recalled;
-its reservation remains accounted. Keep the budget/reservation audit and saved
-originals. Suspending processing must not delete reports or remove manual review.
-Do not delete accounting rows or raise/renew the allowance without approval.
+Budget ID: `sos-cloud-20261201`. Private status command: `read_sos_ai_runtime_budget(text)` via service/operator access. Browser roles cannot read or change allowance tables or reserve funds.
 
-Once active, use [Citizen SOS](http://localhost:5173/sos) and the signed-in
-[Admin queue](http://127.0.0.1:5174/admin/sos). Start tests with `TEST ONLY —` and
-use synthetic contact details; the actual runtime accepts ordinary SOS text too.
+To stop new processing through trusted operator access: disable the private wake and intake settings, then disable the named budget and cloud runtime. A provider request already in flight cannot be recalled. Keep originals and reservation history; do not delete accounting rows, raise limits or renew without owner approval. Admin manual review remains available.
+
+Evidence coverage currently shows 0/4 for stale/missing monitoring sources. This is independent of successful message cleanup and does not label a report genuine/fake. Live JPS retrieval/coverage and broader model evaluation remain separately tracked work.
