@@ -11,7 +11,7 @@ import fourthLive from "../../../dev-mocks/first-04-saved-live.json";
 import { EvidenceReview } from "../features/ai/EvidenceReview";
 import { parseEvidenceChecks } from "../features/ai/assessmentData";
 import snapshotExamples from "../../../dev-mocks/panic-evidence.json";
-import { MessageReview, type ReviewReport } from "../features/ai/MessageReview";
+import { CaseDetails, MessageReview, type ReviewReport } from "../features/ai/MessageReview";
 import fixture from "../../../dev-mocks/panic-review.json";
 import firstLiveCases from "../../../ai-service/evaluation/first-live.json";
 import corrected from "../../../dev-mocks/first-01-corrected.json";
@@ -21,7 +21,7 @@ import batch from "../../../dev-mocks/first-batch-offline.json";
 import rerun from "../../../ai-service/evaluation/first-01-rerun-review.json";
 import "../features/ai/AssessmentPanel.css";
 
-import { PriorityPanel, PrioritySelection, type AssignedPriority } from "../features/ai/PriorityReview";
+import { PriorityComparison, PrioritySelection, type AssignedPriority } from "../features/ai/PriorityReview";
 const missionSource = async () => parseAssessment(missionReview.high_case.assessment);
 const coverageSource = async () => parseAssessment(coverageReview.assessment);
 const secondLiveSource = async () => parseAssessment(secondLive.assessment);
@@ -78,7 +78,7 @@ export default function PanicReviewPreview() {
     return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
       <h1>Reviewed mission preparation</h1>
       <p>Captured synthetic database result · No live model call</p>
-      <AssessmentPanel reference="synthetic-mission" source={missionSource} report={missionReview.high_case.original} />
+      <AssessmentPanel reference="synthetic-mission" source={missionSource} report={missionReview.high_case.original} priority={{ level: missionReview.cases[0].priority as AssignedPriority, reason: "The message reports being trapped by floodwater.", reviewed: true }} />
     </main>;
   }
   if (new URLSearchParams(window.location.search).get("case") === "FIRST-01-live") {
@@ -116,13 +116,15 @@ export default function PanicReviewPreview() {
         <option value="example">Example observations</option><option value="missing">No monitoring data</option>
       </select></label>}
     </header>
-    <PriorityPanel level={priority} reason={priority === "high"
+    <PriorityComparison reported={report.reportedUrgency} level={priority} reason={priority === "high"
       ? "The Citizen selected \u201cTrapped by floodwater\u201d."
       : "This controlled example has no confirmed priority assessment."} />
     <section className="ai-assessment" aria-label="AI case assessment">
-      <MessageReview report={report} assessment={assessment} />
+      <CaseDetails report={report} assessment={assessment} />
       {savedReplay && <EvidenceReview checks={parseEvidenceChecks(savedMessage.assessment.evidence_bundle.checks)} />}
+      {first && !savedReplay && <EvidenceReview availability="unavailable" />}
       {!first && <EvidenceReview checks={parseEvidenceChecks(snapshot === "missing" ? snapshotExamples.unavailable_checks : snapshotExamples.checks)} />}
+      <MessageReview report={report} assessment={assessment} />
     </section>
     <section className="admin-priority-panel" aria-label="Preview review controls">
       <h2>Review decision</h2>

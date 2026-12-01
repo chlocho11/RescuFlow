@@ -1,12 +1,14 @@
 import { EvidenceReview } from "./EvidenceReview";
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { loadAssessment, reviewResources } from './assessmentData';
 import type { Assessment } from './assessmentData';
-import { MessageReview, type ReviewReport } from './MessageReview';
+import { CaseDetails, MessageReview, type ReviewReport } from './MessageReview';
+import { PriorityComparison, type ReviewPriority } from './PriorityReview';
 import './AssessmentPanel.css';
 
-export function AssessmentPanel({ reference, report, revision = 0, source = loadAssessment }: { reference: string; report?: ReviewReport; revision?: number; source?: typeof loadAssessment }) {
-  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} source={source} />;
+type PanelProps = { reference: string; report?: ReviewReport; priority?: ReviewPriority; attachments?: ReactNode; revision?: number; source?: typeof loadAssessment };
+export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment }: PanelProps) {
+  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} priority={priority} attachments={attachments} source={source} />;
 }
 function Lines({ items }: { items: string[] }) {
   return items.length ? <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="ai-muted">None provided.</p>;
@@ -14,7 +16,7 @@ function Lines({ items }: { items: string[] }) {
 function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] }) {
   return <div className="ai-sources">{excerpts.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}{ids.length > 0 && <small>Evidence: {ids.join(', ')}</small>}</div>;
 }
-function AssessmentContent({ reference, report, source }: { reference: string; report?: ReviewReport; source: typeof loadAssessment }) {
+function AssessmentContent({ reference, report, priority, attachments, source }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
   const [data, setData] = useState<Assessment>();
   const [loadError, setLoadError] = useState(false);
   const [refresh, setRefresh] = useState(0), [busy, setBusy] = useState(false), [reviewError, setReviewError] = useState(''), [note, setNote] = useState('');
@@ -93,44 +95,41 @@ function AssessmentContent({ reference, report, source }: { reference: string; r
   }
   const ready = data?.state === 'succeeded' ? data : undefined;
   return <section className="ai-assessment" aria-label="AI case assessment">
-    <header><h2>AI case assessment</h2><p>Advisory interpretation. Original Citizen report remains the source for manual review.</p></header>
-    {!ready && <EvidenceReview availability={!data || data.state === 'queued' || data.state === 'processing' ? 'pending' : 'unavailable'} />}
+    <PriorityComparison reported={report?.reportedUrgency} {...priority} />
+    {report && <CaseDetails report={report} assessment={ready?.assessment}>{attachments}</CaseDetails>}
+    <EvidenceReview checks={ready?.evidence_bundle.checks}
+      availability={ready ? undefined : !data || data.state === 'queued' || data.state === 'processing' ? 'pending' : 'unavailable'}
+      context={ready && <>
+        <div className="ai-evidence-limitations"><h4>Limitations</h4>
+          {ready.evidence_stale && <p className="ai-caution">Evidence is outdated. Treat this as a historical assessment; resource review is unavailable.</p>}
+          <Lines items={[...new Set([...ready.assessment.limitations, ...ready.evidence_bundle.limitations])]} />
+        </div>
+        <details><summary>Flood context and sources</summary>
+          {ready.assessment.context_assessment.length === 0 && <p>No location context available.</p>}
+          {ready.assessment.context_assessment.map((item, i) => <div className="ai-entry" key={i}><p>{item.statement}</p><Sources ids={item.evidence_ids} /></div>)}
+          {ready.evidence_bundle.items.map(item => <div className="ai-entry" key={item.id}><h4>{item.source} · {item.kind === 'forecast' ? 'Forecast' : item.kind.replaceAll('_', ' ')}</h4>{item.historical && <p className="ai-caution">Historical reading</p>}<p>Evidence: {item.id}</p><p>{item.value ?? 'Value unavailable'} {item.unit ?? ''}</p><small>{item.scope ?? 'Coverage unavailable'}<br />Observed: {item.observed_at ?? 'Not supplied'}<br />Issued: {item.issued_at ?? 'Not supplied'}<br />Fetched: {item.fetched_at}<br />Valid until: {item.valid_until ?? 'Not supplied'}</small></div>)}
+        </details>
+        <details><summary>Reported facts and evidence</summary>
+          {ready.assessment.reported_facts.filter(item => !report || !["emergency", "people", "water_level", "extra_help", "location_clue"].includes(item.field)).map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.value}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
+          {ready.assessment.conflicts.map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.description}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
+          <h4>Unknown information</h4><Lines items={ready.assessment.unknowns} />
+        </details>
+        <details><summary>Generation details</summary>{ready.provenance.extraction_contract && <p>Extraction contract: {ready.provenance.extraction_contract}</p>}<p>{ready.provenance.provider} · {ready.provenance.model}</p><p>Generated: <time dateTime={ready.provenance.generated_at}>{ready.provenance.generated_at}</time></p><p>Report version {ready.input_version} · Schema {ready.provenance.schema_version} · Prompt {ready.provenance.prompt_version}</p><p>Duration: {ready.provenance.duration_ms} ms · Tokens: {ready.provenance.token_usage.total_tokens ?? 'Unavailable'}</p><small>Input hash: {ready.provenance.input_hash}</small></details>
+      </>} />
     {!data && <p role="status">Loading AI assessment…</p>}
     {data?.state === 'queued' && <p role="status">Assessment queued. The original report can still be reviewed.</p>}
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}
     {data?.state === 'failed' && <p role="status">AI assessment unavailable because processing failed. Continue reviewing the original report.</p>}
     {data?.state === 'unavailable' && <p role="status">{loadError ? 'AI assessment unavailable: it could not be loaded. Refresh the assessment to try again.' : 'AI assessment unavailable.'} Continue reviewing the original report.</p>}
-    {ready && <>
-      <EvidenceReview checks={ready.evidence_bundle.checks} analysis={<>
-      {ready.evidence_stale && <p className="ai-caution" role="status">Evidence is outdated. Treat this as a historical assessment; resource review is unavailable.</p>}
-      {report && ready.provenance.prompt_version === "sos-v2" ? <MessageReview report={report} assessment={ready.assessment} /> : <><div><h3>AI summary</h3><p>{ready.assessment.summary}</p></div>
-      <details open><summary>Reported facts and evidence</summary>
-        {ready.assessment.reported_facts.length === 0 && <p>No facts extracted.</p>}
-        {ready.assessment.reported_facts.map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.value}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
-      </details>
-      <details open><summary>Conflicts and unknowns</summary>
-        {ready.assessment.conflicts.map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.description}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
-        <h4>Unknown information</h4><Lines items={ready.assessment.unknowns} />
-        <h4>Suggested questions for Admin</h4><Lines items={ready.assessment.clarification_questions} />
-      </details>
-      </>}
-      </>} context={<>
-      <details><summary>Flood context and sources</summary>
-        {ready.assessment.context_assessment.length === 0 && <p>No location context available.</p>}
-        {ready.assessment.context_assessment.map((item, i) => <div className="ai-entry" key={i}><p>{item.statement}</p><Sources ids={item.evidence_ids} /></div>)}
-        {ready.evidence_bundle.items.map(item => <div className="ai-entry" key={item.id}><h4>{item.source} · {item.kind === 'forecast' ? 'Forecast' : item.kind.replaceAll('_', ' ')}</h4>{item.historical && <p className="ai-caution">Historical reading</p>}<p>Evidence: {item.id}</p><p>{item.value ?? 'Value unavailable'} {item.unit ?? ''}</p><small>{item.scope ?? 'Coverage unavailable'}<br />Observed: {item.observed_at ?? 'Not supplied'}<br />Issued: {item.issued_at ?? 'Not supplied'}<br />Fetched: {item.fetched_at}<br />Valid until: {item.valid_until ?? 'Not supplied'}</small></div>)}
-        <Lines items={ready.evidence_bundle.limitations} />
-      </details>
-      </>} />
-      <section className="ai-case-preparation" aria-label="Resource review"><h3>Resource suggestions</h3><p className="ai-muted">Advisory only. Confirm suitability, availability and operational clearance.</p>
-        {ready.assessment.resource_recommendations.length === 0 && <p>No resource suggestions available.</p>}
-        {ready.assessment.resource_recommendations.map((item, i) => <div className="ai-entry" key={i}><h4>{item.resource}</h4><p>{item.reason}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /><p>{item.confirmation_needed ? 'Confirmation needed: verify suitability and availability with the response team.' : 'No additional confirmation flagged by this assessment. Follow response-team procedures.'}</p></div>)}
-        {ready.resources_reviewed ? <p role="status">Resources reviewed for this assessment.</p> : !ready.evidence_stale && ready.assessment.resource_recommendations.length > 0 && <div className="ai-review"><label htmlFor={noteId}>Resource review note</label><textarea id={noteId} value={note} onChange={event => setNote(event.target.value)} maxLength={1000} disabled={busy} rows={2} /><p className="ai-muted">Confirming shares these suggestions with the assigned Volunteer. SOS approval is a separate action.</p><button type="button" onClick={() => void review()} disabled={busy}>{busy ? 'Confirming review…' : 'Confirm resource review'}</button></div>}
-        {reviewError && <p role="alert">{reviewError}</p>}
-      </section>
-      <div><h3>Limitations</h3><Lines items={ready.assessment.limitations} /></div>
-      <details><summary>Generation details</summary>{ready.provenance.extraction_contract && <p>Extraction contract: {ready.provenance.extraction_contract}</p>}<p>{ready.provenance.provider} · {ready.provenance.model}</p><p>Generated: <time dateTime={ready.provenance.generated_at}>{ready.provenance.generated_at}</time></p><p>Report version {ready.input_version} · Schema {ready.provenance.schema_version} · Prompt {ready.provenance.prompt_version}</p><p>Duration: {ready.provenance.duration_ms} ms · Tokens: {ready.provenance.token_usage.total_tokens ?? 'Unavailable'}</p><small>Input hash: {ready.provenance.input_hash}</small></details>
-    </>}
+    {ready && <section className="ai-volunteer-suggestions" aria-label="Resource review">
+      <h2>Volunteer suggestions</h2><p className="ai-muted">For Admin review before sharing with the assigned Volunteer.</p>
+      {ready.assessment.resource_recommendations.length === 0 && <p>No preparation suggestions were saved for this report.</p>}
+      {ready.assessment.resource_recommendations.map((item, i) => <div className="ai-entry" key={i}><h3>{item.resource}</h3><p>{item.reason}</p><details><summary>Supporting message</summary><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></details><p className="ai-muted">{item.confirmation_needed ? 'Confirm suitability and availability with the response team.' : 'Follow response-team procedures.'}</p></div>)}
+      {ready.resources_reviewed ? <p role="status">Resources reviewed for this assessment.</p> : ready.evidence_stale && ready.assessment.resource_recommendations.length > 0 ? <p className="ai-muted">Historical assessment. Suggestions cannot be shared until current evidence is reviewed.</p> : ready.assessment.resource_recommendations.length > 0 && <div className="ai-review"><label htmlFor={noteId}>Resource review note</label><textarea id={noteId} value={note} onChange={event => setNote(event.target.value)} maxLength={1000} disabled={busy} rows={2} /><p className="ai-muted">Confirming shares these suggestions with the assigned Volunteer. SOS approval is a separate action.</p><button type="button" onClick={() => void review()} disabled={busy}>{busy ? 'Confirming review…' : 'Confirm resource review'}</button></div>}
+      {reviewError && <p role="alert">{reviewError}</p>}
+    </section>}
     <button type="button" className="ai-refresh" onClick={() => { setReviewError(''); setRefresh(value => value + 1); }} disabled={busy}>Refresh assessment</button>
+    {ready ? report ? <MessageReview report={report} assessment={ready.assessment} /> : <section className="ai-message-review" aria-label="Cleaned message"><div className="ai-cleaned"><h2>Cleaned message</h2><p>{ready.assessment.summary}</p></div></section>
+      : report && <section className="ai-message-review" aria-label="Original message"><details><summary>View original message</summary><p className="ai-original">{report.description || 'No message supplied.'}</p></details></section>}
   </section>;
 }

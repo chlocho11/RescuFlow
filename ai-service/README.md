@@ -1,5 +1,7 @@
 # RescuFlow AI service
 
+**1 December Admin UI amendment:** Citizen priority and trusted suggested priority/reason now come first, followed by one Case details card, always-visible Evidence coverage, light-green reviewed Volunteer guidance, then cleaned English and expandable original. Removed the duplicate AI Rescue details grid. Limitations and older conflicts remain inside Evidence details. Confirmed map latitude/longitude is the location source. No change to model prompts, extraction, priority rules, hosted activation or provider budget. [Verified layout and boundaries](../docs/reports/2026-12-01-admin-review-simplification.md).
+
 **1 December active deployment:** Cloud Run plus the approved secure Edge forwarder now process saved localhost SOS reports under US$1 before tax / 100 calls through 28 January 2027, no paid retries. One actual Citizen submission produced a saved analysis and passed signed-in Admin approval/reload and Citizen Track. Cost US$0.001074. [Live acceptance](../docs/reports/2026-12-01-cloud-sos-live.md) · [Current setup and controls](CLOUD_RUN_SETUP.md).
 
 **Historical hosted intake checkpoint (superseded by 1 December below):** a separately approved corrected live request passed validation, persistence, signed-in Admin display and approval, costing US$0.000792 before tax for one call. The earlier failure remains preserved. Intake is paused after the allowance and no permanent worker is running. [Actual successful response and acceptance boundaries](../docs/reports/2026-11-30-corrected-live-sos-success.md).
@@ -17,7 +19,7 @@ Area briefings and provider-quality evaluation remain unimplemented in this slic
 
 **Agreed target workflow:** Citizen submits once → original SOS and pin are saved → trusted checks gather local flood evidence and show alignment → one AI pass cleans the message and extracts source-backed facts → application rules derive supported urgency signals → the trusted database engine assigns a proposed priority with reasons → Admin reviews the card and approves or rejects the case. Unresolved details stay visible to Admin. The review never sends a clarification question to the Citizen or waits for a reply. If analysis fails, Admin can still review the case. A trusted entrapment selection establishes High. Reports without a supported signal remain unassessed.
 
-### One Rescue details card (requested design)
+### Historical Rescue details design (superseded by 1 December UI amendment)
 
 Show one row per category. Merge matching facts into one value. Include details supplied only by the message or only by a form selection. Use ordinary labels and values; hide provenance badges, quotations and evidence IDs in the default view. Preserve supporting evidence internally for review. Below the rows, show **Cleaned message** and a collapsed **View original message**. The local Admin preview uses this combined card.
 

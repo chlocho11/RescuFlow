@@ -15,6 +15,17 @@ export function PriorityPanel({ level, reason, reviewed = false }: { level?: Pri
   </section>;
 }
 
+export type ReviewPriority = { level?: Priority | null; reason?: string | null; reviewed?: boolean };
+export function PriorityComparison({ reported, level, reason, reviewed = false }: ReviewPriority & { reported?: string | null }) {
+  const reportedLevel = ({ low: 'low', moderate: 'medium', medium: 'medium', high: 'high' } as Record<string, AssignedPriority>)[reported?.toLowerCase() ?? ''];
+  return <section className="ai-priority-comparison" aria-label="Case priorities">
+    <div><h2>Citizen priority</h2>{reportedLevel ? <PriorityBadge level={reportedLevel} /> : <span className="admin-priority-badge">Not reported</span>}<p>{reportedLevel ? "Selected in the SOS form." : "No urgency was selected."}</p></div>
+    <div><h2>{reviewed ? 'Confirmed priority' : 'Suggested priority'}</h2><PriorityBadge level={level ?? 'unassessed'} reviewed={reviewed} />
+      <p>{reason || (reviewed ? 'No priority reason was saved for this decision.' : 'Review the original report and choose a priority before approval.')}</p>
+    </div>
+  </section>;
+}
+
 export function PrioritySelection({ level, value, reason, disabled, onChange, onReason }: {
   level?: Priority | null; value: AssignedPriority | ""; reason: string; disabled: boolean;
   onChange: (value: AssignedPriority | "") => void; onReason: (value: string) => void;

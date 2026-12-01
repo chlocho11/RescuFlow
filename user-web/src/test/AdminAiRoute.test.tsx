@@ -6,10 +6,10 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { LiveSos } from '../../../admin-web/src/pages/LiveSos';
 
 const reference = '00000000-0000-4000-8000-000000000024';
-const controlled = vi.hoisted(() => ({ rpc: vi.fn(), abortSignal: vi.fn(), channel: vi.fn() }));
+const controlled = vi.hoisted(() => ({ rpc: vi.fn(), abortSignal: vi.fn(), channel: vi.fn(), select: vi.fn() }));
 vi.mock('../lib/supabase', () => ({ supabase: {
   rpc: controlled.rpc,
-  from: () => ({ select: () => { const query = { eq: () => query, abortSignal: controlled.abortSignal }; return query; } }),
+  from: () => ({ select: (fields: string) => { controlled.select(fields); const query = { eq: () => query, abortSignal: controlled.abortSignal }; return query; } }),
   realtime: { setAuth: () => Promise.resolve() },
   channel: () => { const channel = { on: () => channel, subscribe: () => channel }; return channel; },
   removeChannel: () => Promise.resolve(),
@@ -33,7 +33,7 @@ beforeEach(() => {
 
 it('shows AI unavailable beside the original normal-route report and keeps manual SOS approval separate', async () => {
   render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
-  await userEvent.click(await screen.findByText('Original Citizen report'));
+  await userEvent.click(await screen.findByText('View original message'));
   expect(await screen.findByText('TEST ONLY original report is preserved.')).toBeVisible();
   expect(await screen.findByText('AI assessment unavailable. Continue reviewing the original report.')).toBeVisible();
   await userEvent.click(screen.getByRole('button', { name: 'Approve request' }));
@@ -78,14 +78,24 @@ it('keeps approval available at zero evidence coverage and shows only the confir
   });
   render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
   expect(await screen.findByRole('progressbar', { name: 'Evidence coverage' })).toHaveAttribute('aria-valuenow', '0');
-  expect(within(screen.getByRole('region', { name: 'Suggested priority' })).getByText('High')).toBeVisible();
+  expect(within(screen.getByRole('region', { name: 'Case priorities' })).getByText('High')).toBeVisible();
   await userEvent.selectOptions(screen.getByLabelText('Priority decision'), 'medium');
   await userEvent.type(screen.getByRole('textbox', { name: /Reason for changing priority/ }), 'TEST ONLY confirmed safe waiting point.');
   await userEvent.click(screen.getByRole('button', { name: 'Approve request' }));
   expect(screen.getByRole('button', { name: 'Approve request' })).toBeDisabled();
-  expect(screen.queryByRole('region', { name: 'Reviewed priority' })).toBeNull();
+  expect(screen.queryByRole('heading', { name: 'Confirmed priority' })).toBeNull();
   confirm!();
-  expect(await screen.findByRole('region', { name: 'Reviewed priority' })).toBeVisible();
-  expect(within(screen.getByRole('region', { name: 'Reviewed priority' })).getByText('Medium')).toBeVisible();
+  expect(await screen.findByRole('heading', { name: 'Confirmed priority' })).toBeVisible();
+  expect(within(screen.getByRole('region', { name: 'Case priorities' })).getByText('Medium')).toBeVisible();
   expect(screen.queryByRole('button', { name: 'Approve request' })).toBeNull();
+});
+
+it.each(['queue', 'missions'] as const)('loads confirmed priority for %s detail without inventing a before-approval prompt', async mode => {
+  const initial = await controlled.abortSignal();
+  controlled.abortSignal.mockResolvedValue({ error: null, data: [{ ...initial.data[0], status: 'assigned' }] });
+  render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode={mode} />} /></Routes></MemoryRouter>);
+  expect(await screen.findByRole('heading', { name: 'Confirmed priority' })).toBeVisible();
+  expect(screen.getByText('People reported trapped by floodwater.')).toBeVisible();
+  expect(controlled.select).toHaveBeenCalledWith(expect.stringContaining('priority_level,priority_reason'));
+  expect(screen.queryByText('Review the original report and choose a priority before approval.')).toBeNull();
 });

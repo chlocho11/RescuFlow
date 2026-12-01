@@ -84,10 +84,11 @@ export function EvidenceReview({ checks, analysis, context, availability }: {
             : !!check?.sources.length && <details><summary>Source details</summary><ul>{check.sources.map((source, index) => <li key={index}>{source}</li>)}</ul></details>}
         </li>;
       })}</ul>
+      {!analysis && context}
     </details>;
   return <section className={`ai-evidence-review${analysis ? " ai-evidence-workspace" : ""}`} aria-label="Evidence check">
     <div className="ai-evidence-coverage">
-      <header><h3>Evidence coverage</h3><strong>{percent}%</strong></header>
+      <header><h2>Evidence coverage</h2><strong>{percent}%</strong></header>
       <div className="ai-evidence-track" role="progressbar" aria-label="Evidence coverage"
         aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={coverageLabel}>
         <span className="ai-evidence-fill" style={{ "--evidence-coverage": usable / 4 } as CSSProperties} />

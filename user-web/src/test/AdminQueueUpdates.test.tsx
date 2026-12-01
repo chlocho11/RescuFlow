@@ -84,12 +84,12 @@ it("keeps recovered drawer actions hidden until its own deferred read is confirm
 });
 
 
-it("requests server priority order and reflects the worker's new assessment on the next queue refresh", async () => {
+it("requests newest date order and reflects the worker's new assessment on the next queue refresh", async () => {
   const row = fixture();
   fake.rows = [{ ...row, priority_level: "unassessed" }];
   render(<MemoryRouter><LiveSos mode="queue" /></MemoryRouter>);
   await tick();
-  expect(fake.order.mock.calls.map(([column]) => column)).toEqual(["priority_order", "received_at", "reference"]);
+  expect(fake.order.mock.calls.map(([column]) => column)).toEqual(["received_at", "reference"]);
   expect(screen.getByText("Needs Admin review")).toBeVisible();
   fake.rows = [{ ...row, priority_level: "high" }];
   await tick(15_000);

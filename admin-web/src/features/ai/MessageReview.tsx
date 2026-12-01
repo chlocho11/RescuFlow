@@ -1,6 +1,7 @@
-import { MapPin, Users, Waves, Droplets, HandHeart, Flag, ClipboardList } from "lucide-react";
+import { MapPin, Users, Waves, Droplets, HandHeart, ClipboardList } from "lucide-react";
 import type { Assessment } from "./assessmentData";
 import { validPoint, type RescuePoint } from "../../../../user-web/src/pages/citizen/sosModel";
+import type { ReactNode } from "react";
 
 type Interpretation = Extract<Assessment, { state: "succeeded" }>["assessment"];
 export type ReviewReport = {
@@ -11,14 +12,15 @@ export type ReviewReport = {
   reportedUrgency?: string | null;
   extraHelp: string[];
   location?: { address: string; confirmed?: boolean; point?: RescuePoint };
+  contact?: { fullName: string; phone: string };
 };
 
 const labels: Record<string, string> = {
-  location_clue: "Location", people: "People needing help", emergency: "Situation",
+  location_clue: "Location", people: "People needing help", emergency: "Emergency",
   water_level: "Water depth", extra_help: "Extra help", reported_urgency: "Reported urgency",
   situation: "Reported conditions",
 };
-const icons = { location_clue: MapPin, people: Users, emergency: Waves, water_level: Droplets, extra_help: HandHeart, reported_urgency: Flag };
+const icons = { location_clue: MapPin, people: Users, emergency: Waves, water_level: Droplets, extra_help: HandHeart };
 const key = (value: string) => value.trim().toLowerCase();
 
 // Compare only complete, unqualified depth descriptions. Free text such as
@@ -40,29 +42,20 @@ function compareWaterDepth(values: string[], selection: string) {
   return "Depth comparison unavailable";
 }
 
-export function MessageReview({ assessment, report }: { assessment: Interpretation; report: ReviewReport }) {
+export function CaseDetails({ assessment, report, children }: { assessment?: Interpretation; report: ReviewReport; children?: ReactNode }) {
   const point = report.location?.point;
   const confirmedPoint = report.location?.confirmed === true && point && validPoint(point) ? point : undefined;
   const selections: Record<string, string[]> = {
     people: [String(report.people)], emergency: [report.emergency], water_level: [report.waterLevel],
     reported_urgency: [report.reportedUrgency || ""], extra_help: report.extraHelp,
   };
-  const fields = new Set([...Object.keys(labels), ...assessment.reported_facts.map(f => f.field), ...assessment.conflicts.map(c => c.field)]);
-  fields.delete("urgency_signal");
-  const counts = [report.people, ...assessment.reported_facts.filter(f => f.field === "people").map(f => f.value)]
-    .filter(value => /^\d+$/.test(String(value))).map(Number);
-  const clarification = new Set<string>();
-  if (new Set(counts).size > 1 || assessment.conflicts.some(c => c.field === "people")) clarification.add("Group size differs");
-  for (const unknown of assessment.unknowns) {
-    if (/\b(landmark|branch)\b/i.test(unknown)) continue;
-    if (!/\bwater (depth|level)\b/i.test(unknown)) clarification.add(unknown);
-  }
-  return <section className="ai-message-review" aria-label="Rescue details">
-    <h3>Rescue details</h3>
+  const fields = ["emergency", "people", "water_level", "extra_help", "location_clue"];
+  return <section className="ai-case-details" aria-label="Case details">
+    <h2>Case details</h2>
     <dl className="ai-rescue-details">{Array.from(fields, field => {
-      const values = [...new Set(assessment.reported_facts.filter(f => f.field === field).map(f => f.value))];
+      const values = [...new Set((assessment?.reported_facts ?? []).filter(f => f.field === field).map(f => f.value))];
       const selected = (selections[field] || []).filter(Boolean);
-      const conflicts = assessment.conflicts.filter(c => c.field === field);
+      const conflicts = (assessment?.conflicts ?? []).filter(c => c.field === field);
       const counts = field === "people" ? [...selected, ...values].filter(v => /^\d+$/.test(v)).map(Number) : [];
       const countRange = new Set(counts).size > 1 ? `${Math.min(...counts)}–${Math.max(...counts)} people` : "";
       const depthComparison = field === "water_level" && selected.length && values.length
@@ -70,7 +63,7 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
       const pendingDepthConflict = depthComparison === "Depth comparison unavailable" && conflicts.length > 0;
       const conflict = depthComparison ? depthComparison === "Outside selected range" || pendingDepthConflict : !countRange && conflicts.length > 0;
       const combined = field === "extra_help" ? [...values, ...selected.filter(s =>
-        !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : values.length ? values : selected;
+        !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : field === "emergency" && selected.length ? selected : values.length ? values : selected;
       if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
       const value = combined.join(", ");
       const showDepthSources = !!depthComparison &&
@@ -80,9 +73,7 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
         <dd>{field === "location_clue" ? confirmedPoint ? <>
           <span>Latitude: {confirmedPoint.lat.toFixed(6)}</span><br />
           <span>Longitude: {confirmedPoint.lng.toFixed(6)}</span>
-        </> : "Coordinates unavailable" : field === "situation" && combined.length > 1 ? <ul className="ai-condition-list">
-          {combined.map(condition => <li key={condition}>{condition}</li>)}
-        </ul> : showDepthSources ? <><dl className="ai-depth-sources">
+        </> : "Coordinates unavailable" : showDepthSources ? <><dl className="ai-depth-sources">
           <div><dt>Citizen message</dt><dd>{value}</dd></div>
           <div><dt>Form selection</dt><dd>{selected.join(", ")}</dd></div>
         </dl><span className="ai-depth-comparison">{depthComparison}</span>
@@ -97,9 +88,14 @@ export function MessageReview({ assessment, report }: { assessment: Interpretati
           {conflicts.map((c,i) => <p key={i}>{c.description}</p>)}
         </details> : !value || key(value) === "not sure" ? "Unknown" : value)}</dd>
       </div>;
-    })}</dl>
-    <div className="ai-cleaned"><h3>Cleaned message</h3><p>{assessment.summary}</p></div>
+    })}{report.contact && <div className="ai-contact-detail"><dt>Contact</dt><dd>{report.contact.fullName}<small>{report.contact.phone}</small></dd></div>}</dl>
+    {children}
+  </section>;
+}
+
+export function MessageReview({ assessment, report }: { assessment: Interpretation; report: ReviewReport }) {
+  return <section className="ai-message-review" aria-label="Cleaned message">
+    <div className="ai-cleaned"><h2>Cleaned message</h2><p>{assessment.summary}</p></div>
     <details><summary>View original message</summary><p className="ai-original">{report.description}</p></details>
-    {clarification.size > 0 && <div className="ai-cleaned"><h3>Clarification</h3><p>{[...clarification].join(" · ")}</p></div>}
   </section>;
 }

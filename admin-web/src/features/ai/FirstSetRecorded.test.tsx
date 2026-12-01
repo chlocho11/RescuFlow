@@ -18,14 +18,12 @@ it.each([
   const source = async () => parseAssessment(saved.assessment);
   render(<AssessmentPanel reference={id} source={source} report={saved.original} />);
   expect(await screen.findByText(saved.assessment.assessment.summary)).toBeVisible();
-  const details = within(screen.getByRole("region", { name: "Rescue details" }));
+  const details = within(screen.getByRole("region", { name: "Case details" }));
   expect(details.getByText(count)).toBeVisible();
   if (id === "FIRST-01") expect(details.getByText("Within selected range")).toBeVisible();
-  if (id === "FIRST-02") expect(details.getByText("Group size differs")).toBeVisible();
-  if (id === "FIRST-03") expect(details.getByText("Citizen message: in front of shop M")).toBeVisible();
+  if (id === "FIRST-03") expect(details.getByText(/^Latitude:/)).toBeVisible();
   if (id === "FIRST-04") {
-    expect(details.getByText(/A neighbour reports rising water outside/)).toBeVisible();
-    expect(details.getByText(/no one is hurt/)).toBeVisible();
+    expect(screen.getByRole("region", { name: "Cleaned message" })).toHaveTextContent(/no one is hurt/i);
     const depth = details.getByText("Water depth").closest("div")!;
     expect(within(depth).getByText("Unknown")).toBeVisible();
   }

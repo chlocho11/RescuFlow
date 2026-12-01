@@ -1,0 +1,13 @@
+# Admin SOS review simplification
+
+Owner-approved direction: remove duplicated AI Rescue details; keep evidence percentage visible in all states; show Citizen-reported and suggested priorities with rationale; one original Case details card; evidence limitations inside its disclosure; light-green Volunteer guidance; cleaned multilingual/panic text and expandable original last. Preserve white/black/gray with blue accents, existing icons, accessible phone/desktop layout and trusted human approval. No paid calls or priority-policy/migration change.
+
+1. Add regression tests around the normal assessment composition: section ordering, one Case details card, no Rescue details grid, intact original/conflicts, percentage in pending/failure states and limitations within evidence.
+2. Reuse the assessment loading/resource-review behavior. Extract a compact shared case-information component and simplify MessageReview to cleaned/original text. Compose reported/suggested priorities first, original form facts once, evidence, Volunteer guidance, then cleaned message. Update LiveSos integration using only owned hunks; preserve unrelated dashboard/navigation edits.
+3. Keep saved resource suggestions source-backed and Admin-reviewed before Volunteer sharing. Style Admin suggestions and the existing assigned-Volunteer preparation list light green; do not invent case-specific recommendations when none were saved or bypass stale/access checks.
+4. Verify focused Admin and Volunteer tests, type/build/lint, then normal signed-in saved report on desktop and phone, keyboard evidence/original expansion and failed/manual review. Use existing saved reports; do not mutate decisions or call providers. Run the design detector once and fix actual scoped issues.
+5. Update the authoritative checklist/report with actual evidence and limits. Commit completed verified increments locally, leaving unrelated changes unstaged. No push or hosted deployment in this UI increment.
+
+Files: admin-web/src/features/ai (review components/styles/tests), owned integration hunks in admin-web/src/pages/LiveSos.tsx, existing local pilot preview, user-web/src/features/mission-resources/MissionResources.css, focused tests, and docs. Existing priority and evidence calculation contracts remain authoritative. Unknown priority stays explicit and Admin can select a supported level; missing evidence is never turned into a fabricated percentage.
+
+Completed 1 December 2026. See [verification and remaining limits](../../reports/2026-12-01-admin-review-simplification.md). Reviewer findings on mission priority reads and retained legacy conflicts were resolved and covered by focused regressions. No provider or hosted mutation.

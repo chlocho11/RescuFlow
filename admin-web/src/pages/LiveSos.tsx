@@ -10,7 +10,7 @@ import { ReportPhotos } from "../../../user-web/src/pages/citizen/ReportPhotos";
 import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
 import { AssessmentPanel } from "../features/ai/AssessmentPanel";
 
-import { PriorityBadge, PriorityPanel, PrioritySelection, type AssignedPriority, type Priority } from "../features/ai/PriorityReview";
+import { PriorityBadge, PrioritySelection, type AssignedPriority, type Priority } from "../features/ai/PriorityReview";
 
 type Row = {
   priority_level?: Priority | null; priority_reason?: string | null;
@@ -100,7 +100,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       const permission = await supabase.rpc("can_review_citizen_sos").abortSignal(signal);
       if (permission.error) throw new Error("SOS reviewer access could not be checked.");
       if (permission.data !== true) throw new Error("This account does not have SOS reviewer access.");
-      const fields = "reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name)";
+      const fields = "reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason";
       const table = supabase.from("citizen_sos_requests");
       const request = mode === "queue"
         ? table.select("reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason,priority_order")
@@ -284,23 +284,10 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
           <time dateTime={row.received_at}>{formatAdminDateTime(row.received_at)} MYT</time>
           <span className="admin-record-reference">{row.reference}</span>
         </div>
-        {facts.description && <details><summary>Original Citizen report</summary><p className="admin-report-text">{facts.description}</p></details>}
       </Section>
-      {mode === "queue" && <PriorityPanel level={row.priority_level} reason={row.priority_reason} reviewed={row.status !== "under_review"} />}
-      <AssessmentPanel reference={row.reference} report={facts} revision={revision} />
-      <Section title="Case details">
-        <dl className="rf-facts">
-          <div><dt>Water level</dt><dd>{facts.waterLevel}</dd></div>
-          <div><dt>People</dt><dd>{facts.people}</dd></div>
-          <div><dt>Extra help</dt><dd>{facts.extraHelp.join(", ") || "None reported"}</dd></div>
-          <div><dt>Reported urgency</dt><dd>{facts.reportedUrgency || "Not specified"}</dd></div>
-          <div className="admin-fact-wide"><dt>Location</dt><dd>{facts.location.address}
-            {facts.location.point && <small>{facts.location.point.lat}, {facts.location.point.lng}</small>}
-          </dd></div>
-          {facts.contact && <div className="admin-fact-wide"><dt>Contact</dt><dd>{facts.contact.fullName}<small>{facts.contact.phone}</small></dd></div>}
-        </dl>
-      </Section>
-      <Section title="Photos">
+      <AssessmentPanel reference={row.reference} report={facts} revision={revision}
+        priority={{ level: row.priority_level, reason: row.priority_reason, reviewed: row.status !== "under_review" }}
+        attachments={row.citizen_sos_photos.length > 0 && <div className="ai-case-photos"><h3>Photos</h3>
         <ReportPhotos photos={row.citizen_sos_photos.map(photo => ({
           name: photo.name,
           async loadUrl(signal) {
@@ -309,7 +296,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
             return `data:${data.mime};base64,${data.base64}`;
           },
         }))} />
-      </Section>
+      </div>} />
       <Section title="Review decision">
         {row.status === "under_review" ? <>
           {decisionError && <p role="alert">{decisionError}</p>}
