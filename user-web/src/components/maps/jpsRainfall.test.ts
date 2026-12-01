@@ -36,3 +36,14 @@ it("keeps station locations and Unavailable readings on file failure", async () 
   expect(result.records).toHaveLength(306);
   expect(result.records.every(r => r.fields?.some(f => f.label === "Last hour" && f.value === "Unavailable"))).toBe(true);
 });
+
+it("retains the chosen historical area peak and its real observation date", async () => {
+  vi.stubGlobal("fetch", async () => Response.json({ schemaVersion: 1, stations: [
+    { state: "SEL", historyKey: "27440", sourceStatus: "read", oneHourMm: 44,
+      observedAt: "2026-11-30T07:15:00+08:00", retrievedAt: "2026-12-01T00:40:00Z",
+      historicalArea: "Subang Jaya", historicalPeak: true },
+  ] }));
+  const record = (await loadJpsRainfall(new AbortController().signal)).records.find(row => row.id === "jps-rain-SEL-27440")!;
+  expect(record.rainfall).toMatchObject({ historicalArea: "Subang Jaya", historicalPeak: true, oneHourMm: 44,
+    observedAt: "2026-11-30T07:15:00+08:00" });
+});

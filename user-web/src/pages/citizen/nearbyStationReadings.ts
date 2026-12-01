@@ -4,6 +4,13 @@ import { homeAreas, type HomeArea } from './homeAreas';
 type Point = { lat: number; lng: number };
 export const nearbyRadiusKm = 30;
 export type NearbyTownReading = { record: CitizenMapRecord; distanceKm: number; label: string; value: string; observedAt: string };
+export function preferredTownObservation(readings: NearbyTownReading[], kind: "rainfall" | "station", area: HomeArea, now: number) {
+  const stations = readings.filter(item => item.record.kind === kind);
+  return stations.find(item => now - Date.parse(item.observedAt) < 30 * 60000)
+    ?? (kind === "rainfall" ? stations.find(item => item.record.rainfall?.historicalPeak &&
+      item.record.rainfall.district === homeAreas[area].district) : undefined)
+    ?? stations[0];
+}
 export function townDistanceKm(a: Point, b: Point) {
   if (![a.lat, a.lng, b.lat, b.lng].every(Number.isFinite) || Math.abs(a.lat) > 90 || Math.abs(b.lat) > 90 || Math.abs(a.lng) > 180 || Math.abs(b.lng) > 180) return Infinity;
   const rad = Math.PI / 180;

@@ -5,7 +5,7 @@ import type { CitizenMapRecord } from '../../components/maps/citizenMapData';
 import { mapDestination, navigationOrigin } from '../../app/navigation';
 import type { HomeArea } from './homeAreas';
 import { manualWeatherEvent, manualWeatherSnapshot, refreshManualWeather } from './manualWeatherRefresh';
-import { lastKnownTownReadings, nearbyTownReadings, type NearbyTownReading } from './nearbyStationReadings';
+import { lastKnownTownReadings, nearbyTownReadings, preferredTownObservation, type NearbyTownReading } from './nearbyStationReadings';
 import { UpdatedAt } from '../../components/data/UpdatedAt';
 import { notificationTime } from './notificationData';
 import { loadOfficialWarningCache } from './officialWeatherWarnings';
@@ -96,8 +96,7 @@ export function useTownObservations(area: HomeArea, enabled: boolean): TownObser
   if (!enabled || !current) return undefined;
   const readings = lastKnownTownReadings(current.records, area, clock);
   function nearest(kind: "rainfall" | "station") {
-    const stations = readings.filter(item => item.record.kind === kind);
-    return stations.find(item => clock - Date.parse(item.observedAt) < 30 * 60000) ?? stations[0];
+    return preferredTownObservation(readings, kind, area, clock);
   }
   return {area, now:clock, rainfall:nearest("rainfall"), river:nearest("station")};
 }

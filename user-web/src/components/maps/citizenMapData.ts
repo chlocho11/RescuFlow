@@ -20,6 +20,8 @@ export type CitizenMapRecord = {
     condition: "normal" | "alert" | "warning" | "danger" | "unknown";
   };
   rainfall?: {
+    historicalPeak?: boolean;
+    historicalArea?: string;
     state: string;
     district: string;
     oneHourMm: number | null;

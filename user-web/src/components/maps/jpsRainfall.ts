@@ -5,7 +5,7 @@ const clock = new Intl.DateTimeFormat("en-MY", {
   timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric",
   hour: "numeric", minute: "2-digit", hour12: true,
 });
-type Row = { state: string; historyKey: string; sourceStatus: string; oneHourMm: number | null; observedAt: string | null; retrievedAt?: string | null };
+type Row = { state: string; historyKey: string; sourceStatus: string; oneHourMm: number | null; observedAt: string | null; retrievedAt?: string | null; historicalPeak?: boolean; historicalArea?: string };
 const validTime = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value)) && Date.parse(value) <= Date.now();
 
 export async function loadJpsRainfall(signal: AbortSignal): Promise<CitizenMapSnapshot> {
@@ -36,6 +36,8 @@ export async function loadJpsRainfall(signal: AbortSignal): Promise<CitizenMapSn
         meta: `JPS · Last observed ${observedAt ? `${clock.format(new Date(observedAt))} MYT` : "Unavailable"}`,
         status: "Observation", sample: false,
         rainfall: { state: station.state, district: station.district, oneHourMm, observedAt,
+          historicalPeak: row?.historicalPeak === true,
+          historicalArea: typeof row?.historicalArea === 'string' ? row.historicalArea : undefined,
           retrievedAt: row && validTime(row.retrievedAt) ? row.retrievedAt : null },
         fields: [{ label: "Last hour", value: oneHourMm === null ? "Unavailable" : `${oneHourMm.toFixed(1)} mm` },
           { label: "District", value: station.district }, { label: "Source", value: "JPS Public Infobanjir" }],

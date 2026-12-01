@@ -88,6 +88,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
           <div><h2><Icon size={18} aria-hidden="true" />{kind === "rainfall" ? "Rainfall" : "Water level"}</h2>
             <strong className="home-hero-number">{item?.value.replace(/ (at station datum|in the last hour)$/, "") ?? "—"}</strong>
             {!item && <small>{observed ? "Unavailable" : "Checking…"}</small>}
+            {item && stale && <small>{item.record.rainfall?.historicalPeak ? `Historical ${item.record.rainfall.historicalArea || area} peak` : 'Historical reading'} · <SourceTime value={item.observedAt} /></small>}
             {item && <span className="citizen-map-sr">{item.record.title} · JPS · <SourceTime value={item.observedAt} />{stale ? " · Reading is out of date" : ""}</span>}
           </div>
         </Link>;

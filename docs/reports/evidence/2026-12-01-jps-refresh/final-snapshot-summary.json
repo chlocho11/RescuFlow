@@ -1,0 +1,48 @@
+{
+  "water": {
+    "retrieved_at": "2026-12-01T00:41:52.355Z",
+    "stations": 67,
+    "readings": 66
+  },
+  "rainfall": {
+    "selection": {
+      "date": "2026-11-30",
+      "selection": "area-peak-one-hour",
+      "areas": [
+        {
+          "date": "2026-11-30",
+          "observedAt": "2026-11-30T09:20:00+08:00",
+          "selection": "peak-one-hour",
+          "area": "Klang",
+          "peak": {
+            "state": "SEL",
+            "historyKey": "DESAKEMUNING",
+            "name": "Taman Desa Kemuning",
+            "oneHourMm": 2
+          },
+          "validated_history_count_in_district": 22
+        },
+        {
+          "date": "2026-11-30",
+          "observedAt": "2026-11-30T07:15:00+08:00",
+          "selection": "peak-one-hour",
+          "area": "Subang Jaya",
+          "peak": {
+            "state": "SEL",
+            "historyKey": "27896",
+            "name": "Taman Mayang (F2)",
+            "oneHourMm": 44
+          },
+          "validated_history_count_in_district": 37
+        }
+      ]
+    },
+    "stations": 306,
+    "readings_at_selected_area_periods": 250,
+    "histories_with_valid_date_rows": 298
+  },
+  "sha256": {
+    "jps-rainfall.json": "db41cbfada4775699350e937b856f55a3df473b0077fc3e61268ac988469ad4f",
+    "jps-water-levels.json": "15665ac2de4fbc1afa9d6a6905b342b6b98bb0939cc73e2111fca5ef522f7fbe"
+  }
+}

@@ -2,6 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
 import { FloodHome } from "./FloodHome";
+import type { TownObservations } from "../citizen/NearbyTownReadings";
+const observed = vi.hoisted(() => ({ value: undefined as TownObservations | undefined }));
+vi.mock("../citizen/NearbyTownReadings", () => ({ useTownObservations: () => observed.value }));
+vi.mock("../citizen/useLocationForecast", () => ({ useLocationForecast: () => ({ failed: true, data: undefined }) }));
 vi.mock("../../app/context", () => ({ useSession: () => ({ session: null }) }));
 vi.mock("../../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Shared map</div> }));
 it("uses the same awareness content and changes only the role-specific slots", async () => {
@@ -14,4 +18,18 @@ it("uses the same awareness content and changes only the role-specific slots", a
   expect(screen.queryByRole("heading", { name: "Your rescue request" })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Map" })).toHaveAttribute("href", expect.stringContaining("/volunteer/map?"));
   expect(screen.getByRole("button", { name: "Favourite places" })).toHaveAttribute("aria-haspopup", "dialog");
+});
+
+it("visibly dates previous readings instead of presenting historical rainfall as current", () => {
+  const stamp = '2026-11-30T08:00:00+08:00';
+  observed.value = { area: 'Klang', now: Date.parse('2026-12-01T08:00:00+08:00'), rainfall: {
+    observedAt: stamp, value: '35.0 mm in the last hour', distanceKm: 1, label: 'Previous observation',
+    record: { id: 'TEST-rain', kind: 'rainfall', title: 'TEST ONLY station', position: { lat: 3, lng: 101 },
+      summary: '', meta: '', sample: false, status: 'Observation' },
+  } };
+  try {
+    render(<MemoryRouter><FloodHome showLocationForecast dataSource={{ load: async () => ({ awareness: { status: 'unavailable' }, request: { status: 'empty' } }) }} /></MemoryRouter>);
+    expect(screen.getByText(/Historical reading/)).toBeVisible();
+    expect(screen.getByText(/Historical reading/).textContent).toMatch(/30 Nov/);
+  } finally { observed.value = undefined; }
 });

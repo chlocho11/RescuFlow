@@ -1,5 +1,13 @@
 # Manual Selangor JPS water-level update
 
+## Current presentation snapshot — 1 December 2026
+
+Water was manually refreshed at 08:41 MYT (66/67 numeric values). Per owner selection, the rainfall file uses **historical 30 November area peaks**: Klang 09:20 / 2.0 mm and Subang-area 07:15 / 44.0 mm. These are different periods, clearly dated; they are not current rainfall. [Verified selection and whole-app status](reports/2026-12-01-jps-refresh.md).
+
+`node scripts/jps-rainfall-historical.mjs 2026-11-30` performs one sequential public-history collection into ignored operator results. It does not publish to the app or create a schedule. The exported `peakRainSnapshot` and `areaPeakRainSnapshot` select explicit scopes from those collected histories without another source request. The current published file records the chosen periods and peak identities in `historicalSnapshot`. The source's history window is limited; arbitrary past dates are not guaranteed available. `node --test scripts/jps-rainfall-historical.test.mjs` verifies selection behavior.
+
+Running the normal `node scripts/jps-rainfall-manual.mjs` command replaces this historical presentation with the source's latest one-hour snapshot. Keep actual observation times and synchronise any separately hosted copy only within its approved deployment scope.
+
 ## Scope
 
 The owner approved manually retrieved numeric water levels for the 67 verified

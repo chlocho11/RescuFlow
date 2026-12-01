@@ -1,0 +1,21 @@
+{
+  "revision": "rescuflow-sos-ai-00005-2ct",
+  "latest_created": "rescuflow-sos-ai-00005-2ct",
+  "image": "us-central1-docker.pkg.dev/rescuflow/rescuflow-ai/sos-ai@sha256:fefdaf379e7c1815daca72f4150c91db2bc2952511e26f1cac6c4405d60e6434",
+  "health": {
+    "status": "configuration_ready"
+  },
+  "budget": {
+    "attempts": 3,
+    "available": true,
+    "committed_usd": "0.00311775",
+    "enabled": true,
+    "expires_at": "2027-01-28T15:59:00+00:00",
+    "limit_usd": "1",
+    "max_calls": 100
+  },
+  "file_hashes": {
+    "jps-water-levels.json": "15665ac2de4fbc1afa9d6a6905b342b6b98bb0939cc73e2111fca5ef522f7fbe",
+    "jps-rainfall.json": "db41cbfada4775699350e937b856f55a3df473b0077fc3e61268ac988469ad4f"
+  }
+}

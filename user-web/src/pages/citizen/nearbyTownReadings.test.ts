@@ -1,10 +1,29 @@
 import { expect, it } from 'vitest';
 import type { CitizenMapRecord } from '../../components/maps/citizenMapData';
 import { homeAreas } from './homeAreas';
-import { nearbyTownReadings, townDistanceKm } from './nearbyStationReadings';
+import { nearbyTownReadings, preferredTownObservation, townDistanceKm, type NearbyTownReading } from './nearbyStationReadings';
 
 const now = Date.parse('2026-11-21T08:00:00Z');
 const time = new Date(now - 60000).toISOString();
+function historicalRain(id: string, district: string, peak: boolean, observedAt = new Date(now - 86_400_000).toISOString()): NearbyTownReading {
+  return { record: { id, kind: 'rainfall', title: 'TEST ONLY ' + id, position: homeAreas.Klang,
+    summary: '', meta: '', sample: false, status: 'Observation', rainfall: { state: 'SEL', district,
+      historicalPeak: peak, oneHourMm: peak ? 44 : 0, observedAt, retrievedAt: time } },
+    observedAt, distanceKm: 1, label: 'Previous observation', value: 'TEST ONLY' };
+}
+it('selects the historical peak only for the selected town district', () => {
+  const nearest = historicalRain('nearest', 'Klang', false);
+  const klang = historicalRain('klang-peak', 'Klang', true);
+  const subang = historicalRain('subang-peak', 'Petaling', true);
+  expect(preferredTownObservation([nearest, subang, klang], 'rainfall', 'Klang', now)?.record.id).toBe('klang-peak');
+  expect(preferredTownObservation([nearest, subang, klang], 'rainfall', 'Subang Jaya', now)?.record.id).toBe('subang-peak');
+});
+it('prefers a current measurement over historical peaks and retains nearest fallback', () => {
+  const peak = historicalRain('peak', 'Klang', true), fresh = historicalRain('fresh', 'Klang', false, time);
+  expect(preferredTownObservation([peak, fresh], 'rainfall', 'Klang', now)?.record.id).toBe('fresh');
+  const nearest = historicalRain('nearest', 'Klang', false);
+  expect(preferredTownObservation([nearest], 'rainfall', 'Klang', now)?.record.id).toBe('nearest');
+});
 function water(id: string, change: Partial<CitizenMapRecord> = {}): CitizenMapRecord {
   return { id, kind: 'station', title: `TEST ONLY ${id}`, position: homeAreas.Klang,
     summary: '', meta: '', status: 'Observation', sample: false,

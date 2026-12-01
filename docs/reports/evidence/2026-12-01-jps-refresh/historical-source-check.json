@@ -1,0 +1,72 @@
+[
+  {
+    "area": "Klang",
+    "source_url": "https://publicinfobanjir.water.gov.my/wp-content/themes/enlighten/query/getrainfalllast3dayslead.php?extra=&station=DESAKEMUNING",
+    "source_info": {
+      "name": "Sg. Rasau di Taman Desa Kemuning",
+      "light": "10",
+      "moderate": "30",
+      "heavy": "60",
+      "veryheavy": "90",
+      "count": 309
+    },
+    "raw_selected_observation": {
+      "dt": "30/11/2026 09:20",
+      "raw": 0.5,
+      "clean": 2,
+      "chourly": 2,
+      "cdaily": 5,
+      "tdaily": 0,
+      "cyearly": 2292.5,
+      "c15min": 2
+    },
+    "selected_period": {
+      "date": "2026-11-30",
+      "observedAt": "2026-11-30T09:20:00+08:00",
+      "selection": "peak-one-hour",
+      "area": "Klang",
+      "peak": {
+        "state": "SEL",
+        "historyKey": "DESAKEMUNING",
+        "name": "Taman Desa Kemuning",
+        "oneHourMm": 2
+      }
+    },
+    "verified_at": "2026-12-01T01:04:42.248562+00:00"
+  },
+  {
+    "area": "Subang Jaya",
+    "source_url": "https://publicinfobanjir.water.gov.my/wp-content/themes/enlighten/query/getrainfalllast3dayslead.php?extra=&station=27896",
+    "source_info": {
+      "name": "Sg. Damansara di Taman Mayang (F2)",
+      "light": "10",
+      "moderate": "30",
+      "heavy": "60",
+      "veryheavy": "90",
+      "count": 260
+    },
+    "raw_selected_observation": {
+      "dt": "30/11/2026 07:15",
+      "raw": 44,
+      "clean": 44,
+      "chourly": 44,
+      "cdaily": 44,
+      "tdaily": 0,
+      "cyearly": 1794,
+      "c15min": 44
+    },
+    "selected_period": {
+      "date": "2026-11-30",
+      "observedAt": "2026-11-30T07:15:00+08:00",
+      "selection": "peak-one-hour",
+      "area": "Subang Jaya",
+      "peak": {
+        "state": "SEL",
+        "historyKey": "27896",
+        "name": "Taman Mayang (F2)",
+        "oneHourMm": 44
+      }
+    },
+    "verified_at": "2026-12-01T01:04:42.714482+00:00"
+  }
+]
