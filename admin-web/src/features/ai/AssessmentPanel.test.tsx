@@ -379,6 +379,15 @@ it('keeps the cleaned message visible beside adverse and missing evidence', asyn
   await userEvent.click(screen.getByText("Show details"));
   expect(screen.getByText("Discrepancy to review")).toBeVisible();
   expect(screen.getAllByText("Unavailable")).toHaveLength(3);
-  await userEvent.click(screen.getByText("Source details"));
+  await userEvent.click(screen.getByText("Sources and dates"));
   expect(screen.getByText("Synthetic pin comparison")).toBeVisible();
+});
+
+it('omits an empty Volunteer suggestions container without inventing guidance', async () => {
+  const data=result(); data.assessment.resource_recommendations=[];
+  rpc.mockImplementation(() => ({abortSignal:async()=>({data,error:null})}));
+  render(<AssessmentPanel reference="TEST-no-resources" />);
+  await screen.findByText(data.assessment.summary);
+  expect(screen.queryByRole('heading',{name:'Volunteer suggestions'})).toBeNull();
+  expect(screen.queryByText(/No preparation suggestions/)).toBeNull();
 });

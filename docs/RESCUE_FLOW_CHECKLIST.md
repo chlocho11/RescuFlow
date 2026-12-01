@@ -1,3 +1,7 @@
+# Admin Citizen-note and review controls — 1 December 2026
+
+Added an editable Tab/touch-insert status draft, preserved explicit sending through confirmed Admin decisions, and blocked unchanged generic drafts as rejection reasons. Moved Back to the top left, hid empty Volunteer guidance boxes and grouped source timestamps inside one disclosure. Focused and combined checks, normal-route regressions, production build/lint and signed-in narrow-screen checks passed without decisions or paid calls. [Actual tests, limits and preview](reports/2026-12-01-admin-note-navigation.md).
+
 # Simplified Admin SOS review — 1 December 2026
 
 Owner clarified to keep evidence percentage and case priorities visible. Removed duplicate AI Rescue details and repeated original-form cards; priorities/reason → one Case details → evidence with expandable limitations → light-green Volunteer suggestions → cleaned message/original. Existing priority engine, freshness calculation and trusted decision/sharing commands remain unchanged. Confirmed coordinate-only location and source-backed count/depth differences retained. Actual signed-in saved success/failure entry, keyboard disclosures and 375 px layout checked without writes or paid calls. Focused Admin AI, normal-route and Volunteer regression checks and both builds passed; see [actual verification, limits and previews](reports/2026-12-01-admin-review-simplification.md). No deployment or push; unrelated working edits preserved.

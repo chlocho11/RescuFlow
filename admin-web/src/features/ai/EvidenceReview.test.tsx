@@ -27,6 +27,7 @@ it('counts usable checks and keeps the disclosure in keyboard order', async () =
   expect(screen.getByText('Show details')).toHaveFocus();
   await user.click(screen.getByText('Show details'));
   expect(screen.getByText('TEST rainfall finding')).toBeVisible();
+  await user.click(screen.getByText('Sources and dates'));
   expect(screen.getByText(/TEST rainfall source/)).toBeVisible();
 });
 
@@ -81,4 +82,13 @@ it('updates the actual result when evidence expires', async () => {
   expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
   await act(async () => { vi.advanceTimersByTime(60_001); });
   expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+});
+
+it('keeps repeated source times collapsed after opening the concise findings', async () => {
+  render(<EvidenceReview checks={[check('rainfall')]} />);
+  await userEvent.click(screen.getByText('Show details'));
+  expect(screen.getByText('TEST rainfall finding')).toBeVisible();
+  expect(screen.getByText(/TEST rainfall source/)).not.toBeVisible();
+  await userEvent.click(screen.getByText('Sources and dates'));
+  expect(screen.getByText(/TEST rainfall source/)).toBeVisible();
 });

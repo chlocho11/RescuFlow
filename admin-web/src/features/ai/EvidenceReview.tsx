@@ -78,12 +78,22 @@ export function EvidenceReview({ checks, analysis, context, availability }: {
           <p>{check?.detail ?? "No check was recorded for this report."}</p>
           <p className="ai-evidence-freshness">{freshness === "usable" ? "Usable data" : freshness === "stale" ? "Stale data" : "Unavailable for coverage"}
             {check?.coverage?.reason ? ` · ${check.coverage.reason}` : " · Freshness metadata unavailable."}</p>
-          {check?.coverage && <p className="ai-muted">Checked <time dateTime={check.coverage.checked_at}>{displayTime(check.coverage.checked_at)}</time></p>}
-          {!!check?.coverage?.sources.length ? <ul className="ai-evidence-sources">{check.coverage.sources.map((source, index) =>
-            <li key={index}>{source.name} · <time dateTime={source.timestamp}>{displayTime(source.timestamp)}</time></li>)}</ul>
-            : !!check?.sources.length && <details><summary>Source details</summary><ul>{check.sources.map((source, index) => <li key={index}>{source}</li>)}</ul></details>}
+
         </li>;
       })}</ul>
+      <details className="ai-evidence-source-details"><summary>Sources and dates</summary>
+        {categories.map(([kind, title]) => {
+          const check = checks?.find(item => item.kind === kind);
+          if (!check?.coverage && !check?.sources.length) return null;
+          return <div className="ai-entry" key={kind}><h4>{title}</h4>
+            {check.coverage && <small>Checked <time dateTime={check.coverage.checked_at}>{displayTime(check.coverage.checked_at)}</time></small>}
+            {check.coverage?.sources.length ? <ul className="ai-evidence-sources">{check.coverage.sources.map((source,index) =>
+              <li key={index}>{source.name} · <time dateTime={source.timestamp}>{displayTime(source.timestamp)}</time></li>)}</ul>
+              : check.sources.length > 0 && <ul>{check.sources.map((source,index)=><li key={index}>{source}</li>)}</ul>}
+          </div>;
+        })}
+        {!(checks ?? []).some(check => check.coverage || check.sources.length) && <p>No source metadata is available.</p>}
+      </details>
       {!analysis && context}
     </details>;
   return <section className={`ai-evidence-review${analysis ? " ai-evidence-workspace" : ""}`} aria-label="Evidence check">

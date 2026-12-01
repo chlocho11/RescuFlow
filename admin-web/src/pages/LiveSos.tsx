@@ -1,6 +1,7 @@
 import { formatAdminDateTime } from "./adminDateTime";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { ArrowLeft, X } from "lucide-react";
 import { radarZoom } from "../../../user-web/src/components/maps/rainViewer";
 import { useRainRadar } from "../../../user-web/src/components/maps/useRainRadar";
 import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
@@ -8,6 +9,8 @@ import { supabase } from "../../../user-web/src/lib/supabase";
 import { Section } from "../../../user-web/src/components/ui";
 import { ReportPhotos } from "../../../user-web/src/pages/citizen/ReportPhotos";
 import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
+import { DecisionNote, citizenNoteSuggestion } from "../features/ai/DecisionNote";
+import "./LiveSosReview.css";
 import { AssessmentPanel } from "../features/ai/AssessmentPanel";
 
 import { PriorityBadge, PrioritySelection, type AssignedPriority, type Priority } from "../features/ai/PriorityReview";
@@ -164,7 +167,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
 
   async function review(reference: string, decision: "approved" | "rejected") {
     if (busy) return;
-    if (decision === "rejected" && !note.trim()) { setDecisionError("Enter a reason the Citizen can see."); return; }
+    if (decision === "rejected" && (!note.trim() || note.trim() === citizenNoteSuggestion)) { setDecisionError("Enter a reason the Citizen can see."); return; }
     const override = priority && priority !== rows?.[0]?.priority_level ? priority : null;
     if (override && !priorityReason.trim()) { setDecisionError("Enter a reason for changing priority."); return; }
     setBusy(true); setDecisionError("");
@@ -245,9 +248,10 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
 
   const back = drawer ? "/operations" : mode === "missions" ? "/missions" : "/sos";
   return <section className="admin-page">
-    <header className="admin-page-heading">
+    <header className={`admin-page-heading${id ? " admin-review-heading" : ""}`}>
+      {id && <Link className="admin-heading-back" to={back}>{drawer ? <X size={22} aria-hidden="true" /> : <ArrowLeft size={24} aria-hidden="true" />}{drawer ? "Close" : "Back"}</Link>}
       <h1>{id && facts ? facts.emergency : titles[mode]}</h1>
-      {id ? <Link to={back}>{drawer ? "Close" : "Back"}</Link> : <button onClick={refresh}>Refresh</button>}
+      {!id && <button onClick={refresh}>Refresh</button>}
     </header>
     <div className={id ? "admin-content admin-record" : "admin-content"}>
     {!id && mode !== "dashboard" && <div className="admin-filters" aria-label="Filter by status">
@@ -302,7 +306,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
           {decisionError && <p role="alert">{decisionError}</p>}
           <PrioritySelection level={row.priority_level} value={priority === row.priority_level ? "" : priority} reason={priorityReason} disabled={busy}
             onChange={value => { setPriority(value); setPriorityReason(""); setDecisionError(""); }} onReason={setPriorityReason} />
-          <label className="admin-field">Decision note<small>Visible to the citizen. Required when rejecting.</small><textarea value={note} maxLength={1000} disabled={busy} onChange={event => setNote(event.target.value)} /></label>
+          <DecisionNote value={note} onChange={setNote} disabled={busy} />
           <div className="rf-toolbar"><button disabled={busy} onClick={() => void review(row.reference, "rejected")}>Reject</button><button className="admin-primary" disabled={busy} onClick={() => void review(row.reference, "approved")}>Approve request</button></div>
         </> : <>
           <span className="admin-status" data-status={row.status}>{labels[row.status]}</span>

@@ -99,3 +99,25 @@ it.each(['queue', 'missions'] as const)('loads confirmed priority for %s detail 
   expect(controlled.select).toHaveBeenCalledWith(expect.stringContaining('priority_level,priority_reason'));
   expect(screen.queryByText('Review the original report and choose a priority before approval.')).toBeNull();
 });
+
+it('puts Back before the case heading and saves a suggested Citizen note only after confirmation', async () => {
+  const user = userEvent.setup();
+  render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
+  const heading = await screen.findByRole('heading', {name:'TEST ONLY evacuation'});
+  expect(screen.getByRole('link',{name:'Back'}).compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const input=screen.getByRole('textbox',{name:'Decision note'});
+  await user.click(input); await user.tab();
+  expect(input).toHaveValue('Your rescue request has been reviewed. Check Track for the latest status and Volunteer assignment updates.');
+  expect(controlled.rpc.mock.calls.some(([name])=>name==='review_citizen_sos_with_priority')).toBe(false);
+  await user.click(screen.getByRole('button',{name:'Approve request'}));
+  await waitFor(()=>expect(controlled.rpc).toHaveBeenCalledWith('review_citizen_sos_with_priority',expect.objectContaining({p_note:input.getAttribute('placeholder')})));
+});
+
+it('requires a specific rejection reason after inserting the generic Citizen update',async()=>{
+  const user=userEvent.setup();
+  render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
+  await user.click(await screen.findByRole('button',{name:'Use suggestion'}));
+  await user.click(screen.getByRole('button',{name:'Reject',exact:true}));
+  expect(screen.getByRole('alert')).toHaveTextContent('Enter a reason the Citizen can see.');
+  expect(controlled.rpc.mock.calls.some(([name])=>name==='review_citizen_sos_with_priority')).toBe(false);
+});
