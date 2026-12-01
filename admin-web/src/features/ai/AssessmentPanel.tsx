@@ -7,9 +7,9 @@ import { CaseDetails, MessageReview, type ReviewReport } from './MessageReview';
 import { PriorityComparison, type ReviewPriority } from './PriorityReview';
 import './AssessmentPanel.css';
 
-type PanelProps = { reference: string; report?: ReviewReport; priority?: ReviewPriority; attachments?: ReactNode; revision?: number; source?: typeof loadAssessment; initialEvidenceMode?: "saved" | "live" };
-export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment, initialEvidenceMode = "live" }: PanelProps) {
-  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} priority={priority} attachments={attachments} source={source} initialEvidenceMode={initialEvidenceMode} />;
+type PanelProps = { reference: string; report?: ReviewReport; priority?: ReviewPriority; attachments?: ReactNode; revision?: number; source?: typeof loadAssessment; initialEvidenceMode?: "saved" | "live"; showPriority?: boolean };
+export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment, initialEvidenceMode = "live", showPriority = true }: PanelProps) {
+  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} priority={priority} attachments={attachments} source={source} initialEvidenceMode={initialEvidenceMode} showPriority={showPriority} />;
 }
 function Lines({ items }: { items: string[] }) {
   return items.length ? <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="ai-muted">None provided.</p>;
@@ -17,7 +17,7 @@ function Lines({ items }: { items: string[] }) {
 function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] }) {
   return <div className="ai-sources">{excerpts.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}{ids.length > 0 && <small>Evidence: {ids.join(', ')}</small>}</div>;
 }
-function AssessmentContent({ reference, report, priority, attachments, source, initialEvidenceMode = "live" }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
+function AssessmentContent({ reference, report, priority, attachments, source, initialEvidenceMode = "live", showPriority = true }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
   const [evidenceMode, setEvidenceMode] = useState(initialEvidenceMode);
   const [data, setData] = useState<Assessment>();
   const [loadError, setLoadError] = useState(false);
@@ -95,15 +95,15 @@ function AssessmentContent({ reference, report, priority, attachments, source, i
     } catch { if (!reviewController.signal.aborted) setReviewError('Resource review could not be confirmed. Refresh the assessment before retrying.'); }
     finally { if (!reviewController.signal.aborted) setBusy(false); }
   }
+  const sourceOptions = report && <div className="ai-evidence-mode" role="group" aria-label="Evidence source">
+    <button type="button" aria-pressed={evidenceMode === "saved"} onClick={() => setEvidenceMode("saved")}>Monitoring sources</button>
+    <button type="button" aria-pressed={evidenceMode === "live"} onClick={() => setEvidenceMode("live")}>At submission</button>
+  </div>;
   const ready = data?.state === 'succeeded' ? data : undefined;
   return <section className="ai-assessment" aria-label="AI case assessment">
-    <PriorityComparison reported={report?.reportedUrgency} {...priority} />
+    {showPriority && <PriorityComparison reported={report?.reportedUrgency} {...priority} />}
     {report && <CaseDetails report={report} assessment={ready?.assessment}>{attachments}</CaseDetails>}
-    {report && <div className="ai-evidence-mode" role="group" aria-label="Evidence source">
-      <button type="button" aria-pressed={evidenceMode === "saved"} onClick={() => setEvidenceMode("saved")}>App data test</button>
-      <button type="button" aria-pressed={evidenceMode === "live"} onClick={() => setEvidenceMode("live")}>Report-time evidence</button>
-    </div>}
-    {report && evidenceMode === "saved" ? <SavedDataComparison report={report} /> : <EvidenceReview checks={ready?.evidence_bundle.checks}
+    {report && evidenceMode === "saved" ? <SavedDataComparison report={report} sourceOptions={sourceOptions} /> : <EvidenceReview sourceOptions={sourceOptions} checks={ready?.evidence_bundle.checks}
       availability={ready ? undefined : !data || data.state === 'queued' || data.state === 'processing' ? 'pending' : 'unavailable'}
       context={ready && <>
         <div className="ai-evidence-limitations"><h4>Limitations</h4>
@@ -116,7 +116,7 @@ function AssessmentContent({ reference, report, priority, attachments, source, i
           {ready.evidence_bundle.items.map(item => <div className="ai-entry" key={item.id}><h4>{item.source} · {item.kind === 'forecast' ? 'Forecast' : item.kind.replaceAll('_', ' ')}</h4>{item.historical && <p className="ai-caution">Historical reading</p>}<p>Evidence: {item.id}</p><p>{item.value ?? 'Value unavailable'} {item.unit ?? ''}</p><small>{item.scope ?? 'Coverage unavailable'}<br />Observed: {item.observed_at ?? 'Not supplied'}<br />Issued: {item.issued_at ?? 'Not supplied'}<br />Fetched: {item.fetched_at}<br />Valid until: {item.valid_until ?? 'Not supplied'}</small></div>)}
         </details>
         <details><summary>Reported facts and evidence</summary>
-          {ready.assessment.reported_facts.filter(item => !report || !["emergency", "people", "water_level", "extra_help", "location_clue"].includes(item.field)).map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.value}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
+          {ready.assessment.reported_facts.map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.value}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
           {ready.assessment.conflicts.map((item, i) => <div className="ai-entry" key={i}><h4>{item.field}</h4><p>{item.description}</p><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></div>)}
           <h4>Unknown information</h4><Lines items={ready.assessment.unknowns} />
         </details>
@@ -126,14 +126,14 @@ function AssessmentContent({ reference, report, priority, attachments, source, i
     {data?.state === 'queued' && <p role="status">Assessment queued. The original report can still be reviewed.</p>}
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}
     {data?.state === 'failed' && <p role="status">AI assessment unavailable because processing failed. Continue reviewing the original report.</p>}
-    {data?.state === 'unavailable' && <p role="status">{loadError ? 'AI assessment unavailable: it could not be loaded. Refresh the assessment to try again.' : 'AI assessment unavailable.'} Continue reviewing the original report.</p>}
+    {data?.state === 'unavailable' && <p role="status">{loadError ? 'AI assessment unavailable: it could not be loaded. Retry loading to try again.' : 'AI assessment unavailable.'} Continue reviewing the original report.</p>}
     {ready && ready.assessment.resource_recommendations.length > 0 && <section className="ai-volunteer-suggestions" aria-label="Resource review">
       <h2>Volunteer suggestions</h2><p className="ai-muted">For Admin review before sharing with the assigned Volunteer.</p>
       {ready.assessment.resource_recommendations.map((item, i) => <div className="ai-entry" key={i}><h3>{item.resource}</h3><p>{item.reason}</p><details><summary>Supporting message</summary><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></details><p className="ai-muted">{item.confirmation_needed ? 'Confirm suitability and availability with the response team.' : 'Follow response-team procedures.'}</p></div>)}
       {ready.resources_reviewed ? <p role="status">Resources reviewed for this assessment.</p> : ready.evidence_stale && ready.assessment.resource_recommendations.length > 0 ? <p className="ai-muted">Historical assessment. Suggestions cannot be shared until current evidence is reviewed.</p> : ready.assessment.resource_recommendations.length > 0 && <div className="ai-review"><label htmlFor={noteId}>Resource review note</label><textarea id={noteId} value={note} onChange={event => setNote(event.target.value)} maxLength={1000} disabled={busy} rows={2} /><p className="ai-muted">Confirming shares these suggestions with the assigned Volunteer. SOS approval is a separate action.</p><button type="button" onClick={() => void review()} disabled={busy}>{busy ? 'Confirming review…' : 'Confirm resource review'}</button></div>}
       {reviewError && <p role="alert">{reviewError}</p>}
     </section>}
-    <button type="button" className="ai-refresh" onClick={() => { setReviewError(''); setRefresh(value => value + 1); }} disabled={busy}>Refresh assessment</button>
+    {(loadError || data?.state === "failed" || data?.state === "unavailable") && <button type="button" className="ai-refresh" onClick={() => { setReviewError(''); setRefresh(value => value + 1); }} disabled={busy}>Retry loading</button>}
     {ready ? report ? <MessageReview report={report} assessment={ready.assessment} /> : <section className="ai-message-review" aria-label="Cleaned message"><div className="ai-cleaned"><h2>Cleaned message</h2><p>{ready.assessment.summary}</p></div></section>
       : report && <section className="ai-message-review" aria-label="Original message"><details><summary>View original message</summary><p className="ai-original">{report.description || 'No message supplied.'}</p></details></section>}
   </section>;

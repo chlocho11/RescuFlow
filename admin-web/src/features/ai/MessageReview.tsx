@@ -1,6 +1,6 @@
-import { MapPin, Users, Waves, Droplets, HandHeart, ClipboardList } from "lucide-react";
+import { MapPin, Users, Waves, Droplets, HandHeart, Phone } from "lucide-react";
 import type { Assessment } from "./assessmentData";
-import { validPoint, type RescuePoint } from "../../../../user-web/src/pages/citizen/sosModel";
+import type { RescuePoint } from "../../../../user-web/src/pages/citizen/sosModel";
 import type { ReactNode } from "react";
 
 type Interpretation = Extract<Assessment, { state: "succeeded" }>["assessment"];
@@ -15,80 +15,33 @@ export type ReviewReport = {
   contact?: { fullName: string; phone: string };
 };
 
-const labels: Record<string, string> = {
-  location_clue: "Location", people: "People needing help", emergency: "Emergency",
-  water_level: "Water depth", extra_help: "Extra help", reported_urgency: "Reported urgency",
-  situation: "Reported conditions",
-};
-const icons = { location_clue: MapPin, people: Users, emergency: Waves, water_level: Droplets, extra_help: HandHeart };
-const key = (value: string) => value.trim().toLowerCase();
+const provided = (value: string | undefined) => value?.trim() ? value : "Not provided";
 
-// Compare only complete, unqualified depth descriptions. Free text such as
-// "formerly knee-deep" or "between ankle and waist" needs human interpretation.
-function compareWaterDepth(values: string[], selection: string) {
-  const ranges: Record<string, readonly [number, number]> = {
-    "ankle": [1, 1], "ankle deep": [1, 1],
-    "knee": [2, 2], "knee deep": [2, 2], "knee to waist": [2, 3],
-    "waist": [3, 3], "waist deep": [3, 3],
-    "above waist": [4, Infinity], "chest deep": [4, 4], "neck deep": [5, 5],
-  };
-  const normalize = (s: string) => key(s).replace(/[-\s]+/g, " ");
-  const form = normalize(selection);
-  const bounds = ["ankle deep", "knee to waist", "above waist"].includes(form) && ranges[form];
-  const message = values.length === 1 && Object.hasOwn(ranges, normalize(values[0])) && ranges[normalize(values[0])];
-  if (!bounds || !message) return "Depth comparison unavailable";
-  if (message[0] >= bounds[0] && message[1] <= bounds[1]) return "Within selected range";
-  if (message[1] < bounds[0] || message[0] > bounds[1]) return "Outside selected range";
-  return "Depth comparison unavailable";
-}
-
-export function CaseDetails({ assessment, report, children }: { assessment?: Interpretation; report: ReviewReport; children?: ReactNode }) {
-  const point = report.location?.point;
-  const confirmedPoint = report.location?.confirmed === true && point && validPoint(point) ? point : undefined;
-  const selections: Record<string, string[]> = {
-    people: [String(report.people)], emergency: [report.emergency], water_level: [report.waterLevel],
-    reported_urgency: [report.reportedUrgency || ""], extra_help: report.extraHelp,
-  };
-  const fields = ["emergency", "people", "water_level", "extra_help", "location_clue"];
+export function CaseDetails({ report, children }: { assessment?: Interpretation; report: ReviewReport; children?: ReactNode }) {
+  // Original submitted selections remain separate from AI-extracted message facts.
+  const fields = [
+    { label: "Emergency", value: provided(report.emergency), Icon: Waves },
+    { label: "People needing help", value: report.people === "" ? "Not provided" : String(report.people), Icon: Users },
+    { label: "Water depth", value: provided(report.waterLevel), Icon: Droplets },
+    { label: "Extra help", value: provided(report.extraHelp.join(", ")), Icon: HandHeart },
+    { label: "Location", value: provided(report.location?.address), Icon: MapPin },
+  ];
   return <section className="ai-case-details" aria-label="Case details">
     <h2>Case details</h2>
-    <dl className="ai-rescue-details">{Array.from(fields, field => {
-      const values = [...new Set((assessment?.reported_facts ?? []).filter(f => f.field === field).map(f => f.value))];
-      const selected = (selections[field] || []).filter(Boolean);
-      const conflicts = (assessment?.conflicts ?? []).filter(c => c.field === field);
-      const counts = field === "people" ? [...selected, ...values].filter(v => /^\d+$/.test(v)).map(Number) : [];
-      const countRange = new Set(counts).size > 1 ? `${Math.min(...counts)}–${Math.max(...counts)} people` : "";
-      const depthComparison = field === "water_level" && selected.length && values.length
-        ? compareWaterDepth(values, selected[0]) : undefined;
-      const pendingDepthConflict = depthComparison === "Depth comparison unavailable" && conflicts.length > 0;
-      const conflict = depthComparison ? depthComparison === "Outside selected range" || pendingDepthConflict : !countRange && conflicts.length > 0;
-      const combined = field === "extra_help" ? [...values, ...selected.filter(s =>
-        !values.some(v => key(v).replace(/^\d+\s+/, "") === key(s)))] : field === "emergency" && selected.length ? selected : values.length ? values : selected;
-      if (!combined.length && !conflict && !["location_clue", "water_level"].includes(field)) return null;
-      const value = combined.join(", ");
-      const showDepthSources = !!depthComparison &&
-        selected.some(choice => !values.some(v => key(v) === key(choice)));
-      const Icon = icons[field as keyof typeof icons] ?? ClipboardList;
-      return <div key={field} className={conflict ? "ai-detail-conflict" : undefined}><dt><Icon aria-hidden="true" size={18} />{labels[field] || field.replaceAll("_", " ")}</dt>
-        <dd>{field === "location_clue" ? confirmedPoint ? <>
-          <span>Latitude: {confirmedPoint.lat.toFixed(6)}</span><br />
-          <span>Longitude: {confirmedPoint.lng.toFixed(6)}</span>
-        </> : "Coordinates unavailable" : showDepthSources ? <><dl className="ai-depth-sources">
-          <div><dt>Citizen message</dt><dd>{value}</dd></div>
-          <div><dt>Form selection</dt><dd>{selected.join(", ")}</dd></div>
-        </dl><span className="ai-depth-comparison">{depthComparison}</span>
-          {pendingDepthConflict && <details className="ai-discrepancy">
-            <summary>Review reported discrepancy</summary>
-            {conflicts.map((c, i) => <p key={i}>{c.description}</p>)}
-          </details>}
-        </> : countRange || (conflict ? <details className="ai-discrepancy">
-          <summary>{[...new Set([...selected, ...values])].join(" or ")} · {field === "people" ? "Confirm count" : "Needs confirmation"}</summary>
-          {selected.length > 0 && <p>Form selection: {selected.join(", ")}</p>}
-          {values.length > 0 && <p>Citizen message: {values.join(", ")}</p>}
-          {conflicts.map((c,i) => <p key={i}>{c.description}</p>)}
-        </details> : !value || key(value) === "not sure" ? "Unknown" : value)}</dd>
-      </div>;
-    })}{report.contact && <div className="ai-contact-detail"><dt>Contact</dt><dd>{report.contact.fullName}<small>{report.contact.phone}</small></dd></div>}</dl>
+    <dl className="ai-rescue-details">{fields.map(({ label, value, Icon }) =>
+      <div key={label}><dt><Icon aria-hidden="true" size={18} />{label}</dt>
+        <dd style={{ overflowWrap: "anywhere" }}>{value}</dd>
+      </div>
+    )}
+      <div className="ai-contact-detail"><dt><Phone aria-hidden="true" size={18} />Contact</dt>
+        <dd style={{ overflowWrap: "anywhere" }}>{provided(report.contact?.fullName)}
+          <small style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span>{provided(report.contact?.phone)}</span>
+            <button type="button" disabled title="Calling is not connected"><Phone aria-hidden="true" size={14} /> Call</button>
+          </small>
+        </dd>
+      </div>
+    </dl>
     {children}
   </section>;
 }

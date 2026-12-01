@@ -36,8 +36,8 @@ it('orders a single case review before evidence, Volunteer suggestions and clean
   expect(screen.getByText('TEST ONLY original message')).toBeVisible();
 });
 it.each([
-  ['FIRST-02', '3–5 people', 'Five people are upstairs', 'Pls hlep, ada 5ppl'],
-  ['FIRST-03', 'Coordinates unavailable', 'We cannot tell how deep the water is', 'Dua org tunggu'],
+  ['FIRST-02', '3', 'Five people are upstairs', 'Pls hlep, ada 5ppl'],
+  ['FIRST-03', 'Not provided', 'We cannot tell how deep the water is', 'Dua org tunggu'],
   ['FIRST-04', '3', 'A neighbour says the water outside is rising, but I cannot see it', 'Kami 3 org. Jiran msg'],
 ])('shows %s as a controlled offline extraction with original evidence', async (id, detail, summary, original) => {
   const previous = window.location.href;
@@ -52,8 +52,7 @@ it.each([
     expect(screen.getByRole('progressbar', { name: 'Evidence coverage' })).toHaveAttribute('aria-valuenow', '0');
     if (id === 'FIRST-03') {
       const depth = within(review).getByText('Water depth').parentElement!;
-      expect(within(depth).getByText('Unknown')).toBeVisible();
-      expect(within(depth).getByText('Depth comparison unavailable')).toBeVisible();
+      expect(within(depth).getByText('Not sure')).toBeVisible();
     }
     await userEvent.click(screen.getByText('View original message'));
     expect(screen.getByText(new RegExp(original))).toBeVisible();
@@ -61,47 +60,26 @@ it.each([
     window.history.replaceState(null, '', previous);
   }
 });
-it('shows the corrected FIRST-01 message depth alongside its broader form selection', async () => {
+it('keeps the original FIRST-01 form depth beside a separate cleaned message', async () => {
   const previous = window.location.href;
   window.history.replaceState(null, '', '?case=FIRST-01');
   try {
     render(<PanicReviewPreview />);
     expect(screen.getByText('FIRST-01 · Offline message extraction and app comparison')).toBeVisible();
     const depth = screen.getByText('Water depth').parentElement!;
-    expect(within(depth).getByText('Citizen message').nextElementSibling).toHaveTextContent(/^knee-deep$/i);
-    expect(within(depth).getByText('Form selection').nextElementSibling).toHaveTextContent('Knee to waist');
-    expect(within(depth).getByText('Within selected range')).toBeVisible();
-    expect(within(depth).queryByText(/needs confirmation/i)).toBeNull();
+    expect(within(depth).getByText('Knee to waist')).toBeVisible();
+    expect(within(depth).queryByText('Citizen message')).toBeNull();
     await userEvent.click(screen.getByText('View original message'));
     expect(screen.getByText(/Tolng, kami 4 org/)).toBeVisible();
   } finally {
     window.history.replaceState(null, '', previous);
   }
 });
-it.each([
-  ['Knee-deep', 'Knee to waist', 'Within selected range'],
-  ['Waist-deep', 'Above waist', 'Outside selected range'],
-  ['Chest-deep', 'Above waist', 'Within selected range'],
-  ['Ankle-deep', 'Knee to waist', 'Outside selected range'],
-  ['Previously knee-deep', 'Knee to waist', 'Depth comparison unavailable'],
-  ['Knee-deep', 'Not sure', 'Depth comparison unavailable'],
-])('compares %s with %s independently of model conflict text', (message, selection, verdict) => {
-  const evidence = { evidence_ids: ['report:description'], excerpts: [message] };
-  const report = {description:message, people:4, emergency:'', waterLevel:selection, extraHelp:[]};
-  const assessment = {...fixture.assessment, reported_facts:[{field:'water_level',value:message,...evidence}],
-    conflicts:[{field:'water_level',description:'Untrusted model comparison.',...evidence}]};
-  render(<CaseDetails report={report} assessment={assessment} />);
-  expect(screen.getByText(verdict)).toBeVisible();
-  if (verdict === 'Depth comparison unavailable') {
-    expect(screen.getByText('Review reported discrepancy')).toBeVisible();
-    expect(screen.getByText('Untrusted model comparison.')).toBeInTheDocument();
-  } else expect(screen.queryByText('Untrusted model comparison.')).toBeNull();
-});
 it('summarizes the mixed SOS discrepancies once without repeating the draft chat questions', async () => {
   const {description, people, emergency, water_level, extra_help} = fixture.report;
   const report = { description, people, emergency, waterLevel:water_level, extraHelp:extra_help };
   render(<><CaseDetails assessment={fixture.assessment} report={report} /><MessageReview assessment={fixture.assessment} report={report} /></>);
-  expect(screen.getByText('6–8 people')).toBeVisible();
+  expect(within(screen.getByText('People needing help').parentElement!).getByText(String(people))).toBeVisible();
   expect(screen.getByText(fixture.assessment.summary)).toBeVisible();
   for (const question of fixture.assessment.clarification_questions) expect(screen.queryByText(question)).toBeNull();
   await userEvent.click(screen.getByText('View original message'));
@@ -125,25 +103,24 @@ function result(overrides: Record<string, unknown> = {}) {
   };
 }
 
-it('uses confirmed map coordinates rather than an address or AI landmark in Rescue details', () => {
+it('uses the submitted address rather than an AI landmark in Case details', () => {
   render(<CaseDetails assessment={fixture.assessment} report={{
     description: 'TEST ONLY original landmark', people: 3, emergency: 'Evacuation help',
     waterLevel: 'Not sure', extraHelp: [],
     location: { address: 'TEST ONLY typed address', confirmed: true, point: { lat: 3.0668354, lng: 101.6039037 } },
   }} />);
   const location = screen.getByText('Location').parentElement!;
-  expect(location).toHaveTextContent('Latitude: 3.066835');
-  expect(location).toHaveTextContent('Longitude: 101.603904');
-  expect(location).not.toHaveTextContent('TEST ONLY typed address');
+  expect(location).toHaveTextContent('TEST ONLY typed address');
+  expect(location).not.toHaveTextContent('Latitude:');
   expect(location).not.toHaveTextContent('Citizen message:');
 });
 
-it('does not substitute a typed or model location when confirmed coordinates are missing', () => {
+it('preserves the saved address when a legacy report has no coordinates', () => {
   render(<CaseDetails assessment={fixture.assessment} report={{
     description: 'TEST ONLY original landmark', people: 3, emergency: '', waterLevel: '', extraHelp: [],
     location: { address: 'TEST ONLY typed address', confirmed: true },
   }} />);
-  expect(screen.getByText('Location').parentElement).toHaveTextContent('Coordinates unavailable');
+  expect(screen.getByText('Location').parentElement).toHaveTextContent('TEST ONLY typed address');
 });
 
 it.each(['queued', 'processing', 'failed', 'unavailable'])('keeps coverage visible for %s assessments', async state => {
@@ -189,20 +166,6 @@ it('resumes pending assessment reads when a hidden or offline Admin returns', as
   online.mockReturnValue(true);
   await act(async () => { window.dispatchEvent(new Event('online')); });
   expect(screen.getByText('TEST ONLY household requests assistance.')).toBeVisible();
-});
-
-it('preserves expanded details and draft review notes while an unchanged assessment is refreshed', async () => {
-  render(<AssessmentPanel reference="TEST-preserve" />);
-  await screen.findByRole('button', { name: 'Confirm resource review' });
-  await userEvent.type(screen.getByRole('textbox', { name: 'Resource review note' }), 'TEST ONLY draft');
-  await userEvent.click(screen.getByText('Show details'));
-  let finish!: (value: unknown) => void;
-  rpc.mockImplementationOnce(() => ({ abortSignal: () => new Promise(resolve => { finish = resolve; }) }));
-  await userEvent.click(screen.getByRole('button', { name: 'Refresh assessment' }));
-  expect(screen.getByRole('textbox', { name: 'Resource review note' })).toHaveValue('TEST ONLY draft');
-  await act(async () => finish({ data: result(), error: null }));
-  expect(screen.getByRole('textbox', { name: 'Resource review note' })).toHaveValue('TEST ONLY draft');
-  expect(screen.getByText('Show details').closest('details')).toHaveAttribute('open');
 });
 
 it('cancels a timed-out read and ignores its eventual private result', async () => {
@@ -360,8 +323,8 @@ it('compares v2 message facts with form selections and opens the exact supportin
   const report = {description:'Tolong 8ppl tfaped water',people:6,emergency:'Trapped by floodwater',waterLevel:'Not sure',extraHelp:[]};
   render(<AssessmentPanel reference="TEST-8" report={report} />);
   expect(await screen.findByText('Cleaned message')).toBeVisible();
-  expect(screen.getAllByText('Trapped by floodwater')).toHaveLength(1);
-  expect(await screen.findByText("6–8 people")).toBeVisible();
+  expect(within(screen.getByRole('region',{name:'Case details'})).getAllByText('Trapped by floodwater')).toHaveLength(1);
+  expect(within(screen.getByText('People needing help').parentElement!).getByText('6')).toBeVisible();
   expect(document.querySelector('.ai-original')).not.toBeVisible();
   await userEvent.click(screen.getByText('View original message'));
   expect(screen.getByText(report.description)).toBeVisible();
@@ -390,4 +353,15 @@ it('omits an empty Volunteer suggestions container without inventing guidance', 
   await screen.findByText(data.assessment.summary);
   expect(screen.queryByRole('heading',{name:'Volunteer suggestions'})).toBeNull();
   expect(screen.queryByText(/No preparation suggestions/)).toBeNull();
+});
+
+it('retains extracted counts under evidence while the main card shows only the submitted count',async()=>{
+  const data=result(); data.assessment.reported_facts=[{field:'people',value:'5',evidence_ids:['report:description'],excerpts:['5ppl']}]; data.assessment.conflicts=[];
+  rpc.mockImplementation(()=>({abortSignal:async()=>({data,error:null})}));
+  render(<AssessmentPanel reference="TEST-original-count" report={{description:'TEST ONLY 5ppl need help',people:3,emergency:'Evacuation help',waterLevel:'Not sure',extraHelp:[]}} />);
+  await screen.findByText(data.assessment.summary);
+  expect(within(screen.getByRole('region',{name:'Case details'})).getByText('3')).toBeVisible();
+  await userEvent.click(screen.getByText('Show details')); await userEvent.click(screen.getByText('Reported facts and evidence'));
+  expect(screen.getByText('5')).toBeVisible();
+  expect(within(screen.getByRole('region',{name:'Case details'})).queryByText('5')).toBeNull();
 });

@@ -121,3 +121,16 @@ it('requires a specific rejection reason after inserting the generic Citizen upd
   expect(screen.getByRole('alert')).toHaveTextContent('Enter a reason the Citizen can see.');
   expect(controlled.rpc.mock.calls.some(([name])=>name==='review_citizen_sos_with_priority')).toBe(false);
 });
+
+it('keeps priority outside the scrollable case content and decision controls in the right region',async()=>{
+  render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
+  await screen.findByRole('heading',{name:'TEST ONLY evacuation'});
+  const content=screen.getByRole('region',{name:'Case review content'});
+  const decision=screen.getByRole('complementary',{name:'Case decision'});
+  expect(within(content).getByRole('heading',{name:'Case details'})).toBeVisible();
+  expect(within(content).queryByRole('heading',{name:'Citizen priority'})).toBeNull();
+  expect(within(decision).getByRole('button',{name:'Approve request'})).toBeVisible();
+  expect(within(content).queryByRole('button',{name:'Approve request'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'Refresh assessment'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'App data test'})).toBeNull();
+});

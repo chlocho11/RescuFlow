@@ -11,7 +11,7 @@ vi.mock("../../../../user-web/src/lib/supabase", () => ({ supabase: { rpc: vi.fn
 
 it.each([
   ["FIRST-01", first, "4"],
-  ["FIRST-02", second, "3–5 people"],
+  ["FIRST-02", second, "3"],
   ["FIRST-03", third, "2"],
   ["FIRST-04", fourth, "3"],
 ] as const)("renders captured %s through the normal Admin card", async (id, saved, count) => {
@@ -20,11 +20,11 @@ it.each([
   expect(await screen.findByText(saved.assessment.assessment.summary)).toBeVisible();
   const details = within(screen.getByRole("region", { name: "Case details" }));
   expect(details.getByText(count)).toBeVisible();
-  if (id === "FIRST-01") expect(details.getByText("Within selected range")).toBeVisible();
-  if (id === "FIRST-03") expect(details.getByText(/^Latitude:/)).toBeVisible();
+  if (id === "FIRST-01") expect(details.getByText(saved.original.waterLevel)).toBeVisible();
+  if (id === "FIRST-03") expect(details.getByText(saved.original.location.address)).toBeVisible();
   if (id === "FIRST-04") {
     expect(screen.getByRole("region", { name: "Cleaned message" })).toHaveTextContent(/no one is hurt/i);
     const depth = details.getByText("Water depth").closest("div")!;
-    expect(within(depth).getByText("Unknown")).toBeVisible();
+    expect(within(depth).getByText("Not sure")).toBeVisible();
   }
 });

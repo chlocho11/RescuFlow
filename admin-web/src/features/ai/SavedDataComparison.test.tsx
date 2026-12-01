@@ -8,10 +8,11 @@ import { homeAreas } from '../../../../user-web/src/pages/citizen/homeAreas';
 
 const report: ReviewReport = { description: 'TEST', people: 1, emergency: '', waterLevel: '', extraHelp: [], location: { address: 'TEST', confirmed: true, point: homeAreas.Klang } };
 const data: SavedComparisonData = { rainfall: null, water: null, warnings: null };
-it('labels the test, keeps times behind one Sources disclosure and exposes keyboard details', async () => {
+it('shows neutral coverage, keeps times behind one Sources disclosure and exposes keyboard details', async () => {
   render(<SavedDataComparison report={report} source={async () => data} />);
   await waitFor(() => expect(screen.getByRole('progressbar', { name: 'Evidence coverage' })).toHaveAttribute('aria-valuenow', '25'));
-  expect(screen.getByText('Saved app data — test comparison')).toBeVisible();
+  expect(screen.queryByText(/test comparison|app data/i)).toBeNull();
+  expect(screen.getByRole('heading',{name:'Evidence coverage'})).toBeVisible();
   expect(screen.getByText('1 of 4 inputs available for comparison')).toBeVisible();
   const user = userEvent.setup();
   await user.tab();
@@ -27,7 +28,7 @@ it('shows zero while loading and supports retry after failure', async () => {
   const source = vi.fn().mockRejectedValueOnce(new Error('TEST failure')).mockResolvedValue(data);
   render(<SavedDataComparison report={report} source={source} />);
   expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
-  await userEvent.click(await screen.findByRole('button', { name: 'Retry saved data' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Retry monitoring data' }));
   await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25'));
   expect(source).toHaveBeenCalledTimes(2);
 });

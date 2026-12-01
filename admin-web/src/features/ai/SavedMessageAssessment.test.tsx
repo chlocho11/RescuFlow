@@ -16,9 +16,8 @@ it.skipIf(!exportPath)("renders the message-only worker result returned by the a
   render(<AssessmentPanel reference="synthetic-message-export" report={original} />);
   expect(await screen.findByText(assessment.assessment.summary)).toBeVisible();
   expect(screen.getByText("Knee to waist")).toBeVisible();
-  expect(screen.getByText("knee-deep")).toBeVisible();
-  expect(screen.getByText("Within selected range")).toBeVisible();
-  expect(screen.getByText("1 child")).toBeVisible();
+  expect(screen.queryByText("Within selected range")).toBeNull();
+  expect(screen.getByText(original.extraHelp.join(", "))).toBeVisible();
   await userEvent.click(screen.getByText("View original message"));
   expect(screen.getByText(original.description)).toBeVisible();
 });

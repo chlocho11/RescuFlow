@@ -17,7 +17,7 @@ export function DecisionNote({value, onChange, disabled}: {value: string; onChan
         }
       }} />
     <div className="admin-note-suggestion">
-      <small id={`${id}-hint`}>{empty ? "Suggested draft: press Tab to insert, or write your own." : "Review your message before confirming the decision."}</small>
+      <small id={`${id}-hint`}>{empty ? "Press Tab to insert, or write your own." : "Review your message before confirming the decision."}</small>
       {empty && <button type="button" disabled={disabled} onClick={() => onChange(citizenNoteSuggestion)}>Use suggestion</button>}
     </div>
   </div>;

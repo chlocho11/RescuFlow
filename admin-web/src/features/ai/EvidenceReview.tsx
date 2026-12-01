@@ -43,8 +43,8 @@ function coverageState(check: EvidenceCheck | undefined, now: number) {
   return coverage.usable ? "usable" : "unavailable";
 }
 
-export function EvidenceReview({ checks, analysis, context, availability }: {
-  checks?: EvidenceCheck[]; analysis?: ReactNode; context?: ReactNode; availability?: "pending" | "unavailable";
+export function EvidenceReview({ checks, analysis, context, availability, sourceOptions }: {
+  checks?: EvidenceCheck[]; analysis?: ReactNode; context?: ReactNode; sourceOptions?: ReactNode; availability?: "pending" | "unavailable";
 }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -82,6 +82,7 @@ export function EvidenceReview({ checks, analysis, context, availability }: {
         </li>;
       })}</ul>
       <details className="ai-evidence-source-details"><summary>Sources and dates</summary>
+        {sourceOptions}
         {categories.map(([kind, title]) => {
           const check = checks?.find(item => item.kind === kind);
           if (!check?.coverage && !check?.sources.length) return null;
@@ -113,6 +114,6 @@ export function EvidenceReview({ checks, analysis, context, availability }: {
         {details}
         {context}
       </aside>
-    </div> : availability ? null : details}
+    </div> : availability && !sourceOptions ? null : details}
   </section>;
 }

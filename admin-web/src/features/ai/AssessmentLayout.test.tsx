@@ -18,7 +18,7 @@ it("shows one case card, evidence disclosure and cleaned message in review order
   expect(analysis.compareDocumentPosition(coverage) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(coverage.compareDocumentPosition(review) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(review.compareDocumentPosition(message) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(within(analysis).getByText("3–5 people")).toBeVisible();
+  expect(within(analysis).getByText("3")).toBeVisible();
   await userEvent.click(screen.getByText("Show details"));
   expect(screen.getByText("Flood context and sources")).toBeVisible();
   await userEvent.click(within(message).getByText("View original message"));
@@ -31,7 +31,7 @@ it("keeps actual zero coverage and original report available after AI failure", 
   expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
   expect(await screen.findByText(/AI assessment unavailable because processing failed/)).toBeVisible();
   expect(screen.getByText("0%")).toBeVisible();
-  expect(screen.getByRole("button", { name: "Refresh assessment" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Retry loading" })).toBeEnabled();
   expect(screen.queryByRole("region", { name: "Cleaned message" })).toBeNull();
   await userEvent.click(screen.getByText("View original message"));
   expect(screen.getByText(captured.original.description)).toBeVisible();
