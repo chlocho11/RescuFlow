@@ -1,4 +1,5 @@
 import "./WaterLevelCard.css";
+import { StationGauge } from "./StationGauge";
 import { WaterLevelLegend } from './WaterLevelLegend';
 import { TownFilter } from "./TownFilter";
 import { MapPuller } from "./MapPuller";
@@ -536,6 +537,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
             : record.waterLevel
             ? <button className={`water-level-card citizen-water-row is-${record.waterLevel.condition}`} aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <span className="wl-heading"><Waves size={38} aria-hidden="true" /><span><strong>{record.title}</strong><small>{record.waterLevel.district}</small></span></span>
+                <StationGauge reading={record.waterLevel} />
                 <span className="wl-reading"><span className="wl-badge">{record.waterLevel.levelM === null ? "No reading" : stationReadingStatus(record, displayTime) === "Stale" ? "Out of date" : record.waterLevel.condition === "unknown" ? "Unclassified" : record.waterLevel.condition}</span>
                   <b>{record.waterLevel.levelM === null ? "—" : `${record.waterLevel.levelM.toFixed(2)} m`}</b></span>
                 {record.waterLevel.thresholds && <span className="wl-limits"><span>Warning <b>{record.waterLevel.thresholds.warningM.toFixed(2)} m</b></span><span>Danger <b>{record.waterLevel.thresholds.dangerM.toFixed(2)} m</b></span></span>}

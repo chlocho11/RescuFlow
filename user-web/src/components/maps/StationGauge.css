@@ -1,0 +1,13 @@
+.station-gauge{--station-gauge-colour:#646b70;position:relative;display:block;height:6px;margin:39px 2px 25px;border-radius:6px;background:#c9d0d5}
+.station-gauge[data-condition="normal"]{--station-gauge-colour:#33764e;background:#dff2e5}
+.station-gauge:is([data-condition="alert"],[data-condition="warning"]){--station-gauge-colour:#f2cc52;background:#fff0a8}
+.station-gauge[data-condition="danger"]{--station-gauge-colour:#ad293a;background:#fadfe3}
+.station-gauge-fill{display:block;height:100%;border-radius:inherit;background:var(--station-gauge-colour);box-shadow:0 0 5px color-mix(in srgb,var(--station-gauge-colour) 45%,transparent)}
+.station-gauge i{position:absolute;top:-3px;height:12px;width:2px;border-radius:2px;transform:translateX(-50%)}
+.gauge-alert{background:#e88717}.gauge-warning{background:#f3c318}.gauge-danger{background:#e33b42}
+.gauge-label{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:10px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.gauge-alert-label{bottom:12px}
+.gauge-danger-label{bottom:26px}
+.gauge-warning-label{top:13px;color:#755900}
+.gauge-alert-label{color:#ad5c00}
+.gauge-danger-label{color:#bc1d27}
