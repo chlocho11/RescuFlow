@@ -40,6 +40,20 @@ export type CitizenMapRecord = {
     sourceUrl: string;
   };
 };
+type WaterLevel = NonNullable<CitizenMapRecord["waterLevel"]>;
+
+export function classifyRainfall(oneHourMm: number | null | undefined) {
+  if (oneHourMm == null) return "Unavailable";
+  if (oneHourMm > 30) return "Danger";
+  if (oneHourMm >= 11) return "Warning";
+  return "Normal";
+}
+
+export function classifyWaterLevel(levelM: WaterLevel["levelM"], thresholds: WaterLevel["thresholds"]): WaterLevel["condition"] {
+  if (levelM === null || !thresholds) return "unknown";
+  return levelM >= thresholds.dangerM ? "danger" : levelM >= thresholds.warningM ? "warning" : levelM >= thresholds.alertM ? "alert" : "normal";
+}
+
 export type CitizenMapSnapshot = {
   records: CitizenMapRecord[];
   status: "ready" | "unavailable";

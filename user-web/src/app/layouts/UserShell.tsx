@@ -1,8 +1,11 @@
 import { CitizenRescueEventsProvider, useCitizenRescueEvents } from '../../pages/citizen/CitizenRescueEventsProvider';
+import { MonitoringAlertsProvider, useMonitoringAlerts } from '../../features/monitoring-alerts/MonitoringAlertsProvider';
+import { MonitoringAlertNotice } from '../../features/monitoring-alerts/MonitoringAlertViews';
 import { Menu, ShieldCheck, User } from "lucide-react";
 import { useEffect,useRef,useState } from "react";
 import { Link,Outlet,useLocation } from "react-router";
 import { HomeHeader } from "../../components/navigation/HomeHeader";
+import { AlertsLink } from '../../components/navigation/AlertsLink';
 import type { Role } from "../../../../dev-mocks/scenario";
 import { Feedback } from "../../components/ui";
 import { useSession } from "../context";
@@ -29,11 +32,14 @@ import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weath
 
 export function UserShell({ role = "citizen" }: { role?: Role }) {
   const { session } = useSession();
-  return role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
+  const content = role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
+  return <MonitoringAlertsProvider scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider>;
 }
 function UserShellContent({ role }: { role: Role }) {
   const rescueEvents = useCitizenRescueEvents();
   const unread = rescueEvents?.notificationsSnapshot?.records.filter(item => !item.read) ?? [];
+  const monitoring = useMonitoringAlerts();
+  const unreadCount = unread.length + monitoring.unread;
   const unreadRequests = new Set(unread.map(item => item.reference).filter(Boolean)).size;
   const [drawer, setDrawer] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -48,6 +54,7 @@ function UserShellContent({ role }: { role: Role }) {
     clear();
   }, [path]); // eslint-disable-line
   const volunteer = role === "volunteer";
+  const alertsTo = volunteer || session?.role === "volunteer" ? "/volunteer/alerts" : "/alerts";
   // Reading another town's warning must not change the notification subscription.
   const selectedTown = useSelectedForecastArea();
   const citizenUid = !volunteer && session?.role !== "volunteer" ? session?.uid : undefined;
@@ -59,7 +66,7 @@ function UserShellContent({ role }: { role: Role }) {
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
-      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={session ? volunteer || session.role === "volunteer" ? "/volunteer/alerts" : "/alerts" : undefined} uid={session?.uid} unread={unread.length} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
+      {homeScreen ? <HomeHeader onMenu={() => setDrawer(true)} expanded={drawer} menuRef={menuButton} alertsTo={alertsTo} uid={session?.uid} unread={unreadCount} /> : !mapScreen && !alarmScreen && <header className="rf-user-header">
         <button
           type="button"
           className="rf-icon"
@@ -71,7 +78,7 @@ function UserShellContent({ role }: { role: Role }) {
         >
           <Menu />
         </button>
-        <Link
+        <div className="rf-shell-header-actions"><Link
           className="rf-icon"
           to={volunteer ? "/volunteer/profile" : "/profile"}
           state={navigationOrigin(location)}
@@ -79,7 +86,9 @@ function UserShellContent({ role }: { role: Role }) {
         >
           <User />
         </Link>
+        <AlertsLink to={alertsTo} unread={unreadCount} /></div>
       </header>}
+      {(mapScreen || alarmScreen) && <div className="rf-alerts-floating" data-screen={mapScreen ? 'map' : 'alarm'}><AlertsLink to={alertsTo} unread={unreadCount} /></div>}
       <main
         key={mapScreen ? "map" : homeScreen ? "home" : "page"}
         id="rf-main"
@@ -95,6 +104,7 @@ function UserShellContent({ role }: { role: Role }) {
         <Outlet />
       </main>
       {(!volunteer || banners.enabled) && <div className="rf-in-app-notices">
+        <MonitoringAlertNotice enabled={banners.enabled} volunteer={volunteer || session?.role === 'volunteer'} />
         {banners.enabled && <WeatherWarningNotice uid={volunteer ? session?.uid : citizenUid} area={selectedTown} volunteer={volunteer} />}
         {!volunteer && rescueEvents?.notice && <InAppNotice key={rescueEvents.notice.id} label="New SOS update" closeLabel="Dismiss SOS update"
           title={rescueEvents.notice.title} onDismiss={rescueEvents.dismissNotice}>

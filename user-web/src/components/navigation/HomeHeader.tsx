@@ -1,6 +1,7 @@
-import { Bell, Check, Search, Menu, MapPin, LocateFixed, Star } from "lucide-react";
+import { Check, Search, Menu, MapPin, LocateFixed, Star } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import { AlertsLink } from './AlertsLink';
 import { homeAreas, searchHomeAreas, type HomeArea } from "../../pages/citizen/homeAreas";
 import { forecastAreaRevision, saveForecastArea, useSelectedForecastArea } from "../../pages/citizen/selectedForecastArea";
 import { locateForecastTown } from '../../pages/citizen/locateForecastTown';
@@ -65,7 +66,7 @@ export function HomeHeader({ onMenu, expanded, menuRef, alertsTo, uid, unread = 
     <div className="home-toolbar">
       <button type="button" className="rf-icon" onClick={onMenu} ref={menuRef} aria-label="Open menu" aria-expanded={expanded} aria-haspopup="dialog"><Menu size={22} aria-hidden="true" /></button>
       <span className="home-town-button"><MapPin size={17} aria-hidden="true" /><span>{selected}</span></span>
-      <Link data-guide="alerts" className="rf-icon home-alerts-link" to={alertsTo ?? "/alerts"} aria-label={unread ? `Alerts, ${unread} unread updates` : "Alerts"}><Bell size={21} aria-hidden="true" />{unread > 0 && <span className="rf-nav-badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</Link>
+      <AlertsLink className="home-alerts-link" to={alertsTo ?? "/alerts"} unread={unread} />
     </div>
     <div className="home-search-slot" inert={compact}><div>
       <div className="home-search-row" data-guide="location">

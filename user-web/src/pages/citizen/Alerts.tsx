@@ -12,6 +12,7 @@ import { VolunteerUpdates } from "../volunteer/VolunteerUpdates";
 import { useNotifications } from "./useNotifications";
 import { OfficialWeatherWarnings } from './OfficialWarningAlerts';
 import { useOfficialWeatherWarnings } from './useOfficialWeatherWarnings';
+import { MonitoringAlerts } from '../../features/monitoring-alerts/MonitoringAlertViews';
 const volunteerWeatherOnly: NotificationSource = { load: async () => ({ status: 'ready', records: [] }), markRead: async () => {} };
 function groupUpdates(records: NotificationRecord[]) {
   const groups = new Map<string, NotificationRecord[]>();
@@ -54,6 +55,7 @@ function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPre
   return <section className="notification-page"><h1>Alerts</h1>
     <div className="notification-filters" role="group" aria-label="Alert filters">{(["All","Warnings","Updates"] as const).map(value =>
       <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
+    {showWeather && officialEnabled && <MonitoringAlerts />}
     {showWeather && officialEnabled && <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} />}
     {showWeather && <RainAdvisories area={area} advisories={rainAdvisories} />}
     {volunteerFeed && filter !== "Warnings" && <VolunteerUpdates key={session?.uid} uid={session?.role === "volunteer" ? session.uid : undefined} />}
