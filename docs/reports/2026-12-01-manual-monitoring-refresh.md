@@ -27,3 +27,7 @@ Home refresh at **1 December 2026, 16:38:44 MYT** saved 67 water stations (66 nu
 [Water-level Map](http://127.0.0.1:5173/map?area=Subang+Jaya&category=station) — use the small refresh icon in the panel heading. Rainfall uses the same operation.
 
 Interactive collection is currently a **localhost server capability**. A static deployed frontend needs a separately deployed trusted refresh endpoint. This increment does not update the already deployed AI worker image or rewrite saved assessment evidence. Production builds include the latest saved readings; local generations remain on this machine under `scripts/.monitoring-snapshots/`.
+
+## Icon-only feedback refinement
+
+Owner requested removal of refresh wording. Home now shows a circular loader during refresh; pull, outcome and error wording are screen-reader-only. Map retains its spinning refresh icon and has no visible status banner. A minimum 1.2-second cue prevents cached results from flashing; longer requests stay pending until complete. Completion collapses the Home indicator. 25 focused tests passed, Vite bundle passed, and controlled Chrome verification at 375 px confirmed pending/completion without a new JPS collection. General read/freshness errors and observation timestamps remain unchanged.

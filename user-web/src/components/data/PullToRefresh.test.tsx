@@ -35,11 +35,12 @@ it('ignores horizontal pulls, cancelled pulls and pulls started below the top', 
   vi.unstubAllGlobals();
 });
 
-it('offers a keyboard-accessible refresh action and an honest retry state', async () => {
+it('keeps outcome wording screen-reader-only and collapses the loader after failure', async () => {
   render(<PullToRefresh onRefresh={async () => { throw new Error('offline'); }}><p>Readings</p></PullToRefresh>);
   fireEvent.click(screen.getByRole('button', { name: 'Refresh readings' }));
-  expect(await screen.findByText('Couldn’t refresh. Try again.')).toBeVisible();
+  expect(await screen.findByText('Couldn’t refresh. Try again.')).toHaveClass('pull-refresh-announcement');
   expect(screen.getByRole('button', { name: 'Refresh readings' })).not.toBeDisabled();
+  expect(document.querySelector('.pull-refresh-feedback')).toHaveAttribute('data-open', 'false');
 });
 
 it('does not refresh from a header SVG while the main area is scrolled', () => {

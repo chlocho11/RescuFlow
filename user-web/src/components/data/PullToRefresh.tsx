@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { LoaderCircle, RefreshCw } from 'lucide-react';
 import './PullToRefresh.css';
 
 export function PullToRefresh({ children, className, onRefresh }: {
@@ -58,12 +58,12 @@ export function PullToRefresh({ children, className, onRefresh }: {
     };
   }, [run]);
   return <div ref={root} className={`pull-refresh ${className ?? ''}`}>
-    <div className="pull-refresh-feedback" data-open={pull > 0 || busy || !!message} style={{ height: pull || (busy || message ? 44 : 0) }}>
+    <div className="pull-refresh-feedback" data-open={pull > 0 || busy} style={{ height: pull || (busy ? 44 : 0) }}>
       <button type="button" className="pull-refresh-action" aria-label="Refresh readings" aria-busy={busy} disabled={busy} onClick={run}>
-        <RefreshCw size={18} aria-hidden="true" style={!busy ? { transform: `rotate(${pull * 3}deg)` } : undefined} />
+        {busy ? <LoaderCircle size={24} aria-hidden="true" /> : <RefreshCw size={18} aria-hidden="true" style={{ transform: `rotate(${pull * 3}deg)` }} />}
       </button>
-      <span role="status">{pull > 0 ? pull >= 64 ? 'Release to refresh' : 'Pull to refresh' : message}</span>
     </div>
+    <span className="pull-refresh-announcement" role="status">{pull > 0 ? pull >= 64 ? 'Release to refresh' : 'Pull to refresh' : message}</span>
     {children}
   </div>;
 }

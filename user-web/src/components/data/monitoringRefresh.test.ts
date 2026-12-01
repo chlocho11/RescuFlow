@@ -1,5 +1,20 @@
 import { expect, it, vi } from 'vitest';
 
+it('keeps the refresh indicator busy briefly even when the cached response is immediate', async () => {
+  vi.useFakeTimers();
+  vi.resetModules();
+  const module = await import('./monitoringRefresh');
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ok: true, partial: false }))));
+  try {
+    const request = module.refreshMonitoring();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(module.monitoringRefreshSnapshot().busy).toBe(true);
+    await vi.advanceTimersByTimeAsync(200);
+    await request;
+    expect(module.monitoringRefreshSnapshot().busy).toBe(false);
+  } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
+});
+
 it('shares one request, publishes reload after success, and reports failure without clearing existing readings', async () => {
   vi.resetModules();
   const module = await import('./monitoringRefresh');

@@ -503,7 +503,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         }}><RefreshCw size={18} aria-hidden="true" /></button>
       </div>
       <span className="ios-visually-hidden" role="status">{refreshing && retry > 0 ? "Refreshing map information…" : ""}</span>
-      {(category === 'station' || category === 'rainfall') && monitoring.message && <p className="map-monitoring-refresh-status" role="status">{monitoring.message}</p>}
+      {(category === 'station' || category === 'rainfall') && monitoring.message && <span className="ios-visually-hidden" role="status">{monitoring.message}</span>}
 
       {sheet.type === "list" ? <>
         {category === "shelter" && <div className="shelter-area-options" role="group" aria-label="Shelter area">
