@@ -2,6 +2,11 @@
 .mission-preparation > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .mission-preparation h3 { margin: 0; font-size: 1rem; }
 .mission-preparation h4 { margin: 0 0 5px; font-size: 1rem; }
+.mission-safety-reminders { margin-top: 12px; }
+.mission-safety-reminders ul { margin: 8px 0; padding-inline-start: 20px; }
+.mission-safety-reminders li { padding-inline-start: 3px; line-height: 1.5; }
+.mission-safety-reminders li + li { margin-top: 8px; }
+.mission-safety-reminders a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: .9rem; text-underline-offset: 3px; }
 .mission-preparation p { margin: 10px 0; }
 .mission-preparation-status { color: var(--rf-blue-strong); font-size: .85rem; font-weight: 650; }
 .mission-preparation-note, .mission-preparation-times, .mission-preparation details { color: #475a68; font-size: .9rem; }

@@ -70,7 +70,7 @@ function MissionDetails({ mission, busy, save, decline }: {
       </section>
       {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><QuickAccessIcon name="map" /> Navigate with Google Maps</a>}
     </>}
-    {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} />}
+    {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} safetyContext={mission} />}
     {status !== "approved" && <RescueCommunication reference={mission.reference} completed={status === "completed"} />}
     <small className="volunteer-mission-reference">Reference {mission.reference}</small>
   </>;

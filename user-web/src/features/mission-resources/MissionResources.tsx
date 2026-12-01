@@ -2,20 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { useSession } from '../../app/context';
 import { resourceSource } from './resourceData';
 import type { MissionResourceSnapshot, MissionResourceSource } from './resourceData';
+import { floodSafetyReminders, type SafetyContext } from './safetyGuidance';
 import './MissionResources.css';
 
 const clock = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur',
   day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
-export function MissionResources({ reference, completed = false, source = resourceSource }: {
-  reference: string; completed?: boolean; source?: MissionResourceSource;
+export function MissionResources({ reference, completed = false, source = resourceSource, safetyContext }: {
+  reference: string; completed?: boolean; source?: MissionResourceSource; safetyContext?: SafetyContext;
 }) {
   const { session } = useSession();
   const uid = session?.uid;
-  return uid ? <Preparation key={`${uid}:${reference}`} uid={uid} reference={reference} completed={completed} source={source} />
+  return uid ? <Preparation key={`${uid}:${reference}`} uid={uid} reference={reference} completed={completed} source={source} safetyContext={safetyContext} />
     : <section className="mission-preparation" aria-label="Preparation"><h3>Preparation</h3><p>Sign in as the assigned Volunteer to view reviewed guidance.</p></section>;
 }
-function Preparation({ uid, reference, completed, source }: {
-  uid: string; reference: string; completed: boolean; source: MissionResourceSource;
+function Preparation({ uid, reference, completed, source, safetyContext }: {
+  uid: string; reference: string; completed: boolean; source: MissionResourceSource; safetyContext?: SafetyContext;
 }) {
   const [state, setState] = useState<MissionResourceSnapshot | { state: 'loading' | 'failed' }>({ state: 'loading' });
   const retry = useRef<() => void>(() => {});
@@ -49,9 +50,14 @@ function Preparation({ uid, reference, completed, source }: {
     <header><h3>{completed ? 'Preparation record' : 'Preparation'}</h3>
       {reviewed && <span className="mission-preparation-status">{reviewed.stale ? 'Previous recommendations' : 'Admin reviewed'}</span>}
     </header>
+    <div className="mission-safety-reminders">
+      <h4>Flood safety reminders</h4>
+      <ul>{floodSafetyReminders(state.state === 'failed' || state.state === 'loading' ? undefined : safetyContext).map(reminder => <li key={reminder}>{reminder}</li>)}</ul>
+      <p className="mission-preparation-note">General safety guidance. Follow Admin instructions for this mission.</p>
+      <a href="https://www.cdc.gov/natural-disasters/psa-toolkit/floodwater-safety.html" target="_blank" rel="noopener noreferrer">Floodwater safety guidance</a>
+    </div>
     {completed && <p className="mission-preparation-note">Mission completed. Reviewed recommendations are kept for reference.</p>}
     {state.state === 'loading' && <p role="status">Checking preparation guidance…</p>}
-    {state.state === 'unavailable' && <p role="status">No Admin-reviewed recommendations yet. Follow Admin instructions for preparation.</p>}
     {state.state === 'failed' && <div role="status"><p>Preparation guidance unavailable. Try again to check for reviewed recommendations.</p>
       <button type="button" onClick={() => retry.current()}>Try again</button></div>}
     {reviewed && <>
