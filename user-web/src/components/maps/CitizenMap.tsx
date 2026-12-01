@@ -1,4 +1,5 @@
 import "./WaterLevelCard.css";
+import { WaterLevelLegend } from './WaterLevelLegend';
 import { TownFilter } from "./TownFilter";
 import { MapPuller } from "./MapPuller";
 import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
@@ -511,7 +512,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
             <button key={key} type="button" aria-pressed={shelterArea === key} onClick={() => setShelterArea(key)}>{label}</button>)}
         </div>}
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
-          {category === "station" && <small>Colours follow each station’s JPS thresholds. Readings older than 30 minutes appear gray.</small>}
+          {category === "station" && <WaterLevelLegend />}
           <TownFilter allowAll={category === "station"} value={category === "station" && allWater ? "All stations" : stationArea} onChange={town => {
             if (category === "station") setAllWater(town === "All stations");
             if (town === "All stations") { setCenter(selangorForecastCenter); setZoom(8); setActiveStationId(null); return; }
