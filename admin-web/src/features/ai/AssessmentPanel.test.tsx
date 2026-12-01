@@ -12,7 +12,7 @@ vi.mock('../../../../user-web/src/lib/supabase', () => ({ supabase: { rpc } }));
 const assessmentId = '00000000-0000-4000-8000-000000000001';
 it.each([
   ['FIRST-02', '3–5 people', 'Five people are upstairs', 'Pls hlep, ada 5ppl'],
-  ['FIRST-03', 'In front of shop M', 'We cannot tell how deep the water is', 'Dua org tunggu'],
+  ['FIRST-03', 'Coordinates unavailable', 'We cannot tell how deep the water is', 'Dua org tunggu'],
   ['FIRST-04', 'No one is hurt', 'A neighbour says the water outside is rising, but I cannot see it', 'Kami 3 org. Jiran msg'],
 ])('shows %s as a controlled offline extraction with original evidence', async (id, detail, summary, original) => {
   const previous = window.location.href;
@@ -102,6 +102,35 @@ function result(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
+
+it('uses confirmed map coordinates rather than an address or AI landmark in Rescue details', () => {
+  render(<MessageReview assessment={fixture.assessment} report={{
+    description: 'TEST ONLY original landmark', people: 3, emergency: 'Evacuation help',
+    waterLevel: 'Not sure', extraHelp: [],
+    location: { address: 'TEST ONLY typed address', confirmed: true, point: { lat: 3.0668354, lng: 101.6039037 } },
+  }} />);
+  const location = screen.getByText('Location').parentElement!;
+  expect(location).toHaveTextContent('Latitude: 3.066835');
+  expect(location).toHaveTextContent('Longitude: 101.603904');
+  expect(location).not.toHaveTextContent('TEST ONLY typed address');
+  expect(location).not.toHaveTextContent('Citizen message:');
+});
+
+it('does not substitute a typed or model location when confirmed coordinates are missing', () => {
+  render(<MessageReview assessment={fixture.assessment} report={{
+    description: 'TEST ONLY original landmark', people: 3, emergency: '', waterLevel: '', extraHelp: [],
+    location: { address: 'TEST ONLY typed address', confirmed: true },
+  }} />);
+  expect(screen.getByText('Location').parentElement).toHaveTextContent('Coordinates unavailable');
+});
+
+it.each(['queued', 'processing', 'failed', 'unavailable'])('keeps coverage visible for %s assessments', async state => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: { state }, error: null }) }));
+  render(<AssessmentPanel reference="TEST-coverage-state" />);
+  expect(screen.getByText('0%')).toBeVisible();
+  expect(await screen.findByRole('progressbar', { name: 'Evidence coverage' })).toHaveAttribute('aria-valuenow', '0');
+  expect(screen.getByText(/checks confirmed/)).toBeVisible();
+});
 beforeEach(() => { rpc.mockReset(); rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: result(), error: null }) })); });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 

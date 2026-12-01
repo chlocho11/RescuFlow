@@ -94,6 +94,7 @@ function AssessmentContent({ reference, report, source }: { reference: string; r
   const ready = data?.state === 'succeeded' ? data : undefined;
   return <section className="ai-assessment" aria-label="AI case assessment">
     <header><h2>AI case assessment</h2><p>Advisory interpretation. Original Citizen report remains the source for manual review.</p></header>
+    {!ready && <EvidenceReview availability={!data || data.state === 'queued' || data.state === 'processing' ? 'pending' : 'unavailable'} />}
     {!data && <p role="status">Loading AI assessment…</p>}
     {data?.state === 'queued' && <p role="status">Assessment queued. The original report can still be reviewed.</p>}
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}

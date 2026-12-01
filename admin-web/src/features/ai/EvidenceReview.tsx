@@ -43,8 +43,8 @@ function coverageState(check: EvidenceCheck | undefined, now: number) {
   return coverage.usable ? "usable" : "unavailable";
 }
 
-export function EvidenceReview({ checks, analysis, context }: {
-  checks?: EvidenceCheck[]; analysis?: ReactNode; context?: ReactNode;
+export function EvidenceReview({ checks, analysis, context, availability }: {
+  checks?: EvidenceCheck[]; analysis?: ReactNode; context?: ReactNode; availability?: "pending" | "unavailable";
 }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -61,6 +61,9 @@ export function EvidenceReview({ checks, analysis, context }: {
   }, [checks]);
   const usable = categories.filter(([kind]) => coverageState(checks?.find(check => check.kind === kind), now) === "usable").length;
   const percent = usable * 25;
+  const coverageLabel = availability === "pending" ? "Evidence checks pending; 0 checks confirmed so far."
+    : availability === "unavailable" ? "Evidence checks unavailable; 0 checks confirmed."
+    : `${usable} of 4 checks have usable data`;
   const details = <details className="ai-evidence-details">
       <summary>Show details</summary>
       <p className="ai-muted">Conditions at the time of the SOS</p>
@@ -86,10 +89,11 @@ export function EvidenceReview({ checks, analysis, context }: {
     <div className="ai-evidence-coverage">
       <header><h3>Evidence coverage</h3><strong>{percent}%</strong></header>
       <div className="ai-evidence-track" role="progressbar" aria-label="Evidence coverage"
-        aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${usable} of 4 checks have usable data`}>
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={coverageLabel}>
         <span className="ai-evidence-fill" style={{ "--evidence-coverage": usable / 4 } as CSSProperties} />
       </div>
-      <p>{usable} of 4 checks have usable data</p>
+      <p>{coverageLabel}</p>
+      {!availability && usable === 0 && <p className="ai-muted">No fresh evidence available. This is not an accuracy score.</p>}
     </div>
     {analysis ? <div className="ai-case-review-grid">
       <div className="ai-case-analysis">{analysis}</div>
@@ -98,6 +102,6 @@ export function EvidenceReview({ checks, analysis, context }: {
         {details}
         {context}
       </aside>
-    </div> : details}
+    </div> : availability ? null : details}
   </section>;
 }
