@@ -44,6 +44,21 @@ async function open() {
 }
 
 describe("Citizen map browsing", () => {
+  it.each([true, false])("waits for linked station data before deciding availability (present: %s)", async present => {
+    let finish!: (value: Awaited<ReturnType<CitizenMapSource["load"]>>) => void;
+    const delayed: CitizenMapSource = { load: () => new Promise(resolve => { finish = resolve; }) };
+    render(<MemoryRouter initialEntries={["/map?area=Subang+Jaya&category=station&record=water"]}>
+      <CitizenMap dataSource={delayed} />
+    </MemoryRouter>);
+    expect(screen.getByText("Loading map information…")).toBeVisible();
+    expect(screen.queryByText("This item is no longer available.")).toBeNull();
+    await act(async () => finish({ status: "ready", records: present ? records : [] }));
+    if (present) {
+      expect(screen.queryByText("Loading map information…")).toBeNull();
+      expect(screen.queryByText("This item is no longer available.")).toBeNull();
+    } else expect(screen.getByText("This item is no longer available.")).toBeVisible();
+  });
+
   it("shows flash flood polygon details in MYT and removes the selected polygon at expiry", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-30T12:33:59Z"));

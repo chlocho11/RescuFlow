@@ -550,7 +550,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
 
         {selected.kind === "shelter" ? <a className="citizen-map-action" href={`https://www.google.com/maps/dir/?api=1&destination=${selected.position.lat},${selected.position.lng}`} target="_blank" rel="noreferrer">Open Google Maps</a> : selected.detailPath ? <Link className={`citizen-map-action${selected.kind === "warning" ? " is-warning" : ""}`} to={`${routePrefix}${selected.detailPath}`} state={{ returnTo: routePrefix + mapDestination(resolveHomeArea(params.get("area")), selected.kind, selected.id), returnLabel: "Map" }}>{selected.kind === "warning" ? "View alert" : "View details"}</Link> : null}
 
-      </div> : <p>This item is no longer available.</p>}
+      </div> : <p role="status">{error ? "Map information could not load." : !data ? "Loading map information…" : "This item is no longer available."}</p>}
 
       </div>
 
