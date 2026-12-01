@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { fileURLToPath } from 'node:url'
+import { monitoringRefreshPlugin } from '../scripts/jps-refresh-server.mjs'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), monitoringRefreshPlugin()],
   resolve: { dedupe: ['react', 'react-dom', 'react-router', 'lucide-react'] },
   server: {
     host: '127.0.0.1', port: 5173, strictPort: true,

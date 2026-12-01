@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "retrievedAt": "2026-12-01T00:41:52.355Z",
+  "retrievedAt": "2026-12-01T08:38:44.720Z",
   "stations": [
     {
       "gaugeId": "3315401",
       "historyKey": "3315042_",
-      "retrievedAt": "2026-12-01T00:40:59.257Z",
+      "retrievedAt": "2026-12-01T08:38:44.730Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 32.85,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 32.8,
       "thresholds": {
         "alertM": 34.3,
         "warningM": 34.8,
@@ -18,10 +18,10 @@
     {
       "gaugeId": "3315443",
       "historyKey": "RAWANGTIN",
-      "retrievedAt": "2026-12-01T00:41:00.170Z",
+      "retrievedAt": "2026-12-01T08:38:45.587Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 25.64,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 25.63,
       "thresholds": {
         "alertM": 28.2,
         "warningM": 28.5,
@@ -31,10 +31,10 @@
     {
       "gaugeId": "3315480",
       "historyKey": "3315038_",
-      "retrievedAt": "2026-12-01T00:41:00.971Z",
+      "retrievedAt": "2026-12-01T08:38:46.036Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 15.96,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 16.12,
       "thresholds": {
         "alertM": 18.5,
         "warningM": 19,
@@ -44,10 +44,10 @@
     {
       "gaugeId": "3215480",
       "historyKey": "3215080_",
-      "retrievedAt": "2026-12-01T00:41:01.422Z",
+      "retrievedAt": "2026-12-01T08:38:46.500Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 21.34,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 22.58,
       "thresholds": {
         "alertM": 22.7,
         "warningM": 23.2,
@@ -57,10 +57,10 @@
     {
       "gaugeId": "3216467",
       "historyKey": "3216067_",
-      "retrievedAt": "2026-12-01T00:41:02.377Z",
+      "retrievedAt": "2026-12-01T08:38:46.971Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 48.93,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 49.06,
       "thresholds": {
         "alertM": 51,
         "warningM": 51.5,
@@ -70,9 +70,9 @@
     {
       "gaugeId": "3217401",
       "historyKey": "BT10GOMBAK",
-      "retrievedAt": "2026-12-01T00:41:03.285Z",
+      "retrievedAt": "2026-12-01T08:38:47.498Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "levelM": 75.35,
       "thresholds": {
         "alertM": 76.7,
@@ -83,10 +83,10 @@
     {
       "gaugeId": "0232941WL",
       "historyKey": "26557",
-      "retrievedAt": "2026-12-01T00:41:04.070Z",
+      "retrievedAt": "2026-12-01T08:38:47.970Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 59.5,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 59.46,
       "thresholds": {
         "alertM": 61,
         "warningM": 61.5,
@@ -96,9 +96,9 @@
     {
       "gaugeId": "3117482",
       "historyKey": "3117482_",
-      "retrievedAt": "2026-12-01T00:41:04.902Z",
+      "retrievedAt": "2026-12-01T08:38:48.415Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "levelM": 61.69,
       "thresholds": {
         "alertM": 63.2,
@@ -109,10 +109,10 @@
     {
       "gaugeId": "3118445",
       "historyKey": "3118103_",
-      "retrievedAt": "2026-12-01T00:41:05.691Z",
+      "retrievedAt": "2026-12-01T08:38:48.869Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 74.81,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 74.79,
       "thresholds": {
         "alertM": 77.3,
         "warningM": 77.8,
@@ -122,10 +122,10 @@
     {
       "gaugeId": "3218401",
       "historyKey": "3218101_",
-      "retrievedAt": "2026-12-01T00:41:06.484Z",
+      "retrievedAt": "2026-12-01T08:38:49.298Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 132.43,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 132.41,
       "thresholds": {
         "alertM": 132.9,
         "warningM": 133.4,
@@ -135,10 +135,10 @@
     {
       "gaugeId": "3118446",
       "historyKey": "3118104_",
-      "retrievedAt": "2026-12-01T00:41:07.441Z",
+      "retrievedAt": "2026-12-01T08:38:49.733Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:00:00+08:00",
-      "levelM": 88.53,
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "levelM": 88.58,
       "thresholds": {
         "alertM": 89.8,
         "warningM": 90.1,
@@ -148,10 +148,10 @@
     {
       "gaugeId": "3018402",
       "historyKey": "3018104_",
-      "retrievedAt": "2026-12-01T00:41:08.254Z",
+      "retrievedAt": "2026-12-01T08:38:50.199Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 53.65,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 53.63,
       "thresholds": {
         "alertM": 55.3,
         "warningM": 55.6,
@@ -161,9 +161,9 @@
     {
       "gaugeId": "3017482",
       "historyKey": "3017082_",
-      "retrievedAt": "2026-12-01T00:41:09.123Z",
+      "retrievedAt": "2026-12-01T08:38:50.606Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "levelM": 41.26,
       "thresholds": {
         "alertM": 41.4,
@@ -174,10 +174,10 @@
     {
       "gaugeId": "3017408",
       "historyKey": "KGBARUBALAKONG",
-      "retrievedAt": "2026-12-01T00:41:09.948Z",
+      "retrievedAt": "2026-12-01T08:38:51.044Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 35.47,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 35.58,
       "thresholds": {
         "alertM": 37.3,
         "warningM": 37.6,
@@ -187,10 +187,10 @@
     {
       "gaugeId": "3115404",
       "historyKey": "TMNTTDIGROVEKAJANG",
-      "retrievedAt": "2026-12-01T00:41:10.763Z",
+      "retrievedAt": "2026-12-01T08:38:51.570Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 34.26,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 34.23,
       "thresholds": {
         "alertM": 35.85,
         "warningM": 36.15,
@@ -200,10 +200,10 @@
     {
       "gaugeId": "3017409",
       "historyKey": "SGKANTANKAJANG",
-      "retrievedAt": "2026-12-01T00:41:11.616Z",
+      "retrievedAt": "2026-12-01T08:38:52.101Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 26.34,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 26.33,
       "thresholds": {
         "alertM": 28.5,
         "warningM": 28.8,
@@ -213,10 +213,10 @@
     {
       "gaugeId": "2917402",
       "historyKey": "TMNWESTCOUNTRYKAJANG",
-      "retrievedAt": "2026-12-01T00:41:12.511Z",
+      "retrievedAt": "2026-12-01T08:38:52.553Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 18.69,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 18.96,
       "thresholds": {
         "alertM": 21.4,
         "warningM": 21.9,
@@ -226,10 +226,10 @@
     {
       "gaugeId": "3018401",
       "historyKey": "3018103_",
-      "retrievedAt": "2026-12-01T00:41:13.497Z",
+      "retrievedAt": "2026-12-01T08:38:53.011Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 48.25,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 48.23,
       "thresholds": {
         "alertM": 48.8,
         "warningM": 49.8,
@@ -239,10 +239,10 @@
     {
       "gaugeId": "2918403",
       "historyKey": "2918080_",
-      "retrievedAt": "2026-12-01T00:41:14.399Z",
+      "retrievedAt": "2026-12-01T08:38:53.533Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 31.55,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 31.46,
       "thresholds": {
         "alertM": 34,
         "warningM": 34.5,
@@ -252,10 +252,10 @@
     {
       "gaugeId": "2817480",
       "historyKey": "2817180_",
-      "retrievedAt": "2026-12-01T00:41:14.878Z",
+      "retrievedAt": "2026-12-01T08:38:53.997Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 14.02,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 13.91,
       "thresholds": {
         "alertM": 15.7,
         "warningM": 16.2,
@@ -265,10 +265,10 @@
     {
       "gaugeId": "0241301WL",
       "historyKey": "26556",
-      "retrievedAt": "2026-12-01T00:41:15.884Z",
+      "retrievedAt": "2026-12-01T08:38:54.501Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 32.48,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 32.4,
       "thresholds": {
         "alertM": 34,
         "warningM": 34.5,
@@ -278,10 +278,10 @@
     {
       "gaugeId": "3516423",
       "historyKey": "3516026_",
-      "retrievedAt": "2026-12-01T00:41:16.805Z",
+      "retrievedAt": "2026-12-01T08:38:54.976Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 44.12,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 44.45,
       "thresholds": {
         "alertM": 47.6,
         "warningM": 47.9,
@@ -291,10 +291,10 @@
     {
       "gaugeId": "3516424",
       "historyKey": "3516025_",
-      "retrievedAt": "2026-12-01T00:41:17.742Z",
+      "retrievedAt": "2026-12-01T08:38:55.490Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T07:45:00+08:00",
-      "levelM": 4.27,
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "levelM": 4.29,
       "thresholds": {
         "alertM": 51.3,
         "warningM": 51.6,
@@ -304,10 +304,10 @@
     {
       "gaugeId": "3416403",
       "historyKey": "3416027_",
-      "retrievedAt": "2026-12-01T00:41:18.670Z",
+      "retrievedAt": "2026-12-01T08:38:56.068Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 32.49,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 32.45,
       "thresholds": {
         "alertM": 35.2,
         "warningM": 35.5,
@@ -317,10 +317,10 @@
     {
       "gaugeId": "3316401",
       "historyKey": "3316029_",
-      "retrievedAt": "2026-12-01T00:41:19.515Z",
+      "retrievedAt": "2026-12-01T08:38:56.481Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 34.29,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 34.36,
       "thresholds": {
         "alertM": 35.8,
         "warningM": 36.1,
@@ -330,10 +330,10 @@
     {
       "gaugeId": "3415401",
       "historyKey": "3415001_",
-      "retrievedAt": "2026-12-01T00:41:19.966Z",
+      "retrievedAt": "2026-12-01T08:38:56.956Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 17.94,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 17.93,
       "thresholds": {
         "alertM": 18.8,
         "warningM": 19.3,
@@ -343,10 +343,10 @@
     {
       "gaugeId": "3615412",
       "historyKey": "3615003_",
-      "retrievedAt": "2026-12-01T00:41:20.915Z",
+      "retrievedAt": "2026-12-01T08:38:57.437Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 36.83,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 37.77,
       "thresholds": {
         "alertM": 40.6,
         "warningM": 40.9,
@@ -356,10 +356,10 @@
     {
       "gaugeId": "3714480",
       "historyKey": "3714080_",
-      "retrievedAt": "2026-12-01T00:41:21.835Z",
+      "retrievedAt": "2026-12-01T08:38:57.999Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 25.02,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 25.04,
       "thresholds": {
         "alertM": 26.1,
         "warningM": 26.8,
@@ -369,10 +369,10 @@
     {
       "gaugeId": "3813411",
       "historyKey": "3813001_",
-      "retrievedAt": "2026-12-01T00:41:22.619Z",
+      "retrievedAt": "2026-12-01T08:38:58.435Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 17.81,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 17.49,
       "thresholds": {
         "alertM": 18.1,
         "warningM": 18.6,
@@ -382,10 +382,10 @@
     {
       "gaugeId": "0232961WL",
       "historyKey": "27233",
-      "retrievedAt": "2026-12-01T00:41:23.991Z",
+      "retrievedAt": "2026-12-01T08:38:58.899Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 0.13,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 0.3,
       "thresholds": {
         "alertM": 2,
         "warningM": 3,
@@ -395,10 +395,10 @@
     {
       "gaugeId": "3015432",
       "historyKey": "3015084_",
-      "retrievedAt": "2026-12-01T00:41:24.485Z",
+      "retrievedAt": "2026-12-01T08:38:59.346Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:00:00+08:00",
-      "levelM": 1,
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "levelM": 1.42,
       "thresholds": {
         "alertM": 4.4,
         "warningM": 4.7,
@@ -408,10 +408,10 @@
     {
       "gaugeId": "3015402",
       "historyKey": "DESAKEMUNING",
-      "retrievedAt": "2026-12-01T00:41:24.937Z",
+      "retrievedAt": "2026-12-01T08:38:59.765Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 2.05,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 2.66,
       "thresholds": {
         "alertM": 2.6,
         "warningM": 2.8,
@@ -421,10 +421,10 @@
     {
       "gaugeId": "3015482",
       "historyKey": "3015089_",
-      "retrievedAt": "2026-12-01T00:41:25.677Z",
+      "retrievedAt": "2026-12-01T08:39:00.227Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:00:00+08:00",
-      "levelM": 1.62,
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "levelM": 4.06,
       "thresholds": {
         "alertM": 3.3,
         "warningM": 3.6,
@@ -434,10 +434,10 @@
     {
       "gaugeId": "3014401",
       "historyKey": "3014080_",
-      "retrievedAt": "2026-12-01T00:41:26.135Z",
+      "retrievedAt": "2026-12-01T08:39:00.739Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:00:00+08:00",
-      "levelM": 0.6,
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "levelM": 0.05,
       "thresholds": {
         "alertM": 2.4,
         "warningM": 2.7,
@@ -447,10 +447,10 @@
     {
       "gaugeId": "3112401",
       "historyKey": "PEKANMERU",
-      "retrievedAt": "2026-12-01T00:41:26.997Z",
+      "retrievedAt": "2026-12-01T08:39:01.158Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 3.03,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 3.52,
       "thresholds": {
         "alertM": 3.8,
         "warningM": 4,
@@ -460,9 +460,9 @@
     {
       "gaugeId": "0220301WL",
       "historyKey": "26558",
-      "retrievedAt": "2026-12-01T00:41:27.737Z",
+      "retrievedAt": "2026-12-01T08:39:01.614Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "levelM": 0.72,
       "thresholds": {
         "alertM": 0.6,
@@ -473,9 +473,9 @@
     {
       "gaugeId": "3014402",
       "historyKey": "PANDAMARAN",
-      "retrievedAt": "2026-12-01T00:41:28.519Z",
+      "retrievedAt": "2026-12-01T08:39:02.070Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:40:00+08:00",
+      "observedAt": "2026-12-01T16:35:00+08:00",
       "levelM": null,
       "thresholds": {
         "alertM": 1.8,
@@ -486,10 +486,10 @@
     {
       "gaugeId": "2816443",
       "historyKey": "2816138_",
-      "retrievedAt": "2026-12-01T00:41:29.403Z",
+      "retrievedAt": "2026-12-01T08:39:02.701Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 4.29,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 4.07,
       "thresholds": {
         "alertM": 3.3,
         "warningM": 3.8,
@@ -499,10 +499,10 @@
     {
       "gaugeId": "2815480",
       "historyKey": "2815180_",
-      "retrievedAt": "2026-12-01T00:41:30.232Z",
+      "retrievedAt": "2026-12-01T08:39:03.147Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 0.98,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 1.24,
       "thresholds": {
         "alertM": 2.2,
         "warningM": 2.7,
@@ -512,10 +512,10 @@
     {
       "gaugeId": "2814401",
       "historyKey": "KGTELUKPULAI",
-      "retrievedAt": "2026-12-01T00:41:31.093Z",
+      "retrievedAt": "2026-12-01T08:39:03.680Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": -0.05,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": -0.48,
       "thresholds": {
         "alertM": 1.3,
         "warningM": 1.6,
@@ -525,10 +525,10 @@
     {
       "gaugeId": "2914401",
       "historyKey": "25939",
-      "retrievedAt": "2026-12-01T00:41:31.888Z",
+      "retrievedAt": "2026-12-01T08:39:04.332Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 0.76,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": -0.35,
       "thresholds": {
         "alertM": 3.5,
         "warningM": 4,
@@ -538,10 +538,10 @@
     {
       "gaugeId": "2615480",
       "historyKey": "2615180_",
-      "retrievedAt": "2026-12-01T00:41:32.864Z",
+      "retrievedAt": "2026-12-01T08:39:04.737Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 1.61,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 1.53,
       "thresholds": {
         "alertM": 2.8,
         "warningM": 3.3,
@@ -551,10 +551,10 @@
     {
       "gaugeId": "3411418",
       "historyKey": "PATGKARANG",
-      "retrievedAt": "2026-12-01T00:41:33.706Z",
+      "retrievedAt": "2026-12-01T08:39:05.187Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 0.89,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": -0.84,
       "thresholds": {
         "alertM": 2,
         "warningM": 2.2,
@@ -564,10 +564,10 @@
     {
       "gaugeId": "0200101WL",
       "historyKey": "27237",
-      "retrievedAt": "2026-12-01T00:41:34.526Z",
+      "retrievedAt": "2026-12-01T08:39:05.677Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 0.12,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": -0.59,
       "thresholds": {
         "alertM": 1,
         "warningM": 1.5,
@@ -577,10 +577,10 @@
     {
       "gaugeId": "3414421",
       "historyKey": "3414032_",
-      "retrievedAt": "2026-12-01T00:41:35.256Z",
+      "retrievedAt": "2026-12-01T08:39:06.198Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 4.98,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 4.96,
       "thresholds": {
         "alertM": 6.8,
         "warningM": 7.3,
@@ -590,10 +590,10 @@
     {
       "gaugeId": "3313445",
       "historyKey": "KGASAHAN",
-      "retrievedAt": "2026-12-01T00:41:35.692Z",
+      "retrievedAt": "2026-12-01T08:39:06.649Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 2.14,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 2.02,
       "thresholds": {
         "alertM": 3.22,
         "warningM": 3.38,
@@ -603,10 +603,10 @@
     {
       "gaugeId": "0210671WL",
       "historyKey": "27235",
-      "retrievedAt": "2026-12-01T00:41:36.471Z",
+      "retrievedAt": "2026-12-01T08:39:07.147Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 0.88,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 0.1,
       "thresholds": {
         "alertM": 1.75,
         "warningM": 2,
@@ -616,10 +616,10 @@
     {
       "gaugeId": "3312446",
       "historyKey": "25942",
-      "retrievedAt": "2026-12-01T00:41:36.946Z",
+      "retrievedAt": "2026-12-01T08:39:07.614Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:00:00+08:00",
-      "levelM": 1.7,
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "levelM": 0.01,
       "thresholds": {
         "alertM": 2.1,
         "warningM": 2.6,
@@ -629,10 +629,10 @@
     {
       "gaugeId": "3312447",
       "historyKey": "PASGYU1",
-      "retrievedAt": "2026-12-01T00:41:37.694Z",
+      "retrievedAt": "2026-12-01T08:39:08.140Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": -0.15,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": -0.6,
       "thresholds": {
         "alertM": 1.8,
         "warningM": 2,
@@ -642,10 +642,10 @@
     {
       "gaugeId": "3313470",
       "historyKey": "3313070_",
-      "retrievedAt": "2026-12-01T00:41:38.509Z",
+      "retrievedAt": "2026-12-01T08:39:08.635Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 2.98,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 2.91,
       "thresholds": {
         "alertM": 3.5,
         "warningM": 4,
@@ -655,10 +655,10 @@
     {
       "gaugeId": "0200111WL",
       "historyKey": "27236",
-      "retrievedAt": "2026-12-01T00:41:38.955Z",
+      "retrievedAt": "2026-12-01T08:39:09.023Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 2.11,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 2.1,
       "thresholds": {
         "alertM": 4,
         "warningM": 4.5,
@@ -668,10 +668,10 @@
     {
       "gaugeId": "3115180",
       "historyKey": "3115080_",
-      "retrievedAt": "2026-12-01T00:41:39.408Z",
+      "retrievedAt": "2026-12-01T08:39:09.484Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 18.42,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 19.66,
       "thresholds": {
         "alertM": 23.7,
         "warningM": 24.3,
@@ -681,10 +681,10 @@
     {
       "gaugeId": "0220291",
       "historyKey": "26039",
-      "retrievedAt": "2026-12-01T00:41:40.186Z",
+      "retrievedAt": "2026-12-01T08:39:09.949Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 5.86,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 6.58,
       "thresholds": {
         "alertM": 7.4,
         "warningM": 7.7,
@@ -694,10 +694,10 @@
     {
       "gaugeId": "3017445",
       "historyKey": "3017107_",
-      "retrievedAt": "2026-12-01T00:41:41.027Z",
+      "retrievedAt": "2026-12-01T08:39:10.406Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 36.15,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 36.47,
       "thresholds": {
         "alertM": 38.5,
         "warningM": 39,
@@ -707,10 +707,10 @@
     {
       "gaugeId": "3016402",
       "historyKey": "3016080_",
-      "retrievedAt": "2026-12-01T00:41:41.848Z",
+      "retrievedAt": "2026-12-01T08:39:10.848Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 10.15,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 10.67,
       "thresholds": {
         "alertM": 13,
         "warningM": 14,
@@ -720,10 +720,10 @@
     {
       "gaugeId": "3015436",
       "historyKey": "3015001_",
-      "retrievedAt": "2026-12-01T00:41:42.697Z",
+      "retrievedAt": "2026-12-01T08:39:11.321Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 5.06,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 5.37,
       "thresholds": {
         "alertM": 9,
         "warningM": 9.5,
@@ -733,10 +733,10 @@
     {
       "gaugeId": "3115403",
       "historyKey": "3115083_",
-      "retrievedAt": "2026-12-01T00:41:43.496Z",
+      "retrievedAt": "2026-12-01T08:39:11.776Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 14.15,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 15.01,
       "thresholds": {
         "alertM": 17,
         "warningM": 17.5,
@@ -746,10 +746,10 @@
     {
       "gaugeId": "3115404",
       "historyKey": "3115084_",
-      "retrievedAt": "2026-12-01T00:41:44.345Z",
+      "retrievedAt": "2026-12-01T08:39:12.223Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 14.47,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 18.39,
       "thresholds": {
         "alertM": 16.4,
         "warningM": 16.9,
@@ -759,10 +759,10 @@
     {
       "gaugeId": "3015490",
       "historyKey": "3015083_",
-      "retrievedAt": "2026-12-01T00:41:45.142Z",
+      "retrievedAt": "2026-12-01T08:39:12.657Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 3.82,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 5.12,
       "thresholds": {
         "alertM": 7.3,
         "warningM": 7.8,
@@ -772,10 +772,10 @@
     {
       "gaugeId": "3808401",
       "historyKey": "3808001_",
-      "retrievedAt": "2026-12-01T00:41:45.603Z",
+      "retrievedAt": "2026-12-01T08:39:13.131Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 0.21,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 0.27,
       "thresholds": {
         "alertM": 4.3,
         "warningM": 4.6,
@@ -785,10 +785,10 @@
     {
       "gaugeId": "3711402",
       "historyKey": "25943",
-      "retrievedAt": "2026-12-01T00:41:46.371Z",
+      "retrievedAt": "2026-12-01T08:39:13.607Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 0.54,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 0.96,
       "thresholds": {
         "alertM": 1.7,
         "warningM": 2,
@@ -798,10 +798,10 @@
     {
       "gaugeId": "2817403",
       "historyKey": "JENDERAMHILIR",
-      "retrievedAt": "2026-12-01T00:41:47.202Z",
+      "retrievedAt": "2026-12-01T08:39:14.105Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:30:00+08:00",
-      "levelM": 8.02,
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "levelM": 7.88,
       "thresholds": {
         "alertM": 10.4,
         "warningM": 10.7,
@@ -811,10 +811,10 @@
     {
       "gaugeId": "2817404",
       "historyKey": "25945",
-      "retrievedAt": "2026-12-01T00:41:48.074Z",
+      "retrievedAt": "2026-12-01T08:39:14.555Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 10.02,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 9.94,
       "thresholds": {
         "alertM": 11,
         "warningM": 12,
@@ -824,10 +824,10 @@
     {
       "gaugeId": "2717420",
       "historyKey": "TMNDESAMERPATI",
-      "retrievedAt": "2026-12-01T00:41:48.900Z",
+      "retrievedAt": "2026-12-01T08:39:15.049Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 9.27,
+      "observedAt": "2026-12-01T15:45:00+08:00",
+      "levelM": 9.64,
       "thresholds": {
         "alertM": 11.4,
         "warningM": 11.7,
@@ -837,10 +837,10 @@
     {
       "gaugeId": "2717401",
       "historyKey": "2717134_",
-      "retrievedAt": "2026-12-01T00:41:49.788Z",
+      "retrievedAt": "2026-12-01T08:39:15.480Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 7.24,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 7.46,
       "thresholds": {
         "alertM": 8.2,
         "warningM": 8.7,
@@ -850,10 +850,10 @@
     {
       "gaugeId": "2816480",
       "historyKey": "2816113_",
-      "retrievedAt": "2026-12-01T00:41:50.648Z",
+      "retrievedAt": "2026-12-01T08:39:15.923Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T02:00:00+08:00",
-      "levelM": 6.41,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 5.95,
       "thresholds": {
         "alertM": 7,
         "warningM": 8,
@@ -863,10 +863,10 @@
     {
       "gaugeId": "2816441",
       "historyKey": "2816041_",
-      "retrievedAt": "2026-12-01T00:41:51.492Z",
+      "retrievedAt": "2026-12-01T08:39:16.840Z",
       "sourceStatus": "read",
-      "observedAt": "2026-12-01T08:15:00+08:00",
-      "levelM": 5.76,
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "levelM": 5.37,
       "thresholds": {
         "alertM": 6.4,
         "warningM": 6.9,

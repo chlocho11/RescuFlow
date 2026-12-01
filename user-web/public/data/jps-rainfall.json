@@ -1,2660 +1,2460 @@
 {
   "schemaVersion": 1,
-  "retrievedAt": "2026-12-01T01:01:21.930Z",
-  "historicalSnapshot": {
-    "date": "2026-11-30",
-    "selection": "area-peak-one-hour",
-    "areas": [
-      {
-        "date": "2026-11-30",
-        "observedAt": "2026-11-30T09:20:00+08:00",
-        "selection": "peak-one-hour",
-        "area": "Klang",
-        "peak": {
-          "state": "SEL",
-          "historyKey": "DESAKEMUNING",
-          "name": "Taman Desa Kemuning",
-          "oneHourMm": 2
-        }
-      },
-      {
-        "date": "2026-11-30",
-        "observedAt": "2026-11-30T07:15:00+08:00",
-        "selection": "peak-one-hour",
-        "area": "Subang Jaya",
-        "peak": {
-          "state": "SEL",
-          "historyKey": "27896",
-          "name": "Taman Mayang (F2)",
-          "oneHourMm": 44
-        }
-      }
-    ]
-  },
+  "retrievedAt": "2026-12-01T08:38:44.720Z",
   "stations": [
     {
       "state": "SEL",
       "historyKey": "BTP",
-      "retrievedAt": "2026-12-01T00:55:05.041Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 11.5
     },
     {
       "state": "SEL",
       "historyKey": "BT10GOMBAK",
-      "retrievedAt": "2026-12-01T00:55:05.893Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 12.5
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28323",
-      "retrievedAt": "2026-12-01T00:55:06.298Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 12
-    },
-    {
-      "state": "SEL",
-      "historyKey": "BATUARANG",
-      "retrievedAt": "2026-12-01T00:55:06.743Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
+      "historyKey": "28323",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BATUARANG",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 21
+    },
+    {
+      "state": "SEL",
       "historyKey": "27907",
-      "retrievedAt": "2026-12-01T00:55:07.195Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 11
     },
     {
       "state": "SEL",
       "historyKey": "3216067_",
-      "retrievedAt": "2026-12-01T00:55:07.582Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27918",
-      "retrievedAt": "2026-12-01T00:55:07.948Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3117080_",
-      "retrievedAt": "2026-12-01T00:55:08.380Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "SEL",
       "historyKey": "28341",
-      "retrievedAt": "2026-12-01T00:55:08.822Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "3315038_",
-      "retrievedAt": "2026-12-01T00:55:09.365Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28334",
-      "retrievedAt": "2026-12-01T00:55:09.809Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
-    },
-    {
-      "state": "SEL",
-      "historyKey": "JLN27",
-      "retrievedAt": "2026-12-01T00:55:10.265Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28335",
-      "retrievedAt": "2026-12-01T00:55:10.628Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 6
     },
     {
       "state": "SEL",
-      "historyKey": "26557",
-      "retrievedAt": "2026-12-01T00:55:11.013Z",
+      "historyKey": "3315038_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 8.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28334",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "JLN27",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 6
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28335",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26557",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "SEL",
       "historyKey": "28340",
-      "retrievedAt": "2026-12-01T00:55:11.386Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 10.5
     },
     {
       "state": "SEL",
       "historyKey": "KMSB",
-      "retrievedAt": "2026-12-01T00:55:11.804Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 35.5
     },
     {
       "state": "SEL",
       "historyKey": "KGSETIA",
-      "retrievedAt": "2026-12-01T00:55:12.208Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 40
     },
     {
       "state": "SEL",
       "historyKey": "3117081_",
-      "retrievedAt": "2026-12-01T00:55:12.599Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "27454",
-      "retrievedAt": "2026-12-01T00:55:12.958Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "SEL",
       "historyKey": "RAWANGTIN",
-      "retrievedAt": "2026-12-01T00:55:13.420Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "SEL",
       "historyKey": "28329",
-      "retrievedAt": "2026-12-01T00:55:13.805Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "SEL",
       "historyKey": "28330",
-      "retrievedAt": "2026-12-01T00:55:14.281Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 6.5
     },
     {
       "state": "SEL",
       "historyKey": "28328",
-      "retrievedAt": "2026-12-01T00:55:14.841Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "3216066_",
-      "retrievedAt": "2026-12-01T00:55:15.755Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "28331",
-      "retrievedAt": "2026-12-01T00:55:16.352Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "BRAWANG",
-      "retrievedAt": "2026-12-01T00:55:16.961Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "TMNDESAKUNDANG",
-      "retrievedAt": "2026-12-01T00:55:17.619Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28327",
-      "retrievedAt": "2026-12-01T00:55:18.074Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "TGARINGU",
-      "retrievedAt": "2026-12-01T00:55:18.505Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28326",
-      "retrievedAt": "2026-12-01T00:55:18.953Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "3315042_",
-      "retrievedAt": "2026-12-01T00:55:19.419Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "27851",
-      "retrievedAt": "2026-12-01T00:55:19.822Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "SEL",
-      "historyKey": "BANDARRINCHING",
-      "retrievedAt": "2026-12-01T00:55:20.229Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1.5
-    },
-    {
-      "state": "SEL",
-      "historyKey": "3017082_",
-      "retrievedAt": "2026-12-01T00:55:20.616Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1.5
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28028",
-      "retrievedAt": "2026-12-01T00:55:20.980Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
-    },
-    {
-      "state": "SEL",
-      "historyKey": "3118104_",
-      "retrievedAt": "2026-12-01T00:55:21.391Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28372",
-      "retrievedAt": "2026-12-01T00:55:21.765Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0.5
     },
     {
       "state": "SEL",
-      "historyKey": "28371",
-      "retrievedAt": "2026-12-01T00:55:22.188Z",
+      "historyKey": "TMNDESAKUNDANG",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 19.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28327",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 5.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TGARINGU",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28326",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3315042_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27851",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "BANDARRINCHING",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3017082_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28028",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3118104_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28372",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28371",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28373",
-      "retrievedAt": "2026-12-01T00:55:22.635Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28032",
-      "retrievedAt": "2026-12-01T00:55:23.219Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "3119104_",
-      "retrievedAt": "2026-12-01T00:55:23.887Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27440",
-      "retrievedAt": "2026-12-01T00:55:24.280Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2918080_",
-      "retrievedAt": "2026-12-01T00:55:24.816Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "JPSHLGT",
-      "retrievedAt": "2026-12-01T00:55:25.230Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:20:00+08:00",
+      "oneHourMm": 5
     },
     {
       "state": "SEL",
       "historyKey": "27445",
-      "retrievedAt": "2026-12-01T00:55:25.612Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 31.5
     },
     {
       "state": "SEL",
       "historyKey": "KGBARUBALAKONG",
-      "retrievedAt": "2026-12-01T00:55:26.043Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 6
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27572",
-      "retrievedAt": "2026-12-01T00:55:26.412Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 7.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3117482_",
-      "retrievedAt": "2026-12-01T00:55:26.803Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "28378",
-      "retrievedAt": "2026-12-01T00:55:27.155Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27446",
-      "retrievedAt": "2026-12-01T00:55:27.604Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "3018103_",
-      "retrievedAt": "2026-12-01T00:55:27.990Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28029",
-      "retrievedAt": "2026-12-01T00:55:28.367Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28364",
-      "retrievedAt": "2026-12-01T00:55:28.789Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T04:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "26556",
-      "retrievedAt": "2026-12-01T00:55:29.171Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28375",
-      "retrievedAt": "2026-12-01T00:55:29.588Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "unavailable",
       "observedAt": null,
       "oneHourMm": null,
-      "reason": "Unexpected non-whitespace character after JSON at position 13 (line 3 column 12)"
+      "reason": "Station identity or observation timestamp unavailable"
     },
     {
       "state": "SEL",
       "historyKey": "3118103_",
-      "retrievedAt": "2026-12-01T00:55:29.982Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27443",
-      "retrievedAt": "2026-12-01T00:55:30.329Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 37
     },
     {
       "state": "SEL",
       "historyKey": "27568",
-      "retrievedAt": "2026-12-01T00:55:30.757Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "2817180_",
-      "retrievedAt": "2026-12-01T00:55:31.386Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27570",
-      "retrievedAt": "2026-12-01T00:55:32.079Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2917112_",
-      "retrievedAt": "2026-12-01T00:55:32.531Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27563",
-      "retrievedAt": "2026-12-01T00:55:32.904Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2918106_",
-      "retrievedAt": "2026-12-01T00:55:33.437Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "SGKANTANKAJANG",
-      "retrievedAt": "2026-12-01T00:55:33.814Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27569",
-      "retrievedAt": "2026-12-01T00:55:34.197Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27448",
-      "retrievedAt": "2026-12-01T00:55:34.772Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "TMNTTDIGROVEKAJANG",
-      "retrievedAt": "2026-12-01T00:55:35.252Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "TMNWESTCOUNTRYKAJANG",
-      "retrievedAt": "2026-12-01T00:55:35.641Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 16
     },
     {
       "state": "SEL",
       "historyKey": "3218101_",
-      "retrievedAt": "2026-12-01T00:55:36.113Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28026",
-      "retrievedAt": "2026-12-01T00:55:36.682Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "Historical station identity mismatch"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27575",
-      "retrievedAt": "2026-12-01T00:55:37.198Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 18
     },
     {
       "state": "SEL",
       "historyKey": "3516025_",
-      "retrievedAt": "2026-12-01T00:55:37.678Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3416027_",
-      "retrievedAt": "2026-12-01T00:55:38.111Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3717101_",
-      "retrievedAt": "2026-12-01T00:55:38.491Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27926",
-      "retrievedAt": "2026-12-01T00:55:38.890Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28387",
-      "retrievedAt": "2026-12-01T00:55:39.429Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "FELDAGEDANGSA",
-      "retrievedAt": "2026-12-01T00:55:40.078Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "25551",
-      "retrievedAt": "2026-12-01T00:55:40.474Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 2
     },
     {
       "state": "SEL",
       "historyKey": "27808",
-      "retrievedAt": "2026-12-01T00:55:40.832Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "3813001_",
-      "retrievedAt": "2026-12-01T00:55:41.318Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 3.5
     },
     {
       "state": "SEL",
       "historyKey": "28006",
-      "retrievedAt": "2026-12-01T00:55:41.698Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "3516026_",
-      "retrievedAt": "2026-12-01T00:55:42.140Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3517022_",
-      "retrievedAt": "2026-12-01T00:55:42.573Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28386",
-      "retrievedAt": "2026-12-01T00:55:43.073Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27861",
-      "retrievedAt": "2026-12-01T00:55:43.537Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3714080_",
-      "retrievedAt": "2026-12-01T00:55:43.990Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3315040_",
-      "retrievedAt": "2026-12-01T00:55:44.432Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "3415001_",
-      "retrievedAt": "2026-12-01T00:55:44.858Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28024",
-      "retrievedAt": "2026-12-01T00:55:45.330Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "KOMPLEKSPEGHULUULUBERNAM",
-      "retrievedAt": "2026-12-01T00:55:45.864Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28389",
-      "retrievedAt": "2026-12-01T00:55:46.264Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3516022_",
-      "retrievedAt": "2026-12-01T00:55:46.688Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28385",
-      "retrievedAt": "2026-12-01T00:55:47.075Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3316029_",
-      "retrievedAt": "2026-12-01T00:55:47.530Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3615003_",
-      "retrievedAt": "2026-12-01T00:55:47.930Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27920",
-      "retrievedAt": "2026-12-01T00:55:48.387Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3416001_",
-      "retrievedAt": "2026-12-01T00:55:48.857Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3014080_",
-      "retrievedAt": "2026-12-01T00:55:49.248Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 58
     },
     {
       "state": "SEL",
       "historyKey": "27928",
-      "retrievedAt": "2026-12-01T00:55:49.740Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T09:20:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 63
     },
     {
       "state": "SEL",
       "historyKey": "JLNBENTENGKAPAR",
-      "retrievedAt": "2026-12-01T00:55:50.201Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 20.5
     },
     {
       "state": "SEL",
       "historyKey": "KGDELEK",
-      "retrievedAt": "2026-12-01T00:55:50.607Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 7
     },
     {
       "state": "SEL",
       "historyKey": "27946",
-      "retrievedAt": "2026-12-01T00:55:51.010Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T09:20:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 23.5
     },
     {
       "state": "SEL",
       "historyKey": "27233",
-      "retrievedAt": "2026-12-01T00:55:51.461Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 18.5
     },
     {
       "state": "SEL",
       "historyKey": "26558",
-      "retrievedAt": "2026-12-01T00:55:51.867Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "KGRANTAUPANJANG",
-      "retrievedAt": "2026-12-01T00:55:52.257Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 26
     },
     {
       "state": "SEL",
       "historyKey": "27234",
-      "retrievedAt": "2026-12-01T00:55:52.682Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 50.5
     },
     {
       "state": "SEL",
       "historyKey": "PANDAMARAN",
-      "retrievedAt": "2026-12-01T00:55:53.067Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28397",
-      "retrievedAt": "2026-12-01T00:55:53.453Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T09:20:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "PEKANMERU",
-      "retrievedAt": "2026-12-01T00:55:54.178Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "SELATMUARA",
-      "retrievedAt": "2026-12-01T00:55:54.559Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "28043",
-      "retrievedAt": "2026-12-01T00:55:54.973Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T09:20:00+08:00",
-      "oneHourMm": 1,
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "27948",
-      "retrievedAt": "2026-12-01T00:55:55.427Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T09:20:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "2414401_",
-      "retrievedAt": "2026-12-01T00:55:55.931Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "SMKRAJALUMU",
-      "retrievedAt": "2026-12-01T00:55:56.306Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "DESAKEMUNING",
-      "retrievedAt": "2026-12-01T00:55:56.707Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T09:20:00+08:00",
-      "oneHourMm": 2,
-      "historicalArea": "Klang",
-      "historicalPeak": true
-    },
-    {
-      "state": "SEL",
-      "historyKey": "26038",
-      "retrievedAt": "2026-12-01T00:55:57.112Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "3015084_",
-      "retrievedAt": "2026-12-01T00:55:57.587Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "TELOKGONG",
-      "retrievedAt": "2026-12-01T00:55:57.991Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "3015089_",
-      "retrievedAt": "2026-12-01T00:55:58.387Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Klang",
-      "historicalPeak": false
-    },
-    {
-      "state": "SEL",
-      "historyKey": "27453",
-      "retrievedAt": "2026-12-01T00:55:58.822Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
-      "historyKey": "2813401_",
-      "retrievedAt": "2026-12-01T00:55:59.327Z",
+      "historyKey": "28397",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 14.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "PEKANMERU",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 36.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SELATMUARA",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28043",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 74
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27948",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 33.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2414401_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 15
+    },
+    {
+      "state": "SEL",
+      "historyKey": "SMKRAJALUMU",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 9
+    },
+    {
+      "state": "SEL",
+      "historyKey": "DESAKEMUNING",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 39.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "26038",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 11
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015084_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 24.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "TELOKGONG",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "3015089_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 73
+    },
+    {
+      "state": "SEL",
+      "historyKey": "27453",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "SEL",
+      "historyKey": "2813401_",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2816138_",
-      "retrievedAt": "2026-12-01T00:55:59.780Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27916",
-      "retrievedAt": "2026-12-01T00:56:00.123Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T15:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28407",
-      "retrievedAt": "2026-12-01T00:56:00.519Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2815180_",
-      "retrievedAt": "2026-12-01T00:56:00.982Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27914",
-      "retrievedAt": "2026-12-01T00:56:01.377Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2615180_",
-      "retrievedAt": "2026-12-01T00:56:01.828Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28409",
-      "retrievedAt": "2026-12-01T00:56:02.189Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27452",
-      "retrievedAt": "2026-12-01T00:56:02.606Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "LDGWEST",
-      "retrievedAt": "2026-12-01T00:56:03.041Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "KGTELUKPULAI",
-      "retrievedAt": "2026-12-01T00:56:03.427Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PEKANBANTING",
-      "retrievedAt": "2026-12-01T00:56:03.819Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27444",
-      "retrievedAt": "2026-12-01T00:56:04.202Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "unavailable",
       "observedAt": null,
       "oneHourMm": null,
-      "reason": "Unexpected non-whitespace character after JSON at position 13 (line 3 column 12)"
+      "reason": "Station identity or observation timestamp unavailable"
     },
     {
       "state": "SEL",
       "historyKey": "KELANANG",
-      "retrievedAt": "2026-12-01T00:56:04.595Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "25939",
-      "retrievedAt": "2026-12-01T00:56:04.988Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27917",
-      "retrievedAt": "2026-12-01T00:56:05.370Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28410",
-      "retrievedAt": "2026-12-01T00:56:05.807Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "unavailable",
       "observedAt": null,
       "oneHourMm": null,
-      "reason": "Unexpected non-whitespace character after JSON at position 13 (line 3 column 12)"
+      "reason": "Station identity or observation timestamp unavailable"
     },
     {
       "state": "SEL",
       "historyKey": "SGKELAMBU",
-      "retrievedAt": "2026-12-01T00:56:06.203Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "IBUBKLSGTENGI",
-      "retrievedAt": "2026-12-01T00:56:06.709Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28417",
-      "retrievedAt": "2026-12-01T00:56:07.065Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T15:00:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28418",
-      "retrievedAt": "2026-12-01T00:56:07.453Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "KGASAHAN",
-      "retrievedAt": "2026-12-01T00:56:07.833Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 4
     },
     {
       "state": "SEL",
       "historyKey": "27904",
-      "retrievedAt": "2026-12-01T00:56:08.223Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 4
     },
     {
       "state": "SEL",
       "historyKey": "27236",
-      "retrievedAt": "2026-12-01T00:56:08.626Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 11.5
     },
     {
       "state": "SEL",
       "historyKey": "27235",
-      "retrievedAt": "2026-12-01T00:56:09.021Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 5
     },
     {
       "state": "SEL",
       "historyKey": "28419",
-      "retrievedAt": "2026-12-01T00:56:09.392Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "LDGBRAUNSTON",
-      "retrievedAt": "2026-12-01T00:56:09.880Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T15:45:00+08:00",
+      "oneHourMm": 3.5
     },
     {
       "state": "SEL",
       "historyKey": "LDGELMINA",
-      "retrievedAt": "2026-12-01T00:56:10.259Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 25.5
     },
     {
       "state": "SEL",
       "historyKey": "LDGSGBULOH",
-      "retrievedAt": "2026-12-01T00:56:10.611Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PATGKARANG",
-      "retrievedAt": "2026-12-01T00:56:10.980Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PASGYU1",
-      "retrievedAt": "2026-12-01T00:56:11.383Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 8.5
     },
     {
       "state": "SEL",
       "historyKey": "PRT1SB",
-      "retrievedAt": "2026-12-01T00:56:11.757Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28412",
-      "retrievedAt": "2026-12-01T00:56:12.146Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "3313070_",
-      "retrievedAt": "2026-12-01T00:56:12.566Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "28041",
-      "retrievedAt": "2026-12-01T00:56:13.008Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "28415",
-      "retrievedAt": "2026-12-01T00:56:13.437Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 11
     },
     {
       "state": "SEL",
       "historyKey": "28414",
-      "retrievedAt": "2026-12-01T00:56:13.870Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28038",
-      "retrievedAt": "2026-12-01T00:56:14.306Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "SEL",
       "historyKey": "3414032_",
-      "retrievedAt": "2026-12-01T00:56:14.713Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 8.5
     },
     {
       "state": "SEL",
       "historyKey": "RPJS",
-      "retrievedAt": "2026-12-01T00:56:15.126Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 27.5
     },
     {
       "state": "SEL",
       "historyKey": "28416",
-      "retrievedAt": "2026-12-01T00:56:15.546Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "STORJPSTGKARANG",
-      "retrievedAt": "2026-12-01T00:56:16.360Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:00:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27903",
-      "retrievedAt": "2026-12-01T00:56:16.742Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "unavailable",
       "observedAt": null,
       "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "reason": "Station identity or observation timestamp unavailable"
     },
     {
       "state": "SEL",
       "historyKey": "3312046_",
-      "retrievedAt": "2026-12-01T00:56:17.142Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "2915118_",
-      "retrievedAt": "2026-12-01T00:56:17.511Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 16.5
     },
     {
       "state": "SEL",
       "historyKey": "27400",
-      "retrievedAt": "2026-12-01T00:56:17.882Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 8.5
     },
     {
       "state": "SEL",
       "historyKey": "3015087_",
-      "retrievedAt": "2026-12-01T00:56:18.298Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 28.5
     },
     {
       "state": "SEL",
       "historyKey": "28044",
-      "retrievedAt": "2026-12-01T00:56:18.677Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 21
     },
     {
       "state": "SEL",
       "historyKey": "28425",
-      "retrievedAt": "2026-12-01T00:56:19.172Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 44.5
     },
     {
       "state": "SEL",
       "historyKey": "28428",
-      "retrievedAt": "2026-12-01T00:56:19.596Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 25
     },
     {
       "state": "SEL",
       "historyKey": "27859",
-      "retrievedAt": "2026-12-01T00:56:20.033Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 38.5
     },
     {
       "state": "SEL",
       "historyKey": "3114087_",
-      "retrievedAt": "2026-12-01T00:56:20.487Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 45
     },
     {
       "state": "SEL",
       "historyKey": "3015440_",
-      "retrievedAt": "2026-12-01T00:56:20.893Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 3
     },
     {
       "state": "SEL",
       "historyKey": "3016077_",
-      "retrievedAt": "2026-12-01T00:56:21.268Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 7.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 4
     },
     {
       "state": "SEL",
       "historyKey": "27901",
-      "retrievedAt": "2026-12-01T00:56:21.699Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 9.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 5.5
     },
     {
       "state": "SEL",
       "historyKey": "27879",
-      "retrievedAt": "2026-12-01T00:56:22.127Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 7
     },
     {
       "state": "SEL",
       "historyKey": "27399",
-      "retrievedAt": "2026-12-01T00:56:22.583Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 67.5
     },
     {
       "state": "SEL",
       "historyKey": "27397",
-      "retrievedAt": "2026-12-01T00:56:22.962Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 88
     },
     {
       "state": "SEL",
       "historyKey": "26039",
-      "retrievedAt": "2026-12-01T00:56:23.366Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 47.5
     },
     {
       "state": "SEL",
       "historyKey": "3016080_",
-      "retrievedAt": "2026-12-01T00:56:23.747Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 16
     },
     {
       "state": "SEL",
       "historyKey": "27900",
-      "retrievedAt": "2026-12-01T00:56:24.129Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 16.5
     },
     {
       "state": "SEL",
       "historyKey": "3115084_",
-      "retrievedAt": "2026-12-01T00:56:24.556Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 69
     },
     {
       "state": "SEL",
       "historyKey": "28427",
-      "retrievedAt": "2026-12-01T00:56:25.118Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 6.5
     },
     {
       "state": "SEL",
       "historyKey": "KOTADAMANSARA",
-      "retrievedAt": "2026-12-01T00:56:25.519Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 43
     },
     {
       "state": "SEL",
       "historyKey": "3115080_",
-      "retrievedAt": "2026-12-01T00:56:25.924Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 36.5
     },
     {
       "state": "SEL",
       "historyKey": "3015001_",
-      "retrievedAt": "2026-12-01T00:56:26.386Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 4
     },
     {
       "state": "SEL",
       "historyKey": "27880",
-      "retrievedAt": "2026-12-01T00:56:26.849Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 12
     },
     {
       "state": "SEL",
       "historyKey": "3017107_",
-      "retrievedAt": "2026-12-01T00:56:27.250Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 6,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27865",
-      "retrievedAt": "2026-12-01T00:56:27.679Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 18
     },
     {
       "state": "SEL",
       "historyKey": "28426",
-      "retrievedAt": "2026-12-01T00:56:28.402Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant",
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T02:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27395",
-      "retrievedAt": "2026-12-01T00:56:28.800Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 18
     },
     {
       "state": "SEL",
       "historyKey": "27232",
-      "retrievedAt": "2026-12-01T00:56:29.192Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 12,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:00:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "SEL",
       "historyKey": "SURAUALSYAKIRIN",
-      "retrievedAt": "2026-12-01T00:56:29.571Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:10:00+08:00",
+      "oneHourMm": 45
     },
     {
       "state": "SEL",
       "historyKey": "27401",
-      "retrievedAt": "2026-12-01T00:56:30.000Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 16.5
     },
     {
       "state": "SEL",
       "historyKey": "TAMANBOTANI",
-      "retrievedAt": "2026-12-01T00:56:30.399Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 79
     },
     {
       "state": "SEL",
       "historyKey": "27874",
-      "retrievedAt": "2026-12-01T00:56:30.761Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 15.5
     },
     {
       "state": "SEL",
       "historyKey": "3115083_",
-      "retrievedAt": "2026-12-01T00:56:31.159Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 13.5,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 23
     },
     {
       "state": "SEL",
       "historyKey": "27896",
-      "retrievedAt": "2026-12-01T00:56:31.529Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 44,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": true
+      "observedAt": "2026-12-01T15:45:00+08:00",
+      "oneHourMm": 2
     },
     {
       "state": "SEL",
       "historyKey": "28431",
-      "retrievedAt": "2026-12-01T00:56:31.948Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 13
     },
     {
       "state": "SEL",
       "historyKey": "3015083_",
-      "retrievedAt": "2026-12-01T00:56:32.401Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 28.5
     },
     {
       "state": "SEL",
       "historyKey": "USJ1",
-      "retrievedAt": "2026-12-01T00:56:32.798Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27877",
-      "retrievedAt": "2026-12-01T00:56:33.176Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3,
-      "historicalArea": "Subang Jaya",
-      "historicalPeak": false
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 2.5
     },
     {
       "state": "SEL",
       "historyKey": "BGNNKOMAR",
-      "retrievedAt": "2026-12-01T00:56:33.622Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "FDCSEKINCHAN",
-      "retrievedAt": "2026-12-01T00:56:34.037Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "ILDASSGAIRTAWAR",
-      "retrievedAt": "2026-12-01T00:56:34.447Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28017",
-      "retrievedAt": "2026-12-01T00:56:34.857Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "KGBELIA2SGPANJANG",
-      "retrievedAt": "2026-12-01T00:56:35.269Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 14
     },
     {
       "state": "SEL",
       "historyKey": "28022",
-      "retrievedAt": "2026-12-01T00:56:35.639Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "PASGNIPAH",
-      "retrievedAt": "2026-12-01T00:56:36.054Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T10:00:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28433",
-      "retrievedAt": "2026-12-01T00:56:36.412Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PARIT1SGBESAR",
-      "retrievedAt": "2026-12-01T00:56:36.842Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:00:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PEKANSABAKBERNAM",
-      "retrievedAt": "2026-12-01T00:56:37.361Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28020",
-      "retrievedAt": "2026-12-01T00:56:37.766Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "28012",
-      "retrievedAt": "2026-12-01T00:56:38.166Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
-    },
-    {
-      "state": "SEL",
-      "historyKey": "25943",
-      "retrievedAt": "2026-12-01T00:56:38.537Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
-      "historyKey": "28014",
-      "retrievedAt": "2026-12-01T00:56:38.934Z",
+      "historyKey": "25943",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 7.5
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28014",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "3808001_",
-      "retrievedAt": "2026-12-01T00:56:39.481Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28432",
-      "retrievedAt": "2026-12-01T00:56:39.873Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "SGBURUNGSGBESAR",
-      "retrievedAt": "2026-12-01T00:56:40.317Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "TALIAIR9",
-      "retrievedAt": "2026-12-01T00:56:40.671Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28015",
-      "retrievedAt": "2026-12-01T00:56:41.069Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "BLALANG",
-      "retrievedAt": "2026-12-01T00:56:41.503Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2816041_",
-      "retrievedAt": "2026-12-01T00:56:41.886Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27778",
-      "retrievedAt": "2026-12-01T00:56:42.250Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28463",
-      "retrievedAt": "2026-12-01T00:56:42.664Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
-    },
-    {
-      "state": "SEL",
-      "historyKey": "JENDERAMHILIR",
-      "retrievedAt": "2026-12-01T00:56:43.077Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 5
-    },
-    {
-      "state": "SEL",
-      "historyKey": "25945",
-      "retrievedAt": "2026-12-01T00:56:43.466Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 1
     },
     {
       "state": "SEL",
-      "historyKey": "28031",
-      "retrievedAt": "2026-12-01T00:56:43.842Z",
+      "historyKey": "JENDERAMHILIR",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "25945",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "SEL",
+      "historyKey": "28031",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2816113_",
-      "retrievedAt": "2026-12-01T00:56:44.207Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "2717134_",
-      "retrievedAt": "2026-12-01T00:56:44.590Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28467",
-      "retrievedAt": "2026-12-01T00:56:44.968Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "KTSGMERAB",
-      "retrievedAt": "2026-12-01T00:56:45.406Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 10.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 23
     },
     {
       "state": "SEL",
       "historyKey": "27441",
-      "retrievedAt": "2026-12-01T00:56:45.775Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 21.5
     },
     {
       "state": "SEL",
       "historyKey": "28468",
-      "retrievedAt": "2026-12-01T00:56:46.192Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "LDGBUTE",
-      "retrievedAt": "2026-12-01T00:56:46.603Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "28461",
-      "retrievedAt": "2026-12-01T00:56:46.967Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PASGPELEK",
-      "retrievedAt": "2026-12-01T00:56:47.352Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "unavailable",
       "observedAt": null,
       "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "reason": "Station identity or observation timestamp unavailable"
     },
     {
       "state": "SEL",
       "historyKey": "28462",
-      "retrievedAt": "2026-12-01T00:56:47.699Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "TGRHU",
-      "retrievedAt": "2026-12-01T00:56:48.096Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "PULAUMERANTI",
-      "retrievedAt": "2026-12-01T00:56:48.462Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:15:00+08:00",
       "oneHourMm": 0.5
     },
     {
       "state": "SEL",
       "historyKey": "PUNCAKNIAGA",
-      "retrievedAt": "2026-12-01T00:56:48.821Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "SEL",
       "historyKey": "27777",
-      "retrievedAt": "2026-12-01T00:56:49.202Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 2
     },
     {
       "state": "SEL",
       "historyKey": "28464",
-      "retrievedAt": "2026-12-01T00:56:49.651Z",
+      "retrievedAt": "2026-12-01T08:38:44.833Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "WLH",
       "historyKey": "3317004_",
-      "retrievedAt": "2026-12-01T00:56:50.097Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "WLH",
       "historyKey": "3217002_",
-      "retrievedAt": "2026-12-01T00:56:50.504Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 12
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "WLH",
       "historyKey": "27370",
-      "retrievedAt": "2026-12-01T00:56:51.019Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 7.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "27371",
-      "retrievedAt": "2026-12-01T00:56:51.432Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "3117180_",
-      "retrievedAt": "2026-12-01T00:56:51.838Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "3216001_",
-      "retrievedAt": "2026-12-01T00:56:52.232Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "3217117_",
-      "retrievedAt": "2026-12-01T00:56:52.650Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "3117003_",
-      "retrievedAt": "2026-12-01T00:56:53.054Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 11
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26416",
-      "retrievedAt": "2026-12-01T00:56:53.464Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "WLH",
-      "historyKey": "26413",
-      "retrievedAt": "2026-12-01T00:56:53.868Z",
+      "historyKey": "26416",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 8.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26413",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T15:45:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "26507",
-      "retrievedAt": "2026-12-01T00:56:54.276Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "26511",
-      "retrievedAt": "2026-12-01T00:56:54.701Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 10.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
     },
     {
       "state": "WLH",
       "historyKey": "26521",
-      "retrievedAt": "2026-12-01T00:56:55.099Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "WLH",
       "historyKey": "26524",
-      "retrievedAt": "2026-12-01T00:56:55.500Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 13.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
     },
     {
       "state": "WLH",
       "historyKey": "26526",
-      "retrievedAt": "2026-12-01T00:56:55.877Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "26350",
-      "retrievedAt": "2026-12-01T00:56:56.291Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "WLH",
       "historyKey": "26410",
-      "retrievedAt": "2026-12-01T00:56:56.678Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 15.5
     },
     {
       "state": "WLH",
       "historyKey": "26532",
-      "retrievedAt": "2026-12-01T00:56:57.115Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3016002_",
-      "retrievedAt": "2026-12-01T00:56:57.494Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26519",
-      "retrievedAt": "2026-12-01T00:56:57.884Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26523",
-      "retrievedAt": "2026-12-01T00:56:58.732Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 9.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26528",
-      "retrievedAt": "2026-12-01T00:56:59.144Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3117403_",
-      "retrievedAt": "2026-12-01T00:56:59.590Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3117070_",
-      "retrievedAt": "2026-12-01T00:56:59.987Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26531",
-      "retrievedAt": "2026-12-01T00:57:00.388Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3116004_",
-      "retrievedAt": "2026-12-01T00:57:00.762Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 8
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26502",
-      "retrievedAt": "2026-12-01T00:57:01.200Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 7.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3117005_",
-      "retrievedAt": "2026-12-01T00:57:01.644Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "BTU10_",
-      "retrievedAt": "2026-12-01T00:57:02.116Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26497",
-      "retrievedAt": "2026-12-01T00:57:02.536Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 10
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26529",
-      "retrievedAt": "2026-12-01T00:57:02.983Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 10
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26506",
-      "retrievedAt": "2026-12-01T00:57:03.433Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 9
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26403",
-      "retrievedAt": "2026-12-01T00:57:03.887Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 7.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26509",
-      "retrievedAt": "2026-12-01T00:57:04.318Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26414",
-      "retrievedAt": "2026-12-01T00:57:04.794Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 13.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3117006_",
-      "retrievedAt": "2026-12-01T00:57:05.255Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 3.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26424",
-      "retrievedAt": "2026-12-01T00:57:05.798Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3116006_",
-      "retrievedAt": "2026-12-01T00:57:06.243Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26512",
-      "retrievedAt": "2026-12-01T00:57:06.723Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3116074_",
-      "retrievedAt": "2026-12-01T00:57:11.043Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 14
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26508",
-      "retrievedAt": "2026-12-01T00:57:11.497Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 14.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26415",
-      "retrievedAt": "2026-12-01T00:57:11.908Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 10
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26514",
-      "retrievedAt": "2026-12-01T00:57:12.351Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3114005_",
-      "retrievedAt": "2026-12-01T00:57:12.771Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26517",
-      "retrievedAt": "2026-12-01T00:57:13.308Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 4
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26353",
-      "retrievedAt": "2026-12-01T00:57:13.908Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 11
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26522",
-      "retrievedAt": "2026-12-01T00:57:14.353Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 1.5
     },
     {
       "state": "WLH",
-      "historyKey": "26382",
-      "retrievedAt": "2026-12-01T00:57:14.768Z",
+      "historyKey": "3016002_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 10
     },
     {
       "state": "WLH",
-      "historyKey": "26393",
-      "retrievedAt": "2026-12-01T00:57:15.167Z",
+      "historyKey": "26519",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 17.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26523",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 1
     },
     {
       "state": "WLH",
-      "historyKey": "26396",
-      "retrievedAt": "2026-12-01T00:57:15.634Z",
-      "sourceStatus": "unavailable",
-      "observedAt": null,
-      "oneHourMm": null,
-      "reason": "No valid observation at the selected historical instant"
+      "historyKey": "26528",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "WLH",
-      "historyKey": "26425",
-      "retrievedAt": "2026-12-01T00:57:16.010Z",
+      "historyKey": "3117403_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 0
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
     },
     {
       "state": "WLH",
-      "historyKey": "26371",
-      "retrievedAt": "2026-12-01T00:57:16.427Z",
+      "historyKey": "3117070_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 14.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26385",
-      "retrievedAt": "2026-12-01T00:57:16.903Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26513",
-      "retrievedAt": "2026-12-01T00:57:17.328Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26352",
-      "retrievedAt": "2026-12-01T00:57:17.718Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 5.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26516",
-      "retrievedAt": "2026-12-01T00:57:18.106Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
       "oneHourMm": 0.5
     },
     {
       "state": "WLH",
-      "historyKey": "26405",
-      "retrievedAt": "2026-12-01T00:57:18.528Z",
+      "historyKey": "26531",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "26525",
-      "retrievedAt": "2026-12-01T00:57:18.959Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 7.5
-    },
-    {
-      "state": "WLH",
-      "historyKey": "3216007_",
-      "retrievedAt": "2026-12-01T00:57:19.385Z",
-      "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T07:45:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "WLH",
-      "historyKey": "26527",
-      "retrievedAt": "2026-12-01T00:57:19.814Z",
+      "historyKey": "3116004_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 2
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26502",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117005_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 2.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "BTU10_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T15:45:00+08:00",
+      "oneHourMm": 21
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26497",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26529",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26506",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26403",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 7
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26509",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26414",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 3
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3117006_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26424",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 6
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3116006_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 15.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26512",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 16.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3116074_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26508",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26415",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26514",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3114005_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26517",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26353",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 3
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26522",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26382",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26393",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 9.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26396",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "unavailable",
+      "observedAt": null,
+      "oneHourMm": null,
+      "reason": "Station identity or observation timestamp unavailable"
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26425",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 8.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26371",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26385",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26513",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 2.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26352",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 2.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26516",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:15:00+08:00",
+      "oneHourMm": 11
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26405",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 1
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26525",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 3
+    },
+    {
+      "state": "WLH",
+      "historyKey": "3216007_",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 5.5
+    },
+    {
+      "state": "WLH",
+      "historyKey": "26527",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
+      "sourceStatus": "read",
+      "observedAt": "2026-12-01T15:00:00+08:00",
       "oneHourMm": 0
     },
     {
       "state": "WLH",
       "historyKey": "26388",
-      "retrievedAt": "2026-12-01T00:57:20.215Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 14.5
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 0.5
     },
     {
       "state": "WLH",
       "historyKey": "26421",
-      "retrievedAt": "2026-12-01T00:57:20.651Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 2
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 4
     },
     {
       "state": "WLH",
       "historyKey": "26384",
-      "retrievedAt": "2026-12-01T00:57:21.082Z",
+      "retrievedAt": "2026-12-01T08:38:45.238Z",
       "sourceStatus": "read",
-      "observedAt": "2026-11-30T07:15:00+08:00",
-      "oneHourMm": 1
+      "observedAt": "2026-12-01T16:30:00+08:00",
+      "oneHourMm": 7.5
     }
   ]
 }

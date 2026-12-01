@@ -27,6 +27,7 @@ import { UpdatedAt } from '../data/UpdatedAt';
 import { radarZoom } from "./rainViewer";
 import { useRainRadar } from "./useRainRadar";
 import { animateMapReload } from "./animateMapReload";
+import { monitoringUpdatedEvent, refreshMonitoring, useMonitoringRefresh } from '../data/monitoringRefresh';
 import { ForecastPlayback } from './ForecastPlayback';
 import type { RainForecastController, RainForecastState } from './rainForecast';
 
@@ -145,6 +146,12 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const [allWater, setAllWater] = useState(false);
   const [stationArea, setStationArea] = useState<HomeArea>(area);
   const [refreshing, setRefreshing] = useState(false);
+  const monitoring = useMonitoringRefresh();
+  useEffect(() => {
+    const reload = () => setRetry(value => value + 1);
+    window.addEventListener(monitoringUpdatedEvent, reload);
+    return () => window.removeEventListener(monitoringUpdatedEvent, reload);
+  }, []);
   const openedRecord = useRef(false);
   const [shelterArea, setShelterArea] = useState("all");
 
@@ -487,9 +494,16 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
-        <button className="map-panel-reload" type="button" aria-label="Reload map information" aria-busy={refreshing} disabled={refreshing} onClick={event => { animateMapReload(event.currentTarget); setError(false); setRetry(value => value + 1); }}><RefreshCw size={18} aria-hidden="true" /></button>
+        <button className="map-panel-reload" type="button" aria-label="Reload map information" aria-busy={refreshing || monitoring.busy} aria-disabled={refreshing || monitoring.busy} onClick={event => {
+          if (refreshing || monitoring.busy) return;
+          animateMapReload(event.currentTarget);
+          if (dataSource === citizenMapSource && (category === 'station' || category === 'rainfall')) {
+            void refreshMonitoring().catch(() => {});
+          } else { setError(false); setRetry(value => value + 1); }
+        }}><RefreshCw size={18} aria-hidden="true" /></button>
       </div>
       <span className="ios-visually-hidden" role="status">{refreshing && retry > 0 ? "Refreshing map information…" : ""}</span>
+      {(category === 'station' || category === 'rainfall') && monitoring.message && <p className="map-monitoring-refresh-status" role="status">{monitoring.message}</p>}
 
       {sheet.type === "list" ? <>
         {category === "shelter" && <div className="shelter-area-options" role="group" aria-label="Shelter area">

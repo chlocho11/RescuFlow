@@ -14,3 +14,6 @@
 **/.venv/
 **/__pycache__/
 **/.pytest_cache/
+
+# Immutable local monitoring generations; current build assets are exported by Vite.
+scripts/.monitoring-snapshots/

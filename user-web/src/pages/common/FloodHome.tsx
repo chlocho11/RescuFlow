@@ -20,6 +20,8 @@ import { UpdatedAt } from '../../components/data/UpdatedAt';
 import { FavouritePlacesButton } from "../../components/navigation/FavouritePlacesButton";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { QuickAccess } from "../../components/navigation/QuickAccess";
+import { PullToRefresh } from '../../components/data/PullToRefresh';
+import { monitoringRefreshSnapshot, refreshMonitoring } from '../../components/data/monitoringRefresh';
 
 const timeFormat = new Intl.DateTimeFormat("en-MY", {
   day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur",
@@ -75,7 +77,13 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     : warning?.title ?? (!official.feed ? "Checking official warnings…" :
     official.feed.status === "ready" ? "No active official warnings" :
     official.feed.status === "stale" ? "Warning data is out of date" : "Official warnings unavailable");
-  return <div className="home-page">
+  return <PullToRefresh className="home-page" onRefresh={async () => {
+    await refreshMonitoring();
+    setAttempt(value => value + 1);
+    forecast.retry?.();
+    official.retry();
+    return monitoringRefreshSnapshot().message;
+  }}>
     <h1 className="home-page-title">Home</h1>
     {controls}
     {showLocationForecast && <section className="home-observed-panel" data-weather-scene={scene} data-daylight={daylight} aria-label="Measured flood conditions">
@@ -170,5 +178,5 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>}
 
     {liveWarnings && <HomeWarnings area={area} currentFeed={official.feed} favourites={official.favourites} onRetry={official.retry} />}
-  </div>;
+  </PullToRefresh>;
 }

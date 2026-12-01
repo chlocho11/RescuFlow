@@ -11,6 +11,7 @@ import { notificationTime } from './notificationData';
 import { loadOfficialWarningCache } from './officialWeatherWarnings';
 import { nearbyWeatherWarnings } from './nearbyWeatherWarnings';
 import './NearbyTownReadings.css';
+import { monitoringUpdatedEvent } from '../../components/data/monitoringRefresh';
 
 function retainObservations(records: CitizenMapRecord[], previous: CitizenMapRecord[] = []) {
   const saved = new Map(previous.map(record => [record.id, record]));
@@ -25,6 +26,11 @@ export function NearbyTownReadings(props: TownReadingsProps) {
 }
 function useTownData(area: HomeArea, enabled: boolean, withWarnings: boolean) {
   const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const reload = () => setAttempt(value => value + 1);
+    window.addEventListener(monitoringUpdatedEvent, reload);
+    return () => window.removeEventListener(monitoringUpdatedEvent, reload);
+  }, []);
   const [manual, setManual] = useState(manualWeatherSnapshot);
   const [busy, setBusy] = useState(false);
   const [clock, setClock] = useState(Date.now);
