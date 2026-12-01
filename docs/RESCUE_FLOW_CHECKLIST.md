@@ -1,3 +1,7 @@
+# Saved app-data evidence test — 1 December 2026
+
+Local Admin defaults to App data test, using the app's actual saved rainfall/water files and warning cache. The labelled test percentage counts available inputs, independently of age, while Report-time evidence preserves the original saved checks/freshness. Location requires real nearby-town comparison; stations are bounded to 30 km and water thresholds remain station-specific. Source dates are retained inside Sources. Actual signed-in saved case displayed 100%/4 inputs and unchanged report-time 0%; no decisions or provider calls. Fifteen source/component tests plus mode switching passed within the final 74-check AI suite; normal route/queue19, Admin build/lint and 375 px acceptance passed. [Behavior, actual readings, limits and preview](reports/2026-12-01-saved-app-evidence-test.md).
+
 # Admin Citizen-note and review controls — 1 December 2026
 
 Added an editable Tab/touch-insert status draft, preserved explicit sending through confirmed Admin decisions, and blocked unchanged generic drafts as rejection reasons. Moved Back to the top left, hid empty Volunteer guidance boxes and grouped source timestamps inside one disclosure. Focused and combined checks, normal-route regressions, production build/lint and signed-in narrow-screen checks passed without decisions or paid calls. [Actual tests, limits and preview](reports/2026-12-01-admin-note-navigation.md).

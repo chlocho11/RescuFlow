@@ -1,3 +1,4 @@
+import { SavedDataComparison } from "./SavedDataComparison";
 import { EvidenceReview } from "./EvidenceReview";
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { loadAssessment, reviewResources } from './assessmentData';
@@ -6,9 +7,9 @@ import { CaseDetails, MessageReview, type ReviewReport } from './MessageReview';
 import { PriorityComparison, type ReviewPriority } from './PriorityReview';
 import './AssessmentPanel.css';
 
-type PanelProps = { reference: string; report?: ReviewReport; priority?: ReviewPriority; attachments?: ReactNode; revision?: number; source?: typeof loadAssessment };
-export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment }: PanelProps) {
-  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} priority={priority} attachments={attachments} source={source} />;
+type PanelProps = { reference: string; report?: ReviewReport; priority?: ReviewPriority; attachments?: ReactNode; revision?: number; source?: typeof loadAssessment; initialEvidenceMode?: "saved" | "live" };
+export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment, initialEvidenceMode = "live" }: PanelProps) {
+  return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} priority={priority} attachments={attachments} source={source} initialEvidenceMode={initialEvidenceMode} />;
 }
 function Lines({ items }: { items: string[] }) {
   return items.length ? <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="ai-muted">None provided.</p>;
@@ -16,7 +17,8 @@ function Lines({ items }: { items: string[] }) {
 function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] }) {
   return <div className="ai-sources">{excerpts.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}{ids.length > 0 && <small>Evidence: {ids.join(', ')}</small>}</div>;
 }
-function AssessmentContent({ reference, report, priority, attachments, source }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
+function AssessmentContent({ reference, report, priority, attachments, source, initialEvidenceMode = "live" }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
+  const [evidenceMode, setEvidenceMode] = useState(initialEvidenceMode);
   const [data, setData] = useState<Assessment>();
   const [loadError, setLoadError] = useState(false);
   const [refresh, setRefresh] = useState(0), [busy, setBusy] = useState(false), [reviewError, setReviewError] = useState(''), [note, setNote] = useState('');
@@ -97,7 +99,11 @@ function AssessmentContent({ reference, report, priority, attachments, source }:
   return <section className="ai-assessment" aria-label="AI case assessment">
     <PriorityComparison reported={report?.reportedUrgency} {...priority} />
     {report && <CaseDetails report={report} assessment={ready?.assessment}>{attachments}</CaseDetails>}
-    <EvidenceReview checks={ready?.evidence_bundle.checks}
+    {report && <div className="ai-evidence-mode" role="group" aria-label="Evidence source">
+      <button type="button" aria-pressed={evidenceMode === "saved"} onClick={() => setEvidenceMode("saved")}>App data test</button>
+      <button type="button" aria-pressed={evidenceMode === "live"} onClick={() => setEvidenceMode("live")}>Report-time evidence</button>
+    </div>}
+    {report && evidenceMode === "saved" ? <SavedDataComparison report={report} /> : <EvidenceReview checks={ready?.evidence_bundle.checks}
       availability={ready ? undefined : !data || data.state === 'queued' || data.state === 'processing' ? 'pending' : 'unavailable'}
       context={ready && <>
         <div className="ai-evidence-limitations"><h4>Limitations</h4>
@@ -115,7 +121,7 @@ function AssessmentContent({ reference, report, priority, attachments, source }:
           <h4>Unknown information</h4><Lines items={ready.assessment.unknowns} />
         </details>
         <details><summary>Generation details</summary>{ready.provenance.extraction_contract && <p>Extraction contract: {ready.provenance.extraction_contract}</p>}<p>{ready.provenance.provider} · {ready.provenance.model}</p><p>Generated: <time dateTime={ready.provenance.generated_at}>{ready.provenance.generated_at}</time></p><p>Report version {ready.input_version} · Schema {ready.provenance.schema_version} · Prompt {ready.provenance.prompt_version}</p><p>Duration: {ready.provenance.duration_ms} ms · Tokens: {ready.provenance.token_usage.total_tokens ?? 'Unavailable'}</p><small>Input hash: {ready.provenance.input_hash}</small></details>
-      </>} />
+      </>} />}
     {!data && <p role="status">Loading AI assessment…</p>}
     {data?.state === 'queued' && <p role="status">Assessment queued. The original report can still be reviewed.</p>}
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}

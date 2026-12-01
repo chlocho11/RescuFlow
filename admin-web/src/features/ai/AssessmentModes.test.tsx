@@ -1,0 +1,22 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+import { AssessmentPanel } from "./AssessmentPanel";
+import { parseAssessment } from "./assessmentData";
+import captured from "../../../../dev-mocks/first-02-saved-live.json";
+vi.mock("../../../../user-web/src/lib/supabase",()=>({supabase:{rpc:vi.fn()}}));
+vi.mock("./SavedDataComparison",()=>({SavedDataComparison:()=> <p>Controlled saved-data comparison</p>}));
+it("lets Admin select a test comparison without overwriting the report-time assessment",async()=>{
+  const source=vi.fn(async()=>parseAssessment(captured.assessment));
+  render(<AssessmentPanel reference="TEST-modes" source={source} report={captured.original} initialEvidenceMode="saved" />);
+  await screen.findByText(captured.assessment.assessment.summary);
+  expect(screen.getByText("Controlled saved-data comparison")).toBeVisible();
+  expect(screen.getByRole('button',{name:'App data test'})).toHaveAttribute('aria-pressed','true');
+  await userEvent.click(screen.getByRole('button',{name:'Report-time evidence'}));
+  expect(screen.queryByText("Controlled saved-data comparison")).toBeNull();
+  expect(screen.getByRole('progressbar',{name:'Evidence coverage'})).toHaveAttribute('aria-valuenow','0');
+  await userEvent.click(screen.getByRole('button',{name:'App data test'}));
+  expect(screen.getByText("Controlled saved-data comparison")).toBeVisible();
+  expect(source).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(captured.assessment.assessment.summary)).toBeVisible();
+});

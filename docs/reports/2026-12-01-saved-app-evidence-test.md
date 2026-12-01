@@ -1,0 +1,15 @@
+# Saved app-data evidence comparison — 1 December 2026
+
+Owner requested matching tests using the readings already in the app despite their age. Local Vite development Admin now defaults to App data test. A clearly labelled Saved app data — test comparison computes the percentage from actual available inputs. Report-time evidence remains selectable and retains the original saved assessment and freshness calculation. Production builds default to report-time evidence; the test comparison remains an explicit selection.
+
+The test reads the same JPS rainfall/water JSON files as the app and the existing public official-warning cache. It makes no new provider call, overwrites no source time, and does not modify the saved AI result, priority engine, approval state or resource-review restrictions. It is a browser-side, read-only context comparison; hosted AI evidence intake is unchanged.
+
+Each available category contributes 25%: a confirmed pin genuinely matched within 10 km of a supported town; a valid warning cache scoped to that town's district; the nearest valid numeric rainfall station within 30 km; and the nearest valid numeric gauge within 30 km. The location check is explicitly proximity, not district-boundary or address verification. Invalid/missing/future readings are excluded. Test mode accepts saved readings independently of freshness; source dates remain under Sources. Rainfall zero and a valid empty warning feed count as available observations, not support for flooding. Gauge classification uses that gauge's own thresholds and does not infer knee-depth at a household.
+
+Percentage means input availability, not accuracy or the proportion of a report proven true. Findings display the actual saved rainfall, gauge status and warning context. Missing/failed sources remain unavailable with retry. Loading starts at 0% without fabricated progress. Case change and unmount abort reads and ignore late results.
+
+Actual signed-in localhost test on existing labelled synthetic report 0ee35184-ec86-4a44-8fa5-5b7375ed3627 showed 100% (4/4 available): nearest supported town Subang Jaya at 3.6 km; no matching warning in the saved Petaling cache; USJ 1 (F2) rainfall 3.0 mm at 1.9 km; Sg. Penchala di Kg. Gandhi gauge 10.15 m at 2.2 km, below its alert threshold. Switching to report-time evidence showed its unchanged 0%. No report was created, changed or decided.
+
+Verification: 15 source-selection/component tests passed, plus the mode-switch regression. Combined Admin AI suite: 74 passed, two environment-dependent checks skipped. Normal route/queue: 19 passed. Admin production/type build and lint passed; bundle-size/static-plus-dynamic import warnings remain. Actual 375 px phone-width result, native Enter disclosure, Tab note insertion and no horizontal overflow checked. [Phone comparison capture](evidence/2026-12-01-saved-data-admin/app-data-phone.jpg).
+
+Try [Admin SOS](http://127.0.0.1:5174/admin/sos), open a report and choose App data test → Show details. No paid API calls or hosted deployment. This does not establish live environmental conditions or report authenticity.

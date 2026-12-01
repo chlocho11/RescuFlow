@@ -123,3 +123,10 @@
   .ai-case-details .ai-rescue-details { grid-template-columns:1fr; }
   .ai-priority-comparison > div,.ai-volunteer-suggestions,.ai-cleaned { padding:14px; }
 }
+
+.ai-evidence-mode { display:flex; flex-wrap:wrap; gap:4px; padding:4px; border:1px solid #dfe4e8; border-radius:10px; background:#f3f4f5; width:fit-content; max-width:100%; }
+.ai-evidence-mode button { border:0; background:transparent; color:var(--admin-ink,#171a19); min-height:44px; flex:1 1 auto; }
+.ai-evidence-mode button[aria-pressed=true] { background:white; box-shadow:0 1px 3px rgb(0 0 0 / .08); color:var(--rf-blue-strong,#24589a); }
+.ai-evidence-mode button:hover { background:#e7e9eb; }
+.ai-evidence-mode button:active { transform:scale(.98); }
+.ai-evidence-source-details { margin-top:12px; }

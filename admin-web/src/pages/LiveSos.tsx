@@ -289,7 +289,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
           <span className="admin-record-reference">{row.reference}</span>
         </div>
       </Section>
-      <AssessmentPanel reference={row.reference} report={facts} revision={revision}
+      <AssessmentPanel reference={row.reference} report={facts} revision={revision} initialEvidenceMode={import.meta.env.DEV ? "saved" : "live"}
         priority={{ level: row.priority_level, reason: row.priority_reason, reviewed: row.status !== "under_review" }}
         attachments={row.citizen_sos_photos.length > 0 && <div className="ai-case-photos"><h3>Photos</h3>
         <ReportPhotos photos={row.citizen_sos_photos.map(photo => ({
