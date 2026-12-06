@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { collectStations } from './jps-selangor-manual.mjs';
 import { collectRainfall } from './jps-rainfall-manual.mjs';
+import { createMonitoringNotificationSync } from './monitoring-notification-sync.mjs';
 
 const files = {
   water: new URL('../user-web/public/data/jps-water-levels.json', import.meta.url),
@@ -77,7 +78,7 @@ export function createSnapshotStorage({ directory = latestDirectory, baseFiles =
 }
 
 export function createMonitoringRefresh({ waterStations, rainStations, readSnapshot, writeSnapshot,
-  waterCollector = collectStations, rainCollector = collectRainfall,
+  waterCollector = collectStations, rainCollector = collectRainfall, notificationSync,
   now = Date.now, cooldownMs = 15 * 60_000, fetcher = fetch, requestBudgetMs = 60_000 }) {
   let inFlight, lastAttempt = null, lastResult;
   return function refresh() {
@@ -121,7 +122,7 @@ export function createMonitoringRefresh({ waterStations, rainStations, readSnaps
           });
           if (!usable) return { written: false, incomplete: true };
           await writeSnapshot(kind, { schemaVersion: 1, retrievedAt: checkedAt, stations: merged });
-          return { written: true, incomplete };
+          return { written: true, incomplete, source: result.value };
         } catch {
           // Neither provider details nor filesystem paths are exposed to clients.
           return { written: false, incomplete: true };
@@ -129,7 +130,13 @@ export function createMonitoringRefresh({ waterStations, rainStations, readSnaps
       }));
       const ok = outcomes.some(result => result.written);
       const partial = ok && outcomes.some(result => result.incomplete);
-      lastResult = { ok, partial, checkedAt,
+      let syncStatus = { status: 'disabled' };
+      if (notificationSync && ok) {
+        const snapshots = Object.fromEntries(outcomes.flatMap((outcome, index) => outcome.written ? [[['water', 'rain'][index], outcome.source]] : []));
+        try { syncStatus = await notificationSync({ snapshotId: randomUUID(), snapshots }); }
+        catch { syncStatus = { status: 'failed' }; }
+      }
+      lastResult = { ok, partial, checkedAt, notificationSync: syncStatus,
         ...(!ok ? { message: 'Could not refresh readings. Previous readings have been kept.' }
           : partial ? { message: 'Readings refreshed. Some stations are unavailable; their previous readings have been kept.' } : {}) };
       return lastResult;
@@ -151,7 +158,8 @@ async function localRefreshService() {
     throw Error('Verified station catalogues unavailable');
   }
   const storage = createSnapshotStorage({ waterStations, rainStations });
-  return { refresh: createMonitoringRefresh({ waterStations, rainStations, ...storage }), readSnapshot: storage.readSnapshot };
+  const notificationSync = createMonitoringNotificationSync({ waterStations, rainStations, env: process.env });
+  return { refresh: createMonitoringRefresh({ waterStations, rainStations, ...storage, notificationSync }), readSnapshot: storage.readSnapshot };
 }
 
 export function monitoringRefreshPlugin({ refresh, readSnapshot } = {}) {
