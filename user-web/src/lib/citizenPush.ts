@@ -3,9 +3,12 @@ import { auth } from "./firebase";
 import { selectedForecastArea } from '../pages/citizen/selectedForecastArea';
 import type { HomeArea } from '../pages/citizen/homeAreas';
 
-const workerPath = `${import.meta.env.BASE_URL}citizen-push-worker.js`;
+// Shared origin-root worker also covers the Admin application's /admin basename.
+const workerPath = '/citizen-push-worker.js';
 const publicKey = import.meta.env.VITE_CITIZEN_PUSH_VAPID_PUBLIC_KEY?.trim();
 const deviceOwnerKey = "rescuflow:citizen-push-owner";
+const deviceRoleKey = 'rescuflow:push-role';
+export type AppPushRole = 'citizen' | 'volunteer' | 'admin';
 let preferenceSequence = 0;
 let preferenceWrite: Promise<unknown> = Promise.resolve();
 let workerUpgrade: Promise<ServiceWorkerRegistration> | undefined;
@@ -25,34 +28,41 @@ export function supportsCitizenPush() {
 
 export const citizenPushConfigured = !!publicKey;
 
-export async function citizenPushEnabled(uid: string) {
+export async function citizenPushEnabled(uid: string, role?: AppPushRole) {
   if (!supportsCitizenPush() || Notification.permission !== "granted" || localStorage.getItem(deviceOwnerKey) !== uid) return false;
-  const registration = await navigator.serviceWorker.getRegistration(workerPath);
-  return !!(await registration?.pushManager.getSubscription());
+  if (role && (localStorage.getItem(deviceRoleKey) ?? 'citizen') !== role) return false;
+  const registration = await boundedWeatherPreflight(navigator.serviceWorker.getRegistration(workerPath));
+  return !!(await boundedWeatherPreflight(Promise.resolve(registration?.pushManager.getSubscription())));
 }
 
-async function saveDevice(uid: string, subscription: PushSubscription, enabled: boolean) {
+async function saveDevice(uid: string, subscription: PushSubscription, enabled: boolean, role: AppPushRole) {
   const { endpoint, keys } = subscription.toJSON();
-  const { data, error } = await supabase.rpc("set_citizen_push_device", {
+  const args = {
     p_uid: uid, p_endpoint: endpoint, p_p256dh: keys?.p256dh, p_auth: keys?.auth, p_enabled: enabled,
-  }).abortSignal(AbortSignal.timeout(5_000));
+  };
+  let { data, error } = await supabase.rpc('set_app_push_device', {...args,p_role:role}).abortSignal(AbortSignal.timeout(5_000));
+  if (role === 'citizen' && (error?.code === 'PGRST202' || error?.code === '42883')) {
+    ({data,error} = await supabase.rpc('set_citizen_push_device', args).abortSignal(AbortSignal.timeout(5_000)));
+  }
   if (error || data !== enabled) throw new Error("Could not save notification settings. Please try again.");
 }
 
-export async function enableCitizenPush(uid: string) {
+export async function enableCitizenPush(uid: string, role: AppPushRole = 'citizen', area?: HomeArea) {
+  if (auth.currentUser?.uid !== uid) throw new Error('Sign in again to enable notifications.');
   if (!publicKey || !supportsCitizenPush()) throw new Error("Push notifications are unavailable in this browser.");
+  if (role === 'admin' && !area) throw new Error('Select a notification town first.');
   if (await Notification.requestPermission() !== "granted") {
     throw new Error("Allow notifications in your browser settings and try again.");
   }
-  await navigator.serviceWorker.register(workerPath);
-  const registration = await navigator.serviceWorker.ready;
-  const existing = await registration.pushManager.getSubscription();
-  const subscription = existing ?? await registration.pushManager.subscribe({
+  const registration = await boundedWeatherPreflight(navigator.serviceWorker.register(workerPath, {scope:'/'}));
+  await boundedWeatherPreflight(navigator.serviceWorker.ready);
+  const existing = await boundedWeatherPreflight(registration.pushManager.getSubscription());
+  const subscription = existing ?? await boundedWeatherPreflight(registration.pushManager.subscribe({
     userVisibleOnly: true, applicationServerKey: publicKey,
-  });
+  }));
   try {
     if (auth.currentUser?.uid !== uid) throw new Error("Sign in again to enable notifications.");
-    await saveDevice(uid, subscription, true);
+    await saveDevice(uid, subscription, true, role);
     if (auth.currentUser?.uid !== uid) {
       await subscription.unsubscribe();
       throw new Error("Sign in again to enable notifications.");
@@ -62,7 +72,9 @@ export async function enableCitizenPush(uid: string) {
     throw error;
   }
   localStorage.setItem(deviceOwnerKey, uid);
-  await syncCitizenWeatherArea(uid, selectedForecastArea(null));
+  localStorage.setItem(deviceRoleKey, role);
+  await syncCitizenWeatherArea(uid, area ?? selectedForecastArea(null));
+  if (auth.currentUser?.uid !== uid) throw new Error('Sign in again to enable notifications.');
   window.dispatchEvent(new Event('rescuflow:push-enabled'));
 }
 
@@ -82,7 +94,7 @@ async function saveWeatherArea(uid: string, area: HomeArea, sequence: number) {
     if (auth.currentUser?.uid !== uid || !await citizenPushEnabled(uid) || sequence !== preferenceSequence) return null;
     // Bound browser setup separately from the issued RPC. A timed-out preflight
     // can finish later but cannot write a stale town or hold the command queue.
-    workerUpgrade ??= boundedWeatherPreflight(navigator.serviceWorker.register(workerPath))
+    workerUpgrade ??= boundedWeatherPreflight(navigator.serviceWorker.register(workerPath, {scope:'/'}))
       .catch(error => { workerUpgrade = undefined; throw error; });
     await workerUpgrade;
     const registration = await navigator.serviceWorker.getRegistration(workerPath);
@@ -96,15 +108,23 @@ async function saveWeatherArea(uid: string, area: HomeArea, sequence: number) {
   return true;
 }
 
-export async function disableCitizenPush(uid: string) {
+export async function disableCitizenPush(uid: string, role?: AppPushRole) {
   if (!supportsCitizenPush() || localStorage.getItem(deviceOwnerKey) !== uid) return;
   const registration = await navigator.serviceWorker.getRegistration(workerPath);
   const subscription = await registration?.pushManager.getSubscription();
   if (subscription) {
-    await subscription.unsubscribe();
+    const savedRole = localStorage.getItem(deviceRoleKey) as AppPushRole | null;
+    try { await saveDevice(uid, subscription, false, role ?? savedRole ?? 'citizen'); }
+    catch(error) {
+      // Settings requires a confirmed server write. Sign-out still removes the
+      // browser subscription even if the network is unavailable.
+      if (role) throw error;
+    }
+    await subscription.unsubscribe().catch(() => false);
     localStorage.removeItem(deviceOwnerKey);
-    void saveDevice(uid, subscription, false).catch(() => {});
+    localStorage.removeItem(deviceRoleKey);
   } else {
     localStorage.removeItem(deviceOwnerKey);
+    localStorage.removeItem(deviceRoleKey);
   }
 }

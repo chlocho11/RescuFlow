@@ -7,7 +7,7 @@ import { publishWeatherSyncState } from '../../lib/weatherPreferenceSyncState';
 const push = vi.hoisted(() => ({ enabled: vi.fn(async () => true), enable: vi.fn(async () => {}), disable: vi.fn(async () => {}), sync: vi.fn(async () => true) }));
 const selection = vi.hoisted(() => ({ area: 'Kajang' }));
 vi.mock('../../lib/citizenPush', () => ({ citizenPushConfigured: true, citizenPushEnabled: push.enabled, enableCitizenPush: push.enable, disableCitizenPush: push.disable, supportsCitizenPush: () => true, syncCitizenWeatherArea: push.sync }));
-vi.mock('../citizen/selectedForecastArea', () => ({ useSelectedForecastArea: () => selection.area }));
+vi.mock('../citizen/selectedForecastArea', () => ({ useSelectedForecastArea: () => selection.area, saveForecastArea: vi.fn() }));
 afterEach(() => { publishWeatherSyncState(); vi.restoreAllMocks(); });
 it('shows selected town separately from the last confirmed notification town and offers retry', async () => {
   publishWeatherSyncState({ uid: 'citizen', area: 'Kajang', status: 'failed', confirmedArea: 'Klang' });
@@ -44,4 +44,24 @@ it('retains the confirmed notification state after a failed save', async () => {
   expect(await screen.findByText("Could not save notification settings.")).toBeVisible();
   expect(toggle).toHaveAttribute("aria-checked","true");
   expect(toggle).toBeEnabled();
+});
+it('enrolls Volunteer notifications with its explicit role', async()=>{
+  push.enabled.mockResolvedValueOnce(false);
+  render(<CitizenPushSettings uid="volunteer" role="volunteer"/>);
+  const toggle=await screen.findByRole('switch',{checked:false});
+  await userEvent.click(toggle);
+  expect(push.enable).toHaveBeenCalledWith('volunteer','volunteer',undefined);
+  expect(toggle).toHaveAttribute('aria-checked','true');
+});
+it('requires an explicit Admin town and saves only that choice',async()=>{
+  push.enabled.mockResolvedValueOnce(false);
+  render(<CitizenPushSettings uid="admin" role="admin"/>);
+  const select=screen.getByRole('combobox',{name:'Notification town'});
+  const toggle=await screen.findByRole('switch',{checked:false});
+  expect(toggle).toBeDisabled();
+  expect(push.sync).not.toHaveBeenCalledWith('admin',expect.anything());
+  await userEvent.selectOptions(select,'Klang');
+  await userEvent.click(toggle);
+  expect(push.enable).toHaveBeenCalledWith('admin','admin','Klang');
+  expect(screen.getByText(/Notification town confirmed: Klang/)).toBeVisible();
 });

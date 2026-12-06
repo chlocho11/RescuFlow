@@ -35,7 +35,7 @@ export function Settings({ previewRole }: { previewRole?: "citizen" | "volunteer
             <span aria-hidden="true"/>{banners.enabled ? "On" : "Off"}
           </button>
         </div>
-        {!volunteer && <CitizenPushSettings key={uid} uid={previewRole ? undefined : uid} />}
+        <CitizenPushSettings key={`${uid}:${volunteer}`} uid={previewRole ? undefined : uid} role={volunteer ? 'volunteer' : 'citizen'} />
       </div>{error && <p role="alert">{error}</p>}</section>
       {hash === "#town-preferences" && <TownPreferences uid={uid} />}
       <section><h2>Location</h2><div className="settings-group">{row(home+"?favourites", "Favourite places", "favourite")}</div></section>
