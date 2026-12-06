@@ -17,9 +17,12 @@ import { BottomNavigation } from "../../components/navigation/BottomNavigation";
 import { useWeatherBannerPreference } from "../../pages/common/weatherBannerPreference";
 import { WeatherWarningNotice } from '../../pages/citizen/WeatherWarningNotice';
 import { InAppNotice } from "../../components/InAppNotice";
+import { VolunteerMissionNotice } from "../../pages/volunteer/VolunteerMissionNotice";
 import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
 import { WeatherPushPreferenceSync } from '../../lib/WeatherPushPreferenceSync';
 import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weatherPreferenceSyncState';
+import { AppNotificationsProvider, useAppNotifications } from '../../features/shared-notifications/AppNotifications';
+import { AppNotificationNotice } from '../../features/shared-notifications/AppNotificationViews';
 
 
 
@@ -33,13 +36,14 @@ import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weath
 export function UserShell({ role = "citizen" }: { role?: Role }) {
   const { session } = useSession();
   const content = role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
-  return <MonitoringAlertsProvider scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider>;
+  return <AppNotificationsProvider uid={session?.uid} role={role === 'volunteer' ? 'volunteer' : 'citizen'}><MonitoringAlertsProvider scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider></AppNotificationsProvider>;
 }
 function UserShellContent({ role }: { role: Role }) {
   const rescueEvents = useCitizenRescueEvents();
   const unread = rescueEvents?.notificationsSnapshot?.records.filter(item => !item.read) ?? [];
   const monitoring = useMonitoringAlerts();
-  const unreadCount = unread.length + monitoring.unread;
+  const activity = useAppNotifications();
+  const unreadCount = unread.length + monitoring.unread + activity.unread;
   const unreadRequests = new Set(unread.map(item => item.reference).filter(Boolean)).size;
   const [drawer, setDrawer] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -58,11 +62,12 @@ function UserShellContent({ role }: { role: Role }) {
   // Reading another town's warning must not change the notification subscription.
   const selectedTown = useSelectedForecastArea();
   const citizenUid = !volunteer && session?.role !== "volunteer" ? session?.uid : undefined;
-  const weatherSync = useWeatherSyncState(citizenUid, selectedTown);
+  const weatherUid = volunteer ? session?.uid : citizenUid;
+  const weatherSync = useWeatherSyncState(weatherUid, selectedTown);
   const banners = useWeatherBannerPreference(volunteer ? session?.uid : citizenUid, volunteer);
   return (
     <div className={`rf-app ${volunteer ? "rf-volunteer" : "rf-citizen"}${homeScreen ? " rf-home-screen" : mapScreen ? " rf-citizen-map-screen" : ""}`}>
-      {!volunteer && <WeatherPushPreferenceSync uid={citizenUid} area={selectedTown} />}
+      <WeatherPushPreferenceSync uid={weatherUid} area={selectedTown} />
       <a className="rf-skip" href="#rf-main">
         Skip to content
       </a>
@@ -96,23 +101,25 @@ function UserShellContent({ role }: { role: Role }) {
         className={path.endsWith("/map") ? "rf-main map-page" : "rf-main"}
       >
         <Feedback />
-        {!volunteer && (weatherSync?.status === 'saving' || weatherSync?.status === 'failed') && <div className="ios-footer-copy" role="status">
+        {(weatherSync?.status === 'saving' || weatherSync?.status === 'failed') && <div className="ios-footer-copy" role="status">
           <p>{weatherSync.status === 'saving' ? `Saving weather notification town: ${selectedTown}…` :
             `Weather notification town could not be saved. Your selected town remains ${selectedTown}.${weatherSync.confirmedArea ? ` Last confirmed notification town: ${weatherSync.confirmedArea}.` : ''}`}</p>
           {weatherSync.status === 'failed' && <button type="button" className="rf-button" onClick={retryWeatherPreferenceSync}>Retry notification town</button>}
         </div>}
         <Outlet />
       </main>
-      {(!volunteer || banners.enabled) && <div className="rf-in-app-notices">
+      <div className="rf-in-app-notices">
+        <AppNotificationNotice role={volunteer ? 'volunteer' : 'citizen'} />
         <MonitoringAlertNotice enabled={banners.enabled} volunteer={volunteer || session?.role === 'volunteer'} />
         {banners.enabled && <WeatherWarningNotice uid={volunteer ? session?.uid : citizenUid} area={selectedTown} volunteer={volunteer} />}
+        {volunteer && activity.status === 'unavailable' && <VolunteerMissionNotice uid={session?.uid} />}
         {!volunteer && rescueEvents?.notice && <InAppNotice key={rescueEvents.notice.id} label="New SOS update" closeLabel="Dismiss SOS update"
           title={rescueEvents.notice.title} onDismiss={rescueEvents.dismissNotice}>
           <Link to={rescueEvents.notice.reference ? "/track" : `/alerts/${encodeURIComponent(rescueEvents.notice.id)}`}
             state={rescueEvents.notice.reference ? { requestReference: rescueEvents.notice.reference } : undefined}
             onClick={() => { void rescueEvents.markRead(rescueEvents.notice!.id).catch(() => {}); rescueEvents.dismissNotice(); }}>View update</Link>
         </InAppNotice>}
-      </div>}
+      </div>
       <BottomNavigation volunteer={volunteer} guest={!volunteer && (!session || session.role === "volunteer")} unreadRequests={unreadRequests} />
       {drawer && <SideNavigation openerRef={menuButton} volunteer={volunteer || session?.role === "volunteer"} signedIn={!!session} onClose={() => setDrawer(false)} onSignOut={signOut} />}
     </div>

@@ -1,0 +1,103 @@
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
+import { appNotificationSource, type AppNotification, type AppNotificationRole, type AppNotificationSource } from './appNotificationData';
+
+type Feed = { status: 'loading' | 'ready' | 'unavailable'; records: AppNotification[]; unread: number;
+ notice?: AppNotification; dismiss(): void; reload(): void; markRead(ids: string[]): Promise<void>; error: string };
+const empty: Feed = { status: 'ready', records: [], unread: 0, dismiss() {}, reload() {}, async markRead() {}, error: '' };
+const Context = createContext<Feed>(empty);
+export const useAppNotifications = () => useContext(Context);
+export const monitoringNotification = (event: AppNotification) => event.kind === 'monitoring_water' || event.kind === 'monitoring_rainfall';
+// Receipts contain event IDs only; a per-account Web Lock prevents two open tabs
+// from both sounding for the same newly loaded event. Push has its own receipt.
+async function claimPresentation(uid: string, event: AppNotification) {
+ const key = `rescuflow:notification-presented:${uid}`;
+ const claim = () => {
+  try {
+   const raw: unknown = JSON.parse(localStorage.getItem(key) || '[]');
+   const saved: Array<{ id: string; expires: number }> = Array.isArray(raw) ? raw.filter(item => item && typeof item.id === 'string' && Number.isFinite(item.expires) && item.expires > Date.now()) : [];
+   if (saved.some(item => item.id === event.id)) return false;
+   localStorage.setItem(key, JSON.stringify([...saved, { id: event.id, expires: Date.parse(event.expiresAt) }].slice(-200)));
+  } catch { /* In-memory seen IDs remain the fallback when storage is denied. */ }
+  return true;
+ };
+ return navigator.locks ? navigator.locks.request(key, claim) : claim();
+}
+export function AppNotificationsProvider({ uid, role, source = appNotificationSource, children }: {
+ uid?: string; role: AppNotificationRole; source?: AppNotificationSource; children: ReactNode;
+}) {
+ // Remount on identity/role changes so no previous account's feed or popup survives.
+ return <AccountNotifications key={JSON.stringify([uid, role])} uid={uid} role={role} source={source}>{children}</AccountNotifications>;
+}
+function AccountNotifications({ uid, role, source, children }: { uid?: string; role: AppNotificationRole; source: AppNotificationSource; children: ReactNode }) {
+ const area = useSelectedForecastArea();
+ const [snapshot, setSnapshot] = useState<{ status: Feed['status']; records: AppNotification[] }>({ status: uid ? 'loading' : 'ready', records: [] });
+ const [revision, setRevision] = useState(0), [notice, setNotice] = useState<AppNotification>(), [error, setError] = useState('');
+ const [now, setNow] = useState(Date.now);
+ const seen = useRef<Set<string> | undefined>(undefined), controller = useRef<AbortController | null>(null);
+ const current = useRef<AppNotification[]>([]), readPending = useRef(new Set<string>());
+ const confirmedRead = useRef(new Set<string>());
+ const visibleChat = useRef<{ reference: string; messageIds: string[] } | undefined>(undefined);
+ const markRead = useCallback(async (ids: string[]) => {
+  const signal = controller.current?.signal;
+  const accepted = ids.filter(id => current.current.some(item => item.id === id && !item.read) && !readPending.current.has(id));
+  if (!uid || !signal || signal.aborted || !accepted.length) return;
+  accepted.forEach(id => readPending.current.add(id));
+  try {
+   await source.markRead(uid, accepted, signal);
+   if (!signal.aborted) {
+    accepted.forEach(id => confirmedRead.current.add(id));
+    current.current = current.current.map(item => confirmedRead.current.has(item.id) ? { ...item, read: true } : item);
+    setError('');
+    setSnapshot(previous => ({ ...previous, records: previous.records.map(item => accepted.includes(item.id) ? { ...item, read: true } : item) }));
+    setNotice(previous => previous && accepted.includes(previous.id) ? undefined : previous);
+   }
+  } catch { if (!signal.aborted) setError('Read state could not be saved. Try again.'); }
+  finally { accepted.forEach(id => readPending.current.delete(id)); }
+ }, [uid, source]);
+ useEffect(() => {
+  const lifetime = new AbortController(); controller.current = lifetime;
+  let pending = false;
+  async function refresh() {
+   if (!uid || pending || lifetime.signal.aborted || document.hidden) return;
+   pending = true;
+   try {
+    const result = await source.load(uid, lifetime.signal);
+    if (lifetime.signal.aborted) return;
+    const records = result.records.map(item => confirmedRead.current.has(item.id) ? { ...item, read: true } : item);
+    current.current = records;
+    setSnapshot({ ...result, records });
+    if (result.status === 'ready') {
+     if (seen.current) {
+      const fresh = records.find(item => !item.read && !monitoringNotification(item) && !seen.current!.has(item.id) && Date.parse(item.expiresAt) > Date.now());
+      if (fresh && await claimPresentation(uid, fresh) && !lifetime.signal.aborted) setNotice(fresh);
+      result.records.forEach(item => seen.current!.add(item.id));
+     } else seen.current = new Set(result.records.map(item => item.id));
+     const chat = visibleChat.current;
+     if (chat) void markRead(result.records.filter(item => item.kind === 'chat' && item.reference === chat.reference && chat.messageIds.includes(String(item.details.messageId))).map(item => item.id));
+    }
+   } catch { if (!lifetime.signal.aborted) { current.current = []; setSnapshot({ status: 'unavailable', records: [] }); } }
+   finally { pending = false; }
+  }
+  const resume = () => { setNow(Date.now()); void refresh(); };
+  void refresh(); const timer = window.setInterval(resume, 5000);
+  window.addEventListener('online', resume); document.addEventListener('visibilitychange', resume);
+  navigator.serviceWorker?.addEventListener('message', resume);
+  return () => { lifetime.abort(); window.clearInterval(timer); window.removeEventListener('online', resume);
+   document.removeEventListener('visibilitychange', resume); navigator.serviceWorker?.removeEventListener('message', resume); };
+ }, [uid, source, revision, markRead]);
+ useEffect(() => {
+  const read = (event: Event) => {
+   const detail = (event as CustomEvent).detail;
+   if (document.hidden || !detail || typeof detail.reference !== 'string' || !Array.isArray(detail.messageIds)) return;
+   visibleChat.current = { reference: detail.reference, messageIds: detail.messageIds.filter((id: unknown): id is string => typeof id === 'string') };
+   void markRead(current.current.filter(item => item.kind === 'chat' && item.reference === detail.reference && detail.messageIds.includes(item.details.messageId)).map(item => item.id));
+  };
+  const leave = () => { visibleChat.current = undefined; };
+  window.addEventListener('rescuflow:chat-visible', read); window.addEventListener('rescuflow:chat-hidden', leave);
+  return () => { window.removeEventListener('rescuflow:chat-visible', read); window.removeEventListener('rescuflow:chat-hidden', leave); };
+ }, [markRead]);
+ const records = snapshot.records.filter(item => !monitoringNotification(item) || (role === 'admin' || item.area === area) && Date.parse(item.expiresAt) > now);
+ return <Context.Provider value={{ status: snapshot.status, records, unread: records.filter(item => !monitoringNotification(item) && !item.read).length,
+  notice, dismiss: () => setNotice(undefined), reload: () => setRevision(value => value + 1), markRead, error }}>{children}</Context.Provider>;
+}

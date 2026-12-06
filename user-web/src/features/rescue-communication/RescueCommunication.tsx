@@ -22,6 +22,14 @@ function CommunicationWorkspace({ reference, source, uid, mode, completed, back 
  const composer = useRef<HTMLFormElement | null>(null), input = useRef<HTMLTextAreaElement | null>(null), restoreComposerFocus = useRef(false);
  const lastMessage = snapshot?.messages.at(-1)?.id;
  useEffect(() => {
+  if (mode !== 'chat' || !snapshot || loadError) return;
+  const announce = () => { if (!document.hidden) window.dispatchEvent(new CustomEvent('rescuflow:chat-visible', {
+   detail: { reference, messageIds: snapshot.messages.map(message => message.id) },
+  })); };
+  announce(); document.addEventListener('visibilitychange', announce);
+  return () => { document.removeEventListener('visibilitychange', announce); window.dispatchEvent(new Event('rescuflow:chat-hidden')); };
+ }, [snapshot, reference, mode, loadError]);
+ useEffect(() => {
   const element = list.current;
   if (element && followLatest.current) element.scrollTop = element.scrollHeight;
  }, [lastMessage, mode, loadError]);

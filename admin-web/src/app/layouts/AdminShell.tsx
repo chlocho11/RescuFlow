@@ -4,6 +4,11 @@ import { Navigate, NavLink, Outlet, useLocation } from "react-router";
 import { firebaseSignOut, observeIdentity } from "../../../../user-web/src/lib/googleAuth";
 import { supabase } from "../../../../user-web/src/lib/supabase";
 import { AdminEntry } from "../../pages/AdminEntry";
+import { AdminSosNotifications } from "./AdminSosNotifications";
+import { AppNotificationsProvider, useAppNotifications } from '../../../../user-web/src/features/shared-notifications/AppNotifications';
+import { AppNotificationNotice } from '../../../../user-web/src/features/shared-notifications/AppNotificationViews';
+import { disableCitizenPush } from '../../../../user-web/src/lib/citizenPush';
+import './AdminNotifications.css';
 
 type Access = "checking" | "signed-out" | "denied" | "unverified" | "unavailable" | "allowed";
 const navigation = [
@@ -66,7 +71,7 @@ export function AdminShell() {
   }
   if (pathname === "/login" || pathname === "/") return <Navigate to={permissions.sos ? "/operations" : "/volunteers"} replace />;
 
-  return <div className="admin-layout">
+  return <AppNotificationsProvider uid={account?.uid} role="admin"><div className="admin-layout">
     <a className="admin-skip" href="#admin-main">Skip to content</a>
     <aside className="admin-sidebar">
       <div className="admin-brand"><span className="admin-wordmark">RescuFlow</span><span>Admin</span></div>
@@ -80,12 +85,26 @@ export function AdminShell() {
         <div><strong>{account?.name}</strong>
           <button type="button" onClick={() => {
             setSignOutError("");
-            void firebaseSignOut().catch(() => setSignOutError("Sign-out failed. Try again."));
+            void (async () => {
+              if (account?.uid) await disableCitizenPush(account.uid).catch(() => {});
+              await firebaseSignOut();
+            })().catch(() => setSignOutError("Sign-out failed. Try again."));
           }}>Sign out</button>
           {signOutError && <p role="alert">{signOutError}</p>}
         </div>
       </div>
     </aside>
-    <main id="admin-main" tabIndex={-1} key={account?.uid}><Outlet context={account?.uid} /></main>
-  </div>;
+    <main id="admin-main" tabIndex={-1} key={account?.uid}>
+      {permissions.sos && account && <div className="admin-topbar">
+        <AdminActivity uid={account.uid} pathname={pathname} />
+      </div>}
+      <Outlet context={account?.uid} />
+    </main>
+    <div className="rf-in-app-notices"><AppNotificationNotice role="admin" /></div>
+  </div></AppNotificationsProvider>;
+}
+function AdminActivity({ uid, pathname }: { uid: string; pathname: string }) {
+ const feed = useAppNotifications();
+ return feed.status === 'unavailable' ? <AdminSosNotifications uid={uid} pathname={pathname} /> :
+  <NavLink to="/alerts" className="admin-alerts-link" aria-label={`Alerts${feed.unread ? `, ${feed.unread} unread` : ''}`}><ShieldAlert size={22} aria-hidden="true" /> Alerts{feed.unread > 0 && <strong>{feed.unread}</strong>}</NavLink>;
 }

@@ -5,6 +5,9 @@ import { loadOfficialWarningCache, selectOfficialWeatherWarnings, officialWarnin
 import { homeAreas, type HomeArea } from "../../../user-web/src/pages/citizen/homeAreas";
 import { loadLocationForecast } from "../../../user-web/src/pages/citizen/openMeteoForecast";
 import { formatAdminDateTime } from "./adminDateTime";
+import { AppNotificationFeed } from '../../../user-web/src/features/shared-notifications/AppNotificationViews';
+import { CitizenPushSettings } from '../../../user-web/src/pages/common/CitizenPushSettings';
+import { useOutletContext } from 'react-router';
 
 const towns = (Object.keys(homeAreas) as HomeArea[]).sort((a, b) => a.localeCompare(b));
 const warningDistricts = [...selangorDistricts, "Kuala Lumpur"];
@@ -12,6 +15,7 @@ const warningDistrict = (area: HomeArea) => area === "Kuala Lumpur" ? "Kuala Lum
 const representatives = warningDistricts.flatMap(district => towns.filter(area => warningDistrict(area) === district).slice(0, 1));
 
 export function AdminAlerts() {
+  const uid = useOutletContext<string | undefined>();
   const [snapshot, setSnapshot] = useState<unknown>();
   const [clock, setClock] = useState(Date.now);
   const [revision, setRevision] = useState(0);
@@ -76,6 +80,8 @@ export function AdminAlerts() {
       <button onClick={() => { setSnapshot(undefined); setRevision(value => value + 1); }}>Refresh</button>
     </header>
     <div className="admin-content admin-weather">
+      <section className="admin-weather-panel admin-notification-settings" aria-label="Browser notifications"><h2>Browser notifications</h2><CitizenPushSettings uid={uid} role="admin" /></section>
+      <AppNotificationFeed role="admin" includeMonitoring />
       <div className="admin-weather-filters">
         <label className="admin-field">Warning district
           <select value={district} onChange={event => selectDistrict(event.target.value)}>

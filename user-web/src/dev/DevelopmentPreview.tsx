@@ -1,6 +1,7 @@
 import { VolunteerMissionsPreview } from "./VolunteerMissionsPreview";
 import { VolunteerQuestionsPreview } from "./VolunteerQuestionsPreview";
 import { MissionPreparationPreview } from "./MissionPreparationPreview";
+import { NotificationsPreview } from './NotificationsPreview';
 import { HomeGuide } from "../features/guides/HomeGuide";
 import { Settings } from "../pages/common/Settings";
 import { VolunteerUpdates } from "../pages/volunteer/VolunteerUpdates";
@@ -58,6 +59,7 @@ export default function DevelopmentPreview() {
     },
   }), [requests]);
   if (screen === "volunteer-questions") return <VolunteerQuestionsPreview />;
+  if (screen === 'notifications') return <NotificationsPreview />;
   if (screen === "mission-preparation") return <MissionPreparationPreview />;
   return <div className="rf-preview-root">
     <aside className="rf-preview-notice"><span>Development preview · No real submissions</span> <Link to="/dev/preview">Screens</Link><button type="button" onClick={() => { receipts.current.clear(); setNotifications(createNotificationPreview(true)); setSubmissions([]); setCitizenContact(undefined); setVolunteerContact(undefined); setRequests(previewTrackingRecords()); setVersion(value => value + 1); }}>Reset</button><Link className="rf-preview-exit" to="/">Exit</Link></aside>

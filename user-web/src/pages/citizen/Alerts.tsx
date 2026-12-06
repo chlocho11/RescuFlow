@@ -13,6 +13,8 @@ import { useNotifications } from "./useNotifications";
 import { OfficialWeatherWarnings } from './OfficialWarningAlerts';
 import { useOfficialWeatherWarnings } from './useOfficialWeatherWarnings';
 import { MonitoringAlerts } from '../../features/monitoring-alerts/MonitoringAlertViews';
+import { AppNotificationFeed } from '../../features/shared-notifications/AppNotificationViews';
+import { useAppNotifications } from '../../features/shared-notifications/AppNotifications';
 const volunteerWeatherOnly: NotificationSource = { load: async () => ({ status: 'ready', records: [] }), markRead: async () => {} };
 function groupUpdates(records: NotificationRecord[]) {
   const groups = new Map<string, NotificationRecord[]>();
@@ -29,6 +31,7 @@ export function Alerts({ admin = false, dataSource = notificationSource, preview
 }
 function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPreview?: React.ReactNode; dataSource: NotificationSource; preview: boolean }) {
   const { session } = useSession();
+  const activity = useAppNotifications();
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
   const area = useSelectedForecastArea();
   const officialEnabled = !preview && dataSource === notificationSource;
@@ -58,7 +61,8 @@ function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPre
     {showWeather && officialEnabled && <MonitoringAlerts />}
     {showWeather && officialEnabled && <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} />}
     {showWeather && <RainAdvisories area={area} advisories={rainAdvisories} />}
-    {volunteerFeed && filter !== "Warnings" && <VolunteerUpdates key={session?.uid} uid={session?.role === "volunteer" ? session.uid : undefined} />}
+    {officialEnabled && filter !== "Warnings" && session?.uid && <AppNotificationFeed role={prefix ? 'volunteer' : 'citizen'} />}
+    {volunteerFeed && activity.status === 'unavailable' && filter !== "Warnings" && <VolunteerUpdates key={session?.uid} uid={session?.role === "volunteer" ? session.uid : undefined} />}
     {!volunteerFeed && !volunteerPreview && filter !== "All" && snapshot?.status === "ready" && !records.length && !(showWeather && (rainAdvisories.length || officialEnabled)) && <p role="status" className="notification-empty">{filter === "Updates" ? "No updates yet." : "No warnings to show."}</p>}
     {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>{officialEnabled ? 'SOS updates are unavailable.' : 'Notifications are unavailable.'}</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? volunteerPreview || volunteerFeed || filter !== "All" || rainAdvisories.length || official.feed?.entries.length ? null : <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>{prefix && officialEnabled ? 'No weather updates yet' : officialEnabled ? 'No SOS updates yet' : 'No notifications yet'}</h2><p>{prefix && officialEnabled ? 'Official weather warnings for this viewing town will appear here.' : 'Warnings and rescue updates will appear here.'}</p></div> : (["warning","rescue"] as const).map(kind => {
       const items = records.filter(item => item.kind === kind);
