@@ -117,7 +117,7 @@ it('requires a specific rejection reason after inserting the generic Citizen upd
   const user=userEvent.setup();
   render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes><Route path="/sos/:id" element={<LiveSos mode="queue" />} /></Routes></MemoryRouter>);
   await user.click(await screen.findByRole('button',{name:'Use suggestion'}));
-  await user.click(screen.getByRole('button',{name:'Reject',exact:true}));
+  await user.click(screen.getByRole('button',{name:/^Reject$/}));
   expect(screen.getByRole('alert')).toHaveTextContent('Enter a reason the Citizen can see.');
   expect(controlled.rpc.mock.calls.some(([name])=>name==='review_citizen_sos_with_priority')).toBe(false);
 });
