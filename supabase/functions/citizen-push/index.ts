@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import webPush from "npm:web-push@3.6.7";
+import { deliverAppPushBatch } from "./appPush.ts";
 
 const messages: Record<string, string> = {
   approved: "Your SOS was approved.",
@@ -7,6 +8,7 @@ const messages: Record<string, string> = {
   en_route: "Your volunteer is en route.",
   assistance_in_progress: "Assistance is in progress.",
   completed: "Your rescue mission was marked completed.",
+  rejected: "Your SOS was not approved. Open RescuFlow for the review note.",
 };
 
 Deno.serve(async request => {
@@ -21,13 +23,16 @@ Deno.serve(async request => {
   const privateKey = Deno.env.get("CITIZEN_PUSH_VAPID_PRIVATE_KEY");
   if (!url || !key || !subject || !publicKey || !privateKey) return new Response(null, { status: 503 });
   const db = createClient(url, key, { auth: { persistSession: false } });
+  // Activate only after the shared notification migrations and sender are approved.
+  const appPushEnabled = Deno.env.get("APP_NOTIFICATION_PUSH_ENABLED") === "true";
   const { data: jobs, error } = await db.rpc("claim_citizen_push_batch");
   if (error) return new Response(null, { status: 503 });
 
   await Promise.all((jobs ?? []).map(async (job: { id: number; device_id: string; status: string }) => {
     const { data: device, error: readError } = await db.from("citizen_push_devices")
-      .select("endpoint,p256dh,auth_key").eq("id", job.device_id).maybeSingle();
+      .select(appPushEnabled ? "endpoint,p256dh,auth_key,app_role" : "endpoint,p256dh,auth_key").eq("id", job.device_id).maybeSingle();
     if (readError || !device) return;
+    if (appPushEnabled && device.app_role !== "citizen") return;
     const body = messages[job.status];
     if (!body) return;
     try {
@@ -50,7 +55,7 @@ Deno.serve(async request => {
   await Promise.all((weatherJobs ?? []).map(async (job: { id: number; device_id: string; area: string; title: string; valid_to: string; expires_at: string }) => {
     if (!Number.isFinite(Date.parse(job.expires_at)) || Date.parse(job.expires_at) <= Date.now()) return;
     const { data: device, error: readError } = await db.from("citizen_push_devices")
-      .select("endpoint,p256dh,auth_key").eq("id", job.device_id).maybeSingle();
+      .select(appPushEnabled ? "endpoint,p256dh,auth_key,app_role" : "endpoint,p256dh,auth_key").eq("id", job.device_id).maybeSingle();
     if (readError || !device) return;
     const { data: current, error: currentError } = await db.rpc("citizen_weather_push_is_current", { p_id: job.id, p_area: job.area });
     if (currentError || current !== true) return;
@@ -60,7 +65,7 @@ Deno.serve(async request => {
     try {
       await webPush.sendNotification(
         { endpoint: device.endpoint, keys: { p256dh: device.p256dh, auth: device.auth_key } },
-        JSON.stringify({ kind: "weather", area: job.area, body: `${job.area}: ${job.title}. Valid until ${until} MYT. MET Malaysia.`,
+        JSON.stringify({ kind: "weather", area: job.area, ...(appPushEnabled ? { role: device.app_role } : {}), body: `${job.area}: ${job.title}. Valid until ${until} MYT. MET Malaysia.`,
           tag: `rescuflow-weather-${job.id}`, expiresAt: job.expires_at }),
         { TTL: ttl, timeout: 8_000, vapidDetails: { subject, publicKey, privateKey } },
       );
@@ -70,5 +75,44 @@ Deno.serve(async request => {
       if (status === 404 || status === 410) await db.from("citizen_push_devices").delete().eq("id", job.device_id);
     }
   }));
+  if (appPushEnabled) {
+    try {
+      await deliverAppPushBatch({
+        now: Date.now,
+        claim: async () => {
+          const { data, error } = await db.rpc("claim_app_notification_push_batch");
+          if (error) throw new Error("Shared notification claim unavailable");
+          return data;
+        },
+        loadDevice: async id => {
+          const { data, error } = await db.from("citizen_push_devices")
+            .select("endpoint,p256dh,auth_key").eq("id", id).maybeSingle();
+          if (error) throw new Error("Shared notification device unavailable");
+          return data;
+        },
+        current: async id => {
+          const { data, error } = await db.rpc("app_notification_push_is_current", { p_id: id });
+          if (error) throw new Error("Shared notification eligibility unavailable");
+          return data === true;
+        },
+        send: (device, payload, ttl) => webPush.sendNotification(
+          { endpoint: device.endpoint, keys: { p256dh: device.p256dh, auth: device.auth_key } },
+          JSON.stringify(payload),
+          { TTL: ttl, timeout: 8_000, vapidDetails: { subject, publicKey, privateKey } },
+        ),
+        delivered: async id => {
+          const { error } = await db.from("app_notification_deliveries")
+            .update({ delivered_at: new Date().toISOString() }).eq("id", id).is("delivered_at", null);
+          if (error) throw new Error("Shared notification receipt unavailable");
+        },
+        removeDevice: async id => {
+          const { error } = await db.from("citizen_push_devices").delete().eq("id", id);
+          if (error) throw new Error("Shared notification cleanup unavailable");
+        },
+      });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
   return new Response(null, { status: 204 });
 });
