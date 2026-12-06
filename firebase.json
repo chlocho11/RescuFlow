@@ -2,6 +2,27 @@
   "functions": [{ "source": "functions", "codebase": "registration", "ignore": ["node_modules", ".git", "test", "*.log"] }],
   "firestore": { "rules": "firestore.rules" },
   "storage": { "rules": "storage.rules" },
+  "hosting": {
+    "public": ".hosting-site",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      { "source": "**", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },
+      { "source": "/citizen-push-worker.js", "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ] },
+      { "source": "/manifest.webmanifest", "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "Content-Type", "value": "application/manifest+json" }
+      ] },
+      { "source": "/**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }] }
+    ],
+    "rewrites": [
+      { "source": "/admin", "destination": "/admin/index.html" },
+      { "source": "/admin/**", "destination": "/admin/index.html" },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  },
   "emulators": {
     "functions": { "host": "127.0.0.1", "port": 5001 },
     "firestore": { "host": "127.0.0.1", "port": 8080 },
