@@ -1,3 +1,6 @@
+# Hosted source-fetch correction — 8 December 2026
+
+Actual signed-in hosted Water67/67 and Rainfall296/306 observations now captured successfully after replacing the rejected Deno identity with honest RescuFlow request headers. Caption removed, capture cooldown shown as a disabled countdown, safe retry/failure states deployed.28 source checks,9 Admin/client checks and Admin build passed. No snapshot published or notification/AI send. **PPS remains blocked by a hosted source timeout despite20s request/45s total allowance; local PPS fetch succeeds, which is not hosted acceptance.** [Actual checks, commits and remaining blocker](reports/2026-12-08-monitoring-fetch-fix.md).
 # Hosted Admin monitoring — 8 December 2026
 
 Owner-approved migration `202612070003`, monitoring-admin v1, citizen-push v9 and User/Admin Firebase Hosting are deployed. Live route/assets/worker/manifest, origins, anonymous denial, publication role grants and unchanged sender schedule verified. No snapshot published or paid AI call made. Actual signed-in capture → publication and fresh threshold/device delivery remain pending; browser opening timed out. [Hosted entry, exact checks and limitations](reports/2026-12-08-hosted-monitoring.md).
