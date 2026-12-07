@@ -95,16 +95,16 @@ export function AdminShell() {
       </div>
     </aside>
     <main id="admin-main" tabIndex={-1} key={account?.uid}>
-      {permissions.sos && account && <div className="admin-topbar">
-        <AdminActivity uid={account.uid} pathname={pathname} />
+      {account && <div className="admin-topbar">
+        <AdminActivity uid={account.uid} pathname={pathname} allowSosFallback={permissions.sos} />
       </div>}
       <Outlet context={account?.uid} />
     </main>
     <div className="rf-in-app-notices"><AppNotificationNotice role="admin" /></div>
   </div></AppNotificationsProvider>;
 }
-function AdminActivity({ uid, pathname }: { uid: string; pathname: string }) {
+function AdminActivity({ uid, pathname, allowSosFallback }: { uid: string; pathname: string; allowSosFallback: boolean }) {
  const feed = useAppNotifications();
- return feed.status === 'unavailable' ? <AdminSosNotifications uid={uid} pathname={pathname} /> :
+ return feed.status === 'unavailable' && allowSosFallback ? <AdminSosNotifications uid={uid} pathname={pathname} /> :
   <NavLink to="/alerts" className="admin-alerts-link" aria-label={`Alerts${feed.unread ? `, ${feed.unread} unread` : ''}`}><ShieldAlert size={22} aria-hidden="true" /> Alerts{feed.unread > 0 && <strong>{feed.unread}</strong>}</NavLink>;
 }
