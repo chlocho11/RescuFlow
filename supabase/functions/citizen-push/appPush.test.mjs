@@ -100,6 +100,16 @@ test('PPS rejects missing public metadata and unsupported capacity changes', () 
   }
 });
 
+test('PPS accepts the full 200-character public name contract with bounded OS text', () => {
+  const details = { stationName: 'A'.repeat(200), distanceKm: 30, change: 'capacity', occupancyPercent: 100, band: 100 };
+  const result = buildAppPush(job({ kind: 'pps', reference: null, area: 'T'.repeat(100), details }), now);
+  assert.ok(result);
+  assert.ok(result.payload.body.includes('A'.repeat(200)));
+  assert.ok(result.payload.body.length <= 500);
+  assert.equal(buildAppPush(job({ kind: 'pps', reference: null, area: 'Klang',
+    details: { ...details, stationName: 'A'.repeat(201) } }), now), null);
+});
+
 function dependencies(jobs, overrides = {}) {
   const calls = [];
   const deps = { now: () => now, claim: async () => jobs,

@@ -30,6 +30,8 @@ await db.exec(await file('202612070001_app_notifications.sql'));
 await db.exec(await file('202612070002_monitoring_notifications.sql'));
 if (!process.argv.includes('--red')) await db.exec(await file('202612070003_monitoring_publish.sql'));
 for (const name of ['app_notifications.sql','monitoring_notifications.sql','monitoring_publish.sql','monitoring_publish_pps.sql']) { await db.exec(await readFile(new URL('./'+name,import.meta.url),'utf8')); console.log('PASS '+name); }
+const { runMonitoringAcceptance } = await import('./monitoring-publish-acceptance.mjs');
+await runMonitoringAcceptance(db);
 // Use actual source preparation, including unavailable catalogue rows.
 const { prepareSnapshot } = await import('../functions/monitoring-admin/prepare.mjs');
 const water=JSON.parse(await readFile(new URL('../../user-web/src/components/maps/selangorJpsStations.json',import.meta.url),'utf8'));

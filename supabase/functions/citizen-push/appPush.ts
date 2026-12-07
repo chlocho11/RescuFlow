@@ -55,7 +55,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
       path = reference && validStatus ? `/volunteer/missions?case=${reference}&tab=${status === 'approved' ? 'available' : 'active'}` : '/volunteer/missions';
     }
   } else if (kind === 'pps') {
-    if (!publicText(job.area, 100) || !publicText(details?.stationName, 160) || !distance(details?.distanceKm) ||
+    if (!publicText(job.area, 100) || !publicText(details?.stationName, 200) || !distance(details?.distanceKm) ||
         !['opened', 'closed', 'capacity'].includes(details?.change as string)) return null;
     const change = details!.change, band = details!.band, occupancy = details!.occupancyPercent;
     if (change === 'capacity' && (![50, 80, 100].includes(band as number) || typeof occupancy !== 'number' ||
