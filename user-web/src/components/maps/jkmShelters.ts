@@ -1,4 +1,5 @@
 import type { CitizenMapRecord, CitizenMapSnapshot } from "./citizenMapData";
+import { loadMonitoringPayload } from '../../features/monitoring-data/publishedMonitoring';
 
 const clock = new Intl.DateTimeFormat("en-MY", {
   timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric",
@@ -11,11 +12,7 @@ const updated = (value: unknown): string | null => typeof value === "string" && 
 
 export async function loadJkmShelters(signal: AbortSignal): Promise<CitizenMapSnapshot> {
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/jkm-shelters.json`, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]), cache: "no-store",
-    });
-    if (!response.ok) throw new Error("Shelter data could not load");
-    const data = await response.json();
+    const data = await loadMonitoringPayload('pps',`${import.meta.env.BASE_URL}data/jkm-shelters.json`,signal);
     if (data?.schemaVersion !== 1 || !Array.isArray(data.shelters)) throw new Error("Invalid shelter data");
     const records: CitizenMapRecord[] = [];
     let invalidActiveRecord = false;

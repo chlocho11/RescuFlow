@@ -1,4 +1,5 @@
 import stations from "./selangorJpsStations.json";
+import { loadMonitoringPayload } from '../../features/monitoring-data/publishedMonitoring';
 import type { CitizenMapRecord, CitizenMapSnapshot } from "./citizenMapData";
 
 const clock = new Intl.DateTimeFormat("en-MY", {
@@ -27,11 +28,7 @@ export async function loadSelangorWaterLevels(signal: AbortSignal): Promise<Citi
   let rows: Row[] = [];
   let unavailable = false;
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/jps-water-levels.json`, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]), cache: "no-store",
-    });
-    if (!response.ok) throw new Error("Water levels could not load");
-    const payload = await response.json();
+    const payload = await loadMonitoringPayload('water',`${import.meta.env.BASE_URL}data/jps-water-levels.json`,signal);
     if (payload?.schemaVersion !== 1 || !Array.isArray(payload.stations)) throw new Error("Invalid water level file");
     rows = payload.stations;
   } catch (error) {

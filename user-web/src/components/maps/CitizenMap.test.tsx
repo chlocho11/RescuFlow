@@ -332,8 +332,9 @@ it("opens the observation requested by a page link", async () => {
   expect(await screen.findByRole("heading", { name: "Station SJ-01" })).toBeInTheDocument();
 });
 
-it('keeps static water readings visible but disables the local-only refresh action', async () => {
+it('keeps bundled water readings visible when shared refresh is unconfigured', async () => {
   vi.stubEnv('DEV', false);
+  vi.stubEnv('VITE_SUPABASE_URL', '');
   const load = vi.spyOn(citizenMapSource, 'load').mockResolvedValue({ records, status: 'ready' });
   try {
     render(<MemoryRouter initialEntries={['/map?category=station&record=water']}><CitizenMap /></MemoryRouter>);

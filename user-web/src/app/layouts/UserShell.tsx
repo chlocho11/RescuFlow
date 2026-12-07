@@ -23,6 +23,7 @@ import { WeatherPushPreferenceSync } from '../../lib/WeatherPushPreferenceSync';
 import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weatherPreferenceSyncState';
 import { AppNotificationsProvider, useAppNotifications } from '../../features/shared-notifications/AppNotifications';
 import { AppNotificationNotice } from '../../features/shared-notifications/AppNotificationViews';
+import { usePublishedMonitoringUpdates } from '../../features/monitoring-data/usePublishedMonitoringUpdates';
 
 
 
@@ -34,6 +35,7 @@ import { AppNotificationNotice } from '../../features/shared-notifications/AppNo
 
 
 export function UserShell({ role = "citizen" }: { role?: Role }) {
+  usePublishedMonitoringUpdates();
   const { session } = useSession();
   const content = role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
   return <AppNotificationsProvider uid={session?.uid} role={role === 'volunteer' ? 'volunteer' : 'citizen'}><MonitoringAlertsProvider scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider></AppNotificationsProvider>;

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { localSnapshotRefreshAvailable } from './localRefreshAvailability';
+import { refreshPublishedMonitoring, sharedMonitoringConfigured } from '../../features/monitoring-data/publishedMonitoring';
 
 export const monitoringUpdatedEvent = 'rescuflow:monitoring-updated';
 const stateEvent = 'rescuflow:monitoring-refresh';
@@ -13,10 +13,11 @@ function subscribe(listener: () => void) {
   return () => window.removeEventListener(stateEvent, listener);
 }
 export function useMonitoringRefresh() { return useSyncExternalStore(subscribe, monitoringRefreshSnapshot); }
+export const monitoringRefreshAvailable=sharedMonitoringConfigured;
 
-// Explicit gestures only. Reading the saved snapshot never starts JPS collection.
+// User gestures reload published Supabase data; only Admin captures source data.
 export function refreshMonitoring(): Promise<void> {
-  if (!localSnapshotRefreshAvailable()) return Promise.reject(new Error('Refresh unavailable'));
+  if (!monitoringRefreshAvailable()) return Promise.reject(new Error('Shared data unavailable'));
   if (pending) return pending;
   publish({ busy: true, message: 'Refreshing readings…' });
   pending = (async () => {
@@ -24,15 +25,9 @@ export function refreshMonitoring(): Promise<void> {
     // their actual pending state rather than stopping on a timer.
     const feedbackDelay = new Promise<void>(resolve => window.setTimeout(resolve, 1200));
     try {
-      const response = await fetch(`${import.meta.env.BASE_URL}api/monitoring/refresh`, {
-        method: 'POST', credentials: 'same-origin', signal: AbortSignal.timeout(150_000),
-      });
-      if (!response.ok) throw new Error('Monitoring refresh unavailable');
-      const result = await response.json();
-      if (result?.ok !== true) throw new Error('Monitoring refresh failed');
+      const result = await refreshPublishedMonitoring(new AbortController().signal);
       await feedbackDelay;
-      publish({ busy: false, message: result.partial
-        ? 'Some readings couldn’t update. Previous readings kept.' : 'Latest available readings loaded.' });
+      publish({ busy: false, message: result.hasPublished ? 'Published readings loaded.' : 'No published updates yet.' });
       window.dispatchEvent(new Event(monitoringUpdatedEvent));
     } catch (error) {
       await feedbackDelay;

@@ -1,4 +1,5 @@
 import stations from "./jpsRainfallStations.json";
+import { loadMonitoringPayload } from '../../features/monitoring-data/publishedMonitoring';
 import type { CitizenMapRecord, CitizenMapSnapshot } from "./citizenMapData";
 
 const clock = new Intl.DateTimeFormat("en-MY", {
@@ -12,11 +13,7 @@ export async function loadJpsRainfall(signal: AbortSignal): Promise<CitizenMapSn
   let rows: Row[] = [];
   let rainfallUnavailable = false;
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/jps-rainfall.json`, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]), cache: "no-store",
-    });
-    if (!response.ok) throw new Error("Rainfall readings could not load");
-    const data = await response.json();
+    const data = await loadMonitoringPayload('rainfall',`${import.meta.env.BASE_URL}data/jps-rainfall.json`,signal);
     if (data?.schemaVersion !== 1 || !Array.isArray(data.stations)) throw new Error("Invalid rainfall data");
     rows = data.stations;
   } catch (error) {

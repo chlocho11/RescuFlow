@@ -30,7 +30,7 @@ import { radarZoom } from "./rainViewer";
 import { useRainRadar } from "./useRainRadar";
 import { animateMapReload } from "./animateMapReload";
 import { monitoringUpdatedEvent, refreshMonitoring, useMonitoringRefresh } from '../data/monitoringRefresh';
-import { localSnapshotRefreshAvailable } from '../data/localRefreshAvailability';
+import { monitoringRefreshAvailable } from '../data/monitoringRefresh';
 import { ForecastPlayback } from './ForecastPlayback';
 import type { RainForecastController, RainForecastState } from './rainForecast';
 
@@ -150,7 +150,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const [stationArea, setStationArea] = useState<HomeArea>(area);
   const [refreshing, setRefreshing] = useState(false);
   const monitoring = useMonitoringRefresh();
-  const snapshotRefreshUnavailable = dataSource === citizenMapSource && ['station', 'rainfall', 'shelter'].includes(category) && !localSnapshotRefreshAvailable();
+  const snapshotRefreshUnavailable = dataSource === citizenMapSource && ['station', 'rainfall', 'shelter'].includes(category) && !monitoringRefreshAvailable();
   useEffect(() => {
     const reload = () => setRetry(value => value + 1);
     window.addEventListener(monitoringUpdatedEvent, reload);
@@ -501,7 +501,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         <button className="map-panel-reload" type="button" aria-label={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} title={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} disabled={snapshotRefreshUnavailable} aria-busy={refreshing || monitoring.busy} aria-disabled={snapshotRefreshUnavailable || refreshing || monitoring.busy} onClick={event => {
           if (snapshotRefreshUnavailable || refreshing || monitoring.busy) return;
           animateMapReload(event.currentTarget);
-          if (dataSource === citizenMapSource && (category === 'station' || category === 'rainfall')) {
+          if (dataSource === citizenMapSource && ['station','rainfall','shelter'].includes(category)) {
             void refreshMonitoring().catch(() => {});
           } else { setError(false); setRetry(value => value + 1); }
         }}><RefreshCw size={18} aria-hidden="true" /></button>

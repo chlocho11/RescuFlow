@@ -97,7 +97,7 @@ function AccountNotifications({ uid, role, source, children }: { uid?: string; r
   window.addEventListener('rescuflow:chat-visible', read); window.addEventListener('rescuflow:chat-hidden', leave);
   return () => { window.removeEventListener('rescuflow:chat-visible', read); window.removeEventListener('rescuflow:chat-hidden', leave); };
  }, [markRead]);
- const records = snapshot.records.filter(item => !monitoringNotification(item) || (role === 'admin' || item.area === area) && Date.parse(item.expiresAt) > now);
+ const records = snapshot.records.filter(item => !(monitoringNotification(item)||item.kind==='pps') || (role === 'admin' || item.area === area) && Date.parse(item.expiresAt) > now);
  return <Context.Provider value={{ status: snapshot.status, records, unread: records.filter(item => !monitoringNotification(item) && !item.read).length,
   notice, dismiss: () => setNotice(undefined), reload: () => setRevision(value => value + 1), markRead, error }}>{children}</Context.Provider>;
 }
