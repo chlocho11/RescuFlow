@@ -62,3 +62,11 @@ test('manifest uses same-origin standalone app, existing art and correctly sized
     assert.equal(file.readUInt32BE(16), size); assert.equal(file.readUInt32BE(20), size);
   }
 });
+
+test('SPA routes revalidate the document while hashed assets keep immutable caching', async () => {
+  const config=JSON.parse(await readFile(new URL('../firebase.json',import.meta.url),'utf8'));
+  const global=config.hosting.headers.find(rule=>rule.source==='**');
+  assert.ok(global.headers.some(header=>header.key==='Cache-Control'&&header.value==='no-cache, max-age=0'));
+  const assets=config.hosting.headers.find(rule=>rule.source==='**/assets/**');
+  assert.ok(assets.headers.some(header=>header.key==='Cache-Control'&&header.value.includes('immutable')));
+});
