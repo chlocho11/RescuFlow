@@ -36,8 +36,8 @@ Chat, measured rainfall/water-level warnings, existing rescue updates and offici
 ### Execution result — 7 December 2026
 
 - Steps 1–5 completed locally with isolated DB/controlled UI/sender verification and focused local commits. Final shared-feed suite: 11 passed; broader focused UI/worker suite: 102 passed. Both production builds passed.
-- Step 6 pending hosted approval; no migrations, external sends or hosted activation occurred.
-- Step 7 local preparation completed after owner selected iPhone/iPad Safari and Firebase Hosting. Existing `rescuflow.web.app` site confirmed read-only; manifest/icons, assembly and configuration tests passed. Hosting/origin activation, hosted refresh endpoint and real-phone receipt remain pending.
+- Step 6 subsequently approved and deployed: only the two notification migrations, existing sender activation and Hosting/origin setup. See [hosted rollout report](../../reports/2026-12-07-notification-hosted-rollout.md).
+- Step 7: User/Admin published at `https://rescuflow.web.app`; manifest/icons, HTTPS assets, root worker, origin checks and phone-width browser checks passed. Actual iPhone installation/enrolment/receipt and fresh monitoring ingestion remain pending. Static-site local-only refresh controls are disabled until a hosted refresh endpoint is authorised and implemented.
 - Docker was unavailable; isolated PostgreSQL/PGlite successfully ran both rollback suites without touching hosted data. Existing Admin test query typing blocker was fixed and verified.
 - Full result and exact limits: [verification report](../../reports/2026-12-07-shared-notifications.md).
 

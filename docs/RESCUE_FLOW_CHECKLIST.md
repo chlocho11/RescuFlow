@@ -1,3 +1,7 @@
+# Hosted notifications and iPhone site — 7 December 2026
+
+Owner-approved pair `202612070001`/`202612070002` applied to hosted (25→27 history entries); existing `citizen-push` deployed/enabled with its minute schedule and credentials preserved. Published User/Admin at https://rescuflow.web.app; HTTPS assets, worker/manifest/icons, origins, Auth domain and restricted Maps access verified. No paid AI call or test SOS/chat send. Actual iPhone enrolment/receipt and fresh monitoring ingestion remain pending. Static-site local-only refresh controls are disabled. [Rollout verification and next steps](reports/2026-12-07-notification-hosted-rollout.md).
+
 # Notification extension checkpoint — 7 December 2026
 
 Shared chat/role-safe app and browser notification infrastructure, trusted measured-station ingestion, Safari manifest/icons and Firebase Hosting assembly implemented locally. Isolated PostgreSQL rollback suites, 102 focused UI/worker checks, final 10-check provider/Admin rerun, 25 refresh/bridge tests, 17 sender tests, four Hosting tests and both production builds passed. Controlled phone-width previews at 390/320 px verified. Hosted migrations/sender activation, trusted source bridge activation, Hosting/origin configuration, hosted refresh endpoints and real-phone/Windows receipt remain pending; no external send or paid AI call. [Report and preview links](reports/2026-12-07-shared-notifications.md).

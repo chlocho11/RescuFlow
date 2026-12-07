@@ -6,12 +6,14 @@
 - [x] Shared app feed/badges/popups, confirmed read state, role Settings and Admin integration implemented; focused checks and both production builds passed.
 - [x] Existing sender/worker extended and controlled tests passed. Hosted generic path remains default-off.
 - [x] Safari manifest/icons and Firebase Hosting assembly prepared using existing artwork. Owner selected iPhone/iPad Safari and Firebase Hosting.
-- [ ] Approve/apply only the two new hosted migrations and updated sender activation.
+- [x] Owner approved; applied only the two new hosted migrations and activated/deployed the updated existing sender on 7 December. Existing schedule/credentials preserved.
 - [ ] Activate trusted monitoring ingestion; no recurring JPS collection enabled.
-- [ ] Approve Hosting deployment/origins and resolve local-only refresh APIs for phone use.
+- [x] Owner approved Hosting deployment/origins; deployed and HTTPS-verified on 7 December. Local-only refresh actions are disabled on static Hosting; a hosted refresh endpoint remains pending.
 - [ ] Observe signed-in Windows and installed-iPhone receipt/click-through, chat both directions, qualifying measured alerts, role/account switching and denied permission.
 
 Actual checks and limits: [7 December report](reports/2026-12-07-shared-notifications.md). Historical phases below remain end-to-end pending unless explicitly recorded; local code does not establish deployed acceptance.
+
+Hosted status and iPhone next steps: [approved rollout report](reports/2026-12-07-notification-hosted-rollout.md). Real-device enrolment/receipt and fresh monitored-source ingestion are still open.
 
 Updated 1 December 2026. Owner's selected target: standards-based Web Push for browser/PWA delivery, extended from Citizen to Volunteer and Admin. This is an implementation checklist, not a claim that three-role push is enabled. Check an item only after its entry point and delivery state have been verified. Preserve existing Citizen subscriptions and sender jobs while extending them.
 

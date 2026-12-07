@@ -1,5 +1,7 @@
 # Shared notifications and iPhone preparation — 7 December 2026
 
+> Deployment update: the owner subsequently approved the hosted rollout. The two migrations, sender and Firebase Hosting are now deployed; see [current verification and remaining phone/ingestion checks](2026-12-07-notification-hosted-rollout.md). The local-only statements below describe the earlier checkpoint.
+
 ## Implemented locally
 
 - Shared authenticated event feed and per-device outbox. Durable chat insertion alerts the opposite authorised participant, new SOS alerts reviewers, approved cases alert eligible Volunteers, and mission progress alerts reviewers. Existing Citizen rescue/weather queues remain, with rejection updates and role-safe delivery.

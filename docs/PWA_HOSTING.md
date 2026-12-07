@@ -1,6 +1,6 @@
 # iPhone / iPad Safari and Firebase Hosting preparation
 
-Prepared locally on 7 December 2026. **Not deployed. No real-phone or closed-tab delivery claim.**
+Published on 7 December 2026 at **[https://rescuflow.web.app](https://rescuflow.web.app)** after owner approval. User/Admin routes, sender, origins, worker and install assets verified. **Real-phone enrolment and closed-app receipt remain unverified.** See [hosted rollout evidence and remaining ingestion work](reports/2026-12-07-notification-hosted-rollout.md).
 
 ## What is prepared
 
