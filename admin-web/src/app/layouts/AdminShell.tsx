@@ -17,6 +17,7 @@ const navigation = [
   { path: "/volunteers", label: "Volunteers", icon: Users, permission: "volunteers" },
   { path: "/missions", label: "Missions", icon: ClipboardList, permission: "sos" },
   { path: "/alerts", label: "Weather & Alerts", icon: CloudRain },
+  { path: "/monitoring", label: "Monitoring data", icon: Activity, permission: "sos" },
   { path: "/overview", label: "Dashboard", icon: Activity, permission: "sos" },
 ] as const;
 
