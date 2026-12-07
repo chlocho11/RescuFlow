@@ -54,3 +54,15 @@ it('does not refresh from a header SVG while the main area is scrolled', () => {
   fireEvent.touchEnd(icon);
   expect(refresh).not.toHaveBeenCalled();
 });
+
+it('disables both the icon and touch gesture when snapshot refresh is unavailable', () => {
+  const refresh = vi.fn(async () => {});
+  render(<PullToRefresh enabled={false} onRefresh={refresh}><p>Readings</p></PullToRefresh>);
+  expect(screen.getByRole('button', { name: 'Refresh unavailable' })).toBeDisabled();
+  const content = screen.getByText('Readings');
+  fireEvent.touchStart(content, { touches: [{ clientY: 10, clientX: 100 }] });
+  fireEvent.touchMove(content, { touches: [{ clientY: 180, clientX: 100 }] });
+  fireEvent.touchEnd(content);
+  expect(refresh).not.toHaveBeenCalled();
+  expect(screen.queryByText('Pull to refresh')).not.toBeInTheDocument();
+});

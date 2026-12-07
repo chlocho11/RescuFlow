@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { LoaderCircle, RefreshCw } from 'lucide-react';
 import './PullToRefresh.css';
 
-export function PullToRefresh({ children, className, onRefresh }: {
-  children: ReactNode; className?: string; onRefresh(): Promise<void | string>;
+export function PullToRefresh({ children, className, onRefresh, enabled = true }: {
+  children: ReactNode; className?: string; onRefresh(): Promise<void | string>; enabled?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const action = useRef(onRefresh);
@@ -13,15 +13,15 @@ export function PullToRefresh({ children, className, onRefresh }: {
   const [pull, setPull] = useState(0);
   const [message, setMessage] = useState('');
   const run = useCallback(() => {
-    if (lock.current) return;
+    if (!enabled || lock.current) return;
     lock.current = true; setBusy(true); setPull(0); setMessage('Refreshing readings…');
     void (async () => action.current())().then(result => setMessage(result || 'Readings refreshed.'))
       .catch(() => setMessage('Couldn’t refresh. Try again.'))
       .finally(() => { lock.current = false; setBusy(false); });
-  }, []);
+  }, [enabled]);
   useEffect(() => {
     const element = root.current;
-    if (!element) return;
+    if (!element || !enabled) return;
     const surface = element.closest<HTMLElement>('.rf-home-screen') ?? element;
     let start: { x: number; y: number } | undefined, distance = 0;
     const reset = () => { start = undefined; distance = 0; setPull(0); };
@@ -56,10 +56,10 @@ export function PullToRefresh({ children, className, onRefresh }: {
       surface.removeEventListener('touchstart', begin); surface.removeEventListener('touchmove', move);
       surface.removeEventListener('touchend', end); surface.removeEventListener('touchcancel', reset);
     };
-  }, [run]);
+  }, [run, enabled]);
   return <div ref={root} className={`pull-refresh ${className ?? ''}`}>
     <div className="pull-refresh-feedback" data-open={pull > 0 || busy} style={{ height: pull || (busy ? 44 : 0) }}>
-      <button type="button" className="pull-refresh-action" aria-label="Refresh readings" aria-busy={busy} disabled={busy} onClick={run}>
+      <button type="button" className="pull-refresh-action" aria-label={enabled ? 'Refresh readings' : 'Refresh unavailable'} title={enabled ? 'Refresh readings' : 'Refresh unavailable'} aria-busy={busy} disabled={busy || !enabled} onClick={run}>
         {busy ? <LoaderCircle size={24} aria-hidden="true" /> : <RefreshCw size={18} aria-hidden="true" style={{ transform: `rotate(${pull * 3}deg)` }} />}
       </button>
     </div>

@@ -10,6 +10,7 @@ import { SessionContext, type SessionValue } from "../../app/context";
 import { CitizenMap } from "./CitizenMap";
 
 import type { CitizenMapSource, CitizenMapRecord } from "./citizenMapData";
+import { citizenMapSource } from './citizenMapData';
 import { loadRadarFrames, readRadarCoverage } from "./rainViewer";
 import type { FlashFloodZone } from "./flashFloodForecast";
 
@@ -329,4 +330,18 @@ describe("Citizen map browsing", () => {
 it("opens the observation requested by a page link", async () => {
   render(<MemoryRouter initialEntries={["/map?category=station&record=water"]}><CitizenMap dataSource={source} /></MemoryRouter>);
   expect(await screen.findByRole("heading", { name: "Station SJ-01" })).toBeInTheDocument();
+});
+
+it('keeps static water readings visible but disables the local-only refresh action', async () => {
+  vi.stubEnv('DEV', false);
+  const load = vi.spyOn(citizenMapSource, 'load').mockResolvedValue({ records, status: 'ready' });
+  try {
+    render(<MemoryRouter initialEntries={['/map?category=station&record=water']}><CitizenMap /></MemoryRouter>);
+    expect(await screen.findByRole('heading', { name: 'Station SJ-01' })).toBeVisible();
+    const refresh = screen.getByRole('button', { name: 'Refresh unavailable' });
+    expect(refresh).toBeDisabled();
+    fireEvent.click(refresh);
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Reload map information' })).not.toBeInTheDocument();
+  } finally { load.mockRestore(); vi.unstubAllEnvs(); }
 });

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { localSnapshotRefreshAvailable } from './localRefreshAvailability';
 
 export const monitoringUpdatedEvent = 'rescuflow:monitoring-updated';
 const stateEvent = 'rescuflow:monitoring-refresh';
@@ -15,6 +16,7 @@ export function useMonitoringRefresh() { return useSyncExternalStore(subscribe, 
 
 // Explicit gestures only. Reading the saved snapshot never starts JPS collection.
 export function refreshMonitoring(): Promise<void> {
+  if (!localSnapshotRefreshAvailable()) return Promise.reject(new Error('Refresh unavailable'));
   if (pending) return pending;
   publish({ busy: true, message: 'Refreshing readings…' });
   pending = (async () => {

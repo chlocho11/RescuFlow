@@ -30,6 +30,7 @@ import { radarZoom } from "./rainViewer";
 import { useRainRadar } from "./useRainRadar";
 import { animateMapReload } from "./animateMapReload";
 import { monitoringUpdatedEvent, refreshMonitoring, useMonitoringRefresh } from '../data/monitoringRefresh';
+import { localSnapshotRefreshAvailable } from '../data/localRefreshAvailability';
 import { ForecastPlayback } from './ForecastPlayback';
 import type { RainForecastController, RainForecastState } from './rainForecast';
 
@@ -149,6 +150,7 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const [stationArea, setStationArea] = useState<HomeArea>(area);
   const [refreshing, setRefreshing] = useState(false);
   const monitoring = useMonitoringRefresh();
+  const snapshotRefreshUnavailable = dataSource === citizenMapSource && ['station', 'rainfall', 'shelter'].includes(category) && !localSnapshotRefreshAvailable();
   useEffect(() => {
     const reload = () => setRetry(value => value + 1);
     window.addEventListener(monitoringUpdatedEvent, reload);
@@ -496,8 +498,8 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
-        <button className="map-panel-reload" type="button" aria-label="Reload map information" aria-busy={refreshing || monitoring.busy} aria-disabled={refreshing || monitoring.busy} onClick={event => {
-          if (refreshing || monitoring.busy) return;
+        <button className="map-panel-reload" type="button" aria-label={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} title={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} disabled={snapshotRefreshUnavailable} aria-busy={refreshing || monitoring.busy} aria-disabled={snapshotRefreshUnavailable || refreshing || monitoring.busy} onClick={event => {
+          if (snapshotRefreshUnavailable || refreshing || monitoring.busy) return;
           animateMapReload(event.currentTarget);
           if (dataSource === citizenMapSource && (category === 'station' || category === 'rainfall')) {
             void refreshMonitoring().catch(() => {});
