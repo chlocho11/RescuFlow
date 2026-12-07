@@ -9,6 +9,7 @@
 - [x] Owner approved; applied only the two new hosted migrations and activated/deployed the updated existing sender on 7 December. Existing schedule/credentials preserved.
 - [ ] Activate trusted monitoring ingestion; no recurring JPS collection enabled.
 - [x] Owner approved Hosting deployment/origins; deployed and HTTPS-verified on 7 December. Local-only refresh actions are disabled on static Hosting; a hosted refresh endpoint remains pending.
+- [x] Owner confirmed iPhone Home Screen install and notifications On; hosted read-only check verified one Apple Citizen subscription and saved town Subang Jaya. Incoming banner/click-through remains unverified.
 - [ ] Observe signed-in Windows and installed-iPhone receipt/click-through, chat both directions, qualifying measured alerts, role/account switching and denied permission.
 
 Actual checks and limits: [7 December report](reports/2026-12-07-shared-notifications.md). Historical phases below remain end-to-end pending unless explicitly recorded; local code does not establish deployed acceptance.
