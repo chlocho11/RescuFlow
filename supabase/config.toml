@@ -463,6 +463,11 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/citizen-push/index.ts"
 
+[functions.monitoring-admin]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/monitoring-admin/index.ts"
+
 [functions.sos-ai-wake]
 enabled = true
 verify_jwt = true
