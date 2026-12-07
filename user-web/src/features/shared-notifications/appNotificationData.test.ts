@@ -37,3 +37,13 @@ it('rejects reads and acknowledgements for another identity', async () => {
   await expect(appNotificationSource.markRead('someone-else', [id], new AbortController().signal)).rejects.toThrow();
   expect(mocks.rpc).not.toHaveBeenCalled();
 });
+
+it('accepts public PPS updates and routes each role to Alerts', async () => {
+  mocks.rpc.mockReturnValue({ abortSignal: () => Promise.resolve({ data: [{ ...row(), kind: 'pps', reference: null,
+    area: 'Klang', details: { stationName: 'Dewan Test', distanceKm: 2, change: 'opened' } }] }) });
+  const result = await appNotificationSource.load('recipient', new AbortController().signal);
+  expect(result.status).toBe('ready');
+  expect(notificationDestination(result.records[0], 'citizen')).toBe('/alerts');
+  expect(notificationDestination(result.records[0], 'volunteer')).toBe('/volunteer/alerts');
+  expect(notificationDestination(result.records[0], 'admin')).toBe('/admin/alerts');
+});

@@ -1,5 +1,5 @@
 type Role = 'citizen' | 'volunteer' | 'admin';
-type Kind = 'chat' | 'mission' | 'admin_review' | 'monitoring_water' | 'monitoring_rainfall';
+type Kind = 'chat' | 'mission' | 'admin_review' | 'monitoring_water' | 'monitoring_rainfall' | 'pps';
 type Device = { endpoint: string; p256dh: string; auth_key: string };
 type Payload = { version: 1; id: string; kind: Kind; title: string; body: string; path: string;
   expiresAt: string; tag: string; severity?: 'warning' | 'danger' };
@@ -17,6 +17,9 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const object = (value: unknown): Record<string, unknown> | null => value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const validId = (value: unknown): value is number | string => typeof value === 'number'
   ? Number.isSafeInteger(value) && value > 0 : typeof value === 'string' && /^[1-9]\d{0,18}$/.test(value);
+const publicText = (value: unknown, max: number): value is string => typeof value === 'string' &&
+  value.trim().length > 0 && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
+const distance = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 30;
 
 /** Reconstruct privacy-safe OS text; never forward raw event body or details. */
 export function buildAppPush(value: unknown, now = Date.now()): Prepared | null {
@@ -28,7 +31,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
   const ttl = Math.min(300, Math.floor((expires - now) / 1000));
   if (!Number.isFinite(expires) || ttl <= 0) return null;
   if (!['citizen', 'volunteer', 'admin'].includes(job.role as string) ||
-      !['chat', 'mission', 'admin_review', 'monitoring_water', 'monitoring_rainfall'].includes(job.kind as string)) return null;
+      !['chat', 'mission', 'admin_review', 'monitoring_water', 'monitoring_rainfall', 'pps'].includes(job.kind as string)) return null;
   const role = job.role as Role, kind = job.kind as Kind;
   const reference = typeof job.reference === 'string' && uuid.test(job.reference) ? job.reference : null;
   const details = object(job.details);
@@ -51,6 +54,18 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
       const validStatus = typeof status === 'string' && ['approved', 'assigned', 'en_route', 'assistance_in_progress', 'completed'].includes(status);
       path = reference && validStatus ? `/volunteer/missions?case=${reference}&tab=${status === 'approved' ? 'available' : 'active'}` : '/volunteer/missions';
     }
+  } else if (kind === 'pps') {
+    if (!publicText(job.area, 100) || !publicText(details?.stationName, 160) || !distance(details?.distanceKm) ||
+        !['opened', 'closed', 'capacity'].includes(details?.change as string)) return null;
+    const change = details!.change, band = details!.band, occupancy = details!.occupancyPercent;
+    if (change === 'capacity' && (![50, 80, 100].includes(band as number) || typeof occupancy !== 'number' ||
+        !Number.isFinite(occupancy) || occupancy < (band as number))) return null;
+    severity = change === 'capacity' && band === 100 ? 'danger' : change === 'capacity' && band === 80 ? 'warning' : undefined;
+    title = `${severity === 'danger' ? '⛔' : severity === 'warning' ? '⚠️' : 'ℹ️'} RescuFlow · PPS ${change === 'capacity' ? 'capacity' : 'update'}`;
+    const location = `${details!.stationName.trim()} (${Math.round(details!.distanceKm * 10) / 10} km from ${job.area.trim()})`;
+    body = change === 'capacity' ? `${location}: occupancy reached ${band}% capacity.` :
+      `${location}: ${change === 'closed' ? 'no longer listed as open' : 'listed as open'}.`;
+    path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   } else {
     if (typeof job.area !== 'string' || !job.area.trim() || job.area.length > 100 ||
         /[\u0000-\u001f\u007f]/.test(job.area) || !['warning', 'danger'].includes(job.severity as string)) return null;
@@ -58,6 +73,10 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
     const label = kind === 'monitoring_water' ? 'Water level' : 'Rainfall';
     title = `${severity === 'danger' ? '⛔' : '⚠️'} RescuFlow · ${label} ${severity}`;
     body = `${job.area.trim()}: ${label.toLowerCase()} ${severity}. Open RescuFlow for station details.`;
+    // Older queued jobs remain deliverable without guessing missing proximity.
+    if (publicText(details?.stationName, 160) && distance(details?.distanceKm)) {
+      body = `${details!.stationName.trim()} (${Math.round(details!.distanceKm * 10) / 10} km from ${job.area.trim()}): ${label.toLowerCase()} ${severity}.`;
+    }
     path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   }
   return { deliveryId: job.id, deviceId: job.device_id, ttl,

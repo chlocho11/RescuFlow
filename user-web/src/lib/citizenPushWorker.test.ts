@@ -58,6 +58,19 @@ const generic = (path = `/chat/${reference}`, kind = 'chat') => ({ version: 1, i
   title: 'RescuFlow · New message', body: 'Open RescuFlow to read your message.', path,
   expiresAt: new Date(Date.now() + 60_000).toISOString(), tag: `rescuflow-event-${reference}` });
 
+it.each(['/alerts', '/volunteer/alerts', '/admin/alerts'])('displays PPS only at an Alerts destination: %s', async path => {
+  const w = worker(); let task: Promise<unknown> | undefined;
+  w.listeners.push({ data: { json: () => generic(path, 'pps') }, waitUntil: (value: Promise<unknown>) => { task = value; } });
+  await task;
+  expect(w.showNotification).toHaveBeenCalledOnce();
+});
+
+it('rejects a PPS payload routed to a private chat', () => {
+  const w = worker();
+  w.listeners.push({ data: { json: () => generic(`/chat/${reference}`, 'pps') }, waitUntil: vi.fn() });
+  expect(w.showNotification).not.toHaveBeenCalled();
+});
+
 it.each([
   `/chat/${reference}`, `/volunteer/chat/${reference}`, '/volunteer/missions', '/admin/sos',
   `/admin/sos/${reference}`, '/admin/alerts', '/alerts', '/volunteer/alerts',

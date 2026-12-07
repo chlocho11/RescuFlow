@@ -1,4 +1,4 @@
-import { Bell, MessageCircle, Siren, Waves, CloudRain } from 'lucide-react';
+import { Bell, MessageCircle, Siren, Waves, CloudRain, House } from 'lucide-react';
 import { Link } from 'react-router';
 import { InAppNotice } from '../../components/InAppNotice';
 import { notificationTime } from '../../pages/citizen/notificationData';
@@ -23,7 +23,7 @@ export function AppNotificationFeed({ role, includeMonitoring = false }: { role:
   {items.some(item => !item.read) && <button onClick={() => void feed.markRead(items.filter(item => !item.read).map(item => item.id))}>Mark read</button>}</header>
   {feed.error && <p role="status">{feed.error}</p>}
   <ul>{items.map(item => {
-   const Icon = item.kind === 'chat' ? MessageCircle : item.kind === 'monitoring_water' ? Waves : item.kind === 'monitoring_rainfall' ? CloudRain : item.kind === 'admin_review' ? Siren : Bell;
+   const Icon = item.kind === 'chat' ? MessageCircle : item.kind === 'monitoring_water' ? Waves : item.kind === 'monitoring_rainfall' ? CloudRain : item.kind === 'pps' ? House : item.kind === 'admin_review' ? Siren : Bell;
    return <li key={item.id}><Link data-unread={!item.read} data-severity={item.severity} to={route(notificationDestination(item, role), role)}
     onClick={() => { if (item.kind !== 'chat') void feed.markRead([item.id]); }}>
     <span className="app-alert-icon"><Icon size={22} aria-hidden="true" /></span><span className="app-alert-copy"><strong>{item.title}</strong><span>{item.body}</span><time dateTime={item.at}>{notificationTime(item.at)}</time></span>

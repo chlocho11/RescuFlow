@@ -31,12 +31,13 @@ self.addEventListener("push", event => {
   if (message.expiresAt && (!Number.isFinite(Date.parse(message.expiresAt)) || Date.parse(message.expiresAt) <= Date.now())) return;
   if (message.version !== undefined) {
     if (message.version !== 1 || !notificationUuid.test(message.id || "") ||
-      !["chat", "mission", "admin_review", "monitoring_water", "monitoring_rainfall"].includes(message.kind) ||
+      !["chat", "mission", "admin_review", "monitoring_water", "monitoring_rainfall", "pps"].includes(message.kind) ||
       typeof message.title !== "string" || !message.title.trim() || message.title.length > 120 ||
       !message.body.trim() || message.body.length > 500 || typeof message.expiresAt !== "string" ||
       !Number.isFinite(Date.parse(message.expiresAt)) || Date.parse(message.expiresAt) <= Date.now() ||
       (message.severity !== undefined && !["warning", "danger"].includes(message.severity)) ||
-      message.tag !== `rescuflow-event-${message.id}` || typeof message.path !== "string" || !message.path.startsWith("/") || !safeNotificationPath(message.path)) return;
+      message.tag !== `rescuflow-event-${message.id}` || typeof message.path !== "string" || !message.path.startsWith("/") || !safeNotificationPath(message.path) ||
+      (message.kind === "pps" && !["/alerts", "/volunteer/alerts", "/admin/alerts"].includes(message.path))) return;
     event.waitUntil(self.registration.showNotification(message.title, {
       body: message.body, tag: message.tag, data: { path: message.path },
     }));

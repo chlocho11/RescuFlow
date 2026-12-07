@@ -26,7 +26,7 @@ function entry(enabled, options = {}) {
       if (name === 'citizen_weather_push_is_current' || name === 'app_notification_push_is_current') return { data: true, error: null };
       if (name === 'claim_app_notification_push_batch') return { data: [{
         id: 1, notification_id: uuid, device_id: uuid, kind: 'chat', role: 'citizen', reference: uuid,
-        expires_at: new Date(Date.now() + 60_000).toISOString(),
+        expires_at: new Date(Date.now() + 60_000).toISOString(), ...options.appJob,
       }], error: null };
       throw new Error('Unexpected RPC');
     },
@@ -68,6 +68,21 @@ test('Edge sender explicitly enabled drains shared events and saves provider ack
   assert.equal(e.sent[0].config.timeout, 8000);
   assert.ok(e.sent[0].config.TTL <= 300);
   assert.ok(e.calls.some(call => call[0] === 'update' && call[1] === 'app_notification_deliveries'));
+});
+
+test('real Edge sender delivers PPS capacity and monitoring station distance through shared jobs', async () => {
+  for (const appJob of [
+    { kind: 'pps', reference: null, area: 'Klang', details: { stationName: 'Dewan Test', distanceKm: 2, change: 'capacity', band: 80, occupancyPercent: 85 } },
+    { kind: 'monitoring_water', reference: null, severity: 'danger', area: 'Klang', details: { stationName: 'Sungai Test', distanceKm: 2 } },
+  ]) {
+    const e = entry('true', { appJob });
+    assert.equal((await e.run()).status, 204);
+    assert.equal(e.sent.length, 1);
+    assert.equal(e.sent[0].payload.kind, appJob.kind);
+    assert.match(e.sent[0].payload.body, /2 km from Klang/);
+    assert.equal(e.sent[0].payload.path, '/alerts');
+    assert.ok(e.calls.some(call => call[0] === 'update' && call[1] === 'app_notification_deliveries'));
+  }
 });
 
 test('Edge sender never acknowledges a failed provider call and does not retry it', async () => {

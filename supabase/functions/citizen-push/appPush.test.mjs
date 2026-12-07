@@ -53,6 +53,53 @@ test('invalid/expired jobs are dropped and valid TTL is bounded', () => {
   assert.equal(buildAppPush(job({ expires_at: new Date(now + 3600_000).toISOString() }), now).ttl, 300);
 });
 
+test('Warning and Danger banners identify the public station and selected-town distance', () => {
+  for (const kind of ['monitoring_water', 'monitoring_rainfall']) for (const severity of ['warning', 'danger']) {
+    const result = buildAppPush(job({ kind, severity, area: 'Klang', details: {
+      stationName: 'Sungai Test', distanceKm: 12.35, phone: 'PRIVATE', latitude: 3.123,
+    } }), now);
+    assert.match(result.payload.body, /Sungai Test/);
+    assert.match(result.payload.body, /12\.4 km from Klang/);
+    assert.doesNotMatch(JSON.stringify(result.payload), /PRIVATE|latitude|3\.123/);
+  }
+});
+
+test('malformed monitoring distance uses generic legacy fallback without inventing proximity', () => {
+  for (const distanceKm of [undefined, null, '', '2', -1, 31, NaN, Infinity]) {
+    const result = buildAppPush(job({ kind: 'monitoring_water', severity: 'warning', area: 'Klang',
+      details: { stationName: 'Sungai Test', distanceKm } }), now);
+    assert.doesNotMatch(result.payload.body, /km from|near you/);
+  }
+  assert.match(buildAppPush(job({ kind: 'monitoring_water', severity: 'warning', area: 'Klang',
+    details: { stationName: 'Sungai Test', distanceKm: 0 } }), now).payload.body, /0 km from Klang/);
+});
+
+test('PPS capacity bands and lifecycle events are public and role-routed', () => {
+  for (const [band, severity, icon] of [[50, undefined, 'ℹ️'], [80, 'warning', '⚠️'], [100, 'danger', '⛔']]) {
+    const result = buildAppPush(job({ kind: 'pps', role: 'volunteer', reference: null, area: 'Klang',
+      details: { stationId: 'PPS-TEST', stationName: 'Dewan Test', distanceKm: 2, change: 'capacity', occupancyPercent: band, band } }), now);
+    assert.ok(result);
+    assert.equal(result.payload.severity, severity);
+    assert.ok(result.payload.title.startsWith(icon));
+    assert.match(result.payload.body, /Dewan Test.*2 km from Klang/);
+    assert.match(result.payload.body, new RegExp(`${band}%`));
+    assert.equal(result.payload.path, '/volunteer/alerts');
+  }
+  for (const [change, phrase] of [['opened', /listed as open/], ['closed', /no longer listed as open/]]) {
+    const result = buildAppPush(job({ kind: 'pps', role: 'admin', reference: null, area: 'Klang',
+      details: { stationName: 'Dewan Test', distanceKm: 2, change, occupancyPercent: null, band: null } }), now);
+    assert.match(result.payload.body, phrase);
+    assert.equal(result.payload.path, '/admin/alerts');
+  }
+});
+
+test('PPS rejects missing public metadata and unsupported capacity changes', () => {
+  const details = { stationName: 'Dewan Test', distanceKm: 2, change: 'capacity', occupancyPercent: 80, band: 80 };
+  for (const change of [{ distanceKm: null }, { stationName: 'bad\nname' }, { band: 70 }, { occupancyPercent: null }, { change: 'unknown' }]) {
+    assert.equal(buildAppPush(job({ kind: 'pps', area: 'Klang', details: { ...details, ...change } }), now), null);
+  }
+});
+
 function dependencies(jobs, overrides = {}) {
   const calls = [];
   const deps = { now: () => now, claim: async () => jobs,
