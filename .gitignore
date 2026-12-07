@@ -21,3 +21,4 @@ scripts/.monitoring-snapshots/
 # Generated notification verification and Hosting assembly output.
 /.notification-test-runtime/
 /.hosting-site/
+/.firebase/

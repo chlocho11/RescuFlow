@@ -1,3 +1,6 @@
+# Hosted Admin monitoring — 8 December 2026
+
+Owner-approved migration `202612070003`, monitoring-admin v1, citizen-push v9 and User/Admin Firebase Hosting are deployed. Live route/assets/worker/manifest, origins, anonymous denial, publication role grants and unchanged sender schedule verified. No snapshot published or paid AI call made. Actual signed-in capture → publication and fresh threshold/device delivery remain pending; browser opening timed out. [Hosted entry, exact checks and limitations](reports/2026-12-08-hosted-monitoring.md).
 # Admin manual monitoring publication — 7 December 2026
 
 Implemented and pushed on `codex/admin-monitoring-publish`: manual Admin capture/import → preview → confirmed atomic shared publication; Guest/Citizen/Volunteer published readers; nearby Water/Rain Warning and Danger; PPS opens/closures and approved 50%/80%/100% capacity alerts. Local database/source/sender/frontend checks and both production builds passed. Controlled phone-frame browser preview/publish/failure retention checked; no hosted writes or external notification sends. Hosted migration `202612070003`, `monitoring-admin`, updated sender and Hosting build await separate approval. Original checkout unrelated edits preserved. [Verification, commits, preview and deployment limits](reports/2026-12-07-admin-monitoring-publish.md).
