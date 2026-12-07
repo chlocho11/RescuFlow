@@ -6,17 +6,17 @@ const rainUrl='https://publicinfobanjir.water.gov.my/wp-content/themes/shapely/a
 const base='https://infobencanajkmv2.jkm.gov.my/';
 const regions=[{state:'SEL',code:'10',name:'Selangor'},{state:'WLH',code:'14',name:'Kuala Lumpur'}];
 const norm=v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,'');
-export async function collectSnapshot(kind,{water=[],rainfall=[],fetcher=fetch,now=Date.now,deadlineMs=45000,requestMs=8000}={}){
+export async function collectSnapshot(kind,{water=[],rainfall=[],fetcher=fetch,now=Date.now,deadlineMs=45000,requestMs}={}){
  const deadline=Date.now()+deadlineMs;
  async function request(url,json=true){
   if(!['publicinfobanjir.water.gov.my','infobencanajkmv2.jkm.gov.my'].includes(url.hostname)||url.protocol!=='https:')throw Error('Unapproved source');
-  const remaining=Math.min(requestMs,deadline-Date.now());if(remaining<=0)throw Error('Capture deadline exceeded');
+  const remaining=Math.min(requestMs??(kind==='pps'?20000:8000),deadline-Date.now());if(remaining<=0)throw Error('Capture deadline exceeded');
   const controller=new AbortController();let timer;
   try{return await Promise.race([(async()=>{const response=await fetcher(url,{signal:controller.signal,redirect:'error',headers:{'User-Agent':'RescuFlow/1.0 (manual flood monitoring)','Accept':json?'application/json':'text/html'}});if(!response.ok)throw Object.assign(Error('Source unavailable'),{sourceCode:`HTTP ${response.status}`});
    if(Number(response.headers.get('content-length'))>4000000)throw Error('Source too large');
    const reader=response.body?.getReader();let size=0;const chunks=[];if(reader)while(true){const part=await reader.read();if(part.done)break;size+=part.value.length;if(size>4000000){await reader.cancel();throw Error('Source too large');}chunks.push(part.value);}
    const buffer=new Uint8Array(size);let offset=0;for(const chunk of chunks){buffer.set(chunk,offset);offset+=chunk.length;}const text=new TextDecoder().decode(buffer);return json?JSON.parse(text):text;
-  })(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Capture deadline exceeded'));},remaining);})]);}finally{clearTimeout(timer);controller.abort();}
+  })(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Capture deadline exceeded'));},remaining);})]);}catch(error){error.sourceCode??=/certificat|issuer|tls/i.test(error.message)?'TLS':/deadline|abort/i.test(error.message)?'TIMEOUT':error instanceof SyntaxError?'JSON':'NETWORK_OR_FORMAT';throw error;}finally{clearTimeout(timer);controller.abort();}
  }
  if(kind==='water'){
   const stations=new Array(water.length);let index=0;

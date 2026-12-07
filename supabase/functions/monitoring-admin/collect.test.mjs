@@ -30,3 +30,10 @@ test('bundled catalogs and portable parser bodies exactly match reviewed CLI con
  }
  for(const [source,target] of [['selangorJpsStations.json','water-catalog.json'],['jpsRainfallStations.json','rainfall-catalog.json']])assert.deepEqual(JSON.parse(readFileSync(new URL('../../../user-web/src/components/maps/'+source,import.meta.url))),JSON.parse(readFileSync(new URL(target,import.meta.url))));
 });
+
+test('PPS permits slower cloud responses while retaining a bounded complete capture',async t=>{
+ t.mock.timers.enable({apis:['setTimeout','Date'],now});
+ const settled=collectSnapshot('pps',{now:()=>Date.now(),fetcher:async url=>{await new Promise(resolve=>setTimeout(resolve,9000));if(url.pathname.includes('landing'))return new Response(page(url.searchParams.get('a')));return Response.json(url.pathname.includes('pusat-buka')?[]:null);}}).then(value=>({value}),error=>({error}));
+ for(let i=0;i<4;i++){t.mock.timers.tick(9000);await new Promise(resolve=>setImmediate(resolve));}
+ const result=await settled;assert.equal(result.error,undefined);assert.deepEqual(result.value.shelters,[]);assert.equal(result.value.regions.length,2);
+});
