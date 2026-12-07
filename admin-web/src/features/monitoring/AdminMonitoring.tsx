@@ -5,7 +5,7 @@ import { Dialog } from '../../../../user-web/src/components/ui';
 import water from '../../../../user-web/src/components/maps/selangorJpsStations.json';
 import rain from '../../../../user-web/src/components/maps/jpsRainfallStations.json';
 import { loadMonitoringPayload, type MonitoringKind } from '../../../../user-web/src/features/monitoring-data/publishedMonitoring';
-import { adminMonitoringSource, type MonitoringAdminSource, type MonitoringState } from './monitoringAdminData';
+import { MonitoringCommandError, adminMonitoringSource, type MonitoringAdminSource, type MonitoringState } from './monitoringAdminData';
 import './AdminMonitoring.css';
 const titles={water:'Water level',rainfall:'Rainfall',pps:'PPS'};
 const date=(value:unknown)=>typeof value==='string'&&Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date(value))+' MYT':'No observation time';
@@ -35,13 +35,16 @@ function Workspace({uid,source}:{uid?:string;source:MonitoringAdminSource}){
  const [kind,setKind]=useState<MonitoringKind>('water'),[state,setState]=useState<MonitoringState>({published:[],drafts:[]});
  const [loading,setLoading]=useState(!!uid),[busy,setBusy]=useState<'capture'|'import'|'publish'|null>(null),[error,setError]=useState(''),[message,setMessage]=useState('');
  const [query,setQuery]=useState(''),[area,setArea]=useState(''),[preview,setPreview]=useState(true),[confirm,setConfirm]=useState(false),[revision,setRevision]=useState(0),[now,setNow]=useState(Date.now);
+ const [retryAt,setRetryAt]=useState(0),[errorAction,setErrorAction]=useState<'load'|'collect'|'import'>('load');
+ const wait=Math.max(0,Math.ceil((retryAt-now)/1000));
+ useEffect(()=>{if(!wait)return;const timer=window.setInterval(()=>setNow(Date.now()),250);return()=>window.clearInterval(timer);},[wait]);
  const [fallback,setFallback]=useState<{kind:MonitoringKind;payload:Record<string,unknown>}>();
  const file=useRef<HTMLInputElement>(null),cancel=useRef<HTMLButtonElement>(null),lifetime=useRef<AbortController|null>(null),commands=useRef(new Map<string,string>()),locked=useRef(false);
  useEffect(()=>{const controller=new AbortController();lifetime.current=controller;return()=>controller.abort();},[]);
  useEffect(()=>{
   if(!uid){setLoading(false);return;}
   const controller=new AbortController();setLoading(true);
-  void source.load(uid,controller.signal).then(result=>{if(!controller.signal.aborted){setState(result);setError('');}}).catch(()=>{if(!controller.signal.aborted)setError('Monitoring workspace could not load. Retry to connect.');}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+  void source.load(uid,controller.signal).then(result=>{if(!controller.signal.aborted){setState(result);setError('');}}).catch(()=>{if(!controller.signal.aborted){setErrorAction('load');setError('Monitoring workspace could not load. Retry to connect.');}}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
   return()=>controller.abort();
  },[uid,source,revision]);
  useEffect(()=>{
@@ -57,9 +60,9 @@ function Workspace({uid,source}:{uid?:string;source:MonitoringAdminSource}){
  const areas=[...new Set(records.map(item=>item.area))].sort();
  const visible=records.filter(item=>(!area||item.area===area)&&`${item.name} ${item.area}`.toLowerCase().includes(query.trim().toLowerCase()));
  async function prepare(action:'collect'|'import',input?:unknown){
-  const signal=lifetime.current?.signal;if(!uid||!signal||locked.current)return;locked.current=true;setBusy(action==='collect'?'capture':'import');setError('');setMessage('');
-  try{const ready=await source.prepare(uid,kind,action,input,signal);if(signal.aborted)return;setState(previous=>({...previous,drafts:[ready,...previous.drafts.filter(item=>item.kind!==kind)]}));setPreview(true);setNow(Date.now());}
-  catch(reason){if(!signal.aborted)setError(reason instanceof Error?reason.message:'Preview could not be prepared.');}
+  const signal=lifetime.current?.signal;if(!uid||!signal||locked.current||retryAt>Date.now())return;const started=Date.now();locked.current=true;setBusy(action==='collect'?'capture':'import');setError('');setMessage('');
+  try{const ready=await source.prepare(uid,kind,action,input,signal);if(signal.aborted)return;setState(previous=>({...previous,drafts:[ready,...previous.drafts.filter(item=>item.kind!==kind)]}));setPreview(true);setNow(Date.now());setRetryAt(Math.max(Date.now(),started+65000));}
+  catch(reason){if(!signal.aborted){if(reason instanceof MonitoringCommandError&&reason.status===429){setRetryAt(Date.now()+reason.retryAfterSeconds*1000);setNow(Date.now());setError('');}else{setErrorAction(action);setError(reason instanceof Error?reason.message:'Preview could not be prepared.');}}}
   finally{locked.current=false;if(!signal.aborted)setBusy(null);}
  }
  async function importFile(input:File|undefined){if(!input)return;if(input.size>1048576){setError('Maximum import size is 1 MB.');return;}try{const raw=JSON.parse(await input.text());await prepare('import',raw);}catch{setError('Choose a valid version-1 snapshot JSON file.');}finally{if(file.current)file.current.value='';}}
@@ -77,10 +80,10 @@ function Workspace({uid,source}:{uid?:string;source:MonitoringAdminSource}){
  return <section className="admin-page admin-monitoring"><header className="admin-page-heading"><div><h1>Monitoring data</h1><p>Review source observations, then publish the shared update.</p></div><button onClick={()=>setRevision(value=>value+1)} disabled={!!busy||loading} aria-label="Reload published data"><RefreshCw size={18}/></button></header>
   <div className="admin-content am-workspace">
    <div className="am-tabs" role="group" aria-label="Monitoring dataset">{(['water','rainfall','pps'] as const).map(value=>{const Icon=value==='water'?Waves:value==='rainfall'?CloudRain:House;return <button key={value} aria-pressed={kind===value} disabled={!!busy} onClick={()=>{setKind(value);setQuery('');setArea('');setError('');setMessage('');}}><Icon size={19}/>{titles[value]}</button>;})}</div>
-   <div className="am-actions"><button className="am-primary" disabled={!uid||!!busy||loading} onClick={()=>void prepare('collect')}><RefreshCw size={18} className={busy==='capture'?'am-spin':''}/>{busy==='capture'?'Preparing preview…':'Refresh from source'}</button>
-    <button disabled={!uid||!!busy||loading} onClick={()=>file.current?.click()}><Upload size={18}/>{busy==='import'?'Validating import…':'Import JSON'}</button><input ref={file} className="am-file" type="file" accept="application/json,.json" aria-label="Import snapshot JSON" onChange={event=>void importFile(event.target.files?.[0])}/>
-    <span>Manual capture only · No scheduled collection</span></div>
-   {loading&&<p role="status">Loading published data…</p>}{error&&!confirm&&<div className="am-error" role="alert">{error}<button onClick={()=>setRevision(value=>value+1)}>Retry connection</button></div>}{message&&<p className="am-success" role="status"><CheckCircle2 size={20}/>{message}</p>}
+   <div className="am-actions"><button className="am-primary" disabled={!uid||!!busy||loading||wait>0} onClick={()=>void prepare('collect')}><RefreshCw size={18} className={busy==='capture'?'am-spin':''}/>{busy==='capture'?'Preparing preview…':wait>0?`Refresh in ${wait}s`:'Refresh from source'}</button>
+    <button disabled={!uid||!!busy||loading||wait>0} onClick={()=>file.current?.click()}><Upload size={18}/>{busy==='import'?'Validating import…':'Import JSON'}</button><input ref={file} className="am-file" type="file" accept="application/json,.json" aria-label="Import snapshot JSON" onChange={event=>void importFile(event.target.files?.[0])}/>
+    </div>
+   {loading&&<p role="status">Loading published data…</p>}{error&&!confirm&&<div className="am-error" role="alert">{error}{errorAction==='load'?<button onClick={()=>setRevision(value=>value+1)}>Retry connection</button>:errorAction==='collect'?<button disabled={!!busy||wait>0} onClick={()=>void prepare('collect')}>Try again</button>:null}</div>}{message&&<p className="am-success" role="status"><CheckCircle2 size={20}/>{message}</p>}
    <section className="am-snapshot" aria-label="Snapshot preview"><header><div><span className="am-eyebrow">{showingDraft?'Unpublished preview':published?`Published · revision ${published.revision}`:'No publication yet'}</span><h2>{titles[kind]}</h2><p>{showingDraft?`Prepared ${date(draft.preparedAt)}`:published?`Published ${date(published.publishedAt)}`:'Saved observations remain available until an Admin publishes.'}</p></div>
      {draft&&<div className="am-view" role="group" aria-label="Snapshot view"><button aria-pressed={showingDraft} onClick={()=>setPreview(true)}>Preview</button><button aria-pressed={!showingDraft} onClick={()=>setPreview(false)}>Published</button></div>}</header>
     <div className="am-stats"><strong>{records.length} {kind==='pps'?'centres':'stations'}</strong>{showingDraft&&<><span>{String(draft.report.available??0)} with data</span><span>{String(draft.report.retained??0)} previous readings retained</span></>}</div>

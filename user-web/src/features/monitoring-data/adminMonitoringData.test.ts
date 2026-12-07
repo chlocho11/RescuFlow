@@ -24,3 +24,8 @@ it('withdraws a private response after the account changes',async()=>{
  config();vi.stubGlobal('fetch',vi.fn(async()=>{mocks.uid='other';return new Response(JSON.stringify({draft}));}));
  await expect(adminMonitoringSource.prepare('admin','water','collect',undefined,new AbortController().signal)).rejects.toThrow(/account|sign in/i);
 });
+
+it('preserves a bounded server cooldown without confusing it with connection failure',async()=>{
+ config();vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify({error:'Wait',retryAfterSeconds:12}),{status:429,headers:{'Retry-After':'12'}})));
+ await expect(adminMonitoringSource.prepare('admin','water','collect',undefined,new AbortController().signal)).rejects.toMatchObject({status:429,retryAfterSeconds:12});
+});

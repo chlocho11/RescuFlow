@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { expect, it, vi } from 'vitest';
 import { MonitoringWorkspace } from '../../../../admin-web/src/features/monitoring/AdminMonitoring';
-import type { Draft, MonitoringAdminSource } from '../../../../admin-web/src/features/monitoring/monitoringAdminData';
+import { MonitoringCommandError, type Draft, type MonitoringAdminSource } from '../../../../admin-web/src/features/monitoring/monitoringAdminData';
 import stations from '../../components/maps/selangorJpsStations.json';
 vi.mock('../../lib/firebase',()=>({auth:{currentUser:null}}));
 vi.mock('../../lib/firebaseAccess',()=>({firebaseAccessToken:async()=>null}));
@@ -48,4 +48,21 @@ it('withdraws previous account data and rejects oversized imports before the ser
 it('keeps old PPS occupancy visible without presenting it as a current Full status',async()=>{
  const user=userEvent.setup();const {source}=scenario();vi.mocked(source.load).mockResolvedValue({drafts:[],published:[{kind:'pps',revision:1,publishedAt:new Date().toISOString(),payload:{schemaVersion:1,shelters:[{id:'TEST-ONLY',name:'TEST ONLY old PPS',district:'Klang',occupancyPercent:100,sourceUpdatedAt:'2020-01-01T00:00:00Z'}]}}]});
  render(<MemoryRouter><MonitoringWorkspace uid="admin" source={source}/></MemoryRouter>);await user.click(screen.getByRole('button',{name:'PPS'}));await screen.findByText('100% occupied');expect(screen.getByText('Stale')).toHaveAttribute('data-tone','unknown');expect(screen.queryByText('Full')).not.toBeInTheDocument();
+});
+
+it('shows a shared cooldown instead of an error and prevents repeated source calls across tabs',async()=>{
+ const {source}=scenario();vi.mocked(source.prepare).mockRejectedValueOnce(new MonitoringCommandError('Wait',429,2));
+ render(<MemoryRouter><MonitoringWorkspace uid="admin" source={source}/></MemoryRouter>);
+ await waitFor(()=>expect(screen.getByRole('button',{name:'Refresh from source'})).toBeEnabled());
+ fireEvent.click(screen.getByRole('button',{name:'Refresh from source'}));
+ await screen.findByRole('button',{name:/Refresh in 2s/});
+ expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+ expect(screen.queryByText(/Manual capture only/)).not.toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Rainfall',exact:true}));
+ expect(screen.getByRole('button',{name:/Refresh in/})).toBeDisabled();
+ expect(screen.getByRole('button',{name:'Import JSON'})).toBeDisabled();
+ await waitFor(()=>expect(screen.getByRole('button',{name:'Refresh from source'})).toBeEnabled(),{timeout:3500});
+ fireEvent.click(screen.getByRole('button',{name:'Water level',exact:true}));
+ fireEvent.click(screen.getByRole('button',{name:'Refresh from source'}));
+ await screen.findByText('Unpublished preview');expect(source.prepare).toHaveBeenCalledTimes(2);
 });

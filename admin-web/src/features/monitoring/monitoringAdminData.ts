@@ -2,6 +2,9 @@ import { auth } from '../../../../user-web/src/lib/firebase';
 import { firebaseAccessToken } from '../../../../user-web/src/lib/firebaseAccess';
 import { supabase } from '../../../../user-web/src/lib/supabase';
 import type { MonitoringKind, PublishedMonitoring } from '../../../../user-web/src/features/monitoring-data/publishedMonitoring';
+export class MonitoringCommandError extends Error {
+ constructor(message:string,public status:number,public retryAfterSeconds=0){super(message);this.name='MonitoringCommandError';}
+}
 export type Draft={id:string;kind:MonitoringKind;payload:Record<string,unknown>;report:Record<string,unknown>;preparedAt:string;baseRevision:number};
 export type MonitoringState={published:PublishedMonitoring[];drafts:Draft[]};
 export type Publication={kind:MonitoringKind;revision:number;publishedAt:string;report:Record<string,unknown>;alreadyPublished:boolean};
@@ -28,7 +31,7 @@ async function command(uid:string,input:unknown,signal:AbortSignal){
  const response=await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/monitoring-admin`,{method:'POST',headers:{apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body,signal:AbortSignal.any([signal,AbortSignal.timeout(90000)])});
  owner(uid,signal);const text=await response.text();if(text.length>2*1048576)throw Error('Monitoring response unavailable.');
  const result:unknown=JSON.parse(text);owner(uid,signal);
- if(!response.ok)throw Error(object(result)&&typeof result.error==='string'&&result.error.length<300?result.error:'Monitoring command unavailable.');
+ if(!response.ok){const seconds=Number(response.headers.get('Retry-After')??(object(result)?result.retryAfterSeconds:0));throw new MonitoringCommandError(object(result)&&typeof result.error==='string'&&result.error.length<300?result.error:'Monitoring command unavailable.',response.status,response.status===429?Math.min(60,Math.max(1,Number.isFinite(seconds)&&seconds>0?Math.ceil(seconds):60)):0);}
  if(!object(result))throw Error('Monitoring command unavailable.');return result;
 }
 export const adminMonitoringSource:MonitoringAdminSource={
