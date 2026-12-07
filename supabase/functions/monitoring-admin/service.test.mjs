@@ -99,3 +99,14 @@ test('publish revalidates enabled identity and reviewer, uses authoritative UID,
 test('publish rejects malformed UUID or extra identity fields',async()=>{
  for(const body of [{action:'publish',draftId:'bad',commandId},{action:'publish',draftId,commandId,uid:'spoof'},{action:'publish',draftId,commandId,kind:'water'}])assert.equal((await createHandler({},[])(req(body))).status,400);
 });
+
+test('cooldown response exposes bounded wait metadata and never collects',async()=>{
+ let calls=0;const handler=createHandler({verify:async()=>({uid:'u',authTime:1}),lookup:async()=>({localId:'u',emailVerified:true}),isReviewer:async()=>true,claim:async()=>{throw Object.assign(Error('wait'),{status:429});},collect:async()=>{calls++;}},[]);
+ const response=await handler(req({action:'collect',kind:'water'}));assert.equal(response.status,429);assert.equal(response.headers.get('Retry-After'),'60');assert.equal((await response.json()).retryAfterSeconds,60);assert.equal(calls,0);
+});
+
+test('validation errors are actionable but never expose unexpected source internals',async()=>{
+ for(const [message,expected] of [['Invalid timestamp','Source time could not be verified. Previous publication preserved.'],['PRIVATE SOURCE INTERNALS','Source snapshot failed validation. Previous publication preserved.']]){
+ const handler=createHandler({verify:async()=>({uid:'u',authTime:1}),lookup:async()=>({localId:'u',emailVerified:true}),isReviewer:async()=>true,claim:async()=>{},previous:async()=>null,collect:async()=>({stations:[]}),prepare:()=>{throw Error(message);}},[]);
+ const response=await handler(req({action:'collect',kind:'water'}));assert.equal(response.status,400);assert.deepEqual(await response.json(),{error:expected});}
+});

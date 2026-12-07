@@ -7,7 +7,7 @@ const now=Date.parse('2026-12-07T04:00:00Z');const stations=Array.from({length:1
 test('water capture bounds concurrency, fixed host, and retains parser semantics',async()=>{
  let active=0,max=0;const payload=s=>({info:{name:s.name,alert:1,warning:2,danger:3},values:[{dt:'07/12/2026 11:55:00',clean:'4'}]});
  assert.deepEqual(parseStationHistory(stations[0],payload(stations[0]),now),originalWater(stations[0],payload(stations[0]),now));
- const result=await collectSnapshot('water',{water:stations,rainfall:[],now:()=>now,fetcher:async(url,options)=>{assert.equal(url.hostname,'publicinfobanjir.water.gov.my');assert.equal(options.redirect,'error');active++;max=Math.max(max,active);await new Promise(r=>setTimeout(r,2));active--;return Response.json(payload(stations[Number(url.searchParams.get('station'))]));}});
+ const result=await collectSnapshot('water',{water:stations,rainfall:[],now:()=>now,fetcher:async(url,options)=>{assert.equal(url.hostname,'publicinfobanjir.water.gov.my');assert.equal(options.redirect,'error');assert.equal(options.headers['User-Agent'],'RescuFlow/1.0 (manual flood monitoring)');assert.equal(options.headers.Accept,'application/json');active++;max=Math.max(max,active);await new Promise(r=>setTimeout(r,2));active--;return Response.json(payload(stations[Number(url.searchParams.get('station'))]));}});
  assert.ok(max<=4);assert.ok(max>1);assert.equal(result.stations.length,12);assert.equal(result.stations.filter(r=>r.sourceStatus==='read').length,12);
 });
 test('deadline terminates hung fetches even if fetcher ignores abort; no retry storm',async()=>{
