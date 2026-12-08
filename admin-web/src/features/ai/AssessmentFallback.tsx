@@ -4,11 +4,9 @@ import { floodSafetyReminders } from '../../../../user-web/src/features/mission-
 /** General reminders selected from submitted fields; never fabricated AI output. */
 export function AssessmentFallback({ report }: { report: ReviewReport }) {
   const reminders = floodSafetyReminders(report);
-  return <section className="ai-volunteer-suggestions" aria-label="Rules-based fallback">
-    <h2>Rules-based fallback</h2>
-    <p>Automatic analysis is unavailable. Case details use the Citizen’s original selections.</p>
-    <h3>Volunteer preparation</h3>
+  return <section className="ai-volunteer-suggestions" aria-label="Safety reminders">
+    <h2>Safety reminders</h2>
     <ul>{reminders.map(reminder => <li key={reminder}>{reminder}</li>)}</ul>
-    <p className="ai-muted">General safety reminders for Admin review. No translation or additional facts have been generated.</p>
+    <p className="ai-muted">Based on submitted details. For Admin review.</p>
   </section>;
 }

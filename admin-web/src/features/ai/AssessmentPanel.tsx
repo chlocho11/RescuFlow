@@ -9,7 +9,7 @@ import { PriorityComparison, type ReviewPriority } from './PriorityReview';
 import './AssessmentPanel.css';
 
 type PanelProps = { reference: string; report?: ReviewReport; priority?: ReviewPriority; attachments?: ReactNode; revision?: number; source?: typeof loadAssessment; initialEvidenceMode?: "saved" | "live"; showPriority?: boolean };
-export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment, initialEvidenceMode = "live", showPriority = true }: PanelProps) {
+export function AssessmentPanel({ reference, report, priority, attachments, revision = 0, source = loadAssessment, initialEvidenceMode = "saved", showPriority = true }: PanelProps) {
   return <AssessmentContent key={`${reference}:${revision}`} reference={reference} report={report} priority={priority} attachments={attachments} source={source} initialEvidenceMode={initialEvidenceMode} showPriority={showPriority} />;
 }
 function Lines({ items }: { items: string[] }) {
@@ -18,7 +18,7 @@ function Lines({ items }: { items: string[] }) {
 function Sources({ ids, excerpts = [] }: { ids: string[]; excerpts?: string[] }) {
   return <div className="ai-sources">{excerpts.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}{ids.length > 0 && <small>Evidence: {ids.join(', ')}</small>}</div>;
 }
-function AssessmentContent({ reference, report, priority, attachments, source, initialEvidenceMode = "live", showPriority = true }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
+function AssessmentContent({ reference, report, priority, attachments, source, initialEvidenceMode = "saved", showPriority = true }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
   const [evidenceMode, setEvidenceMode] = useState(initialEvidenceMode);
   const [data, setData] = useState<Assessment>();
   const [loadError, setLoadError] = useState(false);

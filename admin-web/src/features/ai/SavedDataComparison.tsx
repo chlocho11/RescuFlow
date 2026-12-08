@@ -50,7 +50,7 @@ export function SavedDataComparison({ report, source = savedComparisonSource, so
       <details className="ai-saved-sources"><summary>Sources</summary>
         {sourceOptions}
         <p>Coverage measures availability of the selected monitoring inputs, not report accuracy.</p>
-        <p>Saved observations may be old or describe a different time from the SOS. Saved warning entries are not confirmation of an active warning. Gauge metres describe station datum, not household flood depth. This test does not change the saved assessment or approve reports.</p>
+        <p>Saved observations may be old or describe a different time from the SOS. Saved warning entries are not confirmation of an active warning. Gauge metres describe station datum, not household flood depth. This comparison does not change the saved assessment or approve reports.</p>
         <ul>{result?.checks.flatMap(check => check.sources.map((sourceText, index) => <li key={`${check.kind}-${index}`}><strong>{check.title}: </strong>{sourceText}</li>))}</ul>
         {!result?.checks.some(check => check.sources.length) && <p>No valid source metadata available.</p>}
       </details>
