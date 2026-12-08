@@ -1,3 +1,4 @@
+import { AssessmentFallback } from "./AssessmentFallback";
 import { SavedDataComparison } from "./SavedDataComparison";
 import { EvidenceReview } from "./EvidenceReview";
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
@@ -125,8 +126,9 @@ function AssessmentContent({ reference, report, priority, attachments, source, i
     {!data && <p role="status">Loading AI assessment…</p>}
     {data?.state === 'queued' && <p role="status">Assessment queued. The original report can still be reviewed.</p>}
     {data?.state === 'processing' && <p role="status">Assessment processing. The original report can still be reviewed.</p>}
-    {data?.state === 'failed' && <p role="status">AI assessment unavailable because processing failed. Continue reviewing the original report.</p>}
+    {data?.state === 'failed' && <p role="status">{data.error_code === 'invalid_output' ? 'Automatic analysis did not produce a validated result.' : 'AI assessment unavailable because processing failed.'} Continue reviewing the original report.</p>}
     {data?.state === 'unavailable' && <p role="status">{loadError ? 'AI assessment unavailable: it could not be loaded. Retry loading to try again.' : 'AI assessment unavailable.'} Continue reviewing the original report.</p>}
+    {report && (loadError || data?.state === "failed" || data?.state === "unavailable") && <AssessmentFallback report={report} />}
     {ready && ready.assessment.resource_recommendations.length > 0 && <section className="ai-volunteer-suggestions" aria-label="Resource review">
       <h2>Volunteer suggestions</h2><p className="ai-muted">For Admin review before sharing with the assigned Volunteer.</p>
       {ready.assessment.resource_recommendations.map((item, i) => <div className="ai-entry" key={i}><h3>{item.resource}</h3><p>{item.reason}</p><details><summary>Supporting message</summary><Sources ids={item.evidence_ids} excerpts={item.excerpts} /></details><p className="ai-muted">{item.confirmation_needed ? 'Confirm suitability and availability with the response team.' : 'Follow response-team procedures.'}</p></div>)}

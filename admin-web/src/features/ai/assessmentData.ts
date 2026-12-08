@@ -98,11 +98,15 @@ function completed(row: Record<string, unknown>) {
   if (cited.some(item => item.evidence_ids.some(id => !evidenceIds.has(id)))) throw Error('Unknown AI evidence');
   return result;
 }
-export type Assessment = { state: 'queued' | 'processing' | 'failed' | 'unavailable' } | ({ state: 'succeeded' } & ReturnType<typeof completed>);
+export type Assessment = { state: 'queued' | 'processing' | 'failed' | 'unavailable'; error_code?: string } | ({ state: 'succeeded' } & ReturnType<typeof completed>);
 export function parseAssessment(value: unknown): Assessment {
   const row = object(value);
   if (row.state === 'succeeded') return { state: 'succeeded', ...completed(row) };
-  if (row.state === 'queued' || row.state === 'processing' || row.state === 'failed' || row.state === 'unavailable') return { state: row.state };
+  if (row.state === 'queued' || row.state === 'processing') return { state: row.state };
+  if (row.state === 'failed' || row.state === 'unavailable') {
+    const allowed = ['invalid_input','invalid_output','configuration_missing','authentication_failed','provider_timeout','provider_unavailable','service_unavailable','provider_refused','provider_truncated'];
+    return { state: row.state, ...(typeof row.error_code === 'string' && allowed.includes(row.error_code) ? { error_code: row.error_code } : {}) };
+  }
   throw Error('Unknown AI state');
 }
 export async function loadAssessment(reference: string, signal: AbortSignal) {
