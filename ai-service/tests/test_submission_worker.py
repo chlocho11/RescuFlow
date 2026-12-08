@@ -199,3 +199,18 @@ def test_result_provenance_failure_has_a_safe_distinct_stage(caplog):
     assert 'stage=result_verification reason=result_provenance' in caplog.text
     assert 'PRIVATE-CONTACT' not in caplog.text
     assert store.finished==[]
+
+
+def test_cobra_message_cleanup_reaches_finish_with_independent_form_selections():
+    store=Store()
+    store.job['report'].update(description='eh 要帮助 got snake in water its cobra',people=3,water_level='Knee to waist',emergency='Trapped by floodwater',reported_urgency='Medium',extra_help=[])
+    provider=FixtureProvider({'summary':'I need help. There is a snake in the water. It is a cobra.','reported_facts':[
+        {'field':'situation','value':'A cobra is in the water','excerpts':['got snake in water its cobra']},
+    ]})
+    async def analyze(payload):
+        return await assess_saved_message(payload,provider)
+    result=asyncio.run(process_one(store,analyze))
+    assert result=={'state':'succeeded'}
+    assert len(provider.payloads)==len(store.finished)==1
+    assert store.failed==[]
+    assert not any(fact['field'] in ('people','water_level') for fact in store.finished[0]['assessment']['reported_facts'])

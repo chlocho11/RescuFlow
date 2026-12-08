@@ -182,3 +182,13 @@ def test_explicit_multilingual_cause_can_be_cleaned_to_english(source):
     raw={"summary":"We are trapped because the water is knee-deep.","reported_facts":[]}
     result=asyncio.run(assess_message(source,FixtureProvider(raw)))
     assert result["assessment"]["summary"]==raw["summary"]
+
+
+def test_mixed_language_cobra_report_cleans_without_inventing_bite_or_victim_count():
+    source='eh 要帮助 got snake in water its cobra'
+    raw={'summary':'I need help. There is a snake in the water. It is a cobra.','reported_facts':[
+        {'field':'situation','value':'A cobra is in the water','excerpts':['got snake in water its cobra']},
+    ]}
+    result=asyncio.run(assess_message(source,FixtureProvider(raw)))['assessment']
+    assert result['summary']==raw['summary']
+    assert not any(fact['field'] in ('people','water_level') for fact in result['reported_facts'])
