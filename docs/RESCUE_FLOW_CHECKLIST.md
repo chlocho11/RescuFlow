@@ -1,3 +1,6 @@
+# AI workflow corrections — 8 December 2026
+
+Independent Monitoring sources coverage, concise Safety reminders and narrow multilingual causal validation fix deployed. CloudRunrevision00006-5fp healthy100%traffic;56Python checks,12UI/route checks,Adminbuild and Hostingverificationpassed. Signed-in failedcase showed4of4availableinputs/100% independently ofAI. Originalfailedjob unchanged. **One approved live diagnostic response was lost by the agent's WindowsCP1252 recorder; actualoutput/cost notretained,maxguardedUS$0.03,no retries. Full live provider→save acceptance is NOT passed.** [Exact implementation, verification and limitations](reports/2026-12-08-ai-workflow-corrections.md).
 # Failed-AI rules fallback — 8 December 2026
 
 Implemented, pushed and hosted in `9bb3f69`: failed/unavailable Admin analysis now displays labelled rules-based safety guidance from original form selections; original report, priority engine and truthful evidence coverage remain. Safe allowlisted failure codes retained. Root4 fallback/parser/panel checks, existing normal-route10 checks and Admin build passed. Actual signed-in failed hosted case showed the green fallback with trapped-case guidance after deployment. Live HTML/assets/worker/manifest matched build. No decisions, message sends, new model call or paid retry.
