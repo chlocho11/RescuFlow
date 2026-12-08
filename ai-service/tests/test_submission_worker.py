@@ -161,3 +161,41 @@ def test_store_calls_only_private_commands_and_disables_retry_on_failure():
     assert observed[0].url.path == '/rest/v1/rpc/claim_saved_sos_ai_job'
     assert b'"p_retryable":false' in observed[1].content
     assert all(r.headers['authorization']=='Bearer TEST-SECRET' for r in observed)
+
+
+def test_multilingual_message_reaches_confirmed_finish_without_provider_retry():
+    store = Store()
+    store.job['report']['description'] = '我们三个人被困，水到膝盖。'
+    provider = FixtureProvider({'summary':'Three people are trapped in knee-deep water.', 'reported_facts':[
+        {'field':'people','value':'3','excerpts':['我们三个人']},
+        {'field':'water_level','value':'knee-deep','excerpts':['水到膝盖']},
+    ]})
+    async def analyze(payload):
+        return await assess_saved_message(payload, provider)
+    result=asyncio.run(process_one(store,analyze))
+    assert result == {'state':'succeeded'}
+    assert len(provider.payloads)==len(store.finished)==1
+    assert store.finished[0]['assessment']['summary']=='Three people are trapped in knee-deep water.'
+    assert store.failed==[]
+
+
+def test_failure_diagnostics_record_stage_without_private_exception_text(caplog):
+    from app.diagnostics import log_failure
+    log_failure('analysis', ValueError('PRIVATE REPORT AND PROVIDER CONTENT'))
+    assert 'stage=analysis reason=validation_or_worker_error' in caplog.text
+    assert 'PRIVATE' not in caplog.text
+    log_failure('PRIVATE-IDENTIFIER', ValueError('unsupported excerpt'))
+    assert 'stage=unknown_stage reason=source_excerpt' in caplog.text
+    assert 'PRIVATE-IDENTIFIER' not in caplog.text
+
+
+def test_result_provenance_failure_has_a_safe_distinct_stage(caplog):
+    store=Store()
+    async def analyze(payload):
+        result=await assess_saved_message(payload,extractor())
+        result['provenance']['input_hash']='0'*64
+        return result
+    assert asyncio.run(process_one(store,analyze))['state']=='failed'
+    assert 'stage=result_verification reason=result_provenance' in caplog.text
+    assert 'PRIVATE-CONTACT' not in caplog.text
+    assert store.finished==[]

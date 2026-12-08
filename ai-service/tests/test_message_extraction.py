@@ -176,3 +176,9 @@ def test_failed_rerun_and_independent_faults(fault):
         depth["excerpts"] = ["Knee to waist"]
     with pytest.raises(AssessmentError, match="invalid_output"):
         asyncio.run(assess_message(message(), FixtureProvider(response)))
+
+@pytest.mark.parametrize("source", ["我们被困，因为水到膝盖", "我們被困，因為水到膝蓋", "Kami terperangkap sbb air sampai lutut"])
+def test_explicit_multilingual_cause_can_be_cleaned_to_english(source):
+    raw={"summary":"We are trapped because the water is knee-deep.","reported_facts":[]}
+    result=asyncio.run(assess_message(source,FixtureProvider(raw)))
+    assert result["assessment"]["summary"]==raw["summary"]

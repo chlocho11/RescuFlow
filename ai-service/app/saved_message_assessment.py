@@ -9,6 +9,7 @@ from app.contracts import AssessmentRequest
 from app.message_extraction import assess_message
 from app.urgency import supported_urgency_facts
 from app.preparation import preparation_suggestions
+from app.diagnostics import log_failure
 
 
 def water_range(value):
@@ -59,7 +60,8 @@ async def assess_saved_message(data, provider):
     request.report.description = redact(request.report.description)
     try:
         validate_assessment(assessment, request)
-    except (ValidationError, ValueError, TypeError):
+    except (ValidationError, ValueError, TypeError) as exc:
+        log_failure("saved_validation", exc)
         raise AssessmentError("invalid_output") from None
 
     minimized = request.model_dump(mode="json", exclude={"request_reference", "input_version", "schema_version"})

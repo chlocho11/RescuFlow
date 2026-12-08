@@ -14,6 +14,7 @@ import httpx
 
 from app.assessment import AssessmentError, PROMPT_VERSION, canonical_hash, redact, validate_assessment
 from app.contracts import AssessmentRequest, EvidenceBundle
+from app.diagnostics import log_failure
 
 ROOT = Path(__file__).resolve().parents[2]
 SAFE_ERRORS = {'invalid_input','invalid_output','configuration_missing','authentication_failed',
@@ -40,12 +41,12 @@ def monitoring_evidence(job, warnings):
 
 def verified_result(result, payload):
     if not isinstance(result,dict) or set(result) != {'assessment','provenance','evidence_bundle'}:
-        raise ValueError('invalid_output')
+        raise ValueError('result_envelope')
     request = AssessmentRequest.model_validate_json(json.dumps(payload))
     request.report.description = redact(request.report.description)
     checked = validate_assessment(result['assessment'],request)
     if checked.model_dump() != result['assessment']:
-        raise ValueError('invalid_output')
+        raise ValueError('normalized_result_mismatch')
     minimized = request.model_dump(mode='json',exclude={'request_reference','input_version','schema_version'})
     minimized['evidence_bundle'].pop('checks',None)
     provenance = result['provenance']
@@ -56,15 +57,15 @@ def verified_result(result, payload):
         or provenance.get('provider_input_hash') != canonical_hash({'message':request.report.description})
         or provenance.get('evidence_ids') != [item.id for item in request.evidence_bundle.items]
         or result['evidence_bundle'] != request.evidence_bundle.model_dump(mode='json')):
-        raise ValueError('invalid_output')
+        raise ValueError('result_provenance')
     generated = datetime.fromisoformat(provenance.get('generated_at','').replace('Z','+00:00'))
     if (generated.tzinfo is None or not isinstance(provenance.get('model'),str)
         or not 1<=len(provenance['model'])<=160 or type(provenance.get('duration_ms')) is not int
         or provenance['duration_ms']<0 or not isinstance(provenance.get('token_usage'),dict)):
-        raise ValueError('invalid_output')
+        raise ValueError('result_metadata')
     for count in provenance['token_usage'].values():
         if count is not None and (type(count) is not int or count<0):
-            raise ValueError('invalid_output')
+            raise ValueError('token_usage')
     return result
 
 
@@ -72,6 +73,7 @@ async def process_one(store, analyze, *, evidence_builder=monitoring_evidence):
     job = await store.claim()
     if job is None:
         return {'state':'idle'}
+    stage = 'input_validation'
     try:
         if job.get('prompt_version') != PROMPT_VERSION:
             raise AssessmentError('invalid_input')
@@ -81,15 +83,22 @@ async def process_one(store, analyze, *, evidence_builder=monitoring_evidence):
         except Exception:
             bundle = {'items':[],'limitations':['Monitoring evidence unavailable. Review the original SOS.']}
         # A changed/reviewed/expired job cannot reach inference if sealing fails.
+        stage = 'store_seal'
         bundle = await store.seal(job,bundle)
+        stage = 'input_validation'
         payload = AssessmentRequest.model_validate_json(json.dumps({
             key: bundle if key=='evidence_bundle' else job[key]
             for key in ('request_reference','input_version','schema_version','report','evidence_bundle')
         })).model_dump(mode='json')
-        result = verified_result(await analyze(payload),payload)
-    except (StoreError,httpx.HTTPError):
+        stage = 'analysis'
+        analyzed = await analyze(payload)
+        stage = 'result_verification'
+        result = verified_result(analyzed,payload)
+    except (StoreError,httpx.HTTPError) as exc:
+        log_failure(stage, exc)
         return {'state':'uncertain','error_code':'result_uncertain'}
     except Exception as exc:
+        log_failure(stage, exc)
         code = exc.code if isinstance(exc,AssessmentError) else 'provider_timeout' if isinstance(exc,TimeoutError) else 'invalid_output'
         code = {'provider_refusal':'provider_refused','provider_incomplete':'provider_truncated',
                 'provider_error':'provider_unavailable'}.get(code,code)
@@ -102,7 +111,8 @@ async def process_one(store, analyze, *, evidence_builder=monitoring_evidence):
         return {'state':'failed','error_code':code}
     try:
         return await store.finish(job,result)
-    except Exception:
+    except Exception as exc:
+        log_failure('store_finish', exc)
         # A successful write with a lost reply must never trigger another model call.
         return {'state':'uncertain','error_code':'result_uncertain'}
 

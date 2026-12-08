@@ -9,6 +9,7 @@ from pydantic import Field, ValidationError
 
 from app.assessment import AssessmentError, CHINESE_NUMERALS, NUMBER_WORDS, chinese_count, canonical_hash, person_count_tokens, redact, validate_assessment
 from app.contracts import AssessmentRequest, StrictModel, Text, Texts
+from app.diagnostics import log_failure
 
 
 class MessageFact(StrictModel):
@@ -145,7 +146,7 @@ async def assess_message(description, provider):
         result = MessageExtraction.model_validate(raw)
         causal = r"\b(?:because|due to|caused by|therefore|as a result|sebab|kerana|oleh itu)\b"
         prose = " ".join([result.summary, *(fact.value for fact in result.reported_facts)])
-        if re.search(causal, prose, re.I) and not re.search(causal, message, re.I):
+        if re.search(causal, prose, re.I) and not re.search(causal + r"|\b(?:sbb)\b|因为|因為|由于|由於|所以", message, re.I):
             raise ValueError("explanation absent from the original message")
         facts = []
         for fact in result.reported_facts:
@@ -174,7 +175,8 @@ async def assess_message(description, provider):
         raise AssessmentError("provider_timeout") from None
     except AssessmentError:
         raise
-    except (ValidationError, ValueError, TypeError):
+    except (ValidationError, ValueError, TypeError) as exc:
+        log_failure("message_validation", exc)
         raise AssessmentError("invalid_output") from None
     except Exception:
         raise AssessmentError("provider_error") from None
