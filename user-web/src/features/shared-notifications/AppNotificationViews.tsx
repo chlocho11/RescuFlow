@@ -2,20 +2,21 @@ import { Bell, MessageCircle, Siren, Waves, CloudRain, House } from 'lucide-reac
 import { Link } from 'react-router';
 import { InAppNotice } from '../../components/InAppNotice';
 import { notificationTime } from '../../pages/citizen/notificationData';
-import { monitoringNotification, useAppNotifications } from './AppNotifications';
+import { groupedMonitoringNotification, monitoringNotification, useAppNotifications } from './AppNotifications';
 import { notificationDestination, type AppNotificationRole } from './appNotificationData';
 import './AppNotifications.css';
 const route = (path: string, role: AppNotificationRole) => role === 'admin' ? path.replace(/^\/admin(?=\/|$)/, '') || '/' : path;
-export function AppNotificationNotice({ role }: { role: AppNotificationRole }) {
+export function AppNotificationNotice({ role, monitoringEnabled = true }: { role: AppNotificationRole; monitoringEnabled?: boolean }) {
  const feed = useAppNotifications(); const item = feed.notice;
- if (!item) return null;
+ if (!item || !monitoringEnabled && (monitoringNotification(item)||item.kind==='pps')) return null;
  return <InAppNotice key={item.id} label="New notification" closeLabel="Dismiss notification" title={item.title} onDismiss={feed.dismiss}>
+  {groupedMonitoringNotification(item) && <p>{item.body}</p>}
   <Link to={route(notificationDestination(item, role), role)} onClick={() => { if (item.kind !== 'chat') void feed.markRead([item.id]); feed.dismiss(); }}>View {item.kind === 'chat' ? 'message' : 'update'}</Link>
  </InAppNotice>;
 }
 export function AppNotificationFeed({ role, includeMonitoring = false }: { role: AppNotificationRole; includeMonitoring?: boolean }) {
  const feed = useAppNotifications();
- const items = feed.records.filter(item => includeMonitoring || !monitoringNotification(item));
+ const items = feed.records.filter(item => includeMonitoring || groupedMonitoringNotification(item) || !monitoringNotification(item));
  if (feed.status === 'unavailable') return <section className="app-alert-state" role="status">Activity unavailable. <button onClick={feed.reload}>Retry</button></section>;
  if (feed.status === 'loading') return <p className="app-alert-state" role="status">Loading activity…</p>;
  if (!items.length) return null;

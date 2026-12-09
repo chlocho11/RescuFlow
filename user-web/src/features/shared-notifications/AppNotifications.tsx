@@ -8,6 +8,8 @@ const empty: Feed = { status: 'ready', records: [], unread: 0, dismiss() {}, rel
 const Context = createContext<Feed>(empty);
 export const useAppNotifications = () => useContext(Context);
 export const monitoringNotification = (event: AppNotification) => event.kind === 'monitoring_water' || event.kind === 'monitoring_rainfall';
+export const groupedMonitoringNotification = (event: AppNotification) => (monitoringNotification(event)||event.kind==='pps') && event.details.grouped===true;
+const quietLegacyMonitoring = (event: AppNotification) => monitoringNotification(event)&&!groupedMonitoringNotification(event);
 // Receipts contain event IDs only; a per-account Web Lock prevents two open tabs
 // from both sounding for the same newly loaded event. Push has its own receipt.
 async function claimPresentation(uid: string, event: AppNotification) {
@@ -31,6 +33,8 @@ export function AppNotificationsProvider({ uid, role, source = appNotificationSo
 }
 function AccountNotifications({ uid, role, source, children }: { uid?: string; role: AppNotificationRole; source: AppNotificationSource; children: ReactNode }) {
  const area = useSelectedForecastArea();
+ const selectedArea = useRef(area);
+ useEffect(() => { selectedArea.current = area; }, [area]);
  const [snapshot, setSnapshot] = useState<{ status: Feed['status']; records: AppNotification[] }>({ status: uid ? 'loading' : 'ready', records: [] });
  const [revision, setRevision] = useState(0), [notice, setNotice] = useState<AppNotification>(), [error, setError] = useState('');
  const [now, setNow] = useState(Date.now);
@@ -69,7 +73,7 @@ function AccountNotifications({ uid, role, source, children }: { uid?: string; r
     setSnapshot({ ...result, records });
     if (result.status === 'ready') {
      if (seen.current) {
-      const fresh = records.find(item => !item.read && !monitoringNotification(item) && !seen.current!.has(item.id) && Date.parse(item.expiresAt) > Date.now());
+      const fresh = records.find(item => !item.read && !quietLegacyMonitoring(item) && (!(monitoringNotification(item)||item.kind==='pps') || role==='admin' || item.area===selectedArea.current) && item.details.pushEligible !== false && !seen.current!.has(item.id) && Date.parse(item.expiresAt) > Date.now());
       if (fresh && await claimPresentation(uid, fresh) && !lifetime.signal.aborted) setNotice(fresh);
       result.records.forEach(item => seen.current!.add(item.id));
      } else seen.current = new Set(result.records.map(item => item.id));
@@ -85,7 +89,7 @@ function AccountNotifications({ uid, role, source, children }: { uid?: string; r
   navigator.serviceWorker?.addEventListener('message', resume);
   return () => { lifetime.abort(); window.clearInterval(timer); window.removeEventListener('online', resume);
    document.removeEventListener('visibilitychange', resume); navigator.serviceWorker?.removeEventListener('message', resume); };
- }, [uid, source, revision, markRead]);
+ }, [uid, role, source, revision, markRead]);
  useEffect(() => {
   const read = (event: Event) => {
    const detail = (event as CustomEvent).detail;
@@ -98,6 +102,6 @@ function AccountNotifications({ uid, role, source, children }: { uid?: string; r
   return () => { window.removeEventListener('rescuflow:chat-visible', read); window.removeEventListener('rescuflow:chat-hidden', leave); };
  }, [markRead]);
  const records = snapshot.records.filter(item => !(monitoringNotification(item)||item.kind==='pps') || (role === 'admin' || item.area === area) && Date.parse(item.expiresAt) > now);
- return <Context.Provider value={{ status: snapshot.status, records, unread: records.filter(item => !monitoringNotification(item) && !item.read).length,
-  notice, dismiss: () => setNotice(undefined), reload: () => setRevision(value => value + 1), markRead, error }}>{children}</Context.Provider>;
+ return <Context.Provider value={{ status: snapshot.status, records, unread: records.filter(item => !quietLegacyMonitoring(item) && !item.read).length,
+  notice: notice && (!(monitoringNotification(notice)||notice.kind==='pps') || role==='admin' || notice.area===area) ? notice : undefined, dismiss: () => setNotice(undefined), reload: () => setRevision(value => value + 1), markRead, error }}>{children}</Context.Provider>;
 }

@@ -6,7 +6,6 @@ import { mapDestination, navigationOrigin } from '../../app/navigation';
 import { notificationTime } from '../../pages/citizen/notificationData';
 import { useMonitoringAlerts } from './MonitoringAlertsProvider';
 import type { MonitoringAlert } from './monitoringAlerts';
-import { retainActiveReceipts } from './monitoringReceipts';
 import './MonitoringAlerts.css';
 
 function title(item: MonitoringAlert) { return `${item.kind === 'water' ? 'Water level' : 'Rainfall'} · ${item.severity === 'danger' ? 'Danger' : 'Warning'}`; }
@@ -55,23 +54,26 @@ function ScopedNotice({ enabled, volunteer }: { enabled: boolean; volunteer: boo
   useEffect(() => {
     if (feed.loading) return;
     setDismissed(previous => {
-      const kept = retainActiveReceipts(previous, feed.alerts, feed.unavailableKinds);
+      const active=new Set(feed.noticeGroups.map(item=>item.id));
+      const kept = previous.filter(id=>active.has(id));
       return kept.length === previous.length ? previous : kept;
     });
-  }, [feed.loading, feed.alerts, feed.unavailableKinds]);
-  const pending = feed.pending.filter(item => !dismissed.includes(item.id));
+  }, [feed.loading, feed.noticeGroups]);
+  const unread=new Set(feed.pending.map(item=>item.id));
+  const pending = feed.noticeGroups.filter(item => !dismissed.includes(item.id)&&item.alertIds.some(id=>unread.has(id)));
   const alertsPath = volunteer ? '/volunteer/alerts' : '/alerts';
-  if (!enabled || location.pathname === alertsPath || location.pathname.startsWith(alertsPath + '/') || !pending.length) return null;
-  const first = pending[0];
+  if (!enabled || !feed.clientNotices || location.pathname === alertsPath || location.pathname.startsWith(alertsPath + '/') || !pending.length) return null;
+  const first = pending[0],nearest=first.nearest;
+  const counts=[first.dangerCount?`${first.dangerCount} at Danger`:'',first.warningCount?`${first.warningCount} at Warning`:''].filter(Boolean).join(' · ');
   return <div className="monitoring-alert-notice" data-severity={first.severity}>
-    <InAppNotice key={pending.map(item => item.id).join('|')} urgent={first.severity === 'danger'}
-      label="Nearby station alert" closeLabel="Dismiss station notification" title={title(first)} onDismiss={reason => {
-        const ids = pending.map(item => item.id);
+    <InAppNotice key={first.id} urgent={first.severity === 'danger'}
+      label="Nearby station alert" closeLabel="Dismiss station notification" title={`${first.kind==='water'?'Water level':'Rainfall'} near ${feed.area}`} onDismiss={reason => {
+        const ids = first.alertIds;
         if (reason === 'close') feed.acknowledge(ids);
-        else setDismissed(previous => [...new Set([...previous, ...ids])]);
+        else setDismissed(previous => [...new Set([...previous, first.id])]);
       }}>
-      <div className="monitoring-notice-summary"><SeverityIcon severity={first.severity} /><span>{first.stationName}<small>{distance(first)} · {value(first)}</small></span></div>
-      <Link to={alertsPath} state={navigationOrigin(location)} onClick={() => feed.acknowledge(pending.map(item => item.id))}>View alerts{pending.length > 1 ? ` (${pending.length})` : ''}</Link>
+      <div className="monitoring-notice-summary"><SeverityIcon severity={first.severity} /><span>{counts}<small>Nearest: {nearest.stationName} · {distance(nearest)}</small></span></div>
+      <Link to={alertsPath} state={navigationOrigin(location)} onClick={() => feed.acknowledge(first.alertIds)}>View alerts</Link>
     </InAppNotice>
   </div>;
 }

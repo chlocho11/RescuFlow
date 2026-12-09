@@ -38,7 +38,7 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   usePublishedMonitoringUpdates();
   const { session } = useSession();
   const content = role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
-  return <AppNotificationsProvider uid={session?.uid} role={role === 'volunteer' ? 'volunteer' : 'citizen'}><MonitoringAlertsProvider scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider></AppNotificationsProvider>;
+  return <AppNotificationsProvider uid={session?.uid} role={role === 'volunteer' ? 'volunteer' : 'citizen'}><MonitoringAlertsProvider clientNotices={!session?.uid} scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider></AppNotificationsProvider>;
 }
 function UserShellContent({ role }: { role: Role }) {
   const rescueEvents = useCitizenRescueEvents();
@@ -111,7 +111,7 @@ function UserShellContent({ role }: { role: Role }) {
         <Outlet />
       </main>
       <div className="rf-in-app-notices">
-        <AppNotificationNotice role={volunteer ? 'volunteer' : 'citizen'} />
+        <AppNotificationNotice monitoringEnabled={banners.enabled} role={volunteer ? 'volunteer' : 'citizen'} />
         <MonitoringAlertNotice enabled={banners.enabled} volunteer={volunteer || session?.role === 'volunteer'} />
         {banners.enabled && <WeatherWarningNotice uid={volunteer ? session?.uid : citizenUid} area={selectedTown} volunteer={volunteer} />}
         {volunteer && activity.status === 'unavailable' && <VolunteerMissionNotice uid={session?.uid} />}

@@ -1,6 +1,6 @@
 import { classifyRainfall, classifyWaterLevel, type CitizenMapRecord } from '../../components/maps/citizenMapData';
 import { homeAreas, type HomeArea } from '../../pages/citizen/homeAreas';
-import { nearbyRadiusKm, townDistanceKm } from '../../pages/citizen/nearbyStationReadings';
+import { townDistanceKm } from '../../pages/citizen/nearbyStationReadings';
 
 export type MonitoringAlert = {
   id: string;
@@ -13,6 +13,9 @@ export type MonitoringAlert = {
   distanceKm: number;
   area: HomeArea;
 };
+
+export type MonitoringObservation = Omit<MonitoringAlert, 'severity'> & {severity: MonitoringAlert['severity'] | 'normal'};
+export const monitoringNotificationRadiusKm=10;
 
 type Candidate = { record: CitizenMapRecord; at: number; fingerprint: string; conflict: boolean };
 function observation(record: CitizenMapRecord) {
@@ -28,7 +31,7 @@ function fingerprint(record: CitizenMapRecord) {
 }
 
 /** Measured nearby-station alerts, not official warnings or flood depth at a home. */
-export function selectMonitoringAlerts(records: CitizenMapRecord[], area: HomeArea, now: number): MonitoringAlert[] {
+export function selectMonitoringObservations(records: CitizenMapRecord[], area: HomeArea, now: number): MonitoringObservation[] {
   if (!Number.isFinite(now) || !homeAreas[area]) return [];
   const newest = new Map<string, Candidate>();
   for (const record of records) {
@@ -41,12 +44,12 @@ export function selectMonitoringAlerts(records: CitizenMapRecord[], area: HomeAr
     if (!previous || at > previous.at) newest.set(key, { record, at, fingerprint: facts, conflict: false });
     else if (at === previous.at && facts !== previous.fingerprint) previous.conflict = true;
   }
-  const alerts: MonitoringAlert[] = [];
+  const alerts: MonitoringObservation[] = [];
   for (const { record, at, conflict } of newest.values()) {
     if (conflict || now - at >= 30 * 60000 || !record.position || !record.title?.trim()) continue;
     const distanceKm = townDistanceKm(homeAreas[area], record.position);
-    if (!Number.isFinite(distanceKm) || distanceKm > nearbyRadiusKm) continue;
-    let severity: MonitoringAlert['severity'];
+    if (!Number.isFinite(distanceKm) || distanceKm > monitoringNotificationRadiusKm) continue;
+    let severity: MonitoringObservation['severity'];
     let value: number;
     const kind = record.kind === 'station' ? 'water' : 'rainfall';
     if (kind === 'water') {
@@ -56,18 +59,20 @@ export function selectMonitoringAlerts(records: CitizenMapRecord[], area: HomeAr
           ![thresholds.alertM, thresholds.warningM, thresholds.dangerM].every(Number.isFinite) ||
           thresholds.alertM >= thresholds.warningM || thresholds.warningM >= thresholds.dangerM) continue;
       const condition = classifyWaterLevel(reading.levelM, thresholds);
-      if (condition !== 'warning' && condition !== 'danger') continue;
-      severity = condition; value = reading.levelM;
+      severity = condition === 'danger' ? 'danger' : condition === 'warning' ? 'warning' : 'normal'; value = reading.levelM;
     } else {
       const reading = record.rainfall;
       if (reading?.oneHourMm == null || !Number.isFinite(reading.oneHourMm) || reading.oneHourMm < 0 || reading.historicalPeak) continue;
       const condition = classifyRainfall(reading.oneHourMm);
-      if (condition !== 'Warning' && condition !== 'Danger') continue;
-      severity = condition === 'Danger' ? 'danger' : 'warning'; value = reading.oneHourMm;
+      severity = condition === 'Danger' ? 'danger' : condition === 'Warning' ? 'warning' : 'normal'; value = reading.oneHourMm;
     }
     alerts.push({ id: JSON.stringify([area, kind, record.id, severity]), stationId: record.id,
       kind, severity, stationName: record.title, observedAt: observation(record)!.observedAt!, value, distanceKm, area });
   }
   return alerts.sort((a, b) => Number(b.severity === 'danger') - Number(a.severity === 'danger') ||
     a.distanceKm - b.distanceKm || a.stationName.localeCompare(b.stationName, 'en-MY') || a.id.localeCompare(b.id));
+}
+
+export function selectMonitoringAlerts(records: CitizenMapRecord[], area: HomeArea, now: number): MonitoringAlert[] {
+ return selectMonitoringObservations(records,area,now).filter((item):item is MonitoringAlert=>item.severity!=='normal');
 }

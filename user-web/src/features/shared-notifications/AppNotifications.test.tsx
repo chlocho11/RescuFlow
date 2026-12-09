@@ -1,5 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router';
+import { AppNotificationNotice } from './AppNotificationViews';
 import { AppNotificationsProvider, useAppNotifications } from './AppNotifications';
 import type { AppNotification, AppNotificationSnapshot, AppNotificationSource } from './appNotificationData';
 vi.mock('../../lib/firebase', () => ({ auth: { currentUser: null } }));
@@ -68,4 +70,33 @@ it('shares presentation receipts across feeds without hiding either unread badge
  rows = [next, first]; act(() => screen.getAllByRole('button').forEach(button => button.click()));
  await waitFor(() => expect(screen.getAllByText('Unread 2')).toHaveLength(2));
  expect(screen.getAllByText(next.id)).toHaveLength(1);
+});
+
+it('announces one server monitoring group and keeps feed-only capacity changes quiet',async()=>{
+ let rows:AppNotification[]=[];const source:AppNotificationSource={load:vi.fn(async()=>({status:'ready' as const,records:rows})),markRead:vi.fn()};
+ render(<AppNotificationsProvider uid="one" role="admin" source={source}><View/></AppNotificationsProvider>);
+ await screen.findByText('Unread 0');
+ const grouped:AppNotification={...event('80000000-0000-4000-8000-000000000009'),kind:'monitoring_water',reference:null,area:'Klang',severity:'danger',details:{grouped:true,pushEligible:true}};
+ rows=[grouped];act(()=>screen.getByRole('button').click());await screen.findByText(grouped.id);await screen.findByText('Unread 1');
+ const quiet:AppNotification={...grouped,id:'80000000-0000-4000-8000-000000000010',kind:'pps',severity:null,details:{grouped:true,pushEligible:false}};
+ rows=[quiet,grouped];act(()=>screen.getByRole('button').click());await screen.findByText('Unread 2');expect(screen.queryByText(quiet.id)).not.toBeInTheDocument();
+});
+
+it('honours disabled monitoring banners without suppressing chat notices',async()=>{
+ let rows:AppNotification[]=[];const source:AppNotificationSource={load:vi.fn(async()=>({status:'ready' as const,records:rows})),markRead:vi.fn()};
+ render(<MemoryRouter><AppNotificationsProvider uid="one" role="admin" source={source}><View/><AppNotificationNotice role="admin" monitoringEnabled={false}/></AppNotificationsProvider></MemoryRouter>);
+ await screen.findByText('Unread 0');
+ const grouped:AppNotification={...event('80000000-0000-4000-8000-000000000011'),kind:'monitoring_water',reference:null,area:'Klang',details:{grouped:true,pushEligible:true}};
+ rows=[grouped];act(()=>screen.getByRole('button',{name:'Reload'}).click());await screen.findByText(grouped.id);expect(screen.queryByRole('status',{name:'New notification'})).not.toBeInTheDocument();
+ const chat=event('80000000-0000-4000-8000-000000000012');rows=[chat,grouped];act(()=>screen.getByRole('button',{name:'Reload'}).click());await screen.findByRole('status',{name:'New notification'});
+});
+
+it('does not announce a grouped event from another selected town',async()=>{
+ localStorage.setItem('rescuflow:forecast-area','Klang');
+ let rows:AppNotification[]=[];const source:AppNotificationSource={load:vi.fn(async()=>({status:'ready' as const,records:rows})),markRead:vi.fn()};
+ render(<AppNotificationsProvider uid="one" role="citizen" source={source}><View/></AppNotificationsProvider>);
+ await screen.findByText('Unread 0');
+ rows=[{...event('80000000-0000-4000-8000-000000000013'),kind:'monitoring_water',reference:null,area:'Subang Jaya',details:{grouped:true,pushEligible:true}}];
+ act(()=>screen.getByRole('button').click());await waitFor(()=>expect(source.load).toHaveBeenCalledTimes(2));
+ expect(screen.getByText('No popup')).toBeInTheDocument();expect(screen.getByText('Unread 0')).toBeInTheDocument();
 });

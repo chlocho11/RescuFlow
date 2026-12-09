@@ -60,15 +60,15 @@ it('filters by selected town and returns straight-line station distance', () => 
   const far = water(4, { position: { lat: 0, lng: 0 } });
   expect(selectMonitoringAlerts([far], 'Klang', now)).toEqual([]);
   const north = water(4, { position: { lat: homeAreas.Klang.lat + 0.1, lng: homeAreas.Klang.lng } });
-  expect(selectMonitoringAlerts([north], 'Klang', now)[0].distanceKm).toBeCloseTo(11.1195, 3);
+  expect(selectMonitoringAlerts([north], 'Klang', now)).toEqual([]);
   expect(selectMonitoringAlerts([water(4)], 'Hulu Bernam', now)).toEqual([]);
 });
-it('includes stations inside the 30 km radius and excludes stations just beyond it', () => {
+it('includes stations inside the 10 km radius and excludes stations just beyond it', () => {
   const delta = (km: number) => km / 6371.0088 * 180 / Math.PI;
   const station = (km: number) => water(4, { position: { lat: homeAreas.Klang.lat + delta(km), lng: homeAreas.Klang.lng } });
-  expect(selectMonitoringAlerts([station(29.999999)], 'Klang', now)).toHaveLength(1);
-  expect(selectMonitoringAlerts([station(30)], 'Klang', now)).toHaveLength(1);
-  expect(selectMonitoringAlerts([station(30.000001)], 'Klang', now)).toHaveLength(0);
+  expect(selectMonitoringAlerts([station(9.999999)], 'Klang', now)).toHaveLength(1);
+  expect(selectMonitoringAlerts([station(10)], 'Klang', now)).toHaveLength(1);
+  expect(selectMonitoringAlerts([station(10.000001)], 'Klang', now)).toHaveLength(0);
   for (const position of [{ lat: NaN, lng: 101 }, { lat: 91, lng: 101 }, { lat: 3, lng: 181 }]) {
     expect(selectMonitoringAlerts([water(4, { position })], 'Klang', now)).toEqual([]);
   }

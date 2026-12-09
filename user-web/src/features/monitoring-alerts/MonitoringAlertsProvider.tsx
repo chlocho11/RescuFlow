@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { CitizenMapRecord } from '../../components/maps/citizenMapData';
 import { monitoringUpdatedEvent } from '../../components/data/monitoringRefresh';
 import { useSelectedForecastArea } from '../../pages/citizen/selectedForecastArea';
-import { selectMonitoringAlerts, type MonitoringAlert } from './monitoringAlerts';
+import { selectMonitoringAlerts, selectMonitoringObservations, type MonitoringAlert } from './monitoringAlerts';
 import type { HomeArea } from '../../pages/citizen/homeAreas';
+import {parsePresentationState,planMonitoringNotices,type MonitoringNotice,type PresentationState} from './monitoringPresentation';
 import { retainActiveReceipts } from './monitoringReceipts';
 
 type MonitoringSnapshot = { records: CitizenMapRecord[]; unavailable: boolean; unavailableKinds?: MonitoringAlert['kind'][] };
@@ -20,10 +21,10 @@ const source: MonitoringSource = async signal => {
     unavailable: !!unavailableKinds.length, unavailableKinds };
 };
 type Feed = { area: HomeArea; scope: string; alerts: MonitoringAlert[]; pending: MonitoringAlert[];
-  unread: number; loading: boolean; unavailable: boolean; unavailableKinds: MonitoringAlert['kind'][]; acknowledge(ids: string[]): void; reload(): void };
+  noticeGroups:MonitoringNotice[]; clientNotices:boolean; unread: number; loading: boolean; unavailable: boolean; unavailableKinds: MonitoringAlert['kind'][]; acknowledge(ids: string[]): void; reload(): void };
 const Context = createContext<Feed | undefined>(undefined);
 const empty: Feed = { area: 'Klang', scope: '', alerts: [], pending: [], unread: 0, loading: false,
-  unavailable: false, unavailableKinds: [], acknowledge: () => {}, reload: () => {} };
+  unavailable: false, unavailableKinds: [], noticeGroups:[], clientNotices:true, acknowledge: () => {}, reload: () => {} };
 export const useMonitoringAlerts = () => useContext(Context) ?? empty;
 function readIds(key: string): string[] {
   try { const ids: unknown = JSON.parse(localStorage.getItem(key) || '[]');
@@ -32,8 +33,8 @@ function readIds(key: string): string[] {
 }
 const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur', year: 'numeric', month: '2-digit', day: '2-digit' });
 
-export function MonitoringAlertsProvider({ children, scope, source: load = source }: {
-  children: ReactNode; scope: string; source?: MonitoringSource;
+export function MonitoringAlertsProvider({ children, scope, source: load = source, clientNotices=true }: {
+  children: ReactNode; scope: string; source?: MonitoringSource; clientNotices?:boolean;
 }) {
   const area = useSelectedForecastArea();
   const key = JSON.stringify([scope, area]);
@@ -41,6 +42,8 @@ export function MonitoringAlertsProvider({ children, scope, source: load = sourc
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<MonitoringSnapshot & { key: string }>();
   const [memory, setMemory] = useState<{ key: string; ids: string[] }>();
+  const presentationMemory = useRef(new Map<string, PresentationState>());
+  const [noticeState,setNoticeState]=useState<{key:string;groups:MonitoringNotice[]}>();
   const [storageRevision, setStorageRevision] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
@@ -73,6 +76,16 @@ export function MonitoringAlertsProvider({ children, scope, source: load = sourc
     const timer = window.setTimeout(() => setNow(Date.now()), Math.max(1, expiry - Date.now()));
     return () => window.clearTimeout(timer);
   }, [alerts, now]);
+  useEffect(()=>{
+    if(!current||!clientNotices)return;
+    const presentationKey='rescuflow:monitoring-presentation:'+key;
+    let previous=presentationMemory.current.get(presentationKey);
+    if(!previous)try{previous=parsePresentationState(JSON.parse(localStorage.getItem(presentationKey)||'null'));}catch{/* Use session memory when storage is unavailable. */}
+    const planned=planMonitoringNotices(selectMonitoringObservations(current.records,area,now),previous,now);
+    presentationMemory.current.set(presentationKey,planned.state);
+    try{localStorage.setItem(presentationKey,JSON.stringify(planned.state));}catch{/* In-memory group dismissal remains available. */}
+    setNoticeState(old=>{const active=new Set(alerts.map(item=>item.id));const kept=old?.key===key?old.groups.filter(group=>group.alertIds.every(id=>active.has(id))):[];return{key,groups:[...kept,...planned.notices].slice(-4)};});
+  },[current,area,now,key,clientNotices,alerts]);
   const receiptKey = `rescuflow:monitoring-read:${JSON.stringify([scope, area, day.format(now)])}`;
   const stored = useMemo(() => { void storageRevision; return readIds(receiptKey); }, [receiptKey, storageRevision]);
   const read = memory?.key === receiptKey ? memory.ids : stored;
@@ -101,7 +114,7 @@ export function MonitoringAlertsProvider({ children, scope, source: load = sourc
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
   }, [receiptKey]);
-  return <Context.Provider value={{ area, scope: key, alerts, pending, unread: pending.length,
+  return <Context.Provider value={{ area, scope: key, alerts, pending, clientNotices, noticeGroups:clientNotices&&noticeState?.key===key?noticeState.groups:[], unread: clientNotices?pending.length:0,
     loading: !current, unavailable: current?.unavailable ?? false, unavailableKinds, acknowledge,
     reload: () => setRevision(value => value + 1) }}>{children}</Context.Provider>;
 }

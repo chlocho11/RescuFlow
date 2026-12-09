@@ -16,13 +16,16 @@ export function NotificationsPreview() {
  const [source] = useState<AppNotificationSource>(() => ({ async load() { return { status: 'ready', records: [...rows.current] }; }, async markRead(_uid, ids) { rows.current = rows.current.map(item => ids.includes(item.id) ? { ...item, read: true } : item); } }));
  return <AppNotificationsProvider key={role} uid={`preview-${role}`} role={role} source={source}><PreviewContents role={role} add={() => {
   rows.current = [{ ...rows.current[0], id: crypto.randomUUID(), read: false, at: new Date().toISOString() }, ...rows.current];
+ }} group={() => {
+  rows.current = [{ id: crypto.randomUUID(), reference: null, kind: 'monitoring_water', area: 'Klang', severity: 'danger', title: 'Water level near Klang', body: '1 at Danger / 2 at Warning. Nearest affected station: 1.2 km from Klang.', details: {grouped:true,pushEligible:true,warningCount:2,dangerCount:1,totalCount:3}, at:new Date().toISOString(),expiresAt:new Date(Date.now()+1800000).toISOString(),read:false }, ...rows.current];
  }} /></AppNotificationsProvider>;
 }
-function PreviewContents({ role, add }: { role: AppNotificationRole; add(): void }) {
+function PreviewContents({ role, add, group }: { role: AppNotificationRole; add(): void; group(): void }) {
  const feed = useAppNotifications();
  return <div className="rf-app"><main className="rf-main" style={{ padding: '24px 20px' }}>
   <p>Controlled preview · {role} · no real messages</p><header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><h1>Alerts</h1><span aria-label={`${feed.unread} unread`}><Bell size={22} /> {feed.unread}</span></header>
   <button className="rf-button" onClick={() => { add(); feed.reload(); }}><Plus size={18} aria-hidden="true" /> Simulate {role === 'admin' ? 'SOS update' : 'incoming message'}</button>
+  <button className="rf-button" onClick={() => { group(); feed.reload(); }}>Simulate grouped water update</button>
   <AppNotificationFeed role={role} includeMonitoring />
  </main><div className="rf-in-app-notices"><AppNotificationNotice role={role} /></div></div>;
 }

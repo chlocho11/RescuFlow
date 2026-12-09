@@ -15,7 +15,7 @@ const record = (area: 'Klang' | 'Subang Jaya', at = now): CitizenMapRecord => ({
 function Probe() {
   const feed = useMonitoringAlerts();
   return <><span>{feed.alerts.map(item => item.stationName).join('|') || 'No alerts'}</span>
-    <span>Unread {feed.unread}</span><button onClick={() => feed.acknowledge(feed.alerts.map(item => item.id))}>Read alerts</button></>;
+    <span>Groups {feed.noticeGroups.length}</span><span>Unread {feed.unread}</span><button onClick={() => feed.acknowledge(feed.alerts.map(item => item.id))}>Read alerts</button></>;
 }
 afterEach(() => { vi.useRealTimers(); localStorage.clear(); });
 
@@ -105,4 +105,30 @@ it('keeps a read alert acknowledged across a failed source check and recovery', 
   act(() => window.dispatchEvent(new Event(monitoringUpdatedEvent)));
   await screen.findByText('Klang station');
   expect(screen.getByText('Unread 0')).toBeVisible();
+});
+
+
+it('keeps signed-in derived station details but leaves banners and unread to the server feed', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(now); saveForecastArea('Klang');
+  const source: MonitoringSource = async () => ({ records: [record('Klang')], unavailable: false });
+  render(<MonitoringAlertsProvider scope="citizen:signed-in" clientNotices={false} source={source}><Probe /></MonitoringAlertsProvider>);
+  await screen.findByText('Klang station');
+  expect(screen.getByText('Groups 0')).toBeVisible();
+  expect(screen.getByText('Unread 0')).toBeVisible();
+});
+
+it('uses session presentation receipts when browser storage is unavailable', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(now); saveForecastArea('Klang');
+  const get = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Blocked'); });
+  const set = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Blocked'); });
+  saveForecastArea('Klang');
+  let calls=0;
+  const source: MonitoringSource = async () => {calls++;return { records: [record('Klang')], unavailable: false };};
+  try {
+    render(<MonitoringAlertsProvider scope="guest" source={source}><Probe /></MonitoringAlertsProvider>);
+    await screen.findByText('Groups 1');
+    act(() => window.dispatchEvent(new Event(monitoringUpdatedEvent)));
+    await waitFor(() => expect(calls).toBe(2));
+    await waitFor(() => expect(screen.getByText('Groups 1')).toBeVisible());
+  } finally {get.mockRestore();set.mockRestore();}
 });
