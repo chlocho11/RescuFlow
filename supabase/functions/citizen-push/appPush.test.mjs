@@ -56,10 +56,10 @@ test('invalid/expired jobs are dropped and valid TTL is bounded', () => {
 test('Warning and Danger banners identify the public station and selected-town distance', () => {
   for (const kind of ['monitoring_water', 'monitoring_rainfall']) for (const severity of ['warning', 'danger']) {
     const result = buildAppPush(job({ kind, severity, area: 'Klang', details: {
-      stationName: 'Sungai Test', distanceKm: 12.35, phone: 'PRIVATE', latitude: 3.123,
+      stationName: 'Sungai Test', distanceKm: 2.35, phone: 'PRIVATE', latitude: 3.123,
     } }), now);
     assert.match(result.payload.body, /Sungai Test/);
-    assert.match(result.payload.body, /12\.4 km from Klang/);
+    assert.match(result.payload.body, /2\.4 km from Klang/);
     assert.doesNotMatch(JSON.stringify(result.payload), /PRIVATE|latitude|3\.123/);
   }
 });
@@ -75,7 +75,7 @@ test('malformed monitoring distance uses generic legacy fallback without inventi
 });
 
 test('PPS capacity bands and lifecycle events are public and role-routed', () => {
-  for (const [band, severity, icon] of [[50, undefined, 'ℹ️'], [80, 'warning', '⚠️'], [100, 'danger', '⛔']]) {
+  for (const [band, severity, icon] of [[80, 'warning', '⚠️'], [100, 'danger', '⛔']]) {
     const result = buildAppPush(job({ kind: 'pps', role: 'volunteer', reference: null, area: 'Klang',
       details: { stationId: 'PPS-TEST', stationName: 'Dewan Test', distanceKm: 2, change: 'capacity', occupancyPercent: band, band } }), now);
     assert.ok(result);
@@ -101,7 +101,7 @@ test('PPS rejects missing public metadata and unsupported capacity changes', () 
 });
 
 test('PPS accepts the full 200-character public name contract with bounded OS text', () => {
-  const details = { stationName: 'A'.repeat(200), distanceKm: 30, change: 'capacity', occupancyPercent: 100, band: 100 };
+  const details = { stationName: 'A'.repeat(200), distanceKm: 10, change: 'capacity', occupancyPercent: 100, band: 100 };
   const result = buildAppPush(job({ kind: 'pps', reference: null, area: 'T'.repeat(100), details }), now);
   assert.ok(result);
   assert.ok(result.payload.body.includes('A'.repeat(200)));
@@ -168,4 +168,16 @@ test('delivery receipt failures do not trigger a transport retry', async () => {
   const setup = dependencies([job()], { delivered: async () => { throw new Error('Unavailable'); } });
   assert.deepEqual(await deliverAppPushBatch(setup.deps), { claimed: 1, sent: 1, failed: 1 });
   assert.equal(setup.calls.filter(call => call[0] === 'send').length, 1);
+});
+
+test('grouped monitoring reconstructs counts and nearest distance without raw body',()=>{
+ const details={grouped:true,pushEligible:true,kind:'rainfall',area:'Klang',stationId:'r-1',stationName:'Station One',distanceKm:2.4,warningCount:3,dangerCount:2,totalCount:5};
+ const result=buildAppPush(job({kind:'monitoring_rainfall',reference:null,area:'Klang',severity:'danger',details}),now);
+ assert.match(result.payload.body,/2 at Danger/);assert.match(result.payload.body,/3 at Warning/);assert.match(result.payload.body,/2.4 km from Klang/);assert.doesNotMatch(result.payload.body,/PRIVATE/);
+ for(const bad of [{...details,totalCount:6},{...details,distanceKm:10.1},{...details,warningCount:-1},{...details,kind:'water'},{...details,pushEligible:false}])assert.equal(buildAppPush(job({kind:'monitoring_rainfall',reference:null,area:'Klang',severity:'danger',details:bad}),now),null);
+});
+test('grouped PPS50 stays in app while80 and100 use aggregated capacity counts',()=>{
+ const details={grouped:true,pushEligible:true,kind:'pps',area:'Klang',stationId:'1',stationName:'Centre One',distanceKm:1,capacity50Count:0,capacity80Count:2,capacity100Count:1,openedCount:0,closedCount:0,warningCount:2,dangerCount:1,totalCount:3};
+ const result=buildAppPush(job({kind:'pps',reference:null,area:'Klang',severity:'danger',details}),now);assert.match(result.payload.body,/1 full/);assert.match(result.payload.body,/2 at 80%/);
+ const only50={...details,capacity50Count:1,capacity80Count:0,capacity100Count:0,warningCount:0,dangerCount:0,totalCount:1,pushEligible:false};assert.equal(buildAppPush(job({kind:'pps',reference:null,area:'Klang',details:only50}),now),null);
 });

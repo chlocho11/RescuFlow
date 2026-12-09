@@ -19,7 +19,7 @@ const validId = (value: unknown): value is number | string => typeof value === '
   ? Number.isSafeInteger(value) && value > 0 : typeof value === 'string' && /^[1-9]\d{0,18}$/.test(value);
 const publicText = (value: unknown, max: number): value is string => typeof value === 'string' &&
   value.trim().length > 0 && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
-const distance = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 30;
+const distance = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 10;
 
 /** Reconstruct privacy-safe OS text; never forward raw event body or details. */
 export function buildAppPush(value: unknown, now = Date.now()): Prepared | null {
@@ -54,10 +54,32 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
       const validStatus = typeof status === 'string' && ['approved', 'assigned', 'en_route', 'assistance_in_progress', 'completed'].includes(status);
       path = reference && validStatus ? `/volunteer/missions?case=${reference}&tab=${status === 'approved' ? 'available' : 'active'}` : '/volunteer/missions';
     }
+  } else if (details?.grouped === true && ['monitoring_water','monitoring_rainfall','pps'].includes(kind)) {
+    const expectedKind = kind === 'monitoring_water' ? 'water' : kind === 'monitoring_rainfall' ? 'rainfall' : 'pps';
+    const count = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 10000;
+    if (reference || details.pushEligible !== true || details.kind !== expectedKind || !publicText(job.area,100) || details.area !== job.area || !publicText(details.stationId,200) || !publicText(details.stationName,200) || !distance(details.distanceKm) || !count(details.warningCount) || !count(details.dangerCount) || !count(details.totalCount) || details.totalCount < 1) return null;
+    const expectedSeverity = details.dangerCount > 0 ? 'danger' : details.warningCount > 0 ? 'warning' : null;
+    if ((job.severity ?? null) !== expectedSeverity) return null;
+    severity = expectedSeverity ?? undefined;
+    const summaries: string[] = [];
+    if (kind === 'pps') {
+      const fields = ['capacity50Count','capacity80Count','capacity100Count','openedCount','closedCount'] as const;
+      if (!fields.every(key=>count(details[key])) || fields.reduce((sum,key)=>sum+Number(details[key]),0) !== details.totalCount || details.warningCount !== details.capacity80Count || details.dangerCount !== details.capacity100Count || Number(details.capacity50Count) === details.totalCount) return null;
+      for (const [key,label] of [['capacity100Count','full'],['capacity80Count','at 80%'],['openedCount','opened'],['closedCount','no longer listed as open']] as const) if (Number(details[key]) > 0) summaries.push(details[key]+' '+label);
+    } else {
+      if (details.totalCount !== details.warningCount + details.dangerCount || !severity) return null;
+      if(details.dangerCount) summaries.push(details.dangerCount+' at Danger');
+      if(details.warningCount) summaries.push(details.warningCount+' at Warning');
+    }
+    const label = kind === 'pps' ? 'PPS update' : kind === 'monitoring_water' ? 'Water level update' : 'Rainfall update';
+    title = (severity === 'danger' ? '⛔' : severity === 'warning' ? '⚠️' : 'ℹ️')+' RescuFlow · '+label;
+    body = summaries.join(' · ')+'. Nearest: '+details.stationName.trim()+' ('+(Math.round(details.distanceKm*10)/10)+' km from '+job.area.trim()+').';
+    path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   } else if (kind === 'pps') {
     if (!publicText(job.area, 100) || !publicText(details?.stationName, 200) || !distance(details?.distanceKm) ||
         !['opened', 'closed', 'capacity'].includes(details?.change as string)) return null;
     const change = details!.change, band = details!.band, occupancy = details!.occupancyPercent;
+    if(change === 'capacity' && band === 50)return null;
     if (change === 'capacity' && (![50, 80, 100].includes(band as number) || typeof occupancy !== 'number' ||
         !Number.isFinite(occupancy) || occupancy < (band as number))) return null;
     severity = change === 'capacity' && band === 100 ? 'danger' : change === 'capacity' && band === 80 ? 'warning' : undefined;

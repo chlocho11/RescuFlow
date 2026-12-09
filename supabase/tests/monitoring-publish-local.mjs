@@ -53,4 +53,6 @@ await db.exec("delete from public.monitoring_snapshot_drafts where owner_uid='TE
 const count=await db.query('select count(*)::int n from public.monitoring_snapshot_drafts');
 if(count.rows[0].n!==0)throw Error('Synthetic fixtures retained');
 console.log('PASS no synthetic fixtures retained; no hosted queries');
+if(!process.argv.includes('--red')) { await db.exec(await file('202612090001_monitoring_alert_grouping.sql')); await db.exec(await readFile(new URL('./monitoring_alert_grouping.sql',import.meta.url),'utf8')); console.log('PASS grouped monitoring policy'); }
+
 } catch(e) { console.error('FAIL',e.message,e.code ?? '',e.where ?? ''); process.exitCode=1; } finally { await db.close(); }
