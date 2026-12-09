@@ -1,0 +1,11 @@
+# Branch integration — 9 December 2026
+
+Owner authorised completing the previously reviewed integration sequence. Development had already fast-forwarded to monitoring-notifications-ai7fa8c66; the Desktop stash had been applied with five conflicts when work began. Preserved the stash and created a private repository bundle plus index/working binary patches at C:\Users\chloe\AppData\Local\Temp\RescuFlow-integration-OAzHIP.
+
+Resolved .gitignore, AdminApp, checklist, CitizenMap and water-loader conflicts by retaining both feature sets. Kept Monitoring and Dashboard routes, shared published readings, restored session recovery, rainfall All stations, maps/mission UI and existing PPS work. Restored the local-only refresh guard needed by PPS and connected its production fallback to published PPS observations rather than stale bundled-only ranking. No new source collection or paid request.
+
+Excluded generated Hosting cache, VS Code settings, unrelated DOCX and untracked historical evidence from integration. These remain local; runtime/connection files stay ignored. Credential-pattern scan passed52 staged text files. Application integration commit f6158c6 pushed to origin/development and fast-forwarded/pushed to origin/main. No branches or stash deleted. Older codex remote names remain for recovery.
+
+Verification:101 tests in14 frontend files,6 PPS service tests,4 Python PPS tests, and both production builds passed. Existing bundle-size/deprecation warnings remain. Firebase Hosting assembled78 files and passed credential/path scan, then deployed only hosting. HTTPS verification confirmed exact new HTML/assets, PWA worker hash/scope/no-store and manifest/icons. Both /admin/overview and /admin/monitoring serve index-Cwx7Pog0.js containing both Dashboard and Monitoring; user index-wkj2GFSS.js contains session reconnection handling.
+
+No Supabase migrations/functions or AI worker were deployed. Existing pending backend changes remain pending. No signed-in rescue mutation, device notification, or15–30-minute physical-iPhone background acceptance was claimed. Stash and private backup retained. Use main for subsequent reviewed deployments; development tracks origin/development for further work.
