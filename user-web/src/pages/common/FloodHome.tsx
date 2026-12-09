@@ -20,6 +20,7 @@ import { UpdatedAt } from '../../components/data/UpdatedAt';
 import { FavouritePlacesButton } from "../../components/navigation/FavouritePlacesButton";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { QuickAccess } from "../../components/navigation/QuickAccess";
+import { PpsHomeCard } from '../../features/pps/PpsHomeCard';
 import { PullToRefresh } from '../../components/data/PullToRefresh';
 import { monitoringRefreshSnapshot, refreshMonitoring } from '../../components/data/monitoringRefresh';
 import { monitoringRefreshAvailable } from '../../components/data/monitoringRefresh';
@@ -179,5 +180,6 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     </section>}
 
     {liveWarnings && <HomeWarnings area={area} currentFeed={official.feed} favourites={official.favourites} onRetry={official.retry} />}
+    {!volunteer && showLocationForecast && <PpsHomeCard area={area}/>}
   </PullToRefresh>;
 }

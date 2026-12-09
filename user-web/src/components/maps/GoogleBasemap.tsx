@@ -2,7 +2,7 @@
 import { Component, useEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { importLibrary } from '@googlemaps/js-api-loader';
 import type { MapItem } from '../../../../dev-mocks/awareness';
-import type { CitizenMapRecord } from './citizenMapData';
+import { classifyRainfall, classifyWaterLevel, type CitizenMapRecord } from './citizenMapData';
 
 import { configureMaps, listenForMapAuthFailure } from "./mapsLoader";
 import { radarTileUrl, radarZoom, type RadarFrame } from "./rainViewer";
@@ -283,16 +283,26 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         }
         if (item.waterLevel || item.rainfall) {
           content.classList.add('citizen-reading-pin', item.waterLevel ? 'citizen-water-pin' : 'citizen-rain-pin');
-          if (item.rainfall) content.classList.add(item.rainfall.oneHourMm == null ? "has-no-reading" : item.rainfall.oneHourMm > 0 ? "has-rain" : "is-dry");
-          if (item.waterLevel) content.classList.add(`is-${item.waterLevel.condition}`);
+          const rainMm = item.rainfall?.oneHourMm;
+          const rainCondition = classifyRainfall(rainMm);
+          const water = item.waterLevel;
+          const condition = water?.thresholds ? classifyWaterLevel(water.levelM, water.thresholds) : water?.condition;
+          if (condition) content.classList.add(`is-${condition}`);
+          if ((item.waterLevel?.levelM ?? rainMm) == null) {
+            content.classList.add('has-no-reading');
+          } else if (condition === 'danger' || rainCondition === 'Danger') {
+            content.classList.add('is-severe');
+          } else if (condition === 'alert' || condition === 'warning' || rainCondition === 'Warning') {
+            content.classList.add('is-elevated');
+          } else if (rainMm === 0) {
+            content.classList.add('is-dry');
+          }
           content.classList.toggle('is-selected', activeStationId === item.id);
           const label = document.createElement('span');
           label.className = 'citizen-water-pin-label';
           label.textContent = item.waterLevel
             ? item.waterLevel.levelM === null ? 'Unavailable' : `${item.waterLevel.levelM.toFixed(2)} m`
-            : item.rainfall!.oneHourMm === null ? 'Unavailable' : `${item.rainfall!.oneHourMm.toFixed(1)} mm · Last hour`;
-          const condition = item.waterLevel?.condition;
-          if (condition && condition !== 'unknown') label.append(document.createTextNode(` · ${condition.charAt(0).toUpperCase()}${condition.slice(1)}`));
+            : rainMm == null ? 'Unavailable' : `${rainMm.toFixed(1)} mm`;
           content.append(label);
         }
       }

@@ -12,6 +12,7 @@ import { supabase } from "../../lib/supabase";
 import { validPoint, type RescueLocation } from "../citizen/sosModel";
 import { StatusTimeline } from "../../components/StatusTimeline";
 import { Dialog } from "../../components/ui";
+import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import "./VolunteerHome.css";
 
 const progress = {
@@ -31,6 +32,9 @@ export type Mission = {
   people: number;
   location?: RescueLocation;
   description?: string;
+  waterLevel?: string;
+  reportedUrgency?: string;
+  extraHelp?: string[];
 };
 
 function missionStatus(mission: Mission) {
@@ -47,6 +51,7 @@ function MissionDetails({ mission, busy, save, decline }: {
   const coordinates = point && validPoint(point) ? `${point.lat},${point.lng}` : "";
   const destination = coordinates || location?.address?.trim();
   const next = status === "approved" ? null : nextStage[status];
+  const hasPoint = validPoint(point);
   const route = status !== "approved" && status !== "completed" && destination
     ? `https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", destination, dir_action: "navigate" })}`
     : null;
@@ -54,11 +59,18 @@ function MissionDetails({ mission, busy, save, decline }: {
     <span className="volunteer-mission-status" data-status={status}>{missionStatus(mission)}</span>
     <dl className="volunteer-case-facts">
       <div><dt>People reported</dt><dd>{mission.people}</dd></div>
-      {status !== "approved" && <div><dt>Rescue location</dt><dd>{location?.address || coordinates || "Location unavailable"}</dd></div>}
-      {status !== "approved" && mission.description && <div><dt>Description</dt><dd>{mission.description}</dd></div>}
+      <div><dt>Rescue location</dt><dd>{location?.address || coordinates || "Location unavailable"}</dd></div>
+      {mission.waterLevel && <div><dt>Reported water level</dt><dd>{mission.waterLevel}</dd></div>}
+      {mission.reportedUrgency && <div><dt>Urgency selected</dt><dd>{mission.reportedUrgency}</dd></div>}
+      {!!mission.extraHelp?.length && <div><dt>Additional help</dt><dd>{mission.extraHelp.join(", ")}</dd></div>}
+      {mission.description && <div><dt>Citizen message</dt><dd>{mission.description}</dd></div>}
     </dl>
+    {hasPoint && <div className="volunteer-case-location-map"><GoogleBasemap items={[{
+      id:mission.reference, kind:"case", title:mission.emergency, position:point!, summary:location?.address || "Rescue location",
+      meta:"Citizen confirmed location", status:"Available", sample:false, caseStatus:"approved",
+    }]} onSelect={() => {}} center={point} zoom={15} mapLabel="Citizen confirmed rescue location" /></div>}
     {status === "approved" ? <>
-      <p className="volunteer-case-note">The rescue location becomes visible after you accept.</p>
+      {!hasPoint && <p className="volunteer-case-note" role="status">A map pin is unavailable for this case. Check the written location before accepting.</p>}
       <div className="volunteer-case-actions">
         <button type="button" disabled={busy} onClick={decline}>Decline</button>
         <button type="button" className="volunteer-case-primary" disabled={busy} onClick={() => save()} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Accepting…" : "Accept mission"}</button>

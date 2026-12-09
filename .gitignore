@@ -17,8 +17,8 @@
 
 # Immutable local monitoring generations; current build assets are exported by Vite.
 scripts/.monitoring-snapshots/
-
-# Generated notification verification and Hosting assembly output.
 /.notification-test-runtime/
 /.hosting-site/
 /.firebase/
+scripts/.pps-snapshots/
+ai-service/.pps-ai-runtime/

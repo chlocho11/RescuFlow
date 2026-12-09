@@ -11,9 +11,12 @@ const PanicReviewPreview = import.meta.env.DEV
   : null;
 const MonitoringPreview=import.meta.env.DEV?lazy(()=>import('../dev/MonitoringPreview')):null;
 
+const DashboardPreview=import.meta.env.DEV?lazy(()=>import("../dev/DashboardPreview")):null;
+
 export default function AdminApp() {
   return <Routes>
     {MonitoringPreview&&<Route path="dev/monitoring" element={<Suspense fallback={<p>Loading preview…</p>}><MonitoringPreview/></Suspense>}/>}
+    {DashboardPreview&&<Route path="dev/overview" element={<Suspense fallback={<p>Loading overview…</p>}><DashboardPreview/></Suspense>}/>}
     {PanicReviewPreview && <Route path="dev/panic-review" element={<Suspense fallback={<p>Loading review…</p>}><PanicReviewPreview /></Suspense>} />}
     <Route element={<AdminShell />}>
       <Route index element={null} />

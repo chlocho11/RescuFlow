@@ -188,3 +188,7 @@ Use the four fresh synthetic reports in [the first evaluation set](evaluation/fi
 Proposed snapshot: gpt-5.4-mini-2026-03-17. Proposed ceiling: four calls and USD 0.12 total at standard rates. Allow up to 6,000 input and 5,000 output tokens per call for budgeting; verify the full serialized request fits the input allowance before sending. At USD 0.75 per million input and USD 4.50 per million output, four such calls cost up to USD 0.108 before tax. Record validation result, omitted or invented facts, conflict handling, latency, token usage and actual cost. Grading is human/offline. [Model documentation and pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
 Put the project key in the ignored local ai-service/.env file under OPENAI_API_KEY. Keep AI_PROVIDER_ENABLED=false until approval. Launch the private service with the file explicitly loaded into its process environment when ready. This proposal makes no API requests.
+
+### Nearby PPS increment — 1 December 2026
+
+Local JKM refresh and a single Nearest PPS Citizen Home card are implemented. The owner-approved first live PPS call passed on 1 December at 23:02 MYT: one attempt, USD0.00031875 before tax, no retries. The actual validated result is cached for repeat display; its separate one-call allowance is exhausted. Additional paid calls and hosted deployment are not enabled. See [PPS recommendations](PPS_RECOMMENDATIONS.md) for flow, source checks and the live result.

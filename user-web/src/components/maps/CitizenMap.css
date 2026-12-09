@@ -145,8 +145,7 @@
 .citizen-water-icon.is-alert { color:#91650d; }
 .citizen-water-icon.is-warning { color:#ba5918; }
 .citizen-water-icon.is-danger { color:#b5323b; }
-.citizen-map .citizen-reading-pin { position:relative; background:#647780; }
-.citizen-map .citizen-rain-pin { background:#365f7d; }
+.citizen-map .citizen-reading-pin { position:relative; background:#646b70; }
 .citizen-rain-icon { flex:none; color:#365f7d; }
 .citizen-rain-row .citizen-water-number { text-align:right; }
 .citizen-rain-row .citizen-water-number small { font-size:11px; font-weight:500; }
@@ -170,10 +169,6 @@
 .citizen-shelter-actions > :is(button,a) { flex:1 1 110px; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:44px; padding:8px; border:1px solid #cddce5; border-radius:9px; background:#fff; color:var(--rf-blue-strong); font-size:13px; font-weight:600; text-decoration:none; }
 .citizen-shelter-actions > a { background:var(--rf-blue-strong); color:#fff; border-color:var(--rf-blue-strong); }
 .citizen-shelter-pin .citizen-water-pin-label { width:max-content; max-width:240px; white-space:normal; text-align:center; overflow-wrap:anywhere; }
-.citizen-map .citizen-water-pin.is-normal { background:#28734b; }
-.citizen-map .citizen-water-pin.is-alert { background:#91650d; }
-.citizen-map .citizen-water-pin:is(.is-warning,.is-danger) { background:#ac2333; }
-.citizen-map .citizen-water-pin:is(.is-warning,.is-danger) .citizen-water-pin-label,
 .citizen-map .citizen-water-number:is(.is-warning,.is-danger),
 .citizen-map .citizen-water-icon:is(.is-warning,.is-danger) { color:#ac2333; }
 .citizen-water-pin-label { display:none; position:absolute; bottom:calc(100% + 7px); left:50%; transform:translateX(-50%); padding:7px 10px; border-radius:9px; background:#fff; color:#243441; border:1px solid #dce5eb; box-shadow:0 2px 8px #20282d26; white-space:nowrap; font-size:13px; font-weight:650; pointer-events:none; }
@@ -228,7 +223,7 @@
 
 .citizen-map::before { content:""; position:absolute; z-index:2; inset:0 0 auto; height:92px; background:linear-gradient(to bottom,rgba(58,62,67,.62),rgba(95,99,104,.26) 55%,transparent); pointer-events:none; }
 .citizen-map-modes button { min-height:44px; }
-.citizen-water-row[data-selected-station="true"] { background:var(--rf-blue-soft); box-shadow:inset 3px 0 var(--rf-blue-strong); }
+.citizen-water-row[data-selected-station="true"] { background:#edf0f2; border-color:#aab7c0; box-shadow:none; }
 @media (prefers-reduced-motion:no-preference) {
   .citizen-reading-pin.is-selected { animation:station-emphasis 320ms ease-out; }
   .citizen-map-details { animation:map-details-enter 180ms ease-out; }
@@ -236,9 +231,9 @@
 @keyframes station-emphasis { 50% { scale:1.16; } }
 @keyframes map-details-enter { from { opacity:0; transform:translateY(6px); } }
 
-.citizen-map-marker.citizen-rain-pin.has-rain { background:var(--rf-blue-strong); color:white; }
-.citizen-map-marker.citizen-rain-pin.is-dry { background:#f1f3f5; color:#34465b; }
-.citizen-map-marker.citizen-rain-pin.has-no-reading { background:#e2e2e2; color:#454545; border-style:dashed; }
+.citizen-map .citizen-reading-pin.is-elevated { background:#f2cc52; color:#382900; }
+.citizen-map .citizen-reading-pin.is-severe { background:#ad293a; color:white; }
+.citizen-map .citizen-reading-pin.has-no-reading { background:#e2e2e2; color:#454545; border-style:dashed; }
 
 .citizen-priority-legend { position:absolute; left:10px; bottom:12px; max-width:calc(100% - 20px); z-index:3; display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:white; color:#222; padding:10px; border-radius:14px; }
 

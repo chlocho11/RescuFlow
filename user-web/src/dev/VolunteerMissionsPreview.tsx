@@ -6,6 +6,9 @@ function createPreviewSource(): MissionSource {
   const mission: Mission = {
     reference: "DEMO-RESCUE", emergency: "Flood evacuation", people: 2,
     receivedAt: "2026-11-28T01:00:00Z", status: "approved",
+    location: { address: "Example rescue point, Klang", point: { lat: 3.0449, lng: 101.4455 }, confirmed: true },
+    waterLevel: "Knee to waist", reportedUrgency: "High", extraHelp: ["Older person"],
+    description: "Two people need help reaching safe ground.",
   };
   const next = { approved: "assigned", assigned: "en_route", en_route: "assistance_in_progress", assistance_in_progress: "completed", completed: null };
   return {
@@ -17,7 +20,6 @@ function createPreviewSource(): MissionSource {
       const requested = stage ?? "assigned";
       if (reference !== mission.reference || next[mission.status] !== requested) return { error: { code: "PT409" } };
       mission.status = requested;
-      mission.location = { address: "Example shelter entrance", confirmed: true };
       return { error: null };
     },
   };

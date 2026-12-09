@@ -54,6 +54,13 @@ export function classifyWaterLevel(levelM: WaterLevel["levelM"], thresholds: Wat
   return levelM >= thresholds.dangerM ? "danger" : levelM >= thresholds.warningM ? "warning" : levelM >= thresholds.alertM ? "alert" : "normal";
 }
 
+export function stationReadingStatus(record: Pick<CitizenMapRecord, "waterLevel" | "rainfall">, now: number) {
+  const value = record.waterLevel?.levelM ?? record.rainfall?.oneHourMm;
+  const at = Date.parse(record.waterLevel?.observedAt ?? record.rainfall?.observedAt ?? "");
+  if (value == null || !Number.isFinite(at) || at > now) return "No recent data";
+  return now - at < 30 * 60_000 ? "Recent" : "Stale";
+}
+
 export type CitizenMapSnapshot = {
   records: CitizenMapRecord[];
   status: "ready" | "unavailable";

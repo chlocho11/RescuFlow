@@ -1,6 +1,7 @@
 import stations from "./selangorJpsStations.json";
 import { loadMonitoringPayload } from '../../features/monitoring-data/publishedMonitoring';
-import type { CitizenMapRecord, CitizenMapSnapshot } from "./citizenMapData";
+
+import { classifyWaterLevel, type CitizenMapRecord, type CitizenMapSnapshot } from "./citizenMapData";
 
 const clock = new Intl.DateTimeFormat("en-MY", {
   timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric",
@@ -19,10 +20,8 @@ function validThresholds(t: Row["thresholds"]) {
     t.alertM < t.warningM && t.warningM < t.dangerM ? t : undefined;
 }
 export function waterLevelCondition(row: Row): NonNullable<CitizenMapRecord["waterLevel"]>["condition"] {
-  const t = validThresholds(row.thresholds);
-  if (row.levelM === null || !validTime(row.observedAt) || Date.now() - Date.parse(row.observedAt) >= 30 * 60_000 ||
-    !t) return "unknown";
-  return row.levelM >= t.dangerM ? "danger" : row.levelM >= t.warningM ? "warning" : row.levelM >= t.alertM ? "alert" : "normal";
+  if (!validTime(row.observedAt) || Date.now() - Date.parse(row.observedAt) >= 30 * 60_000) return "unknown";
+  return classifyWaterLevel(row.levelM, validThresholds(row.thresholds));
 }
 export async function loadSelangorWaterLevels(signal: AbortSignal): Promise<CitizenMapSnapshot> {
   let rows: Row[] = [];

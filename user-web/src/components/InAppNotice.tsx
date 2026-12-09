@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { playNotificationSound } from "../lib/notificationSound";
 import "./InAppNotice.css";
 
 export function InAppNotice({ label, closeLabel, title, urgent = false, onDismiss, children }: {
@@ -12,6 +13,12 @@ export function InAppNotice({ label, closeLabel, title, urgent = false, onDismis
 }) {
   const [closing, setClosing] = useState<"close" | "timeout" | null>(null);
   const dismiss = useRef(onDismiss);
+  const sounded = useRef(false);
+  useEffect(() => {
+    if (sounded.current) return;
+    sounded.current = true;
+    playNotificationSound();
+  }, []);
   useEffect(() => { dismiss.current = onDismiss; }, [onDismiss]);
   useEffect(() => {
     if (closing) {

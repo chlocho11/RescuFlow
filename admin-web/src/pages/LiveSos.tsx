@@ -1,3 +1,4 @@
+import { OperationsDashboard } from "./OperationsDashboard";
 import { formatAdminDateTime } from "./adminDateTime";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -29,7 +30,7 @@ const labels = {
 type Mode = "queue" | "operations" | "missions" | "dashboard";
 type Filter = "All" | "Pending" | "Approved" | "Rejected" | "Ongoing" | "Completed";
 const missionStatuses = ["assigned", "en_route", "assistance_in_progress", "completed"];
-const titles = { queue: "SOS Approval Queue", operations: "Live Ops", missions: "Mission Monitoring", dashboard: "Dashboard" };
+const titles = { queue: "SOS Approval Queue", operations: "Live Ops", missions: "Mission Monitoring", dashboard: "Operations overview" };
 const center = { lat: 3.12, lng: 101.55 };
 const liveOpsTopic = "admin:live-ops";
 const liveOpsRefreshMs = 15_000;
@@ -105,7 +106,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       if (permission.data !== true) throw new Error("This account does not have SOS reviewer access.");
       const fields = "reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason";
       const table = supabase.from("citizen_sos_requests");
-      const request = mode === "queue"
+      const request = mode === "queue" || mode === "dashboard"
         ? table.select("reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason,priority_order")
         : table.select(fields);
       if (id) request.eq("reference", id);
@@ -261,12 +262,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
     </div>}
     {(parentError || error) && <p role="alert">{parentError || error}</p>}
     {!rows && !error && <p role="status">Loading requests…</p>}
-    {mode === "dashboard" && rows && <div className="admin-metrics admin-summary">
-      <Link to="/sos" data-tone="pending"><span>Awaiting review</span><strong>{rows.filter(item => item.status === "under_review").length}</strong></Link>
-      <Link to="/missions" data-tone="active"><span>Ongoing missions</span><strong>{rows.filter(item => item.status !== "completed" && missionStatuses.includes(item.status)).length}</strong></Link>
-      <Link to="/missions" data-tone="complete"><span>Completed missions</span><strong>{rows.filter(item => item.status === "completed").length}</strong></Link>
-      <p>Counts cover the latest {rows.length} SOS requests.</p>
-    </div>}
+    {mode === "dashboard" && rows && <OperationsDashboard rows={rows} revision={revision} />}
     {id && rows?.length === 0 && <p>Request not found.</p>}
     {!id && mode !== "dashboard" && rows && <div className="admin-table-wrap"><table className="admin-table">
       <thead><tr><th>{mode === "missions" ? "Mission" : "Request"}</th><th>Location</th><th>{mode === "missions" ? "Started (MYT)" : "Submitted (MYT)"}</th>{mode === "queue" && <th>Priority</th>}<th>Status</th><th><span className="admin-visually-hidden">Action</span></th></tr></thead>

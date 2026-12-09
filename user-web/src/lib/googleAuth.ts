@@ -1,11 +1,23 @@
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, reload } from "firebase/auth";
+import { GoogleAuthProvider, onIdTokenChanged, signInWithPopup, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, reload } from "firebase/auth";
 import type { User } from "firebase/auth";
 import { auth } from "./firebase";
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 export const observeIdentity = (next: (user: User | null) => void, error: (error: Error) => void) =>
-  onAuthStateChanged(auth, next, error);
+  {
+    let stopped=false, pending=false;
+    const unsubscribe=onIdTokenChanged(auth,next,error);
+    async function resume(){
+      if(stopped||pending||document.hidden)return;pending=true;
+      try{await auth.authStateReady();const user=auth.currentUser;if(!user||stopped)return;await user.getIdToken(true);if(!stopped&&auth.currentUser===user)next(user);}
+      catch(reason){if(!stopped)error(reason instanceof Error?reason:new Error('Unable to reconnect.'));}
+      finally{pending=false;}
+    }
+    const visible=()=>{void resume();};
+    window.addEventListener('pageshow',visible);window.addEventListener('online',visible);document.addEventListener('visibilitychange',visible);
+    return()=>{stopped=true;unsubscribe();window.removeEventListener('pageshow',visible);window.removeEventListener('online',visible);document.removeEventListener('visibilitychange',visible);};
+  }
 // Called directly from the button click so browsers can open the popup.
 export const googleSignIn = () => signInWithPopup(auth, provider);
 export const firebaseSignOut = () => signOut(auth);

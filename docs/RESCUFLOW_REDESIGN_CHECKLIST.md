@@ -1,8 +1,10 @@
 # RescuFlow redesign checklist
 
+All agents working on this checklist must address the owner as Chloe in every user-facing chat message.
+
 ## Local verification — 27 November 2026
 
-Paused after `83bd1c1`. At 375 px, the Home warning card's refresh button measured 44 px tall and the document fit the viewport. The final user-web production build passed and the complete test run passed all 495 tests across 92 files. Lint completed with three existing weather-related warnings. Resume with the two-Volunteer acceptance check under **Map and Cases** using two approved test sessions and a labelled test case.
+Paused after `83bd1c1`. At 375 px, the Home warning card's refresh button measured 44 px tall and the document fit the viewport. The final user-web production build passed and the complete test run passed all 495 tests across 92 files. Lint completed with three existing weather-related warnings. Owner deferred the two-Volunteer acceptance check under **Map and Cases**. Revisit with two approved test sessions and one labelled, approved, unassigned case. Shared loading, interaction states and the visual pass are complete locally. Next: Admin review and AI.
 
 - [x] Shared navigation and motion. Citizen Alerts moved to the Home bell, Volunteer navigation links to Home, Map and Missions, and guest navigation retains Home and Map. Home and Map content fades while navigation stays mounted. The access, navigation and event suites passed 35 tests. At 375 × 812 in Edge with emulated touch and reduced motion, Home fit the viewport, its animation was disabled, a tap opened Map, and the keyboard changed the selected role on the access screen.
 
@@ -166,8 +168,9 @@ Open-source repositories for the references above are [Motion](https://github.co
 
 ## Integration, verification and later work
 
-- [ ] **Rescue demo:** Guest checks conditions → Citizen submits SOS → Admin reviews and approves → two Volunteers try to accept → one is assigned → Citizen sees the update.
+- [ ] **Rescue demo (deferred by owner, 28 November):** Revisit the single-case flow with signed-in Citizen, Admin and approved Volunteer test sessions. Keep the two-Volunteer race as a separate deferred check. Original demo scope: Guest checks conditions → Citizen submits SOS → Admin reviews and approves → two Volunteers try to accept → one is assigned → Citizen sees the update.
 - [ ] **Admin review and AI:** Confirm what the supervisor means by “AI in and out.” Use the local pilot to demonstrate multilingual SOS extraction alongside the original report for Admin and a reviewed brief for the assigned Volunteer. Measure extraction accuracy, unsupported claims and latency. Hosted AI and provider spending require separate approval.
+  - Local Admin pilot: structured message facts, form selections, discrepancy flags, faithful multilingual cleanup and original excerpts. [Controlled example and setup](../ai-service/README.md). Local saved SOS → worker → loopback FastAPI → database → reviewer RPC verified with synthetic data; Admin card render verified against the exported response. Fresh model evaluation and automatic enqueue remain pending.
 - [ ] **Web Push:** On an authorised HTTPS test deployment, start with **A volunteer has been assigned to your SOS**. Verify actual receipt with the app open and closed on Android Chrome and an iPhone Home Screen installation. Verify that tapping the notification opens the correct signed-in report.
 - [ ] **Later, if time allows:** Add foreground Volunteer location sharing during **En route**, visible only to the Citizen linked to that SOS. Show a timestamped last position when sharing pauses and stop sharing when the mission closes.
 - [ ] **Before the demo:** Verify narrow screens and physical phones, including location denial, slow loading and stale-case acceptance. Record local, deployed and physical-device evidence separately.

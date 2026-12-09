@@ -10,6 +10,23 @@ vi.mock("../../app/context", () => ({ useSession: () => ({ session: { uid: "volu
 vi.mock("../../lib/firebase", () => ({ auth: { currentUser: { uid: "volunteer" } } }));
 vi.mock("../../lib/supabase", () => ({ supabase: { rpc } }));
 
+it("shows the confirmed rescue pin and SOS facts before a Volunteer accepts", async () => {
+  rpc.mockImplementation(() => ({ abortSignal: async () => ({ data: [{
+    reference: "case-preview", emergency: "Trapped by floodwater", people: 4, status: "approved",
+    location: { address: "Jalan Meru, Klang", point: { lat: 3.05, lng: 101.45 } },
+    waterLevel: "Knee to waist", reportedUrgency: "High", extraHelp: ["Child", "Older person"],
+    description: "Four people need help near the shop.",
+  }], error: null }) }));
+  render(<MemoryRouter initialEntries={["/volunteer/missions?case=case-preview"]}><LiveMissions /></MemoryRouter>);
+  const sheet = await screen.findByRole("dialog", { name: "Trapped by floodwater" });
+  expect(within(sheet).getByLabelText("Citizen confirmed rescue location")).toBeInTheDocument();
+  expect(within(sheet).getByText("Jalan Meru, Klang")).toBeVisible();
+  expect(within(sheet).getByText("Knee to waist")).toBeVisible();
+  expect(within(sheet).getByText("Child, Older person")).toBeVisible();
+  expect(within(sheet).getByText("Four people need help near the shop.")).toBeVisible();
+  expect(within(sheet).getByRole("button", { name: "Accept mission" })).toBeEnabled();
+});
+
 it("keeps the case sheet open after acceptance and routes to the assigned rescue coordinates", async () => {
   let accepted = false;
   const request = { reference: "case-1", emergency: "Trapped at home", people: 3 };

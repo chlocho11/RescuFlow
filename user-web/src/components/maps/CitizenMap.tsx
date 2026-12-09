@@ -1,6 +1,6 @@
 import "./WaterLevelCard.css";
-import { StationGauge } from "./StationGauge";
 import { WaterLevelLegend } from './WaterLevelLegend';
+import { StationGauge } from "./StationGauge";
 import { TownFilter } from "./TownFilter";
 import { MapPuller } from "./MapPuller";
 import { nearbyRadiusKm, townDistanceKm } from "../../pages/citizen/nearbyStationReadings";
@@ -22,7 +22,7 @@ import { useFlashFloodForecast } from "./flashFloodForecast";
 
 import { JkmShelterCard } from "./JkmShelterCard";
 
-import { citizenMapSource } from "./citizenMapData";
+import { citizenMapSource, classifyRainfall, stationReadingStatus } from "./citizenMapData";
 
 import type { CitizenMapKind, CitizenMapRecord, CitizenMapSnapshot, CitizenMapSource } from "./citizenMapData";
 import { UpdatedAt } from '../data/UpdatedAt';
@@ -31,6 +31,8 @@ import { useRainRadar } from "./useRainRadar";
 import { animateMapReload } from "./animateMapReload";
 import { monitoringUpdatedEvent, refreshMonitoring, useMonitoringRefresh } from '../data/monitoringRefresh';
 import { monitoringRefreshAvailable } from '../data/monitoringRefresh';
+import { ppsSource, ppsUpdatedEvent } from '../../features/pps/ppsData';
+
 import { ForecastPlayback } from './ForecastPlayback';
 import type { RainForecastController, RainForecastState } from './rainForecast';
 
@@ -68,13 +70,6 @@ const layerOptions = [
 const groupLabels: Record<CitizenMapKind, string> = { warning: "Flood warnings", station: "Water level", rainfall: "Rainfall", shelter: "Shelters / PPS", forecast: "Forecast", case: "Approved cases" };
 
 type Sheet = { type: "list" } | { type: "details"; id: string; fromList: boolean };
-
-function stationReadingStatus(record: CitizenMapRecord, now: number) {
-  const value = record.waterLevel?.levelM ?? record.rainfall?.oneHourMm;
-  const at = Date.parse(record.waterLevel?.observedAt ?? record.rainfall?.observedAt ?? "");
-  if (value == null || !Number.isFinite(at) || at > now) return "No recent data";
-  return now - at < 30 * 60_000 ? "Recent" : "Stale";
-}
 
 function listSummary(record: CitizenMapRecord) {
 
@@ -147,10 +142,18 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
   const [category, setCategory] = useState<CitizenMapKind>(initialCategory);
   const [activeStationId, setActiveStationId] = useState<string | null>(null);
   const [allWater, setAllWater] = useState(false);
+  const [allRainfall, setAllRainfall] = useState(false);
   const [stationArea, setStationArea] = useState<HomeArea>(area);
   const [refreshing, setRefreshing] = useState(false);
   const monitoring = useMonitoringRefresh();
   const snapshotRefreshUnavailable = dataSource === citizenMapSource && ['station', 'rainfall', 'shelter'].includes(category) && !monitoringRefreshAvailable();
+  const [shelterRefreshing, setShelterRefreshing] = useState(false);
+  useEffect(() => {
+    const reload = () => setRetry(value => value + 1);
+    window.addEventListener(ppsUpdatedEvent, reload);
+    return () => window.removeEventListener(ppsUpdatedEvent, reload);
+  }, []);
+
   useEffect(() => {
     const reload = () => setRetry(value => value + 1);
     window.addEventListener(monitoringUpdatedEvent, reload);
@@ -257,14 +260,14 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
     if (item.kind === "case" || item.kind !== category) return false;
     if (item.shelter && shelterArea !== "all" && item.shelter.state !== shelterArea) return false;
     const district = item.waterLevel?.district ?? item.rainfall?.district;
-    if (district && !(category === "station" && allWater)) {
+    if (district && !(category === "station" && allWater) && !(category === "rainfall" && allRainfall)) {
       const town = homeAreas[stationArea];
       if (item.id === requestedRecord && stationArea === area) return true;
       return district.trim().toLowerCase() === town.district.toLowerCase() &&
         (stationArea === town.district || townDistanceKm(town, item.position) <= nearbyRadiusKm);
     }
     return true;
-  }), [records, mode, session, category, priority, shelterArea, stationArea, allWater, requestedRecord, area]);
+  }), [records, mode, session, category, priority, shelterArea, stationArea, allWater, allRainfall, requestedRecord, area]);
 
   const selected = sheet.type === "details" ? records.find(item => item.id === sheet.id && (item.kind !== "case" || !!session)) : undefined;
 
@@ -498,11 +501,14 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         {sheet.type === "details" && <button type="button" className="citizen-map-back" aria-label={mode === "Cases" ? "Close case preview" : "Back to list"} onClick={() => { openSheet({ type: "list" }); if (mode === "Cases") setExpanded(false); }}><ArrowLeft size={20} /></button>}
 
         <h2>{groupLabels[category]}</h2>
-        <button className="map-panel-reload" type="button" aria-label={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} title={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} disabled={snapshotRefreshUnavailable} aria-busy={refreshing || monitoring.busy} aria-disabled={snapshotRefreshUnavailable || refreshing || monitoring.busy} onClick={event => {
-          if (snapshotRefreshUnavailable || refreshing || monitoring.busy) return;
+        <button className="map-panel-reload" type="button" aria-label={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} title={snapshotRefreshUnavailable ? 'Refresh unavailable' : 'Reload map information'} disabled={snapshotRefreshUnavailable} aria-busy={refreshing || monitoring.busy || shelterRefreshing} aria-disabled={snapshotRefreshUnavailable || refreshing || monitoring.busy || shelterRefreshing} onClick={event => {
+          if (snapshotRefreshUnavailable || refreshing || monitoring.busy || shelterRefreshing) return;
           animateMapReload(event.currentTarget);
           if (dataSource === citizenMapSource && ['station','rainfall','shelter'].includes(category)) {
             void refreshMonitoring().catch(() => {});
+          } else if (dataSource === citizenMapSource && category === 'shelter') {
+            setShelterRefreshing(true); setError(false);
+            void ppsSource.refresh().catch(() => setError(true)).finally(() => setShelterRefreshing(false));
           } else { setError(false); setRetry(value => value + 1); }
         }}><RefreshCw size={18} aria-hidden="true" /></button>
       </div>
@@ -516,8 +522,9 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
         </div>}
         {(category === "station" || category === "rainfall") && <div className="citizen-rain-filter">
           {category === "station" && <WaterLevelLegend />}
-          <TownFilter allowAll={category === "station"} value={category === "station" && allWater ? "All stations" : stationArea} onChange={town => {
+          <TownFilter allowAll value={(category === "station" ? allWater : allRainfall) ? "All stations" : stationArea} onChange={town => {
             if (category === "station") setAllWater(town === "All stations");
+            if (category === "rainfall") setAllRainfall(town === "All stations");
             if (town === "All stations") { setCenter(selangorForecastCenter); setZoom(8); setActiveStationId(null); return; }
             setStationArea(town); setCenter(homeAreas[town]); setZoom(12); setActiveStationId(null);
           }} />
@@ -538,16 +545,15 @@ function CitizenMapWorkspace({ dataSource, params, area, jpsPilot, initialLocati
             ? <JkmShelterCard key={record.id} record={record} onViewMap={() => pickRecord(record)} />
             : record.waterLevel
             ? <button className={`water-level-card citizen-water-row is-${record.waterLevel.condition}`} aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
-                <span className="wl-heading"><Waves size={38} aria-hidden="true" /><span><strong>{record.title}</strong><small>{record.waterLevel.district}</small></span></span>
+                <span className="wl-top"><strong>{record.title}</strong><span className="wl-badge">{record.waterLevel.levelM === null ? "No reading" : stationReadingStatus(record, displayTime) === "Stale" ? "Stale" : record.waterLevel.condition === "unknown" ? "Unclassified" : record.waterLevel.condition}</span></span>
                 <StationGauge reading={record.waterLevel} />
-                <span className="wl-reading"><span className="wl-badge">{record.waterLevel.levelM === null ? "No reading" : stationReadingStatus(record, displayTime) === "Stale" ? "Out of date" : record.waterLevel.condition === "unknown" ? "Unclassified" : record.waterLevel.condition}</span>
-                  <b>{record.waterLevel.levelM === null ? "—" : `${record.waterLevel.levelM.toFixed(2)} m`}</b></span>
-                {record.waterLevel.thresholds && <span className="wl-limits"><span>Warning <b>{record.waterLevel.thresholds.warningM.toFixed(2)} m</b></span><span>Danger <b>{record.waterLevel.thresholds.dangerM.toFixed(2)} m</b></span></span>}
+                <span className="wl-top wl-value"><b>{record.waterLevel.levelM === null ? "—" : `${record.waterLevel.levelM.toFixed(2)} m`}</b><small>{record.waterLevel.district}</small></span>
+                {record.waterLevel.thresholds && <span className="wl-cutoffs">Alert {record.waterLevel.thresholds.alertM.toFixed(2)} · Warning {record.waterLevel.thresholds.warningM.toFixed(2)} · Danger {record.waterLevel.thresholds.dangerM.toFixed(2)} m</span>}
                 <UpdatedAt value={record.waterLevel.observedAt} />
               </button>
             : record.rainfall ? <button className="water-level-card citizen-water-row rain-station-card" aria-pressed={record.id === activeStationId} data-selected-station={record.id === activeStationId} key={record.id} type="button" onClick={() => pickRecord(record)}>
                 <span className="wl-heading"><CloudRain size={32} aria-hidden="true" /><span><strong>{record.title}</strong><small>{record.rainfall.district}</small></span></span>
-                <span className="wl-reading"><span className="wl-badge">{stationReadingStatus(record, displayTime) === "Stale" ? "Out of date" : stationReadingStatus(record, displayTime)}</span>
+                <span className="wl-reading"><span className={`wl-badge is-${classifyRainfall(record.rainfall.oneHourMm).toLowerCase()}`}>{classifyRainfall(record.rainfall.oneHourMm)}</span>
                   <span className="rain-hour-value"><b>{record.rainfall.oneHourMm === null ? "Unavailable" : `${record.rainfall.oneHourMm.toFixed(1)} mm`}</b></span></span>
                 <UpdatedAt value={record.rainfall.observedAt} />
               </button>

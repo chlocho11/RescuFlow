@@ -70,6 +70,9 @@
 .volunteer-case-facts > div { display: flex; flex-wrap: wrap; gap: 0 6px; overflow-wrap: anywhere; }
 .volunteer-case-facts dt { font-weight: 700; }
 .volunteer-case-facts dd, .volunteer-case-note { margin: 0; color: #50565c; }
+.volunteer-case-location-map { position:relative; height:190px; overflow:hidden; border-radius:14px; background:#eef2f4; }
+.volunteer-case-location-map .rf-google-map { position:absolute; inset:0; }
+.volunteer-case-location-map .rf-google-map-status { position:absolute; inset:12px 12px auto; z-index:1; }
 .volunteer-case-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .volunteer-case-actions button, .volunteer-case-primary, .volunteer-case-update { min-height: 44px; padding: 9px 12px; border-radius: 12px; font: inherit; font-weight: 700; text-align: center; }
 .volunteer-case-actions button { border: 1px solid #dce0e3; background: #fff; color: #202124; }

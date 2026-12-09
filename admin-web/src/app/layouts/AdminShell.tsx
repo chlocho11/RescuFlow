@@ -78,7 +78,7 @@ export function AdminShell() {
       <div className="admin-brand"><span className="admin-wordmark">RescuFlow</span><span>Admin</span></div>
       <nav aria-label="Admin navigation">
         {navigation.filter(item => !("permission" in item) || permissions[item.permission]).map(({ path, label, icon: Icon }) => <NavLink key={path} to={path}>
-          <Icon size={18} aria-hidden="true" /><span>{label}</span>
+          <Icon size={24} aria-hidden="true" /><span>{label}</span>
         </NavLink>)}
       </nav>
       <div className="admin-account">

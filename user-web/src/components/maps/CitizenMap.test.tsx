@@ -152,6 +152,8 @@ describe("Citizen map browsing", () => {
     await userEvent.click(await screen.findByRole("combobox", { name: "Filter by" }));
     await userEvent.click(screen.getByRole("option", { name: "Subang Jaya" }));
     const row = await screen.findByRole("button", { name: /Nearby rain gauge.*0\.0 mm/ });
+    expect(within(row).getByText("Normal")).toHaveClass("is-normal");
+    expect(within(row).queryByText("Out of date")).toBeNull();
     expect(row).toHaveTextContent("Last updated:");
     await userEvent.click(screen.getByRole("combobox", { name: "Filter by" }));
     await userEvent.click(screen.getByRole("option", { name: "Subang Jaya" }));

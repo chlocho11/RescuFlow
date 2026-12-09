@@ -18,12 +18,17 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
   const role = useLocation().pathname.startsWith("/volunteer") ? "volunteer" : "citizen";
   useEffect(() => observeIdentity((identity) => {
     resetHomeScrollIdentity(identity?.uid);
-    setUser(identity); setReady(true);
+    setUser(identity); setReady(true); setError("");
     if (!identity) saveDraft(null);
-  }, () => {
-    resetHomeScrollIdentity(undefined);
-    setUser(null); setReady(true);
-    setError("Unable to restore your sign-in. Please sign in again.");
+  }, (reason) => {
+    const code = (reason as Error & { code?: string }).code;
+    if (["auth/user-disabled", "auth/user-token-expired", "auth/invalid-user-token", "auth/user-not-found"].includes(code ?? "")) {
+      resetHomeScrollIdentity(undefined);
+      setUser(null); setReady(true);
+      setError("Your session is no longer valid. Please sign in again.");
+    } else {
+      setError("Reconnecting… Check your connection.");
+    }
   }), []);
   return <SessionContext.Provider value={{
     session: user ? { uid: user.uid, name: user.displayName || "", email: user.email || "", requiresVerification: !user.emailVerified && !!user.providerData?.some(provider => provider.providerId === "password"), role } : null,

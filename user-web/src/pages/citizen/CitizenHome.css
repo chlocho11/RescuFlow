@@ -165,8 +165,8 @@
 .home-weather-art { position:absolute; inset:0; z-index:-1; pointer-events:none; }
 .home-page .home-observed-panel[data-weather-scene] { background:#f4f6f8; color:black; }
 .home-weather-art::after { content:""; position:absolute; inset:0; background:rgb(255 255 255 / 55%); }
-.home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) { --home-reading-muted:#fff3dc; }
 .home-page .home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) { color:white; background:#252744; }
+.home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) { --home-reading-muted:#fff3dc; }
 .home-observed-panel:is([data-weather-scene="rainy"],[data-weather-scene="thunderstorm"],[data-weather-scene^="night-"]) .home-weather-art::after { background:rgb(0 0 0 / 62%); }
 .home-weather-art :is(.wx-st-flash-all,.wx-st-bolt,.wx-nc-meteor,.wx-nc-star-cross,.wx-ncl-star-cross) { display:none; }
 [data-weather-scene="night-cloudy"] .home-weather-art :is(.wx-ncl-stars,.wx-ncl-moon-stage),

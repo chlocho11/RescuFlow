@@ -28,6 +28,7 @@ it('keeps public Home available to a Volunteer without starting Citizen tracking
 });
 it('announces a new SOS event and updates both navigation counts while Track is absent', async () => {
  vi.useFakeTimers(); vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+ const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValue(new DOMException('Autoplay blocked', 'NotAllowedError'));
  const ready = (labels: string[]): TrackingSnapshot => ({ status: 'ready', records: [{ reference: 'TEST-ONLY', status: 'Assigned', title: 'Test', area: 'Test', submittedAt: '2026-11-22T00:00:00Z', original: { people: 1, emergency: 'Test', waterLevel: '', extraHelp: [], description: '' }, history: labels.map((label, i) => ({ label, at: `2026-11-22T00:0${i}:00Z` })) }] });
  vi.mocked(trackingSource.load).mockResolvedValueOnce(ready(['Approved'])).mockResolvedValue(ready(['Approved','Assigned']));
  render(<MemoryRouter><Routes><Route element={<UserShell />}><Route index element={<p>Home content; Track closed</p>} /><Route path="alerts/:id" element={<p>Alert details</p>} /></Route></Routes></MemoryRouter>);
@@ -36,6 +37,7 @@ it('announces a new SOS event and updates both navigation counts while Track is 
  expect(screen.getByRole('link', { name: 'Alerts, 1 unread updates' })).toBeInTheDocument();
  await act(async () => vi.advanceTimersByTimeAsync(5000));
  expect(screen.getByRole('status', { name: 'New SOS update' })).toHaveTextContent('A Volunteer accepted your SOS.');
+ expect(play).toHaveBeenCalledOnce();
  expect(screen.getByRole('link', { name: 'Alerts, 2 unread updates' })).toBeInTheDocument();
  expect(screen.getByRole('link', { name: 'Track, 1 updated requests' })).toBeInTheDocument();
  expect(screen.getByText('Home content; Track closed')).toBeInTheDocument();

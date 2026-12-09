@@ -57,7 +57,13 @@ it('loads Forecast only when enabled and disposes its controller when switching 
   expect(controller.destroy).toHaveBeenCalledOnce();
 });
 
-it.each([0, null])('renders rainfall %s with millimetres and last-hour context rather than forecast probability', async (oneHourMm) => {
+it.each([
+  [0, 'is-dry', '0.0 mm'],
+  [11, 'is-elevated', '11.0 mm'],
+  [31, 'is-severe', '31.0 mm'],
+  [61, 'is-severe', '61.0 mm'],
+  [null, 'has-no-reading', 'Unavailable'],
+] as const)('classifies rainfall %s and labels the hourly reading', async (oneHourMm, pinClass, label) => {
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
   const nodes: HTMLElement[] = [];
   Object.assign(google.maps, { marker: { AdvancedMarkerElement: class {
@@ -67,15 +73,21 @@ it.each([0, null])('renders rainfall %s with millimetres and last-hour context r
   } } });
   const station = { id: 'rain', title: 'Rain gauge', kind: 'rainfall' as const, position: { lat: 3, lng: 101 },
     summary: '', meta: '', status: '', sample: false,
-    rainfall: { state: 'SEL', district: 'Klang', oneHourMm, observedAt: null, retrievedAt: null } };
+    rainfall: { state: 'SEL', district: 'Klang', oneHourMm, observedAt: new Date(Date.now() - 31 * 60_000).toISOString(), retrievedAt: null } };
   render(<GoogleBasemap {...props} items={[station]} publicMarkers activeStationId="rain" />);
   await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
   act(() => tilesLoaded());
-  expect(nodes[0]).toHaveClass('citizen-rain-pin', 'is-selected');
-  expect(nodes[0].textContent).toBe(oneHourMm === null ? 'Unavailable' : '0.0 mm · Last hour');
+  expect(nodes[0]).toHaveClass('citizen-rain-pin', 'is-selected', pinClass);
+  expect(nodes[0].textContent).toBe(label);
 });
 
-it('keeps the water reading on an initially hidden label and reveals the selected station', async () => {
+it.each([
+  ['normal', false, 'is-normal'],
+  ['alert', false, 'is-elevated'],
+  ['warning', false, 'is-elevated'],
+  ['danger', false, 'is-severe'],
+  ['unknown', true, 'is-severe'],
+] as const)('styles a %s water reading (older than 30 min: %s) and reveals the selected station', async (condition, olderReading, pinClass) => {
   vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
   const nodes: HTMLElement[] = [];
   const marker = class {
@@ -86,11 +98,14 @@ it('keeps the water reading on an initially hidden label and reveals the selecte
   Object.assign(google.maps, { marker: { AdvancedMarkerElement: marker } });
   const station = { id: 'river', title: 'Sg. Rasau', kind: 'station' as const, position: { lat: 3, lng: 101 },
     summary: '', meta: '', status: '', sample: false,
-    waterLevel: { levelM: 2.51, observedAt: null, retrievedAt: null, district: 'Klang', condition: 'unknown' as const } };
+    waterLevel: { levelM: 2.51, observedAt: new Date(Date.now() - (olderReading ? 31 * 60_000 : 0)).toISOString(),
+      retrievedAt: null, district: 'Klang', condition,
+      thresholds: olderReading ? { alertM: 1, warningM: 1.5, dangerM: 2.5 } : undefined } };
   const { rerender } = render(<GoogleBasemap {...props} items={[station]} publicMarkers />);
   await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
   act(() => tilesLoaded());
-  expect(nodes[0].querySelector('.citizen-water-pin-label')).toHaveTextContent('2.51 m');
+  expect(nodes[0]).toHaveClass(pinClass);
+  expect(nodes[0].querySelector('.citizen-water-pin-label')?.textContent).toBe('2.51 m');
   expect(nodes[0]).not.toHaveClass('is-selected');
   rerender(<GoogleBasemap {...props} items={[station]} publicMarkers activeStationId="river" />);
   expect(nodes.at(-1)).toHaveClass('is-selected');

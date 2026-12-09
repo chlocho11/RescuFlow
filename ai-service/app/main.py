@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from app.assessment import AssessmentError, assess
 
 
-def create_app(*, token=None, expires_at=None, provider=None, assessment_mode="legacy"):
+def create_app(*, token=None, expires_at=None, provider=None, assessment_mode="legacy", pps_provider=None):
     if assessment_mode not in ("legacy", "message-only"):
         raise ValueError("Unsupported assessment mode")
     if assessment_mode == "message-only":
@@ -18,6 +18,7 @@ def create_app(*, token=None, expires_at=None, provider=None, assessment_mode="l
         run_assessment = assess
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     gate = asyncio.Semaphore(1)
+    pps_gate = asyncio.Semaphore(1)
 
     @app.middleware("http")
     async def private_boundary(request: Request, call_next):
@@ -56,17 +57,31 @@ def create_app(*, token=None, expires_at=None, provider=None, assessment_mode="l
             status = 422 if error.code == "invalid_input" else 504 if error.code == "provider_timeout" else 503 if error.code == "provider_unavailable" else 502
             return JSONResponse({"detail":{"code":error.code}}, status_code=status)
 
+    @app.post("/v1/explain-pps")
+    async def pps_explanation(request: Request):
+        from app.pps_explanation import explain_pps
+        try:
+            if pps_gate.locked():
+                return JSONResponse({"detail":{"code":"service_busy"}},status_code=503)
+            async with pps_gate:
+                return await explain_pps(await request.json(),pps_provider)
+        except (json.JSONDecodeError,UnicodeDecodeError):
+            return JSONResponse({"detail":{"code":"invalid_input"}},status_code=422)
+        except AssessmentError as error:
+            return JSONResponse({"detail":{"code":error.code}},status_code=422 if error.code=='invalid_input' else 503 if error.code=='provider_unavailable' else 502)
+
     return app
 
 
 def from_environment():
     from app.openai_provider import configured_provider
+    from app.pps_explanation import configured_pps_provider
     try:
         expires = datetime.fromisoformat(os.getenv("AI_SERVICE_TOKEN_EXPIRES_AT", "").replace("Z", "+00:00"))
     except ValueError:
         expires = None
     return create_app(token=os.getenv("AI_SERVICE_TOKEN"), expires_at=expires, provider=configured_provider(),
-                      assessment_mode=os.getenv("AI_ASSESSMENT_MODE", "legacy"))
+                      assessment_mode=os.getenv("AI_ASSESSMENT_MODE", "legacy"),pps_provider=configured_pps_provider())
 
 
 app = from_environment()

@@ -1,6 +1,7 @@
 import { formatAdminDateTime } from "./adminDateTime";
 import { useEffect, useState } from "react";
 import { Link, useOutletContext, useParams } from "react-router";
+import { ArrowLeft } from "lucide-react";
 import { Section } from "../../../user-web/src/components/ui";
 import { auth } from "../../../user-web/src/lib/firebase";
 import { supabase } from "../../../user-web/src/lib/supabase";
@@ -87,7 +88,7 @@ function VolunteerWorkspace({ uid, id }: { uid: string; id?: string }) {
   return <section className="admin-page">
     <header className="admin-page-heading">
       <h1>{application?.profile.fullName || "Volunteer Approvals"}</h1>
-      {id ? <Link to="/volunteers">Back</Link> : <button disabled={busy} onClick={refresh}>Refresh</button>}
+      {id ? <Link className="admin-heading-back" to="/volunteers"><ArrowLeft size={24} aria-hidden="true" />Back</Link> : <button disabled={busy} onClick={refresh}>Refresh</button>}
     </header>
     <div className={id ? "admin-content admin-record" : "admin-content"}>
     {!id && <div className="admin-filters" aria-label="Filter by status">
