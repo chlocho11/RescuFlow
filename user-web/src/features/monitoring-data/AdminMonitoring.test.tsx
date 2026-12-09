@@ -58,11 +58,11 @@ it('shows a shared cooldown instead of an error and prevents repeated source cal
  await screen.findByRole('button',{name:/Refresh in 2s/});
  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
  expect(screen.queryByText(/Manual capture only/)).not.toBeInTheDocument();
- fireEvent.click(screen.getByRole('button',{name:'Rainfall',exact:true}));
+ fireEvent.click(screen.getByRole('button',{name:'Rainfall'}));
  expect(screen.getByRole('button',{name:/Refresh in/})).toBeDisabled();
  expect(screen.getByRole('button',{name:'Import JSON'})).toBeDisabled();
  await waitFor(()=>expect(screen.getByRole('button',{name:'Refresh from source'})).toBeEnabled(),{timeout:3500});
- fireEvent.click(screen.getByRole('button',{name:'Water level',exact:true}));
+ fireEvent.click(screen.getByRole('button',{name:'Water level'}));
  fireEvent.click(screen.getByRole('button',{name:'Refresh from source'}));
  await screen.findByText('Unpublished preview');expect(source.prepare).toHaveBeenCalledTimes(2);
 });

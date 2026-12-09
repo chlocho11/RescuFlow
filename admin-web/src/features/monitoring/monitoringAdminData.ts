@@ -3,7 +3,8 @@ import { firebaseAccessToken } from '../../../../user-web/src/lib/firebaseAccess
 import { supabase } from '../../../../user-web/src/lib/supabase';
 import type { MonitoringKind, PublishedMonitoring } from '../../../../user-web/src/features/monitoring-data/publishedMonitoring';
 export class MonitoringCommandError extends Error {
- constructor(message:string,public status:number,public retryAfterSeconds=0){super(message);this.name='MonitoringCommandError';}
+ status:number;retryAfterSeconds:number;
+ constructor(message:string,status:number,retryAfterSeconds=0){super(message);this.name='MonitoringCommandError';this.status=status;this.retryAfterSeconds=retryAfterSeconds;}
 }
 export type Draft={id:string;kind:MonitoringKind;payload:Record<string,unknown>;report:Record<string,unknown>;preparedAt:string;baseRevision:number};
 export type MonitoringState={published:PublishedMonitoring[];drafts:Draft[]};
