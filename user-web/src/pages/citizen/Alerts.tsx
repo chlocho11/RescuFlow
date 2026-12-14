@@ -5,7 +5,6 @@ import { Link, useLocation } from "react-router";
 import { RainAdvisories, useRainAdvisories } from "./RainAdvisories";
 import { useSelectedForecastArea } from "./selectedForecastArea";
 import { useSession } from "../../app/context";
-import { AdminAlertsLegacy } from "./AdminAlertsLegacy";
 import { notificationSource, notificationTime } from "./notificationData";
 import type { NotificationRecord, NotificationSource } from "./notificationData";
 import { VolunteerUpdates } from "../volunteer/VolunteerUpdates";
@@ -26,10 +25,7 @@ function groupUpdates(records: NotificationRecord[]) {
   }
   return [...groups.values()].sort((a,b) => Number(b.some(item => !item.read))-Number(a.some(item => !item.read)));
 }
-export function Alerts({ admin = false, dataSource = notificationSource, preview = false, volunteerPreview }: { volunteerPreview?: React.ReactNode; admin?: boolean; dataSource?: NotificationSource; preview?: boolean }) {
-  return admin ? <AdminAlertsLegacy admin /> : <CitizenAlerts dataSource={dataSource} preview={preview} volunteerPreview={volunteerPreview} />;
-}
-function CitizenAlerts({ dataSource, preview, volunteerPreview }: { volunteerPreview?: React.ReactNode; dataSource: NotificationSource; preview: boolean }) {
+export function Alerts({ dataSource = notificationSource, preview = false, volunteerPreview }: { volunteerPreview?: React.ReactNode; dataSource?: NotificationSource; preview?: boolean }) {
   const { session } = useSession();
   const activity = useAppNotifications();
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";

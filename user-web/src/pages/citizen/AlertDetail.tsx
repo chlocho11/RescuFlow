@@ -3,16 +3,15 @@ import { ArrowLeft, Bell, TriangleAlert } from "lucide-react";
 import { pageReturn, appBackState } from "../../app/navigation";
 import { Link, useLocation, useParams } from "react-router";
 import { useSession } from "../../app/context";
-import { AdminAlertDetailLegacy } from "./AdminAlertDetailLegacy";
 import { notificationSource, notificationTime } from "./notificationData";
 import type { NotificationSource } from "./notificationData";
 import { useNotifications } from "./useNotifications";
-export function AlertDetail({ admin = false, dataSource = notificationSource, notificationId, preview = false }: { admin?: boolean; dataSource?: NotificationSource; notificationId?: string; preview?: boolean }) {
+export function AlertDetail({ dataSource = notificationSource, notificationId, preview = false }: { dataSource?: NotificationSource; notificationId?: string; preview?: boolean }) {
   const { id = "" } = useParams();
   const prefix = useLocation().pathname.startsWith("/volunteer/") ? "/volunteer" : "";
   const { session } = useSession();
   const actorUid = preview || prefix ? undefined : session?.uid;
-  return admin ? <AdminAlertDetailLegacy admin /> : <CitizenAlertDetail key={`${actorUid || "guest"}:${notificationId || id}`} id={notificationId || id} actorUid={actorUid} dataSource={dataSource} back={preview ? "/dev/preview/alerts" : `${prefix}/alerts`} />;
+  return <CitizenAlertDetail key={`${actorUid || "guest"}:${notificationId || id}`} id={notificationId || id} actorUid={actorUid} dataSource={dataSource} back={preview ? "/dev/preview/alerts" : `${prefix}/alerts`} />;
 }
 function CitizenAlertDetail({ id, actorUid, dataSource, back }: { id: string; actorUid?: string; dataSource: NotificationSource; back: string }) {
   const location = useLocation();

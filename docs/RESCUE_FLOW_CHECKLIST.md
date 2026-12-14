@@ -1,3 +1,7 @@
+# Alerts source cleanup — 14 December 2026
+
+Removed unused Admin prototype branches from the Citizen and Volunteer Alerts components, along with the prototype components and their style rules. Both production builds and lint commands passed with existing warnings. The focused alerts and Admin route suite passed all 72 tests. In a 390 px Edge development preview with example data, Alerts and Heavy rain warning rendered without horizontal overflow. Signed-in browser, physical-phone and hosted verification were outside this local cleanup.
+
 # AI workflow corrections — 8 December 2026
 
 Independent Monitoring sources coverage, concise Safety reminders and narrow multilingual causal validation fix deployed. CloudRunrevision00006-5fp healthy100%traffic;56Python checks,12UI/route checks,Adminbuild and Hostingverificationpassed. Signed-in failedcase showed4of4availableinputs/100% independently ofAI. Originalfailedjob unchanged. **One approved live diagnostic response was lost by the agent's WindowsCP1252 recorder; actualoutput/cost notretained,maxguardedUS$0.03,no retries. Full live provider→save acceptance is NOT passed.** [Exact implementation, verification and limitations](reports/2026-12-08-ai-workflow-corrections.md).
