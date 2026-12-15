@@ -1,3 +1,7 @@
+# Admin source cleanup — 15 December 2026
+
+Removed 26 unused Admin files across prototype pages, two prototype-only helpers and unloaded stylesheets. Admin production build, lint and all 37 focused route, review, monitoring and notification tests passed. Verification used controlled test data.
+
 # Alerts source cleanup — 14 December 2026
 
 Removed unused Admin prototype branches from the Citizen and Volunteer Alerts components, along with the prototype components and their style rules. Both production builds and lint commands passed with existing warnings. The focused alerts and Admin route suite passed all 72 tests. In a 390 px Edge development preview with example data, Alerts and Heavy rain warning rendered without horizontal overflow. Signed-in browser, physical-phone and hosted verification were outside this local cleanup.
