@@ -24,14 +24,19 @@ export function useRescueRoute(reference?: string) {
       let delay = 65_000;
       try {
         const { data, error } = await supabase.functions.invoke("rescue-route", {
-          body: { reference: caseReference, hasEstimate }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25_000)]),
+          body: { missionReference: caseReference, hasEstimate }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25_000)]),
         });
-        if (error || !data) throw new Error("Route request failed");
-        if (data.state === "ready") hasEstimate = true;
-        if (data.state === "waiting_for_gps") delay = 10_000;
+        const previousService = error?.context instanceof Response && error.context.status === 400;
+        if (!previousService && (error || !data)) throw new Error("Route request failed");
+        const state = previousService || (data.state === "ready" && data.destinationKind !== "citizen_gps") ? "unconfigured" : data.state;
+        const clearEstimate = state === "positions_close" || state.startsWith("waiting_for_") || state === "unconfigured";
+        if (clearEstimate) hasEstimate = false;
+        if (state === "ready") hasEstimate = true;
+        if (state.startsWith("waiting_for_") || state === "positions_close") delay = 10_000;
+        if (state === "unconfigured") delay = 300_000;
         if (!controller.signal.aborted) setResult(previous => ({
-          reference: caseReference, state: data.state,
-          route: data.state === "ready" ? data : previous?.reference === caseReference ? previous.route : undefined,
+          reference: caseReference, state,
+          route: state === "ready" ? data : !clearEstimate && previous?.reference === caseReference ? previous.route : undefined,
         }));
       } catch {
         if (!controller.signal.aborted) markUnavailable();

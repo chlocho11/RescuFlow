@@ -52,14 +52,10 @@ function MissionDetails({ mission, busy, save, decline, sharing, liveRouting }: 
   const { status, location } = mission;
   const point = location?.point;
   const coordinates = point && validPoint(point) ? `${point.lat},${point.lng}` : "";
-  const destination = coordinates || location?.address?.trim();
   const next = status === "approved" ? null : nextStage[status];
   const hasPoint = validPoint(point);
-  const route = status !== "approved" && status !== "completed" && destination
-    ? `https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", destination, dir_action: "navigate" })}`
-    : null;
   return <>
-    {status !== "approved" && status !== "completed" && <RescueRouteEstimate reference={mission.reference} pickup={point} enabled={liveRouting} />}
+    {status !== "approved" && status !== "completed" && <RescueRouteEstimate reference={mission.reference} pickup={point} enabled={liveRouting} volunteer />}
     {sharing}
     <section className="rf-rescue-facts" aria-label="Rescue details">
     <header><h3>Rescue details</h3><span className="volunteer-mission-status" data-status={status}>{missionStatus(mission)}</span></header>
@@ -88,7 +84,6 @@ function MissionDetails({ mission, busy, save, decline, sharing, liveRouting }: 
         <StatusTimeline events={["Accepted", "On the way", "Assistance in progress", "Completed"].map((label, index) => ({ label, confirmed: index <= missionStages.indexOf(status) }))} formatTime={value => value} />
         {next && <button type="button" className="volunteer-case-update" disabled={busy} onClick={() => save(next)} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Updating…" : progress[next].action}</button>}
       </section>
-      {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><QuickAccessIcon name="map" /> Navigate with Google Maps</a>}
     </>}
     {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} safetyContext={mission} />}
     {status !== "approved" && <RescueCommunication reference={mission.reference} completed={status === "completed"} />}

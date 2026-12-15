@@ -206,6 +206,9 @@ function ReviewWorkspace({ id, selected, mode }: {
     }) ?? [] : [];
     const selectedLocations = locations.filter(fix => fix.reference === selected);
     const stale = (fix: LiveRescueLocation) => rescueLocationIsStale(fix, locationFeed.now);
+    const freshVolunteer = selectedLocations.some(fix => fix.participant === "volunteer" && !stale(fix));
+    const freshCitizen = selectedLocations.some(fix => fix.participant === "citizen" && !stale(fix));
+    const activeRoute = freshVolunteer && freshCitizen ? route?.route : undefined;
     const followed = follow?.reference === selected && selectedLocations.find(fix => fix.participant === follow?.participant);
     const followPoint = followed && { lat: followed.latitude, lng: followed.longitude };
     const rescuePoint = selectedCase?.original.location.point;
@@ -271,8 +274,8 @@ function ReviewWorkspace({ id, selected, mode }: {
       <section className="admin-ops-map" aria-label="Operations map">
       <header className="admin-map-tools"><h2>Operations map</h2></header>
       <div className="admin-basemap"><GoogleBasemap items={assigned ? [...markers, ...pickupMarker(rescuePoint)] : markers} center={followPoint || rescuePoint || center}
-        route={route?.route?.encoded} routeKey={routeCase?.reference}
-        fitItems={assigned && !followed && !route?.route}
+        route={activeRoute?.encoded} routeKey={routeCase?.reference}
+        fitItems={assigned && !followed && !activeRoute}
         zoom={followed || rescuePoint ? 15 : 9}
         mapLabel="Shared GPS positions for the selected rescue" zoomControl
         onSelect={id => {
@@ -296,8 +299,10 @@ function ReviewWorkspace({ id, selected, mode }: {
             <h2>{selectedCase.original.emergency}</h2>
             <span className="admin-status" data-status={selectedCase.status} aria-live="polite">{dispatchStatus(selectedCase.status)}</span>
             {assigned && <section className="admin-dispatch-route" aria-label="Route overview">
-              <h3>Route to pickup</h3><RouteEstimate result={route} />
-              <p>Volunteer GPS → confirmed pickup</p>
+              <h3>Route to Citizen</h3><RouteEstimate result={route?.route && !activeRoute ? {
+                ...route, state: !freshVolunteer ? "waiting_for_volunteer_gps" : "waiting_for_citizen_gps", route: undefined,
+              } : route} />
+              <p>Live Volunteer GPS → live Citizen GPS</p>
             </section>}
             <dl className="admin-dispatch-facts">
               <div><dt>Confirmed pickup</dt><dd>{selectedCase.original.location.address}</dd></div>

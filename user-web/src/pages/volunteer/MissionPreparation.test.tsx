@@ -37,8 +37,7 @@ it('shows only the reviewed preparation inside the assigned mission sheet while 
   expect(await within(dialog).findByText('TEST ONLY reviewed limited mobility report.')).toBeVisible();
   expect(within(dialog).getByRole('button', { name: 'Mark on the way' })).toBeVisible();
   expect(within(dialog).getByRole('region', { name: 'Assigned communication' })).toBeVisible();
-  const route = new URL(within(dialog).getByRole('link', { name: /Navigate with Google Maps/ }).getAttribute('href')!);
-  expect(route.searchParams.get('destination')).toBe('3.04,101.44');
+  expect(within(dialog).getByRole('heading', { name: 'Route to Citizen' })).toBeVisible();
   expect(controlled.rpc).toHaveBeenCalledWith('get_mission_ai_resources', { p_reference: reference });
   expect(controlled.rpc.mock.calls.some(([name]) => name === 'get_sos_ai_assessment' || name === 'review_sos_ai_resources')).toBe(false);
 });

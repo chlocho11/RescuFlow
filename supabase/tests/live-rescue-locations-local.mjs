@@ -44,6 +44,7 @@ try {
     '202611100004_citizen_sos_missions.sql', '202611100007_citizen_sos_progress.sql',
     '202611100011_admin_live_ops_realtime.sql', '202612150001_live_rescue_locations.sql',
     '202612150002_rescue_route_requests.sql',
+    '202612150003_route_to_live_citizen.sql',
   ]) await db.exec(await migration(name));
   await db.exec(`insert into public.citizen_sos_requests(reference, uid, submission_key, original, status)
     values ('${reference}', 'test-citizen', gen_random_uuid(), '{"location":{"point":{"lat":3,"lng":101}}}', 'assigned');
@@ -81,10 +82,16 @@ try {
   assert.equal((await db.query('select * from public.read_rescue_route_positions($1)', [reference])).rows.length, 2);
   await db.exec('reset role; set role service_role');
   assert.equal((await reserve('test-unassigned')).state, 'unavailable');
+  assert.equal((await reserve('test-volunteer')).state, 'positions_close');
+  await db.exec("reset role; update public.sos_live_locations set observed_at = now() - interval '31 seconds' where participant = 'citizen'; set role service_role");
+  assert.equal((await reserve('test-volunteer')).state, 'waiting_for_citizen_gps');
+  await db.exec("reset role; update public.sos_live_locations set latitude=3.13, observed_at=now() where participant='citizen'; set role service_role");
   assert.deepEqual(await reserve('test-volunteer'), {
-    state: 'reserved', origin: { lat: 3.12, lng: 101.55 }, destination: { lat: 3, lng: 101 },
+    state: 'reserved', origin: { lat: 3.12, lng: 101.55 }, destination: { lat: 3.13, lng: 101.55 }, destinationKind: 'citizen_gps',
   });
   assert.equal((await reserve('test-volunteer')).state, 'cooldown');
+  await db.exec("reset role; update public.rescue_route_cooldown set requested_at=now()-interval '65 seconds'; update public.sos_live_locations set latitude=3.14 where participant='citizen'; set role service_role");
+  assert.equal((await db.query('select public.reserve_rescue_route($1,$2,true) as result', [reference, 'test-volunteer'])).rows[0].result.destination.lat, 3.14);
   await db.exec('reset role; update public.rescue_route_budget set requests = 100; set role service_role');
   assert.equal((await reserve('test-reviewer')).state, 'daily_limit');
   await signIn('test-volunteer');
@@ -121,6 +128,7 @@ try {
     .then(() => assert.fail('Direct case update was allowed'), error => assert.equal(error.code, '42501'));
   await db.exec("reset role; update public.citizen_sos_requests set status = 'completed'");
   assert.equal((await db.query('select * from public.sos_live_locations')).rows.length, 0);
+  assert.equal((await db.query('select * from public.rescue_route_cooldown')).rows.length, 0);
   assert.deepEqual((await db.query('select original from public.citizen_sos_requests')).rows[0].original,
     { location: { point: { lat: 3, lng: 101 } } });
   const changes = (await db.query("select payload, topic, private from realtime.sent where event = 'locations-changed'")).rows;

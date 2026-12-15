@@ -39,7 +39,8 @@ Deno.serve(async request => {
       size += chunk.value.length;
     }
     const body = new TextDecoder().decode(bytes.subarray(0, size));
-    const { reference, hasEstimate } = JSON.parse(body);
+    const { missionReference, reference: previousReference, hasEstimate } = JSON.parse(body);
+    const reference = missionReference ?? previousReference;
     if (typeof reference !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(reference)) {
       return reply("unavailable", 400);
     }
@@ -53,8 +54,9 @@ Deno.serve(async request => {
       signal: AbortSignal.timeout(5_000),
     });
     if (!reservation.ok) return reply("unavailable", 502);
-    const { state, origin, destination } = await reservation.json();
+    const { state, origin, destination, destinationKind } = await reservation.json();
     if (state !== "reserved") return reply(state);
+    if (destinationKind !== "citizen_gps") return reply("unconfigured");
     if (![origin, destination].every(point => point && Number.isFinite(point.lat) &&
       Number.isFinite(point.lng) && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180)) return reply("unavailable");
     const waypoint = (point: { lat: number; lng: number }) => ({
@@ -68,7 +70,7 @@ Deno.serve(async request => {
         "X-Goog-FieldMask": "routes.distanceMeters,routes.duration,routes.polyline.encodedPolyline",
       },
       body: JSON.stringify({ origin: waypoint(origin), destination: waypoint(destination),
-        travelMode: "DRIVE", routingPreference: "TRAFFIC_AWARE" }),
+        travelMode: "DRIVE", routingPreference: "TRAFFIC_AWARE", computeAlternativeRoutes: false }),
       signal: AbortSignal.timeout(8_000),
     });
     if (!result.ok) return reply(result.status === 429 ? "provider_limit" : "unavailable");
@@ -78,6 +80,6 @@ Deno.serve(async request => {
     const metres = route?.distanceMeters, encoded = route?.polyline?.encodedPolyline;
     if (!Number.isFinite(seconds) || !Number.isInteger(metres) || metres < 0 ||
       typeof encoded !== "string" || encoded.length < 2 || encoded.length > 50_000) return reply("unavailable");
-    return Response.json({ state: "ready", seconds, metres, encoded, calculatedAt: new Date().toISOString() }, { headers });
+    return Response.json({ state: "ready", destinationKind: "citizen_gps", seconds, metres, encoded, calculatedAt: new Date().toISOString() }, { headers });
   } catch { return reply("unavailable", 502); }
 });

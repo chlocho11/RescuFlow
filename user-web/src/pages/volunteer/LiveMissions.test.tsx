@@ -42,7 +42,7 @@ it("shows the confirmed rescue pin and SOS facts before a Volunteer accepts", as
   }
 });
 
-it("keeps the case sheet open after acceptance and routes to the assigned rescue coordinates", async () => {
+it("keeps the case sheet open after acceptance and shows live routing", async () => {
   let accepted = false;
   const request = { reference: "case-1", emergency: "Trapped at home", people: 3 };
   rpc.mockImplementation((command: string) => {
@@ -61,10 +61,8 @@ it("keeps the case sheet open after acceptance and routes to the assigned rescue
   expect(within(sheet).queryByRole("link", { name: /google maps/i })).not.toBeInTheDocument();
   await user.click(within(sheet).getByRole("button", { name: "Accept mission" }));
   expect(rpc).toHaveBeenCalledWith("accept_sos_mission", { p_reference: "case-1" });
-  const link = await within(sheet).findByRole("link", { name: /navigate with google maps/i });
-  const directions = new URL(link.getAttribute("href")!);
-  expect(directions.origin + directions.pathname).toBe("https://www.google.com/maps/dir/");
-  expect(directions.searchParams.get("destination")).toBe("3.04,101.58");
+  expect(await within(sheet).findByRole("heading", { name: "Route to Citizen" })).toBeVisible();
+  expect(within(sheet).queryByRole("link", { name: /navigate to citizen/i })).toBeNull();
   expect(within(sheet).getByRole("button", { name: "Mark on the way" })).toBeVisible();
   expect(within(sheet).getByRole('region', {name: 'Assigned communication'})).toHaveAttribute('data-reference','case-1');
 });
@@ -168,7 +166,7 @@ it('loads an older selected mission independently of the latest 100 missions', a
   render(<MemoryRouter initialEntries={['/volunteer/missions?tab=active&case=older']}><LiveMissions /></MemoryRouter>);
   const sheet = await screen.findByRole('dialog', { name: 'Older assigned rescue' });
   expect(within(sheet).getByRole('button', { name: 'Mark on the way' })).toBeVisible();
-  expect(within(sheet).getByRole('link', { name: /Navigate/ })).toHaveAttribute('href', expect.stringContaining('destination=3.04%2C101.44'));
+  expect(within(sheet).getByRole('heading', { name: 'Route to Citizen' })).toBeVisible();
   expect(rpc).toHaveBeenCalledWith('volunteer_sos_missions', { p_reference: 'older' });
 });
 
