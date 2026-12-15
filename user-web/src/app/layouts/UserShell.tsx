@@ -24,6 +24,7 @@ import { retryWeatherPreferenceSync, useWeatherSyncState } from '../../lib/weath
 import { AppNotificationsProvider, useAppNotifications } from '../../features/shared-notifications/AppNotifications';
 import { AppNotificationNotice } from '../../features/shared-notifications/AppNotificationViews';
 import { usePublishedMonitoringUpdates } from '../../features/monitoring-data/usePublishedMonitoringUpdates';
+import { ActiveRescueLocationNotice, RescueLocationSharingProvider } from "../../features/live-location/ShareRescueLocation";
 
 
 
@@ -38,7 +39,11 @@ export function UserShell({ role = "citizen" }: { role?: Role }) {
   usePublishedMonitoringUpdates();
   const { session } = useSession();
   const content = role === "volunteer" ? <UserShellContent role={role} /> : <CitizenRescueEventsProvider uid={session?.role === "volunteer" ? undefined : session?.uid}><UserShellContent role={role} /></CitizenRescueEventsProvider>;
-  return <AppNotificationsProvider uid={session?.uid} role={role === 'volunteer' ? 'volunteer' : 'citizen'}><MonitoringAlertsProvider clientNotices={!session?.uid} scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>{content}</MonitoringAlertsProvider></AppNotificationsProvider>;
+  return <AppNotificationsProvider uid={session?.uid} role={role === 'volunteer' ? 'volunteer' : 'citizen'}>
+    <MonitoringAlertsProvider clientNotices={!session?.uid} scope={`${session?.role ?? 'guest'}:${session?.uid ?? 'guest'}`}>
+      <RescueLocationSharingProvider key={session?.uid || "guest"} uid={session?.uid}>{content}</RescueLocationSharingProvider>
+    </MonitoringAlertsProvider>
+  </AppNotificationsProvider>;
 }
 function UserShellContent({ role }: { role: Role }) {
   const rescueEvents = useCitizenRescueEvents();
@@ -96,6 +101,7 @@ function UserShellContent({ role }: { role: Role }) {
         <AlertsLink to={alertsTo} unread={unreadCount} /></div>
       </header>}
       {(mapScreen || alarmScreen) && <div className="rf-alerts-floating" data-screen={mapScreen ? 'map' : 'alarm'}><AlertsLink to={alertsTo} unread={unreadCount} /></div>}
+      {!alarmScreen && <ActiveRescueLocationNotice />}
       <main
         key={mapScreen ? "map" : homeScreen ? "home" : "page"}
         id="rf-main"

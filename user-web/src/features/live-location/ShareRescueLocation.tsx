@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { auth } from "../../lib/firebase";
 import { supabase } from "../../lib/supabase";
 import "./ShareRescueLocation.css";
 
 export type RescueParticipant = "citizen" | "volunteer";
+type LocationTarget = { reference: string; participant: RescueParticipant };
+type SharingSession = LocationTarget & { id: string };
 const sampleInterval = 10_000;
 
 function readPosition() {
@@ -14,16 +16,15 @@ function readPosition() {
   });
 }
 
-export function ShareRescueLocation({ reference, participant, uid }: {
-  reference: string; participant: RescueParticipant; uid: string;
-}) {
-  const [session, setSession] = useState<string>();
+function useRescueLocationSession(uid?: string) {
+  const [session, setSession] = useState<SharingSession>();
+  const [lastTarget, setLastTarget] = useState<LocationTarget>();
   const [status, setStatus] = useState("");
   const [stopping, setStopping] = useState(false);
 
   useEffect(() => {
     if (!session) return;
-    const id = session;
+    const { id, reference, participant } = session;
     let disposed = false;
     let timer: number | undefined;
     let busy = false;
@@ -50,7 +51,7 @@ export function ShareRescueLocation({ reference, participant, uid }: {
             setStatus("Location permission is blocked. Allow it in your browser and try again.");
             setSession(undefined);
           } else {
-            setStatus("Waiting for a GPS fix. Keep this screen open.");
+            setStatus("Waiting for a GPS fix. Keep RescuFlow open.");
           }
           return;
         }
@@ -72,14 +73,14 @@ export function ShareRescueLocation({ reference, participant, uid }: {
           setStatus("Sharing ended. Refresh this case before starting again.");
           setSession(undefined);
         } else if (result.error) {
-          setStatus("Location update could not be confirmed. Retrying while this screen is open.");
+          setStatus("Location update could not be confirmed. Retrying while RescuFlow is open.");
         } else {
           started = true;
           previousFix = fix.timestamp;
           if (foreground()) setStatus("Location shared with the rescue team.");
         }
       } catch {
-        if (current()) setStatus("Location update could not be confirmed. Retrying while this screen is open.");
+        if (current()) setStatus("Location update could not be confirmed. Retrying while RescuFlow is open.");
       } finally {
         busy = false;
         if (current() && foreground()) timer = window.setTimeout(() => void save(), sampleInterval);
@@ -89,7 +90,7 @@ export function ShareRescueLocation({ reference, participant, uid }: {
     function resume() {
       if (!current()) return;
       window.clearTimeout(timer);
-      if (!foreground()) setStatus("Location updates are paused. Keep this screen open and connected.");
+      if (!foreground()) setStatus("Location updates are paused. Keep RescuFlow open and connected.");
       else if (Date.now() - lastWrite >= sampleInterval) void save();
       else timer = window.setTimeout(() => void save(), sampleInterval - (Date.now() - lastWrite));
     }
@@ -111,31 +112,78 @@ export function ShareRescueLocation({ reference, participant, uid }: {
         return !result.error && result.data === true;
       }).catch(() => false).then(confirmed => {
         setStopping(false);
-        if (!confirmed) setStatus("GPS stopped on this device. The last fix will expire automatically.");
-        else setStatus(previous => previous === "Stopping location sharing…" ? "Location sharing stopped." : previous);
+        setStatus(previous => {
+          if (previous !== "Stopping location sharing…") return previous;
+          return confirmed ? "Location sharing stopped." : "GPS stopped on this device. The last fix will expire automatically.";
+        });
       });
     };
-  }, [session, reference, participant, uid]);
+  }, [session, uid]);
 
-  function toggle() {
-    if (session) {
-      setStopping(true);
-      setStatus("Stopping location sharing…");
-      setSession(undefined);
-      return;
-    }
+  function stop() {
+    if (!session) return;
+    setStopping(true);
+    setStatus("Stopping location sharing…");
+    setSession(undefined);
+  }
+  function start(target: LocationTarget) {
+    if (!uid || auth.currentUser?.uid !== uid || session || stopping) return;
+    setLastTarget(target);
     if (!window.isSecureContext || !navigator.geolocation || !window.crypto?.randomUUID) {
       setStatus("Location sharing requires a supported browser and a secure connection.");
       return;
     }
     setStatus("Waiting for your location…");
-    setSession(crypto.randomUUID());
+    setSession({ ...target, id: crypto.randomUUID() });
   }
+  return { uid, session, status, lastTarget, stopping, start, stop };
+}
 
+const RescueLocationContext = createContext<ReturnType<typeof useRescueLocationSession> | null>(null);
+
+export function RescueLocationSharingProvider({ uid, children }: { uid?: string; children: ReactNode }) {
+  const sharing = useRescueLocationSession(uid);
+  return <RescueLocationContext.Provider value={sharing}>{children}</RescueLocationContext.Provider>;
+}
+
+export function ActiveRescueLocationNotice() {
+  const sharing = useContext(RescueLocationContext);
+  if (!sharing?.session && !sharing?.stopping) return null;
+  return <aside className="rf-sharing-notice" aria-label="Active location sharing">
+    <span role="status">{sharing.status}</span>
+    <button type="button" className="rf-button" disabled={sharing.stopping} onClick={sharing.stop}>Stop sharing GPS</button>
+  </aside>;
+}
+
+function sameCase(target: LocationTarget, current?: LocationTarget) {
+  return current?.reference === target.reference && current.participant === target.participant;
+}
+
+function LocationSharingControls({ target, sharing }: {
+  target: LocationTarget; sharing: ReturnType<typeof useRescueLocationSession>;
+}) {
+  const active = sameCase(target, sharing.session);
+  const sharingOtherCase = !!sharing.session && !active;
+  const message = sharingOtherCase ? "Location is being shared for another rescue."
+    : sameCase(target, sharing.lastTarget) ? sharing.status : "";
   return <section className="rf-live-location" aria-label="Live location sharing">
     <h3>Share live location</h3>
-    <p>Let the rescue team see your position for this case. Keep this screen open for updates.</p>
-    <button type="button" onClick={toggle} disabled={stopping}>{session ? "Stop sharing" : "Share my location"}</button>
-    {status && <small role="status">{status}</small>}
+    <p>Let the rescue team see your position for this case while RescuFlow is open.</p>
+    <button type="button" onClick={() => active ? sharing.stop() : sharing.start(target)}
+      disabled={sharing.stopping || sharingOtherCase}>{active ? "Stop sharing" : "Share my location"}</button>
+    {message && <small role="status">{message}</small>}
   </section>;
+}
+
+function LocalLocationSharing({ target, uid }: { target: LocationTarget; uid: string }) {
+  const sharing = useRescueLocationSession(uid);
+  return <LocationSharingControls target={target} sharing={sharing} />;
+}
+
+export function ShareRescueLocation({ reference, participant, uid }: LocationTarget & { uid: string }) {
+  const sharing = useContext(RescueLocationContext);
+  const target = { reference, participant };
+  return sharing?.uid === uid
+    ? <LocationSharingControls target={target} sharing={sharing} />
+    : <LocalLocationSharing key={`${uid}:${reference}:${participant}`} target={target} uid={uid} />;
 }

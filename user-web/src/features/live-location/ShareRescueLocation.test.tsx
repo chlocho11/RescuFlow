@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { ShareRescueLocation } from "./ShareRescueLocation";
+import { Link, MemoryRouter, Route, Routes } from "react-router";
+import { ActiveRescueLocationNotice, RescueLocationSharingProvider, ShareRescueLocation } from "./ShareRescueLocation";
 
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), position: vi.fn() }));
 vi.mock("../../lib/firebase", () => ({ auth: { currentUser: { uid: "test-owner" } } }));
@@ -79,4 +80,28 @@ it("cancels a pending device fix without restarting sharing or leaving the butto
   await advance();
   expect(mocks.rpc).not.toHaveBeenCalled();
   expect(screen.getByRole("button", { name: "Share my location" })).toBeEnabled();
+});
+
+it("continues foreground sharing from a mission into chat and provides a global stop control", async () => {
+  render(<MemoryRouter>
+    <RescueLocationSharingProvider uid="test-owner">
+      <ActiveRescueLocationNotice />
+      <Routes>
+        <Route index element={<>
+          <ShareRescueLocation reference="test-case" participant="volunteer" uid="test-owner" />
+          <Link to="/chat">Open chat</Link>
+        </>} />
+        <Route path="/chat" element={<h1>Chat</h1>} />
+      </Routes>
+    </RescueLocationSharingProvider>
+  </MemoryRouter>);
+  click("Share my location");
+  await advance();
+  fireEvent.click(screen.getByRole("link", { name: "Open chat" }));
+  expect(screen.getByRole("heading", { name: "Chat" })).toBeVisible();
+  await advance(10_000);
+  expect(mocks.rpc.mock.calls.map(([, args]) => args.p_action)).toEqual(["start", "update"]);
+  click("Stop sharing GPS");
+  await advance();
+  expect(mocks.rpc.mock.calls.map(([, args]) => args.p_action)).toEqual(["start", "update", "stop"]);
 });

@@ -22,3 +22,15 @@
 }
 .rf-live-location button:disabled { opacity: .65; }
 .rf-live-location small { overflow-wrap: anywhere; }
+.rf-sharing-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 7px 16px;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
+  font-size: .875rem;
+}
+.rf-sharing-notice .rf-button { min-height: 44px; }
