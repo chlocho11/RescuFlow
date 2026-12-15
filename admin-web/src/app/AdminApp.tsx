@@ -29,7 +29,7 @@ export default function AdminApp() {
       <Route path="monitoring" element={<AdminMonitoring />} />
       <Route path="overview" element={<LiveSos mode="dashboard" />} />
       <Route path="sources/*" element={<Navigate to="/monitoring" replace />} />
-      <Route path="*" element={<div className="admin-content"><h1>Page not found</h1><Link to="/operations">Open Live Ops</Link></div>} />
+      <Route path="*" element={<div className="admin-content"><h1>Page not found</h1><Link to="/operations">Open Live Dispatch</Link></div>} />
     </Route>
   </Routes>;
 }

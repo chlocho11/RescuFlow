@@ -310,6 +310,11 @@ The original late overnight report remains historical; no push or deployment.
 
 ## Next acceptance work (requires its own approved increment where applicable)
 
+- [x] Separate Live Dispatch from SOS approval locally. Dispatch lists approved rescues waiting for a Volunteer and active assignments. It shows shared GPS pins before assignment and adds the selected confirmed pickup pin after acceptance. Read-only case details follow the confirmed feed.
+- [ ] Add route estimates and a shared route view for Admin Dispatch, Volunteer Missions, and Citizen Track. Before acceptance, preview the case and route estimate for an eligible Volunteer using the permitted pickup detail. After acceptance, request a route from the fresh Volunteer fix to the confirmed pickup, fit both ends on first availability, and show the estimate time, remaining distance and GPS freshness. Confirm routing credentials and quota before using the hosted provider.
+- [ ] Define consent and role eligibility for GPS from unassigned Volunteers. Confirm which native mobile roles need mission sharing during app switching or screen lock. Verify permission, stale data, reconnect and stopping on actual phones.
+- [ ] Extend private Citizen–Volunteer chat with separate Admin–Citizen and Admin–Volunteer conversations. Surface the appropriate conversation in each role's selected case and keep Admin-reviewed mission suggestions available to the assigned Volunteer.
+- [ ] Verify a server-confirmed timeline for Assigned, On the way, Reached, Assisting and Completed. Add a private completion outcome that can include the safe destination and a short handover note, followed by optional Citizen feedback. Confirm the lifecycle migration and its impact on existing requests and notifications.
 - [ ] Physical-phone sign-in, permissions, upload, layout, resume and Google Maps handoff.
 - [x] New communication and case-map SQL/RLS/eligibility suites passed locally with rollback fixtures.
 - [ ] Remaining existing local transaction/Edge suites and Deno checks; reconcile the two raw-applied local migrations with CLI history.

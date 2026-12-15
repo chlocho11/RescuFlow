@@ -12,7 +12,7 @@ import './AdminNotifications.css';
 
 type Access = "checking" | "signed-out" | "denied" | "unverified" | "unavailable" | "allowed";
 const navigation = [
-  { path: "/operations", label: "Live Ops", icon: Map, permission: "sos" },
+  { path: "/operations", label: "Live Dispatch", icon: Map, permission: "sos" },
   { path: "/sos", label: "SOS Queue", icon: ShieldAlert, permission: "sos" },
   { path: "/volunteers", label: "Volunteers", icon: Users, permission: "volunteers" },
   { path: "/missions", label: "Missions", icon: ClipboardList, permission: "sos" },
