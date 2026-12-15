@@ -32,8 +32,8 @@ for Real-Time Flood Monitoring with Integrated Victim Reporting and Rescue Coord
   Implementation and evaluation status belongs in the checklist.
 - Google Maps JavaScript API supplies maps. Browser geolocation is foreground.
   Volunteer navigation hands off to Google Maps using the assigned rescue location.
-- Preserve `mobile/` as historical Flutter prototype work. Editing it requires
-  the owner explicitly reopening that scope.
+- The owner retired the historical Flutter prototype on 15 December 2026.
+  Its source is available in Git history at `3a183ca` under `mobile/`.
 - Preserve legacy Firebase records/files and rollback references. Rollback after
   Supabase writes requires reconciliation. Billing changes, resource deletion,
   and disabling shared services require their own authorisation.

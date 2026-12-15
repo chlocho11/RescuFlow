@@ -14,4 +14,6 @@ Inside each application's `src`:
 
 `docs/` contains project documentation. Historical contribution documents retain the paths used at the time of those contributions.
 
-`mobile/` remains the preserved Flutter work and is outside this reorganisation.
+The historical Flutter prototype was retired on 15 December 2026. Its `mobile/`
+source is available in Git history at `3a183ca`. Citizen and Volunteer use
+`user-web/` on phones.

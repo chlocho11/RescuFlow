@@ -41,7 +41,7 @@ This document defines the approved visual and interaction language for the React
 
 Citizen and Volunteer share the mobile-first user-web component language. Admin uses the same typography and tokens with desktop-oriented layouts. This specification does not imply that these applications or components have been implemented.
 
-CP1/Figma establishes required content, fields, information architecture and flow; its old visual styling is not the target. Approved CP2 authentication amendments take precedence. `/mobile` remains historical Flutter prototype work and must not be changed as part of this design migration.
+CP1/Figma establishes required content, fields, information architecture and flow; its old visual styling is not the target. Approved CP2 authentication amendments take precedence. The retired Flutter prototype is available under `mobile/` in Git history at `3a183ca`.
 
 ## Visual direction and principles
 
@@ -75,7 +75,7 @@ Define separate semantic tokens for error, warning and success/completion when c
 
 ## Typography
 
-**Source Sans 3 remains the active RescuFlow product font.** Do not replace it with a system UI font stack. Bundle licensed font assets for the React application when authorised; existing Flutter font assets and licence remain untouched. A generic sans-serif fallback is only a loading/failure fallback, not the design choice.
+**Source Sans 3 remains the active RescuFlow product font.** Do not replace it with a system UI font stack. The React application bundles the licensed font under `user-web/public/fonts/`. A generic sans-serif fallback is only a loading/failure fallback, not the design choice.
 
 Use 400 for ordinary text and 600 for headings, buttons and emphasis.
 
@@ -219,7 +219,7 @@ GetDesign's Apple analysis and the installed Apple reference contribute hierarch
 - Approved direction: owner's screenshot review and typography refinement, 13 October 2026.
 - [GetDesign Apple reference](https://getdesign.md/apple/design-md): independent analysis, not an official RescuFlow specification.
 - [Apple Writing for interfaces](https://developer.apple.com/videos/play/wwdc2022/10037/): wording guidance.
-- [Source Sans 3](https://github.com/adobe-fonts/source-sans/tree/release/TTF); historical licence reference: `mobile/assets/fonts/LICENSE.md`.
+- Source Sans 3 and the bundled [font licence](user-web/public/fonts/LICENSE.md). [Upstream font project](https://github.com/adobe-fonts/source-sans/tree/release/TTF)
 
 Exact semantic colour values, component state tokens and fit-driven breakpoints require contrast/interaction checks during authorised implementation. Final priority/status models, OTP operational policies and backend contracts remain governed by v3 and are not invented here. No React implementation, Flutter changes or design-system packages are authorised by this document update.
 

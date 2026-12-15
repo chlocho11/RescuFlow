@@ -1,3 +1,7 @@
+# Flutter prototype retirement — 15 December 2026
+
+Removed the historical `mobile/` source from the checkout with owner approval. Git history at `3a183ca` retains the prototype, and the local archive matches all 87 tracked files. Both web production builds and all five Hosting assembly tests passed. At 390 px in Edge, the Volunteer application form, sample mission card and detail sheet rendered without horizontal overflow. Verification used local builds and example data.
+
 # Volunteer source cleanup — 15 December 2026
 
 Removed seven unused Volunteer prototype files, three stylesheet imports and the old mission-list selectors. Kept the active rules in `Missions.css`. User production build and lint passed with existing warnings. The focused suite passed 59 of 61 tests. Two mission-preparation assertions still expect the removed “No Admin-reviewed recommendations yet” copy, and both failures reproduced on the pre-cleanup commit. At 390 px in Edge, the local example mission card, detail sheet and application form rendered without horizontal overflow. Signed-in browser and physical-phone checks were outside this local cleanup.
