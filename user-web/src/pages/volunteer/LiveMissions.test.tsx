@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Routes, Route, useLocation, Link } from "react-router";
 import { expect, it, vi } from "vitest";
@@ -25,6 +25,21 @@ it("shows the confirmed rescue pin and SOS facts before a Volunteer accepts", as
   expect(within(sheet).getByText("Child, Older person")).toBeVisible();
   expect(within(sheet).getByText("Four people need help near the shop.")).toBeVisible();
   expect(within(sheet).getByRole("button", { name: "Accept mission" })).toBeEnabled();
+  const original = Object.getOwnPropertyDescriptor(navigator, "geolocation");
+  const position = vi.fn((resolve: PositionCallback) => resolve({
+    coords: { latitude: 3.06, longitude: 101.45, accuracy: 12 }, timestamp: Date.now(),
+  } as GeolocationPosition));
+  Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition: position } });
+  try {
+    expect(position).not.toHaveBeenCalled();
+    fireEvent.click(within(sheet).getByRole("button", { name: "Check distance from me" }));
+    expect(within(sheet).getByText("1.1 km")).toBeVisible();
+    expect(within(sheet).getByText(/straight-line distance/)).toBeVisible();
+    expect(rpc).toHaveBeenCalledWith("volunteer_sos_missions", expect.anything());
+  } finally {
+    if (original) Object.defineProperty(navigator, "geolocation", original);
+    else Reflect.deleteProperty(navigator, "geolocation");
+  }
 });
 
 it("keeps the case sheet open after acceptance and routes to the assigned rescue coordinates", async () => {

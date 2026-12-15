@@ -14,6 +14,7 @@ import { validPoint, type RescueLocation } from "../citizen/sosModel";
 import { StatusTimeline } from "../../components/StatusTimeline";
 import { Dialog } from "../../components/ui";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
+import { MissionDistance } from "./MissionDistance";
 import "./VolunteerHome.css";
 
 const progress = {
@@ -72,6 +73,7 @@ function MissionDetails({ mission, busy, save, decline }: {
     }]} onSelect={() => {}} center={point} zoom={15} mapLabel="Citizen confirmed rescue location" /></div>}
     {status === "approved" ? <>
       {!hasPoint && <p className="volunteer-case-note" role="status">A map pin is unavailable for this case. Check the written location before accepting.</p>}
+      {hasPoint && <MissionDistance key={coordinates} pickup={point!} />}
       <div className="volunteer-case-actions">
         <button type="button" disabled={busy} onClick={decline}>Decline</button>
         <button type="button" className="volunteer-case-primary" disabled={busy} onClick={() => save()} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Accepting…" : "Accept mission"}</button>
