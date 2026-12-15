@@ -34,3 +34,16 @@
   font-size: .875rem;
 }
 .rf-sharing-notice .rf-button { min-height: 44px; }
+.rf-live-location .admin-location-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #155596;
+  color: white;
+  font-weight: 700;
+}
+.rf-live-location .admin-location-pin.is-citizen { background: #17604c; }
+.rf-live-location .admin-location-pin.is-stale { background: #63564a; border-style: dashed; }

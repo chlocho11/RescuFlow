@@ -8,6 +8,7 @@ import { Dialog } from "../../components/ui";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { canRequestCancellation, requestTime } from "./trackingData";
 import type { TrackingRecord } from "./trackingData";
+import { RescueRouteEstimate } from "../../features/live-location/RescueRouteEstimate";
 export function TrackingDetail({ record, onCancel, locationSharing }: {
   record: TrackingRecord; onCancel?(): Promise<void>; locationSharing?: ReactNode;
 }) {
@@ -29,6 +30,7 @@ export function TrackingDetail({ record, onCancel, locationSharing }: {
     </section>
     <StatusTimeline events={events} formatTime={requestTime} />
     {locationSharing}
+    {assigned && !finished && locationSharing && <RescueRouteEstimate reference={record.reference} />}
     {assigned && record.volunteer && <section className="track-volunteer"><h3>Your Volunteer</h3>
       <div className="track-volunteer-person"><span aria-hidden="true">{record.volunteer.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span><div><strong>{record.volunteer.name}</strong>{record.volunteer.operationalId && <p>Volunteer ID: {record.volunteer.operationalId}</p>}</div><RescueCommunication mode="actions" reference={record.reference} completed={finished} /></div>
     </section>}

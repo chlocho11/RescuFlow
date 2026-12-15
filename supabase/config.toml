@@ -473,3 +473,6 @@ entrypoint = "./functions/monitoring-admin/index.ts"
 enabled = true
 verify_jwt = true
 entrypoint = "./functions/sos-ai-wake/index.ts"
+
+[functions.rescue-route]
+verify_jwt = false

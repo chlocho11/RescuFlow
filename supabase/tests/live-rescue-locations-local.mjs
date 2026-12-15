@@ -43,6 +43,7 @@ try {
     '202611100001_citizen_sos.sql', '202611100002_citizen_sos_photos.sql', '202611100003_citizen_sos_review.sql',
     '202611100004_citizen_sos_missions.sql', '202611100007_citizen_sos_progress.sql',
     '202611100011_admin_live_ops_realtime.sql', '202612150001_live_rescue_locations.sql',
+    '202612150002_rescue_route_requests.sql',
   ]) await db.exec(await migration(name));
   await db.exec(`insert into public.citizen_sos_requests(reference, uid, submission_key, original, status)
     values ('${reference}', 'test-citizen', gen_random_uuid(), '{"location":{"point":{"lat":3,"lng":101}}}', 'assigned');
@@ -69,6 +70,24 @@ try {
   await assert.rejects(publish('volunteer', volunteerSession, 'start', 91), { code: '22023' });
   await assert.rejects(publish('volunteer', volunteerSession, 'start', 3, 101, '40 seconds'), { code: '22023' });
   assert.equal(await publish('volunteer', volunteerSession, 'start'), true);
+  const reserve = async actor => (await db.query(
+    'select public.reserve_rescue_route($1, $2) as result',
+    [reference, actor],
+  )).rows[0].result;
+  await assert.rejects(reserve('test-volunteer'), denied);
+  await signIn('test-unassigned');
+  assert.equal((await db.query('select * from public.read_rescue_route_positions($1)', [reference])).rows.length, 0);
+  await signIn('test-citizen');
+  assert.equal((await db.query('select * from public.read_rescue_route_positions($1)', [reference])).rows.length, 2);
+  await db.exec('reset role; set role service_role');
+  assert.equal((await reserve('test-unassigned')).state, 'unavailable');
+  assert.deepEqual(await reserve('test-volunteer'), {
+    state: 'reserved', origin: { lat: 3.12, lng: 101.55 }, destination: { lat: 3, lng: 101 },
+  });
+  assert.equal((await reserve('test-volunteer')).state, 'cooldown');
+  await db.exec('reset role; update public.rescue_route_budget set requests = 100; set role service_role');
+  assert.equal((await reserve('test-reviewer')).state, 'daily_limit');
+  await signIn('test-volunteer');
   assert.equal(await publish('volunteer', secondSession, 'start'), false);
   assert.equal(await publish('volunteer', volunteerSession, 'update', 4), false);
 

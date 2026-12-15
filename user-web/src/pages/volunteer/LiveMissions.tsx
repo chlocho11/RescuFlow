@@ -15,6 +15,7 @@ import { StatusTimeline } from "../../components/StatusTimeline";
 import { Dialog } from "../../components/ui";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { MissionDistance } from "./MissionDistance";
+import { RescueRouteEstimate } from "../../features/live-location/RescueRouteEstimate";
 import "./VolunteerHome.css";
 
 const progress = {
@@ -83,6 +84,7 @@ function MissionDetails({ mission, busy, save, decline }: {
         <StatusTimeline events={["Accepted", "On the way", "Assistance in progress", "Completed"].map((label, index) => ({ label, confirmed: index <= missionStages.indexOf(status) }))} formatTime={value => value} />
         {next && <button type="button" className="volunteer-case-update" disabled={busy} onClick={() => save(next)} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Updating…" : progress[next].action}</button>}
       </section>
+      {status !== "completed" && <RescueRouteEstimate reference={mission.reference} />}
       {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><QuickAccessIcon name="map" /> Navigate with Google Maps</a>}
     </>}
     {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} safetyContext={mission} />}
