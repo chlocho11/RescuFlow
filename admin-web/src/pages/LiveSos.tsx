@@ -1,6 +1,6 @@
 import { OperationsDashboard } from "./OperationsDashboard";
 import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Activity, ArrowLeft, LocateFixed, Radio, Search, X } from "lucide-react";
 import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
@@ -191,22 +191,26 @@ function ReviewWorkspace({ id, selected, mode }: {
   if (mode === "operations") {
     const caseByReference = new Map(rows?.map(item => [item.reference, item]));
     const selectedCase = selected ? caseByReference.get(selected) : undefined;
-    const locations = locationFeed.locations?.filter(fix => caseByReference.has(fix.reference)) ?? [];
+    const assigned = !!selectedCase && ongoingStatuses.includes(selectedCase.status);
+    const locations = rows ? locationFeed.locations?.filter(fix => {
+      if (fix.participant === "citizen") return selectedCase?.reference === fix.reference;
+      if (assigned) return selectedCase?.reference === fix.reference;
+      // The authorized feed verifies active assignments. Keep volunteers whose
+      // cases fall outside the capped list visible before a rescue is assigned.
+      const mission = caseByReference.get(fix.reference);
+      return !mission || ongoingStatuses.includes(mission.status);
+    }) ?? [] : [];
     const selectedLocations = locations.filter(fix => fix.reference === selected);
     const stale = (fix: LiveRescueLocation) => rescueLocationIsStale(fix, locationFeed.now);
     const followed = follow?.reference === selected && selectedLocations.find(fix => fix.participant === follow?.participant);
     const followPoint = followed && { lat: followed.latitude, lng: followed.longitude };
     const rescuePoint = selectedCase?.original.location.point;
-    const markers: ComponentProps<typeof GoogleBasemap>["items"] = locations.map(fix => ({
+    const markers = locations.map(fix => ({
       id: `${fix.participant}:${fix.reference}`, kind: "volunteer" as const, sample: false,
       title: `${fix.participant === "volunteer" ? "Volunteer" : "Citizen"} location${stale(fix) ? " (stale)" : ""}`,
       position: { lat: fix.latitude, lng: fix.longitude }, summary: "", meta: "", status: "",
       liveMarker: fix.participant, stale: stale(fix),
     }));
-    if (selectedCase && selectedCase.status !== "approved" && rescuePoint) markers.push({
-      id: selectedCase.reference, kind: "case", sample: false, title: "Confirmed pickup",
-      position: rescuePoint, summary: "", meta: "", status: "",
-    });
     const query = search.trim().toLowerCase();
     const shown = rows?.filter(item => [item.reference, item.original.emergency, item.original.location.address,
       dispatchStatus(item.status), item.priority_level].some(value => value?.toLowerCase().includes(query)));
@@ -264,7 +268,7 @@ function ReviewWorkspace({ id, selected, mode }: {
       <header className="admin-map-tools"><h2>Operations map</h2></header>
       <div className="admin-basemap"><GoogleBasemap items={markers} center={followPoint || rescuePoint || center}
         zoom={followed || rescuePoint ? 15 : 9}
-        activeStationId={selected} mapLabel="Shared GPS positions and selected mission pickup" zoomControl
+        mapLabel="Shared GPS positions for the selected rescue" zoomControl
         onSelect={id => {
           const [participant, reference] = id.split(":");
           if (participant === "volunteer" || participant === "citizen") {
@@ -273,8 +277,6 @@ function ReviewWorkspace({ id, selected, mode }: {
           } else select(id);
         }} /></div>
       <div className="admin-ops-legend" aria-label="Map legend">
-        {selectedCase && selectedCase.status !== "approved" && rescuePoint &&
-          <span><i className="admin-legend-sos" aria-hidden="true" /> Confirmed pickup</span>}
         <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer</span>
         <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen</span>
         <span><i className="admin-location-pin is-stale" aria-hidden="true">·</i> Stale GPS</span>

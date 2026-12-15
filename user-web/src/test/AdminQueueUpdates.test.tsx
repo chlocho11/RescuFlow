@@ -108,21 +108,33 @@ it("shows a case only after approval and keeps the pre-assignment map to live GP
   await tick();
   expect(screen.queryByText("Confirmed test pickup")).toBeNull();
   expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({ items: [] }), undefined);
-  fake.rows = [{ ...record, status: "approved" }];
-  fake.broadcast?.(); await tick(200);
+  fake.rows = [{ ...record, status: "approved" }, { ...fixture("en_route"), reference: "other-rescue" }];
+  const location = { latitude: 3.06, longitude: 101.05, accuracy: 14, observed_at: new Date().toISOString() };
+  fake.locations.push(
+    { ...location, participant: "volunteer", reference: "other-rescue" },
+    { ...location, participant: "citizen", reference: "other-rescue" },
+  );
+  fake.broadcast?.(); fake.locationBroadcast?.(); await tick(2_000);
   const details = within(screen.getByRole("complementary", { name: "Case details" }));
   expect(details.getByText("Awaiting Volunteer")).toBeVisible();
   expect(details.getByText("Confirmed test pickup")).toBeVisible();
   expect(screen.queryByRole("button", { name: "Approve request" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Reject" })).toBeNull();
   expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({
-    items: [expect.objectContaining({ liveMarker: "citizen" })],
+    items: [
+      expect.objectContaining({ id: "citizen:controlled" }),
+      expect.objectContaining({ id: "volunteer:other-rescue" }),
+    ],
   }), undefined);
-  fake.rows = [{ ...record, status: "assigned" }];
-  fake.broadcast?.(); await tick(200);
+  fake.rows = [{ ...record, status: "assigned" }, { ...fixture("en_route"), reference: "other-rescue" }];
+  fake.locations.push({ ...location, participant: "volunteer", reference: "controlled" });
+  fake.broadcast?.(); fake.locationBroadcast?.(); await tick(2_000);
   expect(details.getByText("Assigned")).toBeVisible();
   expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({
-    items: expect.arrayContaining([expect.objectContaining({ title: "Confirmed pickup" })]),
+    items: [
+      expect.objectContaining({ id: "citizen:controlled" }),
+      expect.objectContaining({ id: "volunteer:controlled" }),
+    ],
   }), undefined);
 });
 
