@@ -65,7 +65,7 @@ Deno.serve(async request => {
     try {
       await webPush.sendNotification(
         { endpoint: device.endpoint, keys: { p256dh: device.p256dh, auth: device.auth_key } },
-        JSON.stringify({ kind: "weather", area: job.area, ...(appPushEnabled ? { role: device.app_role } : {}), body: `${job.area}: ${job.title}. Valid until ${until} MYT. MET Malaysia.`,
+        JSON.stringify({ kind: "weather", area: job.area, ...(appPushEnabled ? { role: device.app_role } : {}), body: `${job.area}: ${job.title}. Valid until ${until} MYT.`,
           tag: `rescuflow-weather-${job.id}`, expiresAt: job.expires_at }),
         { TTL: ttl, timeout: 8_000, vapidDetails: { subject, publicKey, privateKey } },
       );

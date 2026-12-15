@@ -32,7 +32,6 @@ export function OfficialWeatherWarnings({ area, feed, onRetry }: { area: HomeAre
         <small>Valid until {notificationTime(warning.validTo)}</small>
         <small><time dateTime={warning.issuedAt}>Issued {notificationTime(warning.issuedAt)}</time> · Valid from {notificationTime(warning.validFrom)}</small>
       </li>)}</ul>}
-    <small>MET Malaysia · data.gov.my</small>
     <UpdatedAt value={feed?.fetchedAt} />
     </div>
   </section>;

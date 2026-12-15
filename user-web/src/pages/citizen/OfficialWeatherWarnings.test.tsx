@@ -42,6 +42,7 @@ it('shows one official card with a compact update time and MYT validity, then re
   expect(screen.getByText(/Valid until.*6:00 pm/)).toBeVisible();
   expect(screen.getByText(/Last updated:/)).toBeVisible();
   expect(screen.queryByRole('link', { name: /MET Malaysia/ })).toBeNull();
+  expect(screen.queryByText(/MET Malaysia|data\.gov\.my/)).toBeNull();
   rerender(<Feed area="Kajang" />);
   expect(screen.queryByRole('heading', { name: 'THUNDERSTORMS WARNING' })).toBeNull();
   expect(await screen.findByText("No active official warnings.")).toBeVisible();

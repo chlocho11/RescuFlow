@@ -121,3 +121,12 @@ test('enabled legacy SOS retains Citizen delivery', async () => {
   await e.run();
   assert.equal(e.sent.filter(item => item.payload.tag === 'rescuflow-sos-20').length, 1);
 });
+
+
+test('weather push keeps location and validity without source branding', async () => {
+  const e = entry(undefined, { weather: true });
+  await e.run();
+  assert.match(e.sent[0].payload.body, /Klang: Thunderstorm warning/);
+  assert.match(e.sent[0].payload.body, /Valid until/);
+  assert.doesNotMatch(e.sent[0].payload.body, /MET|Malaysia|data\.gov|source/i);
+});
