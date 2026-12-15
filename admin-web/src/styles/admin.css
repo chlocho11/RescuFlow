@@ -170,36 +170,108 @@ small { color: var(--admin-muted); font-size: .875rem; }
 .admin-summary [data-tone="active"] { --metric-accent: var(--admin-blue); }
 .admin-summary [data-tone="complete"] { --metric-accent: var(--admin-green); }
 .admin-weather h2 { margin: 6px 0 10px; }
-.admin-live-ops { display: flex; flex-direction: column; min-height: 100dvh; }
-.admin-map-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; padding: 10px 16px; background: white; border-bottom: 1px solid var(--admin-line); }
-.admin-map-workspace { position: relative; isolation: isolate; flex: 1; min-height: 0; background: #e5e7e6; }
-.admin-basemap { position: absolute; inset: 0; z-index: -1; }
-.admin-basemap .rf-google-map { width: 100%; height: 100%; filter: saturate(.3); }
-.admin-basemap[data-radar="true"] .rf-google-map { filter: none; }
-.admin-basemap .rf-google-map-status { position: absolute; bottom: 20px; left: 20px; right: min(34%, 410px); max-width: 380px; border-radius: 9px; background: white; padding: 12px; color: var(--admin-muted); }
+.admin-live-ops { display: grid; gap: 14px; padding: clamp(12px, 2vw, 24px); }
+.admin-ops-heading, .admin-ops-feed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.admin-ops-heading { justify-content: space-between; }
+.admin-ops-heading h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -.035em; }
+.admin-ops-feed .admin-status { display: inline-flex; align-items: center; gap: 6px; }
+.admin-ops-feed button, .admin-ops-fix button {
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--admin-line);
+  border-radius: 7px;
+  background: white;
+  color: var(--admin-blue);
+}
+.admin-ops-feed button:hover, .admin-ops-fix button:hover, .admin-ops-fix button[aria-pressed="true"] {
+  background: var(--admin-blue-bg);
+}
+.admin-ops-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.admin-ops-metrics > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+  background: white;
+}
+.admin-ops-metrics dt { font-size: .82rem; color: var(--admin-muted); }
+.admin-ops-metrics dd { grid-row: 2; margin: 0; font-size: 1.6rem; font-weight: 730; line-height: 1.1; }
+.admin-ops-metrics svg { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--admin-blue); }
+.admin-map-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.admin-map-tools h2, .admin-active-cases h2, .admin-ops-telemetry h2 { font-size: 1rem; }
+.admin-map-workspace {
+  display: grid;
+  grid-template-columns: minmax(188px, .8fr) minmax(280px, 1.9fr) minmax(244px, 1fr);
+  gap: 12px;
+  height: max(570px, calc(100dvh - 220px));
+}
+.admin-ops-map { display: flex; flex-direction: column; overflow: hidden; }
+.admin-basemap { position: relative; min-height: 300px; flex: 1; background: #e5e7e6; }
+.admin-basemap .rf-google-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.admin-basemap .rf-google-map-status { position: absolute; top: 12px; left: 12px; right: 12px; max-width: 355px; border-radius: 9px; background: white; padding: 12px; color: var(--admin-muted); }
 .admin-basemap .rf-google-map-status button { display: block; margin-top: 8px; padding: 6px 10px; border: 1px solid var(--rf-blue-strong); border-radius: 7px; background: white; color: var(--rf-blue-strong); }
-.admin-active-cases, .admin-case-detail {
-  position: absolute;
-  top: 20px;
-  bottom: 20px;
-  width: min(34%, 370px);
-  overflow: auto;
+.admin-active-cases, .admin-case-detail, .admin-ops-map {
+  min-width: 0;
   background: white;
   border: 1px solid var(--admin-line);
-  border-radius: 14px;
+  border-radius: 12px;
 }
-.admin-active-cases { right: 20px; }
-.admin-case-detail { left: 20px; width: min(42%, 440px); }
-.admin-active-cases header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 15px; border-bottom: 1px solid var(--admin-line); }
-.admin-active-cases h1 { font-size: 1.13rem; }
-.admin-active-cases p { padding: 15px; }
+.admin-active-cases { display: flex; flex-direction: column; min-height: 0; }
+.admin-active-cases header { padding: 12px; }
+.admin-case-detail, .admin-ops-case-list { overflow-y: auto; }
+.admin-ops-case-list { min-height: 0; }
+.admin-ops-case-list p { padding: 0 12px; }
+.admin-ops-search { display: flex; align-items: center; gap: 7px; margin: 0 12px 4px; color: var(--admin-muted); }
+.admin-ops-search svg { flex: none; }
+.admin-ops-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  color: var(--admin-ink);
+  border: 1px solid var(--admin-line);
+  border-radius: 7px;
+}
 .admin-case-card { display: grid; gap: 5px; margin: 10px 12px; padding: 12px; border: 1px solid var(--admin-line); border-radius: 11px; text-decoration: none; color: var(--admin-ink); }
 .admin-case-card strong { font-size: 1.05rem; line-height: 1.3; }
 .admin-case-card small { overflow-wrap: anywhere; }
 .admin-case-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 3px; }
 .admin-case-card[aria-current], .admin-case-card:hover { border-color: var(--rf-blue-strong); }
+.admin-case-card[aria-current] { background: var(--admin-blue-bg); }
+.admin-ops-telemetry { padding: 12px; }
+.admin-ops-telemetry p { margin: 8px 0 0; color: var(--admin-muted); font-size: .88rem; }
+.admin-ops-telemetry + .admin-page { border-top: 1px solid var(--admin-line); }
+.admin-ops-fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--admin-line);
+  font-size: .9rem;
+}
+.admin-ops-fix small { flex-basis: 100%; }
+.admin-ops-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; padding: 9px 12px; font-size: .76rem; }
+.admin-ops-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.admin-legend-sos { width: 10px; height: 10px; border-radius: 50%; background: #b83238; }
+.admin-location-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #155596;
+  color: white;
+  box-shadow: 0 0 0 1px #fff, 0 2px 5px #18284070;
+  font: 750 14px/1 system-ui, sans-serif;
+}
+.admin-location-pin.is-citizen { background: #17604c; }
+.admin-location-pin.is-stale { background: #63564a; border-style: dashed; }
+.admin-ops-legend .admin-location-pin { width: 17px; height: 17px; box-shadow: none; border-width: 1px; font-size: 10px; }
 .admin-case-detail .admin-page-heading { padding: 16px 18px; min-height: auto; align-items: start; }
-.admin-case-detail h1 { font-size: 1.35rem; }
+.admin-case-detail .admin-page-heading h2 { font-size: 1.35rem; }
 .admin-case-detail .admin-content { padding: 0; gap: 0; }
 .admin-case-detail .admin-content > p { margin: 12px; }
 .admin-case-detail .admin-page .rf-section { border: 0; border-radius: 0; }
@@ -263,9 +335,15 @@ small { color: var(--admin-muted); font-size: .875rem; }
 .admin-login input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #a7ada9; border-radius: 8px; }
 .admin-login button { min-height: 44px; }
 
+@media (max-width: 1250px) {
+  .admin-map-workspace { grid-template-columns: minmax(188px, .75fr) minmax(0, 1.8fr); height: auto; }
+  .admin-ops-map { min-height: 480px; }
+  .admin-active-cases { max-height: 480px; }
+  .admin-case-detail { grid-column: 1 / -1; }
+}
+
 @media (max-width: 900px) {
   .admin-layout { grid-template-columns: 174px minmax(0, 1fr); }
-  .admin-case-detail, .admin-active-cases { width: min(46%, 330px); }
   .admin-page-heading, .admin-content { padding-inline: 18px; }
 }
 
@@ -280,10 +358,10 @@ small { color: var(--admin-muted); font-size: .875rem; }
   .admin-page-heading { min-height: 62px; }
   .admin-summary { grid-template-columns: 1fr; }
   .admin-contact-email { grid-column: 1 / -1; }
-  .admin-map-workspace { min-height: 0; display: grid; gap: 10px; padding: 10px; }
-  .admin-basemap { position: relative; height: 45dvh; z-index: auto; grid-row: 1; }
-  .admin-basemap .rf-google-map-status { right: 12px; left: 12px; bottom: 12px; }
-  .admin-active-cases, .admin-case-detail { position: static; width: auto; }
+  .admin-map-workspace { grid-template-columns: minmax(0, 1fr); }
+  .admin-ops-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-ops-map { min-height: 410px; }
+  .admin-active-cases { max-height: 340px; }
 }
 
 .admin-weather-filters { display: flex; flex-wrap: wrap; gap: 14px 20px; }

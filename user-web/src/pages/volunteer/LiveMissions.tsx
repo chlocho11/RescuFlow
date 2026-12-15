@@ -2,6 +2,7 @@ import { LocationLoading } from "../../components/LocationLoading";
 import { ActionSpinner } from "../../components/ActionSpinner";
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
 import { MissionResources } from '../../features/mission-resources/MissionResources';
+import { ShareRescueLocation } from "../../features/live-location/ShareRescueLocation";
 import { useEffect, useRef, useState } from "react";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
@@ -216,6 +217,10 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
   });
   const currentDetail = detail && detail.reference === selected && detail.revision === revision ? detail : undefined;
   const selectedMission = approvalRequired ? undefined : currentDetail?.mission;
+  // Keep consent active during a same-case progress refresh.
+  const sharingMission = !approvalRequired && !embedded && uid && detail?.reference === selected
+    && detail?.mission && ["assigned", "en_route", "assistance_in_progress"].includes(detail.mission.status)
+    ? detail.mission : undefined;
   function dismiss() { selectCase(undefined); setError(""); setTaken(undefined); }
   function decline(reference: string) {
     setDeclined(previous => [...previous, reference]);
@@ -247,6 +252,7 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
           </div> : <>
           {error && <p role="alert">{error}</p>}
           {currentDetail?.error && <p role="alert">{currentDetail.error}</p>}
+          {sharingMission && uid && <ShareRescueLocation key={sharingMission.reference} reference={sharingMission.reference} participant="volunteer" uid={uid} />}
           {selectedMission ? <MissionDetails mission={selectedMission} busy={busy} save={stage => void saveMission(selected, stage)} decline={() => decline(selected)} />
             : !currentDetail && !approvalRequired ? <LocationLoading>Loading mission…</LocationLoading> : <p>This mission is no longer available.</p>}
           </>}

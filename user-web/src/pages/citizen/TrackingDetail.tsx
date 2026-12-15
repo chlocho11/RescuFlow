@@ -1,6 +1,6 @@
 import { missionStatusLabel } from "../../components/missionStatusLabel";
 import { StatusTimeline } from "../../components/StatusTimeline";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { RescueCommunication } from "../../features/rescue-communication/RescueCommunication";
 import { ReportContact } from "./ReportContact";
 import { ReportPhotos } from "./ReportPhotos";
@@ -8,7 +8,9 @@ import { Dialog } from "../../components/ui";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { canRequestCancellation, requestTime } from "./trackingData";
 import type { TrackingRecord } from "./trackingData";
-export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; onCancel?(): Promise<void> }) {
+export function TrackingDetail({ record, onCancel, locationSharing }: {
+  record: TrackingRecord; onCancel?(): Promise<void>; locationSharing?: ReactNode;
+}) {
   const [cancel, setCancel] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const assigned = ["Assigned", "En route", "Assistance in progress", "Completed"].includes(record.status);
   const finished = record.status === "Completed";
@@ -26,6 +28,7 @@ export function TrackingDetail({ record, onCancel }: { record: TrackingRecord; o
     <p className="track-case-meta">Submitted {requestTime(record.submittedAt)} · {record.area}</p>
     </section>
     <StatusTimeline events={events} formatTime={requestTime} />
+    {locationSharing}
     {assigned && record.volunteer && <section className="track-volunteer"><h3>Your Volunteer</h3>
       <div className="track-volunteer-person"><span aria-hidden="true">{record.volunteer.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span><div><strong>{record.volunteer.name}</strong>{record.volunteer.operationalId && <p>Volunteer ID: {record.volunteer.operationalId}</p>}</div><RescueCommunication mode="actions" reference={record.reference} completed={finished} /></div>
     </section>}

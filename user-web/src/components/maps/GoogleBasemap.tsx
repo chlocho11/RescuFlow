@@ -33,10 +33,11 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
   return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
 }
 
-function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom, flashFloodZones, onFlashFloodSelect, overviewBounds, onOverviewZoom }: {
-  items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"] })[];
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", zoomControl = false, mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom, flashFloodZones, onFlashFloodSelect, overviewBounds, onOverviewZoom }: {
+  items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"]; liveMarker?: "citizen" | "volunteer"; stale?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
+  zoomControl?: boolean;
   center?: google.maps.LatLngLiteral;
   publicMarkers?: boolean;
   fitItems?: boolean;
@@ -121,7 +122,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
           center: viewport.current.center ?? { lat: 3.05, lng: 101.59 }, zoom: viewport.current.zoom,
           mapId: import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID',
           disableDefaultUI: true, clickableIcons: false,
-          gestureHandling, keyboardShortcuts: true,
+          gestureHandling, zoomControl, keyboardShortcuts: true,
         });
         // The SDK may construct a Map even when the tile service has rejected the request.
         firstTiles = google.maps.event.addListenerOnce(map.current, 'tilesloaded', () => {
@@ -151,7 +152,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
       firstTiles?.remove();
       map.current = null;
     };
-  }, [key, gestureHandling]);
+  }, [key, gestureHandling, zoomControl]);
   useEffect(() => {
     if (!ready || !map.current || !onPickPosition) return;
     const listener = map.current.addListener("click", (event: google.maps.MapMouseEvent) => {
@@ -182,10 +183,13 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
     }
     map.current.setZoom(zoom);
   }, [zoom, ready, radarMode, forecastMode, overviewBounds]);
-  useEffect(() => { if (ready && center && !overviewBounds) {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) map.current?.setCenter(center);
-    else map.current?.panTo(center);
-  } }, [center, ready, overviewBounds]);
+  const centerLat = center?.lat, centerLng = center?.lng;
+  useEffect(() => {
+    if (!ready || centerLat === undefined || centerLng === undefined || overviewBounds) return;
+    const point = { lat: centerLat, lng: centerLng };
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) map.current?.setCenter(point);
+    else map.current?.panTo(point);
+  }, [centerLat, centerLng, ready, overviewBounds]);
   useEffect(() => {
     const current = map.current;
     if (!ready || !current || !overviewBounds) return;
@@ -253,8 +257,13 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
   useEffect(() => {
     if (!ready || !map.current) return;
     const markers = items.map(item => {
-      const content = publicMarkers ? document.createElement('div') : undefined;
-      if (content) {
+      const content = publicMarkers || item.liveMarker ? document.createElement('div') : undefined;
+      if (content && item.liveMarker) {
+        content.className = `admin-location-pin is-${item.liveMarker}`;
+        content.classList.toggle('is-stale', item.stale === true);
+        content.textContent = item.liveMarker === "volunteer" ? "V" : "C";
+        content.setAttribute("aria-hidden", "true");
+      } else if (content) {
         content.className = `citizen-map-marker ${item.kind}`;
         if (item.kind === 'case' && item.caseStatus) {
           content.classList.add(`case-${item.caseStatus}`);
@@ -310,7 +319,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, publicMarkers = fa
         map: map.current, position: item.position,
         title: `${item.sample === false ? '' : 'Sample: '}${item.title}`,
         content,
-        zIndex: activeStationId === item.id ? 1000 : item.ownAssignment ? 900 : undefined,
+        zIndex: activeStationId === item.id ? 1000 : item.liveMarker || item.ownAssignment ? 900 : undefined,
         gmpClickable: !radarActive.current,
       });
       const handleClick = () => {

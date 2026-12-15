@@ -1,8 +1,8 @@
 import { OperationsDashboard } from "./OperationsDashboard";
-import { formatAdminDateTime } from "./adminDateTime";
+import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { ArrowLeft, X } from "lucide-react";
+import { Activity, ArrowLeft, LocateFixed, Radio, Search, Siren, X } from "lucide-react";
 import { radarZoom } from "../../../user-web/src/components/maps/rainViewer";
 import { useRainRadar } from "../../../user-web/src/components/maps/useRainRadar";
 import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
@@ -13,6 +13,7 @@ import type { SosInput } from "../../../user-web/src/pages/citizen/sosModel";
 import { DecisionNote, citizenNoteSuggestion } from "../features/ai/DecisionNote";
 import "./LiveSosReview.css";
 import { AssessmentPanel } from "../features/ai/AssessmentPanel";
+import { rescueLocationIsStale, useLiveRescueLocations, type LiveRescueLocation } from "./liveRescueLocations";
 
 import { PriorityBadge, PriorityComparison, PrioritySelection, type AssignedPriority, type Priority } from "../features/ai/PriorityReview";
 
@@ -30,6 +31,7 @@ const labels = {
 type Mode = "queue" | "operations" | "missions" | "dashboard";
 type Filter = "All" | "Pending" | "Approved" | "Rejected" | "Ongoing" | "Completed";
 const missionStatuses = ["assigned", "en_route", "assistance_in_progress", "completed"];
+const ongoingStatuses = missionStatuses.filter(status => status !== "completed");
 const titles = { queue: "SOS Approval Queue", operations: "Live Ops", missions: "Mission Monitoring", dashboard: "Operations overview" };
 const center = { lat: 3.12, lng: 101.55 };
 const liveOpsTopic = "admin:live-ops";
@@ -45,7 +47,8 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
   id?: string; selected?: string; mode: Mode; drawer?: boolean; onDecision?: () => void; liveRevision?: number; parentError?: string;
 }) {
   const navigate = useNavigate();
-  const [casesOpen, setCasesOpen] = useState(true);
+  const [search, setSearch] = useState("");
+  const [follow, setFollow] = useState<{ reference: string; participant: LiveRescueLocation["participant"] }>();
   const [radarEnabled, setRadarEnabled] = useState(false);
   const [radarCenter, setRadarCenter] = useState(center);
   const radar = useRainRadar(radarEnabled, radarCenter);
@@ -60,6 +63,10 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
   const [revision, setRevision] = useState(0);
   const [broadcastRevision, setBroadcastRevision] = useState(0);
   const [dataRevision, setDataRevision] = useState(0);
+  const [liveConnected, setLiveConnected] = useState(false);
+  const [checkedAt, setCheckedAt] = useState<string>();
+  const locationFeed = useLiveRescueLocations(mode === "operations");
+  const refreshLocations = locationFeed.refresh;
   // The workspace owns refresh timing; its drawer follows each confirmed read.
   const automatic = !drawer;
   useEffect(() => {
@@ -76,9 +83,16 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
     }
     void supabase.realtime.setAuth().then(() => {
       if (disposed) return;
-      channel = supabase.channel(liveOpsTopic, { config: { private: true } })
-        .on("broadcast", { event: "cases-changed" }, refreshFromBroadcast)
-        .subscribe(status => { if (status === "SUBSCRIBED") refreshFromBroadcast(); });
+      channel = supabase.channel(liveOpsTopic, { config: { private: true } });
+      if (mode === "operations") channel.on("broadcast", { event: "locations-changed" }, refreshLocations);
+      channel.on("broadcast", { event: "cases-changed" }, refreshFromBroadcast).subscribe(status => {
+        if (disposed) return;
+        if (mode === "operations") setLiveConnected(status === "SUBSCRIBED");
+        if (status === "SUBSCRIBED") {
+          refreshFromBroadcast();
+          refreshLocations();
+        }
+      });
     }).catch(() => {
       // Periodic authorized reads still work when Realtime is unavailable.
     });
@@ -87,7 +101,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
       window.clearTimeout(pending);
       if (channel) void supabase.removeChannel(channel);
     };
-  }, [drawer]);
+  }, [drawer, mode, refreshLocations]);
 
   useEffect(() => {
     // A recovery must confirm this detail again; clearing parentError alone
@@ -111,9 +125,9 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
         : table.select(fields);
       if (id) request.eq("reference", id);
       else {
-        if (mode === "operations") request.not("status", "in", "(completed,rejected)");
+        if (mode === "operations") request.not("status", "in", "(completed,rejected,cancelled)");
         if (mode === "missions") {
-          request.in("status", filter === "Completed" ? ["completed"] : missionStatuses.filter(status => status !== "completed"));
+          request.in("status", filter === "Completed" ? ["completed"] : ongoingStatuses);
         }
         if (mode === "queue") {
           if (filter === "Pending") request.eq("status", "under_review");
@@ -129,6 +143,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
         const next = result.data as Row[];
         setRows(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
         if (!drawer) setDataRevision(value => value + 1);
+        if (mode === "operations") setCheckedAt(new Date().toISOString());
       }
     }
     function refreshCases() {
@@ -190,16 +205,89 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
   const facts = row?.original;
   const refresh = () => { setRows(undefined); setError(""); setRevision(value => value + 1); };
   const tabs: Filter[] = mode === "missions" ? ["Ongoing", "Completed"] : ["All", "Pending", "Approved", "Rejected"];
-  const markers = useMemo(() => mode === "operations" ? (rows ?? []).flatMap(item => {
+  const caseMarkers = useMemo(() => mode === "operations" ? (rows ?? []).flatMap(item => {
       const position = item.original.location.point;
-      return position ? [{ id: item.reference, title: item.original.emergency, kind: "case" as const, sample: false,
+      return position ? [{ id: item.reference, title: `Reported SOS location for ${item.original.emergency}`, kind: "case" as const, sample: false,
         position, summary: item.original.location.address, meta: "", status: labels[item.status] }] : [];
   }) : [], [mode, rows]);
   if (mode === "operations") {
+    const caseByReference = new Map(rows?.map(item => [item.reference, item]));
+    const selectedCase = selected ? caseByReference.get(selected) : undefined;
+    const locations = locationFeed.locations?.filter(fix => caseByReference.has(fix.reference)) ?? [];
+    const selectedLocations = locations.filter(fix => fix.reference === selected);
+    const stale = (fix: LiveRescueLocation) => rescueLocationIsStale(fix, locationFeed.now);
+    const followed = follow?.reference === selected && selectedLocations.find(fix => fix.participant === follow?.participant);
+    const followPoint = followed && { lat: followed.latitude, lng: followed.longitude };
+    const rescuePoint = selectedCase?.original.location.point;
+    const markers = [...caseMarkers, ...locations.map(fix => ({
+      id: `${fix.participant}:${fix.reference}`, kind: "volunteer" as const, sample: false,
+      title: `${fix.participant === "volunteer" ? "Volunteer" : "Citizen"} location${stale(fix) ? " (stale)" : ""}`,
+      position: { lat: fix.latitude, lng: fix.longitude }, summary: "", meta: "", status: "",
+      liveMarker: fix.participant, stale: stale(fix),
+    }))];
+    const query = search.trim().toLowerCase();
+    const shown = rows?.filter(item => [item.reference, item.original.emergency, item.original.location.address,
+      labels[item.status], item.priority_level].some(value => value?.toLowerCase().includes(query)));
+    const metrics = [
+      { label: "Active cases", value: rows?.length, icon: Activity },
+      { label: "High priority", value: rows?.filter(item => item.priority_level === "high").length, icon: Siren },
+      { label: "Missions underway", value: rows?.filter(item => ongoingStatuses.includes(item.status)).length, icon: LocateFixed },
+      { label: "Missions with live GPS", value: rows && locationFeed.locations
+        ? locations.filter(fix => fix.participant === "volunteer" && !stale(fix)).length : undefined, icon: Radio },
+    ];
+    function select(reference: string) {
+      setFollow(undefined);
+      navigate(`/operations/${reference}`);
+    }
     return <section className="admin-live-ops" aria-label="Live Ops">
+      <header className="admin-ops-heading">
+        <div><h1>Live Operations</h1>
+          {checkedAt && !error && <small>Cases checked <time dateTime={checkedAt}>{formatAdminTime(checkedAt)} MYT</time></small>}
+        </div>
+        <div className="admin-ops-feed">
+          <span className="admin-status" data-status={error ? "rejected" : liveConnected ? "ready" : "stale"}>
+            <Radio size={15} aria-hidden="true" />{error ? "Case feed unavailable" : !rows ? "Connecting" : liveConnected ? "Live updates" : "Automatic refresh"}
+          </span>
+          <button type="button" onClick={() => { refresh(); refreshLocations(); }}>Refresh</button>
+        </div>
+      </header>
+      <dl className="admin-ops-metrics" aria-label="Operations counts">
+        {metrics.map(({ label, value, icon: Icon }) => <div key={label}>
+          <dt>{label}</dt><dd>{value ?? "—"}</dd><Icon size={19} aria-hidden="true" />
+        </div>)}
+      </dl>
+      {rows?.length === 100 && <small>Showing the 100 newest active cases.</small>}
+      <div className="admin-map-workspace">
+      <aside className="admin-active-cases" aria-label="Active cases">
+        <header><h2>Case queue</h2></header>
+        <label className="admin-ops-search"><Search size={18} aria-hidden="true" />
+          <input type="search" aria-label="Search active cases" placeholder="Search cases" value={search} onChange={event => setSearch(event.target.value)} />
+        </label>
+        <div className="admin-ops-case-list">
+          {error && <p role="alert">{error}</p>}
+          {!rows && !error && <p role="status">Loading cases…</p>}
+          {rows?.length === 0 && <p>No active cases.</p>}
+          {!!rows?.length && shown?.length === 0 && <p>No cases match your search.</p>}
+          {shown?.map(item => <Link className="admin-case-card" aria-current={selected === item.reference ? "true" : undefined}
+            key={item.reference} to={`/operations/${item.reference}`} onClick={() => setFollow(undefined)}>
+            <strong>{item.original.emergency}</strong>
+            <small>{item.original.location.address}</small>
+            <div className="admin-case-meta">
+              <span className="admin-status" data-status={item.status}>{labels[item.status]}</span>
+              <small>{item.original.people} {item.original.people === 1 ? "person" : "people"}</small>
+              {item.priority_level === "high" && <PriorityBadge level="high" />}
+            </div>
+          </Link>)}
+        </div>
+      </aside>
+      <section className="admin-ops-map" aria-label="Operations map">
       <div className="admin-map-tools" role="group" aria-label="Map controls">
+        <h2>Operations map</h2>
         <div className="admin-radar">
-          <button type="button" aria-pressed={radarEnabled} onClick={() => setRadarEnabled(value => !value)}>Rain radar</button>
+          <button type="button" aria-pressed={radarEnabled} onClick={() => {
+            setFollow(undefined);
+            setRadarEnabled(value => !value);
+          }}>Rain radar</button>
           {radarEnabled && <>
             {radar.status && <small role="status">{radar.status}</small>}
             {radar.frame && Array.isArray(radar.frames) && <>
@@ -216,32 +304,52 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
             <small><a href="https://www.rainviewer.com/" target="_blank" rel="noreferrer">Radar by RainViewer</a></small>
           </>}
         </div>
-        <button type="button" aria-expanded={casesOpen} aria-controls="admin-active-cases"
-          onClick={() => setCasesOpen(value => !value)}>
-          {casesOpen ? "Hide active cases" : "Show active cases"}
-        </button>
       </div>
-      <div className="admin-map-workspace">
-      <div className="admin-basemap" data-radar={radarEnabled}><GoogleBasemap items={markers} center={center} zoom={radarEnabled ? radarZoom : 9}
+      <div className="admin-basemap"><GoogleBasemap items={markers} center={radarEnabled ? center : followPoint || rescuePoint || center}
+        zoom={radarEnabled ? radarZoom : followed || rescuePoint ? 15 : 9}
         radarMode={radarEnabled} radarFrame={radar.frame} onViewportCenter={radarEnabled ? setRadarCenter : undefined}
-        onSelect={reference => navigate(`/operations/${reference}`)} /></div>
-      {selected && <aside className="admin-case-detail" aria-label="Case details">
-        <ReviewWorkspace key={selected} mode="queue" id={selected} drawer onDecision={refresh} liveRevision={dataRevision} parentError={error} />
-      </aside>}
-      <aside id="admin-active-cases" className="admin-active-cases" aria-label="Active cases" hidden={!casesOpen}>
-        <header><h1>Active cases</h1><button type="button" onClick={refresh}>Refresh</button></header>
-        {error && <p role="alert">{error}</p>}
-        {!rows && !error && <p role="status">Loading cases…</p>}
-        {rows?.length === 0 && <p>No active cases.</p>}
-        {rows?.map(item => <Link className="admin-case-card" aria-current={selected === item.reference ? "true" : undefined}
-          key={item.reference} to={`/operations/${item.reference}`}>
-          <strong>{item.original.emergency}</strong>
-          <small>{item.original.location.address}</small>
-          <div className="admin-case-meta">
-            <span className="admin-status" data-status={item.status}>{labels[item.status]}</span>
-            <small>{item.original.people} {item.original.people === 1 ? "person" : "people"}</small>
-          </div>
-        </Link>)}
+        activeStationId={selected} mapLabel="Reported rescue locations and shared GPS fixes" zoomControl
+        onSelect={id => {
+          const [participant, reference] = id.split(":");
+          if (participant === "volunteer" || participant === "citizen") {
+            navigate(`/operations/${reference}`);
+            setFollow({ reference, participant });
+          } else select(id);
+        }} /></div>
+      <div className="admin-ops-legend" aria-label="Map legend">
+        <span><i className="admin-legend-sos" aria-hidden="true" /> Reported SOS</span>
+        <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer</span>
+        <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen</span>
+        <span><i className="admin-location-pin is-stale" aria-hidden="true">·</i> Stale GPS</span>
+      </div>
+      </section>
+      <aside className="admin-case-detail" aria-label="Case details">
+        <section className="admin-ops-telemetry" aria-label="Live location status">
+          <h2>Location status</h2>
+          {locationFeed.error ? <p role="status">Live GPS feed unavailable.</p>
+            : !selected ? <p>Select a case to see its live positions.</p>
+            : !locationFeed.locations ? <p role="status">Checking for shared locations…</p>
+            : (["volunteer", "citizen"] as const).map(participant => {
+              const fix = selectedLocations.find(location => location.participant === participant);
+              const label = participant === "volunteer" ? "Volunteer" : "Citizen";
+              const following = !!followed && followed.participant === participant;
+              return <div className="admin-ops-fix" key={participant}>
+                <strong>{label}</strong>
+                {fix ? <>
+                  <span className="admin-status" data-status={stale(fix) ? "stale" : "ready"}>{stale(fix) ? "Stale GPS" : "Recent GPS"}</span>
+                  <small>GPS fix at <time dateTime={fix.observed_at}>{formatAdminTime(fix.observed_at)} MYT</time> · ±{Math.round(fix.accuracy)} m</small>
+                  <button type="button" aria-pressed={following} onClick={() => {
+                    setRadarEnabled(false);
+                    setFollow(following ? undefined : { reference: fix.reference, participant });
+                  }}>{following ? `Stop following ${label}` : `Follow ${label}`}</button>
+                </> : <small>{selectedCase && participant === "volunteer" && !selectedCase.assigned_at
+                  ? "Awaiting assignment" : "No recent location shared"}</small>}
+              </div>;
+            })}
+          {selected && selectedLocations.length > 0 && <p>GPS shows a device position. Check in with the Volunteer to confirm their safety.</p>}
+        </section>
+        {selected && <ReviewWorkspace key={selected} mode="queue" id={selected} drawer
+          onDecision={refresh} liveRevision={dataRevision} parentError={error} />}
       </aside>
       </div>
     </section>;
@@ -251,7 +359,7 @@ function ReviewWorkspace({ id, selected, mode, drawer = false, onDecision, liveR
   return <section className={`admin-page${id && !drawer ? " admin-review-workspace" : ""}`}>
     <header className={`admin-page-heading${id ? " admin-review-heading" : ""}`}>
       {id && <Link className="admin-heading-back" to={back}>{drawer ? <X size={22} aria-hidden="true" /> : <ArrowLeft size={24} aria-hidden="true" />}{drawer ? "Close" : "Back"}</Link>}
-      <h1>{id && facts ? facts.emergency : titles[mode]}</h1>
+      {drawer ? <h2>{facts?.emergency ?? titles[mode]}</h2> : <h1>{id && facts ? facts.emergency : titles[mode]}</h1>}
       {!id && <button onClick={refresh}>Refresh</button>}
     </header>
     <div className={id ? "admin-content admin-record" : "admin-content"}>

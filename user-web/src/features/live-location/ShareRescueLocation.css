@@ -1,0 +1,24 @@
+.rf-live-location {
+  display: grid;
+  gap: .55rem;
+  margin-block: .85rem;
+  padding: .85rem;
+  border: 1px solid var(--rf-blue-soft);
+  border-radius: .8rem;
+  background: white;
+  color: #17243b;
+}
+.rf-live-location :is(h3, p) { margin: 0; }
+.rf-live-location p { font-size: .9rem; }
+.rf-live-location button {
+  justify-self: start;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  border: 1px solid var(--rf-blue-strong);
+  border-radius: .55rem;
+  background: var(--rf-blue-soft);
+  color: var(--rf-blue-strong);
+  font-weight: 700;
+}
+.rf-live-location button:disabled { opacity: .65; }
+.rf-live-location small { overflow-wrap: anywhere; }

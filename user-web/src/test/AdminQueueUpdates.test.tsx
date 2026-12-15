@@ -2,21 +2,57 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LiveSos } from "../../../admin-web/src/pages/LiveSos";
-const fake = vi.hoisted(() => ({ rows: [] as object[], error: false, allowed: true, detailRead: undefined as Promise<{ data: object[]; error: null }> | undefined, request: vi.fn(), order: vi.fn(), remove: vi.fn(), channel: vi.fn(), broadcast: undefined as (() => void) | undefined }));
-vi.mock("../lib/supabase", () => ({ supabase: { rpc: () => ({ abortSignal: async () => ({ data: fake.allowed, error: null }) }), from: fake.request, realtime: { setAuth: async () => {} }, channel: fake.channel, removeChannel: fake.remove } }));
-vi.mock("../components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => null }));
+const fake = vi.hoisted(() => ({
+  rows: [] as object[], locations: [] as object[], error: false, allowed: true,
+  detailRead: undefined as Promise<{ data: object[]; error: null }> | undefined,
+  request: vi.fn(), order: vi.fn(), remove: vi.fn(), channel: vi.fn(), map: vi.fn(() => null),
+  broadcast: undefined as (() => void) | undefined, locationBroadcast: undefined as (() => void) | undefined,
+}));
+vi.mock("../lib/supabase", () => ({ supabase: { rpc: (name: string) => ({
+  abortSignal: async () => ({ data: name === "admin_sos_live_locations" ? fake.locations : fake.allowed, error: null }),
+}), from: fake.request, realtime: { setAuth: async () => {} }, channel: fake.channel, removeChannel: fake.remove } }));
+vi.mock("../components/maps/GoogleBasemap", () => ({ GoogleBasemap: fake.map }));
 const fixture = (status = "under_review") => ({ reference: "controlled", received_at: "2026-11-21T12:00:00Z", assigned_at: null, status, review_note: null, citizen_sos_photos: [], original: { emergency: "Controlled SOS", location: { address: "Test location" }, people: 1, extraHelp: [], waterLevel: "ankle" } });
 const tick = async (ms = 0) => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
 function visibility(state: string) { Object.defineProperty(document, "visibilityState", { configurable: true, value: state }); document.dispatchEvent(new Event("visibilitychange")); }
 beforeEach(() => {
-  vi.useFakeTimers(); fake.rows = []; fake.error = false; fake.allowed = true; fake.detailRead = undefined; fake.request.mockClear(); fake.order.mockClear(); fake.remove.mockClear(); fake.channel.mockClear(); visibility("visible");
-  fake.channel.mockImplementation(() => ({ on(_type: string, _filter: object, callback: () => void) { fake.broadcast = callback; return this; }, subscribe() { return this; } }));
+  vi.useFakeTimers(); fake.rows = []; fake.locations = []; fake.error = false; fake.allowed = true; fake.detailRead = undefined;
+  fake.request.mockClear(); fake.order.mockClear(); fake.remove.mockClear(); fake.channel.mockClear(); fake.map.mockClear(); visibility("visible");
+  fake.channel.mockImplementation(() => ({
+    on(_type: string, filter: { event: string }, callback: () => void) {
+      if (filter.event === "locations-changed") fake.locationBroadcast = callback;
+      else fake.broadcast = callback;
+      return this;
+    }, subscribe() { return this; },
+  }));
   fake.request.mockImplementation(() => {
     let detail = false;
     return { select() { return this; }, not() { return this; }, in() { return this; }, eq() { detail = true; return this; }, order(column: string) { fake.order(column); return this; }, limit() { return this; }, async abortSignal() { return detail && fake.detailRead ? fake.detailRead : { data: fake.rows, error: fake.error ? {} : null }; } };
   });
 });
 afterEach(() => { vi.useRealTimers(); visibility("visible"); });
+
+it("follows a fresh Volunteer fix, updates its position on broadcast and expires the pin", async () => {
+  fake.rows = [{ ...fixture("en_route"), assigned_at: "2026-11-21T12:00:00Z" }];
+  const fix = { reference: "controlled", participant: "volunteer", latitude: 3.12, longitude: 101.55, accuracy: 18 };
+  fake.locations = [{ ...fix, observed_at: new Date().toISOString() }];
+  render(<MemoryRouter initialEntries={["/operations/controlled"]}>
+    <Routes><Route path="/operations/:id" element={<LiveSos mode="operations" />} /></Routes>
+  </MemoryRouter>);
+  await tick();
+  expect(screen.getByText(/±18 m/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Follow Volunteer" }));
+  expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({ center: { lat: 3.12, lng: 101.55 } }), undefined);
+  fake.locations = [{ ...fix, latitude: 3.13, observed_at: new Date().toISOString() }];
+  fake.locationBroadcast?.();
+  await tick(2_000);
+  expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({ center: { lat: 3.13, lng: 101.55 } }), undefined);
+  await tick(33_000);
+  expect(within(screen.getByRole("region", { name: "Live location status" })).getByText("Stale GPS")).toBeVisible();
+  await tick(55_000);
+  expect(screen.queryByRole("button", { name: "Stop following Volunteer" })).toBeNull();
+  expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({ items: [] }), undefined);
+});
 for (const mode of ["queue", "missions", "dashboard", "operations"] as const) {
   it(`${mode} updates incoming/status/removal and recovers failure, hidden/resume/online with cleanup`, async () => {
     const view = render(<MemoryRouter><LiveSos mode={mode} /></MemoryRouter>); await tick();
