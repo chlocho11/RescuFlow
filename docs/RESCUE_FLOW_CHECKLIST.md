@@ -1,3 +1,7 @@
+# Volunteer source cleanup — 15 December 2026
+
+Removed seven unused Volunteer prototype files, three stylesheet imports and the old mission-list selectors. Kept the active rules in `Missions.css`. User production build and lint passed with existing warnings. The focused suite passed 59 of 61 tests. Two mission-preparation assertions still expect the removed “No Admin-reviewed recommendations yet” copy, and both failures reproduced on the pre-cleanup commit. At 390 px in Edge, the local example mission card, detail sheet and application form rendered without horizontal overflow. Signed-in browser and physical-phone checks were outside this local cleanup.
+
 # Admin source cleanup — 15 December 2026
 
 Removed 26 unused Admin files across prototype pages, two prototype-only helpers and unloaded stylesheets. Admin production build, lint and all 37 focused route, review, monitoring and notification tests passed. Verification used controlled test data.
