@@ -12,7 +12,7 @@ import { DecisionNote, citizenNoteSuggestion } from "../features/ai/DecisionNote
 import "./LiveSosReview.css";
 import { AssessmentPanel } from "../features/ai/AssessmentPanel";
 import { rescueLocationIsStale, useLiveRescueLocations, type LiveRescueLocation } from "./liveRescueLocations";
-import { RouteEstimate } from "../../../user-web/src/features/live-location/RescueRouteEstimate";
+import { pickupMarker, RouteEstimate } from "../../../user-web/src/features/live-location/RescueRouteEstimate";
 import { useRescueRoute } from "../../../user-web/src/features/live-location/useRescueRoute";
 
 import { PriorityBadge, PriorityComparison, PrioritySelection, type AssignedPriority, type Priority } from "../features/ai/PriorityReview";
@@ -270,8 +270,9 @@ function ReviewWorkspace({ id, selected, mode }: {
       </aside>
       <section className="admin-ops-map" aria-label="Operations map">
       <header className="admin-map-tools"><h2>Operations map</h2></header>
-      <div className="admin-basemap"><GoogleBasemap items={markers} center={followPoint || rescuePoint || center}
+      <div className="admin-basemap"><GoogleBasemap items={assigned ? [...markers, ...pickupMarker(rescuePoint)] : markers} center={followPoint || rescuePoint || center}
         route={route?.route?.encoded} routeKey={routeCase?.reference}
+        fitItems={assigned && !followed && !route?.route}
         zoom={followed || rescuePoint ? 15 : 9}
         mapLabel="Shared GPS positions for the selected rescue" zoomControl
         onSelect={id => {
@@ -279,11 +280,12 @@ function ReviewWorkspace({ id, selected, mode }: {
           if (participant === "volunteer" || participant === "citizen") {
             navigate(`/operations/${reference}`);
             setFollow({ reference, participant });
-          } else select(id);
+          } else if (id !== "confirmed-pickup") select(id);
         }} /></div>
       <div className="admin-ops-legend" aria-label="Map legend">
         <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer</span>
         <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen</span>
+        {assigned && rescuePoint && <span><i className="admin-location-pin is-pickup" aria-hidden="true">P</i> Confirmed pickup</span>}
         <span><i className="admin-location-pin is-stale" aria-hidden="true">·</i> Stale GPS</span>
       </div>
       </section>
@@ -293,8 +295,11 @@ function ReviewWorkspace({ id, selected, mode }: {
           {selectedCase ? <>
             <h2>{selectedCase.original.emergency}</h2>
             <span className="admin-status" data-status={selectedCase.status} aria-live="polite">{dispatchStatus(selectedCase.status)}</span>
-            {assigned && <RouteEstimate result={route} />}
-            <dl>
+            {assigned && <section className="admin-dispatch-route" aria-label="Route overview">
+              <h3>Route to pickup</h3><RouteEstimate result={route} />
+              <p>Volunteer GPS → confirmed pickup</p>
+            </section>}
+            <dl className="admin-dispatch-facts">
               <div><dt>Confirmed pickup</dt><dd>{selectedCase.original.location.address}</dd></div>
               <div><dt>People reported</dt><dd>{selectedCase.original.people}</dd></div>
               <div><dt>Case reference</dt><dd>{selectedCase.reference}</dd></div>

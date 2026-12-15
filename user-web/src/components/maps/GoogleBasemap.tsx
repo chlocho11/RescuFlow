@@ -34,7 +34,7 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
 }
 
 function GoogleBasemapCanvas({ items, onSelect, zoom, center, route, routeKey, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", zoomControl = false, mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom, flashFloodZones, onFlashFloodSelect, overviewBounds, onOverviewZoom }: {
-  items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"]; liveMarker?: "citizen" | "volunteer"; stale?: boolean })[];
+  items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"]; liveMarker?: "citizen" | "volunteer" | "pickup"; stale?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
   route?: string;
@@ -281,9 +281,14 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, route, routeKey, p
     const markers = items.map(item => {
       const content = publicMarkers || item.liveMarker ? document.createElement('div') : undefined;
       if (content && item.liveMarker) {
-        content.className = `admin-location-pin is-${item.liveMarker}`;
-        content.classList.toggle('is-stale', item.stale === true);
-        content.textContent = item.liveMarker === "volunteer" ? "V" : "C";
+        const badge = document.createElement("span");
+        badge.className = `admin-location-pin is-${item.liveMarker}`;
+        badge.classList.toggle("is-stale", item.stale === true);
+        badge.classList.toggle("is-nearby", items.some(other => other.liveMarker && other.liveMarker !== item.liveMarker
+          && Math.abs(other.position.lat - item.position.lat) < 0.00035
+          && Math.abs(other.position.lng - item.position.lng) < 0.00035));
+        badge.textContent = { volunteer: "V", citizen: "C", pickup: "P" }[item.liveMarker];
+        content.append(badge);
         content.setAttribute("aria-hidden", "true");
       } else if (content) {
         content.className = `citizen-map-marker ${item.kind}`;

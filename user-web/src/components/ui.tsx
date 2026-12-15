@@ -141,11 +141,13 @@ export function Dialog({
   children,
   onClose,
   initialFocus,
+  fullScreen = false,
 }: {
   title: string;
   children: ReactNode;
   onClose(): void;
   initialFocus?: RefObject<HTMLElement | null>;
+  fullScreen?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -161,15 +163,16 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className="rf-dialog"
+      className={fullScreen ? "rf-dialog rf-rescue-screen" : "rf-dialog"}
       aria-label={title}
       onCancel={onClose}
     >
       <header>
-        <h2>{title}</h2>
-        <button type="button" className="rf-icon" onClick={onClose} aria-label="Close">
-          <X />
+        {!fullScreen && <h2>{title}</h2>}
+        <button type="button" className={fullScreen ? "rf-rescue-back" : "rf-icon"} onClick={onClose} aria-label={fullScreen ? "Back" : "Close"}>
+          {fullScreen ? "‹ Back" : <X />}
         </button>
+        {fullScreen && <h2>{title}</h2>}
       </header>
       {children}
     </dialog>

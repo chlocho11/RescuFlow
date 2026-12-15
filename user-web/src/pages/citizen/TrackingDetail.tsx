@@ -5,7 +5,6 @@ import { RescueCommunication } from "../../features/rescue-communication/RescueC
 import { ReportContact } from "./ReportContact";
 import { ReportPhotos } from "./ReportPhotos";
 import { Dialog } from "../../components/ui";
-import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { canRequestCancellation, requestTime } from "./trackingData";
 import type { TrackingRecord } from "./trackingData";
 import { RescueRouteEstimate } from "../../features/live-location/RescueRouteEstimate";
@@ -16,11 +15,6 @@ export function TrackingDetail({ record, onCancel, locationSharing }: {
   const assigned = ["Assigned", "En route", "Assistance in progress", "Completed"].includes(record.status);
   const finished = record.status === "Completed";
   const title = record.status === "Approved" ? "Awaiting a Volunteer" : record.status === "Rejected" ? "Not approved" : record.status === "En route" ? "Volunteer on the way" : record.status === "Completed" ? "Rescue completed" : record.status;
-  const lastPosition = record.volunteer?.position;
-  const mapItems = [
-    ...(record.original.point ? [{ id: "rescue", title: "Rescue location", kind: "case" as const, position: record.original.point, summary: "", meta: "", status: "Reported", sample: false }] : []),
-    ...(lastPosition ? [{ id: "volunteer", title: "Last reported Volunteer position", kind: "volunteer" as const, position: lastPosition.point, summary: "", meta: "", status: "Last reported", sample: false }] : []),
-  ];
   const nextStages = record.status === "Under review" ? ["Admin review", "Assigned"] : record.status === "Approved" ? ["Assigned"] : [];
   const events = [...record.history, ...nextStages.filter(label => !record.history.some(event => event.label === label)).map(label => ({ label, at: undefined }))];
   return <article className="tracking-detail">
@@ -28,16 +22,13 @@ export function TrackingDetail({ record, onCancel, locationSharing }: {
     </div>
     <p className="track-case-meta">Submitted {requestTime(record.submittedAt)} · {record.area}</p>
     </section>
-    <StatusTimeline events={events} formatTime={requestTime} />
+    {assigned && !finished && <RescueRouteEstimate reference={record.reference} pickup={record.original.point} enabled={!!locationSharing} />}
     {locationSharing}
-    {assigned && !finished && locationSharing && <RescueRouteEstimate reference={record.reference} />}
+    <StatusTimeline events={events} formatTime={requestTime} />
     {assigned && record.volunteer && <section className="track-volunteer"><h3>Your Volunteer</h3>
       <div className="track-volunteer-person"><span aria-hidden="true">{record.volunteer.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span><div><strong>{record.volunteer.name}</strong>{record.volunteer.operationalId && <p>Volunteer ID: {record.volunteer.operationalId}</p>}</div><RescueCommunication mode="actions" reference={record.reference} completed={finished} /></div>
     </section>}
     {record.reviewNote && <section className="tracking-white-box"><h3>Review note</h3><p>{record.reviewNote}</p></section>}
-    {assigned && !finished && <section className="tracking-white-box">
-      {lastPosition ? <><div className="sos-location-map tracking-map"><GoogleBasemap items={mapItems} onSelect={() => {}} zoom={14} center={record.original.point || lastPosition.point} mapLabel="Rescue and last reported Volunteer position" publicMarkers /></div><small className="track-position-freshness">Last position reported {requestTime(lastPosition.observedAt)}{lastPosition.accuracy !== undefined ? ` · Accuracy ±${Math.round(lastPosition.accuracy)} m` : ""}</small></> : <p>No Volunteer position report is available.</p>}
-    </section>}
     {assigned && !record.volunteer && <RescueCommunication reference={record.reference} completed={finished} />}
     <details className="tracking-white-box tracking-original"><summary>Your original submission</summary><dl><div><dt>Reference</dt><dd>{record.reference}</dd></div><div><dt>Area</dt><dd>{record.area}</dd></div><div><dt>People reported</dt><dd>{record.original.people}</dd></div><div><dt>Emergency</dt><dd>{record.original.emergency}</dd></div><div><dt>Water level</dt><dd>{record.original.waterLevel}</dd></div><div><dt>Extra help</dt><dd>{record.original.extraHelp.join(", ") || "Not specified"}</dd></div>{record.original.reportedUrgency && <div><dt>Your assessment</dt><dd>{record.original.reportedUrgency} (reported)</dd></div>}</dl><p className="sos-original-description">{record.original.description}</p><h3>Photos</h3><ReportPhotos photos={record.photos} /><ReportContact value={record.contact} headingLevel={3} /></details>
     {onCancel && canRequestCancellation(record.status) && <button className="track-cancel-button" type="button" onClick={() => { setError(""); setCancel(true); }}>Cancel request</button>}

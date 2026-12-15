@@ -122,7 +122,7 @@ it('opens a selected case inside the canonical workspace and keeps it open after
   await user.click(within(dialog).getByRole('button', { name: 'Accept mission' }));
   expect(await within(dialog).findByRole('button', { name: 'Mark on the way' })).toBeVisible();
   expect(screen.getByRole('button', { name: /^Ongoing$/ })).toHaveAttribute('aria-pressed', 'true');
-  await user.click(screen.getByRole('button', { name: 'Close' }));
+  await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Back" }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(screen.getByText('Selected rescue')).toBeVisible();
 });

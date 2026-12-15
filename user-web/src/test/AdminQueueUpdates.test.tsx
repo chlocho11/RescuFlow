@@ -134,6 +134,7 @@ it("shows a case only after approval and keeps the pre-assignment map to live GP
     items: [
       expect.objectContaining({ id: "citizen:controlled" }),
       expect.objectContaining({ id: "volunteer:controlled" }),
+      expect.objectContaining({ id: "confirmed-pickup" }),
     ],
   }), undefined);
 });

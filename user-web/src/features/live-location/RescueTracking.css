@@ -1,0 +1,75 @@
+.rf-dialog.rf-rescue-screen {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  padding: 0 clamp(16px, 4vw, 40px) max(24px, env(safe-area-inset-bottom));
+  background: #f3f6fa;
+  overflow-y: auto;
+}
+.rf-dialog.rf-rescue-screen > header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: max(12px, env(safe-area-inset-top)) 0 12px;
+  background: #f3f6fa;
+  border-bottom: 1px solid #dbe3ed;
+}
+.rf-rescue-screen > :is(.tracking-detail, .volunteer-case-sheet) { width: min(100%, 880px); margin-inline: auto; }
+.rf-dialog.rf-rescue-screen::before, .rf-dialog.rf-rescue-screen > header::before { content: none; }
+.rf-dialog.rf-rescue-screen > header h2 { margin: 0; overflow-wrap: anywhere; }
+.rf-rescue-back { min-height: 44px; padding: 0 14px; border: 1px solid #b7cded; border-radius: 10px; color: #174d86; background: white; font: inherit; font-weight: 700; }
+.rf-rescue-facts { padding: 16px; border: 1px solid #dbe3ed; border-radius: 16px; background: white; }
+.rf-rescue-facts header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.rf-rescue-facts h3, .rf-rescue-map-card h3 { margin: 0; font-size: 1.25rem; }
+.rf-rescue-facts .volunteer-case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rf-rescue-facts .volunteer-case-facts > div { display: grid; align-content: start; gap: 3px; padding: 12px; border-radius: 10px; background: #f0f5fb; }
+.rf-rescue-facts .volunteer-case-facts > div:last-child { grid-column: 1 / -1; }
+.rf-rescue-facts dd { font-size: 1.04rem; line-height: 1.45; }
+.rf-rescue-map-card > p { color: #3f5266; }
+.rf-rescue-map-card .rf-rescue-route-map { height: clamp(285px, 45dvh, 480px); }
+.rf-rescue-route-map .rf-google-map { height: 100%; }
+.rf-route-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.rf-route-metrics > div { padding: 10px 12px; border: 1px solid #c6dcf6; border-radius: 10px; background: #eaf3ff; color: #143b67; }
+.rf-route-metrics > div + div { border-color: #cbe5dc; background: #eaf7f1; color: #154e3d; }
+.rf-route-metrics dt { font-size: .88rem; font-weight: 700; line-height: 1.25; }
+.rf-route-metrics dd { margin: 4px 0 0; font-size: clamp(1.25rem, 2.9vw, 1.65rem); font-weight: 750; line-height: 1.15; }
+.rf-route-estimate > p { margin: 8px 0; }
+.rf-rescue-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: #34475b; font-size: .85rem; }
+.rf-rescue-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.rf-rescue-legend .admin-location-pin, .admin-ops-legend .admin-location-pin {
+  display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+  color: white; background: #155596; font: 700 11px system-ui;
+}
+.rf-rescue-legend .is-citizen, .admin-ops-legend .is-citizen { background: #17604c; }
+.rf-rescue-legend .is-pickup, .admin-ops-legend .is-pickup { background: #852b44; }
+.admin-ops-legend .is-stale { background: #63564a; }
+.rf-google-map .admin-location-pin {
+  --pin: #155596;
+  --pin-rgb: 21, 85, 150;
+  display: grid; place-items: center; position: relative; width: 32px; height: 32px;
+  border: 2px solid white; border-radius: 50%; background: var(--pin); color: white;
+  font: 750 14px system-ui; isolation: isolate;
+}
+.rf-google-map .admin-location-pin::before {
+  content: ""; position: absolute; inset: -12px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--pin-rgb), .4) 35%, transparent 73%); pointer-events: none;
+}
+.rf-google-map .is-citizen { --pin: #17604c; --pin-rgb: 23, 96, 76; }
+.rf-google-map .is-pickup { --pin: #852b44; --pin-rgb: 133, 43, 68; border-radius: 9px; }
+.rf-google-map .is-stale { border-style: dashed; background: #63564a; }
+.rf-google-map .is-nearby.is-volunteer { translate: -18px 0; }
+.rf-google-map .is-nearby.is-citizen { translate: 18px 0; }
+.rf-google-map .is-nearby.is-pickup { translate: 0 -30px; }
+@media (max-width: 420px) {
+  .rf-rescue-facts .volunteer-case-facts { grid-template-columns: minmax(0, 1fr); }
+}

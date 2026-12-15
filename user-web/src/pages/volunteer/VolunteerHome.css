@@ -57,12 +57,6 @@
 .volunteer-mission-status { padding: 4px 9px; border-radius: 10px; background: #edf4f8; color: #254457; font-size: .85rem; font-weight: 650; }
 .volunteer-mission-status[data-status="approved"], .volunteer-mission-status[data-status="en_route"] { background: #fff0e9; color: #a33823; }
 .volunteer-mission-status[data-status="completed"] { background: #e9f5ec; color: #226237; }
-.rf-dialog:has(> .volunteer-case-sheet) { position: fixed; inset: auto 0 0; margin: 0 auto; box-sizing: border-box; width: 100%; max-width: var(--rf-app-frame-width); max-height: 85dvh; height: fit-content; padding: 22px 20px max(20px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #fff; }
-.rf-dialog:has(> .volunteer-case-sheet)::before { content: ""; position: absolute; top: 9px; left: calc(50% - 19px); width: 38px; height: 4px; border-radius: 4px; background: #d9dce0; }
-.rf-dialog:has(> .volunteer-case-sheet)::backdrop { inset-inline: max(0px, calc((100% - var(--rf-app-frame-width)) / 2)); background: #19202966; }
-.rf-dialog:has(> .volunteer-case-sheet) > header { align-items: center; padding: 0 0 10px; }
-.rf-dialog:has(> .volunteer-case-sheet) > header::before { inset: -22px -20px 0; }
-.rf-dialog:has(> .volunteer-case-sheet) > header h2 { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
 .volunteer-case-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: anywhere; }
 .volunteer-case-sheet .sos-progress li { min-width: 0; text-align: center; }
 .volunteer-case-sheet > .volunteer-mission-status, .volunteer-mission-card > .volunteer-mission-status { justify-self: start; }

@@ -2,23 +2,47 @@ import { useEffect, useState } from "react";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { supabase } from "../../lib/supabase";
 import { useRescueRoute } from "./useRescueRoute";
+import { validPoint, type RescuePoint } from "../../pages/citizen/sosModel";
+import "./RescueTracking.css";
 
-export function RouteEstimate({ result }: { result: ReturnType<typeof useRescueRoute> }) {
-  const route = result?.route;
-  return <div aria-label="Road route estimate">
-    {route ? <>
-      <p><strong>{Math.ceil(route.seconds / 60)} min ETA</strong> · {(route.metres / 1000).toFixed(1)} km remaining</p>
-      <small>{["ready", "unchanged"].includes(result.state) ? "Estimated road route" : "Last estimate · update unavailable"} · <time dateTime={route.calculatedAt}>{new Date(route.calculatedAt).toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur" })} MYT</time></small>
-    </> : <p role="status">{!result ? "Checking road route…" : result.state === "waiting_for_gps"
-      ? "Waiting for a recent, accurate Volunteer GPS fix." : ["daily_limit", "provider_limit"].includes(result.state)
-        ? "Route request limit reached." : "Road estimate unavailable."}</p>}
+export function pickupMarker(point: RescuePoint | undefined): Parameters<typeof GoogleBasemap>[0]["items"] {
+  return validPoint(point) ? [{
+    id: "confirmed-pickup", kind: "case", liveMarker: "pickup", sample: false, title: "Confirmed pickup",
+    position: point!, summary: "", meta: "", status: "",
+  }] : [];
+}
+
+export function RescueMapLegend() {
+  return <div className="rf-rescue-legend" aria-label="Map legend">
+    <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer GPS</span>
+    <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen GPS</span>
+    <span><i className="admin-location-pin is-pickup" aria-hidden="true">P</i> Confirmed pickup</span>
   </div>;
 }
 
-export function RescueRouteEstimate({ reference }: { reference: string }) {
-  const result = useRescueRoute(reference);
+export function RouteEstimate({ result }: { result: ReturnType<typeof useRescueRoute> }) {
+  const route = result?.route;
+  const fresh = result && ["ready", "unchanged"].includes(result.state);
+  const arrival = route && new Date(Date.parse(route.calculatedAt) + route.seconds * 1000);
+  return <div className="rf-route-estimate" aria-label="Road route estimate">
+    <dl className="rf-route-metrics">
+      <div><dt>Road ETA</dt><dd>{route ? `${Math.ceil(route.seconds / 60)} min` : "—"}</dd></div>
+      <div><dt>Remaining distance</dt><dd>{route ? `${(route.metres / 1000).toFixed(1)} km` : "—"}</dd></div>
+    </dl>
+    {route ? <>
+      {fresh && arrival && <p className="rf-route-arrival">Estimated arrival <time dateTime={arrival.toISOString()}>{arrival.toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit" })} MYT</time></p>}
+      <small>{fresh ? "Route calculated" : "Last estimate · update unavailable"} · <time dateTime={route.calculatedAt}>{new Date(route.calculatedAt).toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur" })} MYT</time></small>
+    </> : <p role="status">{!result ? "Checking road route…" : result.state === "waiting_for_gps"
+      ? "Waiting for a recent, accurate Volunteer GPS fix." : ["daily_limit", "provider_limit"].includes(result.state)
+        ? "Route request limit reached." : result.state === "cooldown" ? "Route refresh is temporarily rate-limited." : "Road estimate unavailable."}</p>}
+  </div>;
+}
+
+export function RescueRouteEstimate({ reference, pickup, enabled = true }: { reference: string; pickup?: RescuePoint; enabled?: boolean }) {
+  const result = useRescueRoute(enabled ? reference : undefined);
   const [positions, setPositions] = useState<{ reference: string; items: Parameters<typeof GoogleBasemap>[0]["items"] }>();
   useEffect(() => {
+    if (!enabled) return;
     const controller = new AbortController();
     let timer: number | undefined;
     let busy = false;
@@ -50,14 +74,16 @@ export function RescueRouteEstimate({ reference }: { reference: string }) {
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", read);
     };
-  }, [reference]);
-  const items = positions?.reference === reference ? positions.items : [];
-  return <section className="rf-live-location" aria-label="Route to pickup">
+  }, [reference, enabled]);
+  const items = [...pickupMarker(pickup), ...(enabled && positions?.reference === reference ? positions.items : [])];
+  return <section className="rf-live-location rf-rescue-map-card" aria-label="Route to pickup">
     <h3>Route to pickup</h3>
-    <RouteEstimate result={result} />
-    {(result?.route || items.length > 0) && <div className="volunteer-case-location-map">
-      <GoogleBasemap items={items} zoom={12} onSelect={() => {}} route={result?.route?.encoded}
+    <p>From the Volunteer’s live GPS to the confirmed pickup. Citizen GPS is shown separately when shared.</p>
+    {enabled && <RouteEstimate result={result} />}
+    {(result?.route || items.length > 0) && <div className="volunteer-case-location-map rf-rescue-route-map">
+      <GoogleBasemap items={items} center={pickup} zoom={14} zoomControl onSelect={() => {}} route={result?.route?.encoded}
         routeKey={reference} fitItems={!result?.route} mapLabel="Route to pickup and shared positions" />
     </div>}
+    <RescueMapLegend />
   </section>;
 }

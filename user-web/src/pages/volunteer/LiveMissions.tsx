@@ -3,7 +3,7 @@ import { ActionSpinner } from "../../components/ActionSpinner";
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
 import { MissionResources } from '../../features/mission-resources/MissionResources';
 import { ShareRescueLocation } from "../../features/live-location/ShareRescueLocation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
 import { MobilePage } from "../../app/layouts/MobilePage";
@@ -46,8 +46,8 @@ function missionStatus(mission: Mission) {
   return progress[mission.status].label;
 }
 
-function MissionDetails({ mission, busy, save, decline }: {
-  mission: Mission; busy: boolean; save(stage?: Progress): void; decline(): void;
+function MissionDetails({ mission, busy, save, decline, sharing, liveRouting }: {
+  mission: Mission; busy: boolean; save(stage?: Progress): void; decline(): void; sharing?: ReactNode; liveRouting: boolean;
 }) {
   const { status, location } = mission;
   const point = location?.point;
@@ -59,7 +59,10 @@ function MissionDetails({ mission, busy, save, decline }: {
     ? `https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", destination, dir_action: "navigate" })}`
     : null;
   return <>
-    <span className="volunteer-mission-status" data-status={status}>{missionStatus(mission)}</span>
+    {status !== "approved" && status !== "completed" && <RescueRouteEstimate reference={mission.reference} pickup={point} enabled={liveRouting} />}
+    {sharing}
+    <section className="rf-rescue-facts" aria-label="Rescue details">
+    <header><h3>Rescue details</h3><span className="volunteer-mission-status" data-status={status}>{missionStatus(mission)}</span></header>
     <dl className="volunteer-case-facts">
       <div><dt>People reported</dt><dd>{mission.people}</dd></div>
       <div><dt>Rescue location</dt><dd>{location?.address || coordinates || "Location unavailable"}</dd></div>
@@ -68,7 +71,8 @@ function MissionDetails({ mission, busy, save, decline }: {
       {!!mission.extraHelp?.length && <div><dt>Additional help</dt><dd>{mission.extraHelp.join(", ")}</dd></div>}
       {mission.description && <div><dt>Citizen message</dt><dd>{mission.description}</dd></div>}
     </dl>
-    {hasPoint && <div className="volunteer-case-location-map"><GoogleBasemap items={[{
+    </section>
+    {status === "approved" && hasPoint && <div className="volunteer-case-location-map"><GoogleBasemap items={[{
       id:mission.reference, kind:"case", title:mission.emergency, position:point!, summary:location?.address || "Rescue location",
       meta:"Citizen confirmed location", status:"Available", sample:false, caseStatus:"approved",
     }]} onSelect={() => {}} center={point} zoom={15} mapLabel="Citizen confirmed rescue location" /></div>}
@@ -84,7 +88,6 @@ function MissionDetails({ mission, busy, save, decline }: {
         <StatusTimeline events={["Accepted", "On the way", "Assistance in progress", "Completed"].map((label, index) => ({ label, confirmed: index <= missionStages.indexOf(status) }))} formatTime={value => value} />
         {next && <button type="button" className="volunteer-case-update" disabled={busy} onClick={() => save(next)} aria-busy={busy}>{busy && <ActionSpinner />}{busy ? "Updating…" : progress[next].action}</button>}
       </section>
-      {status !== "completed" && <RescueRouteEstimate reference={mission.reference} />}
       {route && <a className="volunteer-case-primary volunteer-case-route" href={route} target="_blank" rel="noopener noreferrer"><QuickAccessIcon name="map" /> Navigate with Google Maps</a>}
     </>}
     {status !== "approved" && <MissionResources reference={mission.reference} completed={status === "completed"} safetyContext={mission} />}
@@ -248,7 +251,7 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
           <button type="button" className="volunteer-case-open" onClick={() => selectCase(mission.reference)}>Open mission<span className="notification-sr"> for {mission.emergency}</span></button>
         </div>
       </article>)}
-      {selected && <Dialog title={selectedMission?.emergency ?? "Mission details"} onClose={dismiss}>
+      {selected && <Dialog title={selectedMission?.emergency ?? "Mission details"} onClose={dismiss} fullScreen>
         <div className="volunteer-case-sheet">
           {taken === selected ? <div className="volunteer-mission-card">
             <p role="alert">This mission is no longer available.</p>
@@ -256,8 +259,8 @@ export function MissionWorkspace({ uid, activity, embedded, source = liveMission
           </div> : <>
           {error && <p role="alert">{error}</p>}
           {currentDetail?.error && <p role="alert">{currentDetail.error}</p>}
-          {sharingMission && uid && <ShareRescueLocation key={sharingMission.reference} reference={sharingMission.reference} participant="volunteer" uid={uid} />}
-          {selectedMission ? <MissionDetails mission={selectedMission} busy={busy} save={stage => void saveMission(selected, stage)} decline={() => decline(selected)} />
+          {selectedMission ? <MissionDetails mission={selectedMission} busy={busy} save={stage => void saveMission(selected, stage)} decline={() => decline(selected)} liveRouting={source === liveMissionSource}
+            sharing={sharingMission && uid && <ShareRescueLocation key={sharingMission.reference} reference={sharingMission.reference} participant="volunteer" uid={uid} />} />
             : !currentDetail && !approvalRequired ? <LocationLoading>Loading mission…</LocationLoading> : <p>This mission is no longer available.</p>}
           </>}
         </div>
