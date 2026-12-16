@@ -1,3 +1,4 @@
+import { FloodRiskCard } from '../../features/flood-risk/FloodRiskCard';
 import { Bell, ChevronRight } from "lucide-react";
 import { QuickAccessIcon } from "../../components/navigation/QuickAccessIcon";
 import { useState } from "react";
@@ -32,7 +33,7 @@ export function Alerts({ dataSource = notificationSource, preview = false, volun
   const area = useSelectedForecastArea();
   const officialEnabled = !preview && dataSource === notificationSource;
   const official = useOfficialWeatherWarnings(officialEnabled ? area : undefined);
-  const rainAdvisories = useRainAdvisories(officialEnabled && !prefix ? area : undefined);
+  const rainAdvisories = useRainAdvisories(officialEnabled ? area : undefined);
   const { snapshot, error, retry } = useNotifications(officialEnabled && prefix ? volunteerWeatherOnly : dataSource, preview || prefix ? undefined : session?.uid);
   const [filter, setFilter] = useState<"All" | "Warnings" | "Updates">("All");
   const records = (snapshot?.records || []).filter(item =>
@@ -54,10 +55,11 @@ export function Alerts({ dataSource = notificationSource, preview = false, volun
   return <section className="notification-page"><h1>Alerts</h1>
     <div className="notification-filters" role="group" aria-label="Alert filters">{(["All","Warnings","Updates"] as const).map(value =>
       <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
+    {showWeather && officialEnabled && <FloodRiskCard area={area} />}
     {showWeather && officialEnabled && <MonitoringAlerts />}
     {showWeather && officialEnabled && <OfficialWeatherWarnings area={area} feed={official.feed} onRetry={official.retry} />}
     {showWeather && <RainAdvisories area={area} advisories={rainAdvisories} />}
-    {officialEnabled && filter !== "Warnings" && session?.uid && <AppNotificationFeed role={prefix ? 'volunteer' : 'citizen'} />}
+    {officialEnabled && session?.uid && <AppNotificationFeed role={prefix ? 'volunteer' : 'citizen'} category={filter === "Warnings" ? "warnings" : filter === "Updates" ? "updates" : "all"} />}
     {volunteerFeed && activity.status === 'unavailable' && filter !== "Warnings" && <VolunteerUpdates key={session?.uid} uid={session?.role === "volunteer" ? session.uid : undefined} />}
     {!volunteerFeed && !volunteerPreview && filter !== "All" && snapshot?.status === "ready" && !records.length && !(showWeather && (rainAdvisories.length || officialEnabled)) && <p role="status" className="notification-empty">{filter === "Updates" ? "No updates yet." : "No warnings to show."}</p>}
     {error || snapshot?.status === "unavailable" ? <div className="notification-empty" role="status"><p>{officialEnabled ? 'SOS updates are unavailable.' : 'Notifications are unavailable.'}</p><button type="button" onClick={retry}>Try again</button></div> : !snapshot ? <p role="status">Loading notifications…</p> : !records.length ? volunteerPreview || volunteerFeed || filter !== "All" || rainAdvisories.length || official.feed?.entries.length ? null : <div className="notification-empty" role="status"><Bell aria-hidden="true" /><h2>{prefix && officialEnabled ? 'No weather updates yet' : officialEnabled ? 'No SOS updates yet' : 'No notifications yet'}</h2><p>{prefix && officialEnabled ? 'Official weather warnings for this viewing town will appear here.' : 'Warnings and rescue updates will appear here.'}</p></div> : (["warning","rescue"] as const).map(kind => {

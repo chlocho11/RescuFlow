@@ -47,3 +47,9 @@ it('accepts public PPS updates and routes each role to Alerts', async () => {
   expect(notificationDestination(result.records[0], 'volunteer')).toBe('/volunteer/alerts');
   expect(notificationDestination(result.records[0], 'admin')).toBe('/admin/alerts');
 });
+
+it.each(['flood_risk','rain_forecast'] as const)('accepts public %s events without a private rescue reference',async kind=>{
+ mocks.rpc.mockReturnValue({abortSignal:()=>Promise.resolve({data:[{...row(),kind,reference:null,area:'Subang Jaya',details:{pushEligible:true}}]})});
+ const result=await appNotificationSource.load('recipient',new AbortController().signal);
+ expect(result.status).toBe('ready');expect(notificationDestination(result.records[0],'volunteer')).toBe('/volunteer/alerts');
+});

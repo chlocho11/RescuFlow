@@ -8,6 +8,8 @@ const empty: Feed = { status: 'ready', records: [], unread: 0, dismiss() {}, rel
 const Context = createContext<Feed>(empty);
 export const useAppNotifications = () => useContext(Context);
 export const monitoringNotification = (event: AppNotification) => event.kind === 'monitoring_water' || event.kind === 'monitoring_rainfall';
+export const warningNotification = (event: AppNotification) => monitoringNotification(event)||['flood_risk','rain_forecast'].includes(event.kind)||event.kind==='pps'&&event.severity!==null;
+export const areaNotification = (event: AppNotification) => monitoringNotification(event)||['pps','flood_risk','rain_forecast'].includes(event.kind);
 export const groupedMonitoringNotification = (event: AppNotification) => (monitoringNotification(event)||event.kind==='pps') && event.details.grouped===true;
 const quietLegacyMonitoring = (event: AppNotification) => monitoringNotification(event)&&!groupedMonitoringNotification(event);
 // Receipts contain event IDs only; a per-account Web Lock prevents two open tabs
@@ -73,7 +75,7 @@ function AccountNotifications({ uid, role, source, children }: { uid?: string; r
     setSnapshot({ ...result, records });
     if (result.status === 'ready') {
      if (seen.current) {
-      const fresh = records.find(item => !item.read && !quietLegacyMonitoring(item) && (!(monitoringNotification(item)||item.kind==='pps') || role==='admin' || item.area===selectedArea.current) && item.details.pushEligible !== false && !seen.current!.has(item.id) && Date.parse(item.expiresAt) > Date.now());
+      const fresh = records.find(item => !item.read && !quietLegacyMonitoring(item) && (!areaNotification(item) || role==='admin' || item.area===selectedArea.current) && item.details.pushEligible !== false && !seen.current!.has(item.id) && Date.parse(item.expiresAt) > Date.now());
       if (fresh && await claimPresentation(uid, fresh) && !lifetime.signal.aborted) setNotice(fresh);
       result.records.forEach(item => seen.current!.add(item.id));
      } else seen.current = new Set(result.records.map(item => item.id));
@@ -101,7 +103,7 @@ function AccountNotifications({ uid, role, source, children }: { uid?: string; r
   window.addEventListener('rescuflow:chat-visible', read); window.addEventListener('rescuflow:chat-hidden', leave);
   return () => { window.removeEventListener('rescuflow:chat-visible', read); window.removeEventListener('rescuflow:chat-hidden', leave); };
  }, [markRead]);
- const records = snapshot.records.filter(item => !(monitoringNotification(item)||item.kind==='pps') || (role === 'admin' || item.area === area) && Date.parse(item.expiresAt) > now);
+ const records = snapshot.records.filter(item => !areaNotification(item) || (role === 'admin' || item.area === area) && Date.parse(item.expiresAt) > now);
  return <Context.Provider value={{ status: snapshot.status, records, unread: records.filter(item => !quietLegacyMonitoring(item) && !item.read).length,
-  notice: notice && (!(monitoringNotification(notice)||notice.kind==='pps') || role==='admin' || notice.area===area) ? notice : undefined, dismiss: () => setNotice(undefined), reload: () => setRevision(value => value + 1), markRead, error }}>{children}</Context.Provider>;
+  notice: notice && (!areaNotification(notice) || role==='admin' || notice.area===area) ? notice : undefined, dismiss: () => setNotice(undefined), reload: () => setRevision(value => value + 1), markRead, error }}>{children}</Context.Provider>;
 }

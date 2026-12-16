@@ -2,7 +2,7 @@ import { auth } from '../../lib/firebase';
 import { supabase } from '../../lib/supabase';
 
 export type AppNotificationRole = 'citizen' | 'volunteer' | 'admin';
-export type AppNotificationKind = 'chat' | 'mission' | 'admin_review' | 'monitoring_water' | 'monitoring_rainfall' | 'pps';
+export type AppNotificationKind = 'chat' | 'mission' | 'admin_review' | 'monitoring_water' | 'monitoring_rainfall' | 'pps' | 'flood_risk' | 'rain_forecast';
 export type AppNotification = {
   id: string; kind: AppNotificationKind; reference: string | null; area: string | null;
   severity: 'warning' | 'danger' | null; title: string; body: string; details: Record<string, unknown>;
@@ -14,7 +14,7 @@ export interface AppNotificationSource {
   markRead(uid: string, ids: string[], signal: AbortSignal): Promise<void>;
 }
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const kinds: AppNotificationKind[] = ['chat', 'mission', 'admin_review', 'monitoring_water', 'monitoring_rainfall', 'pps'];
+const kinds: AppNotificationKind[] = ['chat', 'mission', 'admin_review', 'monitoring_water', 'monitoring_rainfall', 'pps', 'flood_risk', 'rain_forecast'];
 const unavailable = (): AppNotificationSnapshot => ({ status: 'unavailable', records: [] });
 function owner(uid: string, signal: AbortSignal) {
   if (signal.aborted || !uid || auth.currentUser?.uid !== uid || !auth.currentUser.emailVerified) throw Error('Sign in to view notifications.');
