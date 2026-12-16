@@ -33,12 +33,13 @@ export function GoogleBasemap(props: Omit<ComponentProps<typeof GoogleBasemapCan
   return <BasemapBoundary key={attempt} onRetry={retry}><GoogleBasemapCanvas {...props} onRetry={retry} /></BasemapBoundary>;
 }
 
-function GoogleBasemapCanvas({ items, onSelect, zoom, center, route, routeKey, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", zoomControl = false, mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom, flashFloodZones, onFlashFloodSelect, overviewBounds, onOverviewZoom }: {
+function GoogleBasemapCanvas({ items, onSelect, zoom, center, route, routeKey, fitRoute = true, publicMarkers = false, fitItems = false, activeStationId, onPickPosition, onDragPosition, gestureHandling = "cooperative", zoomControl = false, mapLabel = "Google map of Selangor", radarMode, radarFrame, onViewportCenter, onRetry, forecastMode, onForecastState, forecastControllerRef, onForecastZoom, flashFloodZones, onFlashFloodSelect, overviewBounds, onOverviewZoom }: {
   items: (MapItem & { sample?: boolean; caseStatus?: 'approved' | 'assigned' | 'en_route' | 'assistance_in_progress'; ownAssignment?: boolean; waterLevel?: CitizenMapRecord["waterLevel"]; rainfall?: CitizenMapRecord["rainfall"]; shelter?: CitizenMapRecord["shelter"]; liveMarker?: "citizen" | "volunteer" | "pickup"; stale?: boolean })[];
   onSelect: (id: string) => void;
   zoom: number;
   route?: string;
   routeKey?: string;
+  fitRoute?: boolean;
   zoomControl?: boolean;
   center?: google.maps.LatLngLiteral;
   publicMarkers?: boolean;
@@ -82,7 +83,8 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, route, routeKey, p
       const path = encoding.decodePath(route);
       if (path.length < 2) return;
       line = new google.maps.Polyline({ map: current, path, strokeColor: "#155596", strokeWeight: 5, clickable: false });
-      if (fittedRoute.current !== routeKey) {
+      if (!fitRoute) fittedRoute.current = undefined;
+      else if (fittedRoute.current !== routeKey) {
         const bounds = new google.maps.LatLngBounds();
         path.forEach(point => bounds.extend(point));
         current.fitBounds(bounds, 50);
@@ -90,7 +92,7 @@ function GoogleBasemapCanvas({ items, onSelect, zoom, center, route, routeKey, p
       }
     }).catch(() => {});
     return () => { cancelled = true; line?.setMap(null); };
-  }, [ready, route, routeKey]);
+  }, [ready, route, routeKey, fitRoute]);
   useEffect(() => {
     const currentMap = map.current;
     if (!ready || !currentMap || !flashFloodZones?.length) return;

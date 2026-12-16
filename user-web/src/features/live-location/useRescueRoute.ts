@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { supabase } from "../../lib/supabase";
 
-type Route = { encoded: string; seconds: number; metres: number; calculatedAt: string };
-export function useRescueRoute(reference?: string) {
+type Route = { encoded: string; seconds: number; metres: number; calculatedAt: string; steps?: { encoded: string; instruction: string }[] };
+export function useRescueRoute(reference?: string, offRoute?: RefObject<boolean>) {
   const [result, setResult] = useState<{ reference: string; state: string; route?: Route }>();
   useEffect(() => {
     if (!reference) return;
@@ -24,11 +24,12 @@ export function useRescueRoute(reference?: string) {
       let delay = 65_000;
       try {
         const { data, error } = await supabase.functions.invoke("rescue-route", {
-          body: { missionReference: caseReference, hasEstimate }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25_000)]),
+          body: { navigationReference: caseReference, hasEstimate: hasEstimate && !offRoute?.current },
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25_000)]),
         });
         const previousService = error?.context instanceof Response && error.context.status === 400;
         if (!previousService && (error || !data)) throw new Error("Route request failed");
-        const state = previousService || (data.state === "ready" && data.destinationKind !== "citizen_gps") ? "unconfigured" : data.state;
+        const state = previousService || (data.state === "ready" && data.destinationKind !== "submitted_sos") ? "unconfigured" : data.state;
         const clearEstimate = state === "positions_close" || state.startsWith("waiting_for_") || state === "unconfigured";
         if (clearEstimate) hasEstimate = false;
         if (state === "ready") hasEstimate = true;
@@ -56,6 +57,6 @@ export function useRescueRoute(reference?: string) {
       window.removeEventListener("offline", markUnavailable);
       document.removeEventListener("visibilitychange", load);
     };
-  }, [reference]);
+  }, [reference, offRoute]);
   return reference && result?.reference === reference ? result : undefined;
 }

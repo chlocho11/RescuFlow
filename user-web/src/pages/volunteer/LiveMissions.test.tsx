@@ -61,8 +61,9 @@ it("keeps the case sheet open after acceptance and shows live routing", async ()
   expect(within(sheet).queryByRole("link", { name: /google maps/i })).not.toBeInTheDocument();
   await user.click(within(sheet).getByRole("button", { name: "Accept mission" }));
   expect(rpc).toHaveBeenCalledWith("accept_sos_mission", { p_reference: "case-1" });
-  expect(await within(sheet).findByRole("heading", { name: "Route to Citizen" })).toBeVisible();
-  expect(within(sheet).queryByRole("link", { name: /navigate to citizen/i })).toBeNull();
+  expect(await within(sheet).findByRole("heading", { name: "Route to submitted SOS location" })).toBeVisible();
+  expect(within(sheet).getByRole("link", { name: /open in google maps/i }))
+    .toHaveAttribute("href", expect.stringContaining("destination=3.04%2C101.58"));
   expect(within(sheet).getByRole("button", { name: "Mark on the way" })).toBeVisible();
   expect(within(sheet).getByRole('region', {name: 'Assigned communication'})).toHaveAttribute('data-reference','case-1');
 });
@@ -166,7 +167,7 @@ it('loads an older selected mission independently of the latest 100 missions', a
   render(<MemoryRouter initialEntries={['/volunteer/missions?tab=active&case=older']}><LiveMissions /></MemoryRouter>);
   const sheet = await screen.findByRole('dialog', { name: 'Older assigned rescue' });
   expect(within(sheet).getByRole('button', { name: 'Mark on the way' })).toBeVisible();
-  expect(within(sheet).getByRole('heading', { name: 'Route to Citizen' })).toBeVisible();
+  expect(within(sheet).getByRole('heading', { name: 'Route to submitted SOS location' })).toBeVisible();
   expect(rpc).toHaveBeenCalledWith('volunteer_sos_missions', { p_reference: 'older' });
 });
 
