@@ -120,8 +120,8 @@ Existing files: `supabase/functions/location-forecast/index.ts`, `rainAdvisories
 - [x] Complete local controlled flow: Admin publish -> shared readings -> Home risk -> one Alerts event -> sender mock acknowledgement, plus forecast event.
 - [x] Run focused unit/DB/sender/UI checks and both app builds. Review normal routes and phone-width interaction; distinguish mocked transport from actual OS delivery.
 - [x] Update `docs/RESCUE_FLOW_CHECKLIST.md` with implemented/verified/pending status, commit hashes and controlled records retained.
-- [ ] Present exact migrations/Edge functions/Firebase site deployment scope for owner approval. Do not apply unrelated pending migrations or change paid budgets.
-- [ ] After approval, deploy exact reviewed artifacts, read back migration/source versions, and verify hosted normal entry points.
+- [x] Present exact migrations/Edge functions/Firebase site deployment scope for owner approval. Do not apply unrelated pending migrations or change paid budgets.
+- [x] After approval, deploy exact reviewed artifacts, read back migration/source versions, and verify hosted normal entry points.
 - [ ] With owner-controlled permissions, verify Windows browser and installed iOS PWA receipt, foreground and closed-app scenarios. Report real measured results without guaranteeing delivery timing.
 
 ## Definition of done
@@ -140,3 +140,5 @@ Implementation evidence16December: owner approved risk table through checklist i
 - New kinds flood_risk/rain_forecast use saved selected-town preferences. Browserpush requires existing registereddevice+permission; current risk and forecast remain viewable in Alerts without OS permission. No new GPS persistence.
 - Forecast trigger uses existing forecast cache writes, including existing four-town refresh path and normal on-demand reads. No schedule was activated or government collection expanded. Coverage when the app is closed depends on the existing hosted refresh setup and remains a deployment verification item.
 - All commits local on codex/flood-risk-forecast; no merge, push or deployment in this increment.
+
+Hosted activation17December: required2migrations/sender/Firebase deployed. Normal signed-in Admin publication and phone-width Home verified using genuine source data; current riskunavailable/zeroalerts correct duefreshness. Physical positivepush pending. Owner declinedcollector update; newUSJ normalUIimport validator remains67-gauge. Details: docs/reports/2026-12-17-flood-risk-hosted-deployment.md.
