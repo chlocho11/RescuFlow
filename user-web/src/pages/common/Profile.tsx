@@ -1,8 +1,10 @@
+// UI component for Profile.
 import { useState } from "react";
-import { useLocation,useNavigate } from "react-router";
-import { useScenario,useSession } from "../../app/context";
+import { useLocation, useNavigate } from "react-router";
+import { useScenario, useSession } from "../../app/context";
 import { MobilePage } from "../../app/layouts/MobilePage";
 
+// Handles Profile for this feature.
 export function Profile({ volunteer = false }: { volunteer?: boolean }) {
   const s = useScenario();
   const { run } = useSession();
@@ -12,8 +14,16 @@ export function Profile({ volunteer = false }: { volunteer?: boolean }) {
   const navigate = useNavigate();
   const returnTo = new URLSearchParams(useLocation().search).get("returnTo");
   return (
-    <MobilePage title="Your profile" back={volunteer?"/volunteer/more":"/"} backLabel={volunteer?"More":"Home"}>
-      <div className="ios-profile-identity"><span>{profile.name.slice(0,1) || "?"}</span><h2>{profile.name || "Your account"}</h2><p>{volunteer?"Volunteer":"Citizen"}</p></div>
+    <MobilePage
+      title="Your profile"
+      back={volunteer ? "/volunteer/more" : "/"}
+      backLabel={volunteer ? "More" : "Home"}
+    >
+      <div className="ios-profile-identity">
+        <span>{profile.name.slice(0, 1) || "?"}</span>
+        <h2>{profile.name || "Your account"}</h2>
+        <p>{volunteer ? "Volunteer" : "Citizen"}</p>
+      </div>
       <form
         className="ios-profile-form"
         onSubmit={async (e) => {
@@ -41,7 +51,9 @@ export function Profile({ volunteer = false }: { volunteer?: boolean }) {
           Authenticated phone
           <input value={profile.phone} readOnly />
         </label>
-        <p className="ios-footer-copy">Phone changes require a separate verified flow in the final system.</p>
+        <p className="ios-footer-copy">
+          Phone changes require a separate verified flow in the final system.
+        </p>
         {volunteer && (
           <label>
             Contact email

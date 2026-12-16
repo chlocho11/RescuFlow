@@ -1,11 +1,6 @@
-import {
-Crosshair,
-MapPin,
-Minus,
-Plus,
-Radio,
-} from "lucide-react";
-import { useEffect,useState } from "react";
+// UI component for Map View.
+import { Crosshair, MapPin, Minus, Plus, Radio } from "lucide-react";
+import { useEffect, useState } from "react";
 import { navigationOrigin } from "../../app/navigation";
 import { Link, useLocation } from "react-router";
 import type { MapItem } from "../../../../dev-mocks/awareness";
@@ -17,20 +12,21 @@ import { Badge } from "../ui";
 import { GoogleBasemap } from "./GoogleBasemap";
 import { CitizenMap } from "./CitizenMap";
 
-
-
-
-
-
-
-
-
-
-
-export function MapView(props: { role?: Role; compact?: boolean; missionId?: string }) {
-  if ((!props.role || props.role === "citizen" || props.role === "volunteer") && !props.compact && !props.missionId) return <CitizenMap />;
+// Handles Map View for this feature.
+export function MapView(props: {
+  role?: Role;
+  compact?: boolean;
+  missionId?: string;
+}) {
+  if (
+    (!props.role || props.role === "citizen" || props.role === "volunteer") &&
+    !props.compact &&
+    !props.missionId
+  )
+    return <CitizenMap />;
   return <OperationalMapView {...props} />;
 }
+// Handles Operational Map View for this feature.
 function OperationalMapView({
   role = "citizen",
   compact = false,
@@ -150,6 +146,7 @@ function OperationalMapView({
           (item) => layer === "All layers" || item.kind === layer,
         );
   const item = items.find((item) => item.id === selected);
+  // Handles locate for this feature.
   function locate() {
     if (!navigator.geolocation) {
       setLocation("Location unavailable. Choose a Selangor area instead.");
@@ -159,7 +156,10 @@ function OperationalMapView({
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setLocating(false);
-        setCenter({ lat: position.coords.latitude, lng: position.coords.longitude });
+        setCenter({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
         setLocation(
           `Position received · Accuracy ±${Math.round(position.coords.accuracy)} m. Map centred on this reading; sample markers remain illustrative.`,
         );
@@ -179,8 +179,17 @@ function OperationalMapView({
     <div
       className={`rf-map ${compact ? "compact" : ""} ${role === "admin" ? "rf-admin-map" : !compact ? "rf-ios-map" : ""}`}
     >
-      <div className="rf-map-surface" role="region" aria-label="Interactive Selangor map">
-        <GoogleBasemap items={items} onSelect={setSelected} zoom={zoom} center={center} />
+      <div
+        className="rf-map-surface"
+        role="region"
+        aria-label="Interactive Selangor map"
+      >
+        <GoogleBasemap
+          items={items}
+          onSelect={setSelected}
+          zoom={zoom}
+          center={center}
+        />
       </div>
       {!compact && (
         <div className="rf-map-toolbar">
@@ -260,7 +269,12 @@ function OperationalMapView({
           </button>
         </div>
       )}
-      {!compact && role !== "admin" && !item && !list && <button className="ios-map-overview" onClick={()=>setList(true)}><strong>{mode === "Cases" ? "Rescue cases" : "Flood map"}</strong><span>{items.length} sample items in this view</span></button>}
+      {!compact && role !== "admin" && !item && !list && (
+        <button className="ios-map-overview" onClick={() => setList(true)}>
+          <strong>{mode === "Cases" ? "Rescue cases" : "Flood map"}</strong>
+          <span>{items.length} sample items in this view</span>
+        </button>
+      )}
       {list && (
         <div className="rf-map-list">
           <h2>Visible map items</h2>
@@ -295,7 +309,8 @@ function OperationalMapView({
           {item.requestId ? (
             role !== "citizen" && (
               <Link
-                className="rf-button primary" state={navigationOrigin(routeLocation)}
+                className="rf-button primary"
+                state={navigationOrigin(routeLocation)}
                 to={
                   role === "admin"
                     ? `/sos/${item.requestId}`

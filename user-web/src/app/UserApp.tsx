@@ -1,4 +1,5 @@
-import { Link, Navigate,Route,Routes } from "react-router";
+// UI component for User App.
+import { Link, Navigate, Route, Routes } from "react-router";
 import { lazy, Suspense } from "react";
 import { MapView } from "../components/maps/MapView";
 import { Empty } from "../components/ui";
@@ -16,7 +17,10 @@ import { EmergencyAlarm } from "../pages/common/EmergencyAlarm";
 import { Contacts } from "../pages/common/Contacts";
 import { Preparedness } from "../pages/common/Preparedness";
 import { Settings } from "../pages/common/Settings";
-import { LegacyMissionRedirect, LiveMissions } from "../pages/volunteer/LiveMissions";
+import {
+  LegacyMissionRedirect,
+  LiveMissions,
+} from "../pages/volunteer/LiveMissions";
 import { VolunteerHome } from "../pages/volunteer/VolunteerHome";
 import { VolunteerMap } from "../pages/volunteer/VolunteerMap";
 import { HomeGuide } from "../features/guides/HomeGuide";
@@ -25,48 +29,109 @@ import { Protected } from "./Protected";
 import { GoogleProvider } from "./GoogleProvider";
 import { UserShell } from "./layouts/UserShell";
 
-const SosForm = lazy(() => import("../pages/citizen/SosForm").then(module => ({ default: module.SosForm })));
-const AccountPage = lazy(() => import("../pages/auth/Account").then(module => ({ default: module.Account })));
+const SosForm = lazy(() =>
+  import("../pages/citizen/SosForm").then((module) => ({
+    default: module.SosForm,
+  })),
+);
+const AccountPage = lazy(() =>
+  import("../pages/auth/Account").then((module) => ({
+    default: module.Account,
+  })),
+);
+// Handles Account for this feature.
 function Account({ volunteer = false }: { volunteer?: boolean }) {
-  return <Suspense fallback={<LocationLoading>Loading registration…</LocationLoading>}><AccountPage volunteer={volunteer} /></Suspense>;
+  return (
+    <Suspense
+      fallback={<LocationLoading>Loading registration…</LocationLoading>}
+    >
+      <AccountPage volunteer={volunteer} />
+    </Suspense>
+  );
 }
-const Track = lazy(() => import("../pages/citizen/Track").then(module => ({ default: module.Track })));
-const DevelopmentPreview = import.meta.env.DEV ? lazy(() => import("../dev/DevelopmentPreview")) : null;
-
-const PhoneAuthTest = import.meta.env.DEV
-  ? lazy(() => import("../pages/auth/PhoneAuthTest").then((module) => ({ default: module.PhoneAuthTest })))
+const Track = lazy(() =>
+  import("../pages/citizen/Track").then((module) => ({
+    default: module.Track,
+  })),
+);
+const DevelopmentPreview = import.meta.env.DEV
+  ? lazy(() => import("../dev/DevelopmentPreview"))
   : null;
 
+const PhoneAuthTest = import.meta.env.DEV
+  ? lazy(() =>
+      import("../pages/auth/PhoneAuthTest").then((module) => ({
+        default: module.PhoneAuthTest,
+      })),
+    )
+  : null;
 
-
-
-
-
-
-
-
-
-
-
+// Handles Guided Home for this feature.
 
 function GuidedHome({ volunteer = false }: { volunteer?: boolean }) {
   const { session, authReady } = useSession();
-  const role = volunteer ? "volunteer" : session?.role === "citizen" ? "citizen" : "guest";
-  const guide = authReady !== false && <HomeGuide key={role + (session?.uid ?? "")} role={role} uid={session?.uid} />;
-  return <>
-    {!volunteer && session?.role === "volunteer" && <section className="application-home-link"><Link to="/volunteer/application-status">View Volunteer application status</Link></section>}
-    {volunteer ? <>{guide}<VolunteerHome /></> : <><CitizenHome />{guide}</>}
-  </>;
+  const role = volunteer
+    ? "volunteer"
+    : session?.role === "citizen"
+      ? "citizen"
+      : "guest";
+  const guide = authReady !== false && (
+    <HomeGuide
+      key={role + (session?.uid ?? "")}
+      role={role}
+      uid={session?.uid}
+    />
+  );
+  return (
+    <>
+      {!volunteer && session?.role === "volunteer" && (
+        <section className="application-home-link">
+          <Link to="/volunteer/application-status">
+            View Volunteer application status
+          </Link>
+        </section>
+      )}
+      {volunteer ? (
+        <>
+          {guide}
+          <VolunteerHome />
+        </>
+      ) : (
+        <>
+          <CitizenHome />
+          {guide}
+        </>
+      )}
+    </>
+  );
 }
 
 export default function UserApp() {
   return (
     <GoogleProvider>
       <Routes>
-        {DevelopmentPreview && <Route path="/dev/preview/:screen?" element={<Suspense fallback={<p role="status">Loading preview…</p>}><DevelopmentPreview /></Suspense>} />}
-        {PhoneAuthTest && <Route path="/dev/phone-auth" element={
-          <Suspense fallback={<p role="status">Loading authentication test…</p>}><PhoneAuthTest /></Suspense>
-        } />}
+        {DevelopmentPreview && (
+          <Route
+            path="/dev/preview/:screen?"
+            element={
+              <Suspense fallback={<p role="status">Loading preview…</p>}>
+                <DevelopmentPreview />
+              </Suspense>
+            }
+          />
+        )}
+        {PhoneAuthTest && (
+          <Route
+            path="/dev/phone-auth"
+            element={
+              <Suspense
+                fallback={<p role="status">Loading authentication test…</p>}
+              >
+                <PhoneAuthTest />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="access" element={<ChooseRole />} />
         <Route path="login" element={<Auth />} />
         <Route path="signup" element={<Auth key="signup" />} />
@@ -74,11 +139,26 @@ export default function UserApp() {
         <Route path="account" element={<Account key="citizen-onboarding" />} />
         <Route path="profile" element={<Account key="citizen-onboarding" />} />
         <Route path="volunteer/login" element={<Auth volunteer />} />
-        <Route path="volunteer/signup" element={<Auth key="volunteer-signup" volunteer />} />
-        <Route path="volunteer/reset-password" element={<Auth key="volunteer-reset" volunteer />} />
-        <Route path="volunteer/account" element={<Account key="volunteer-onboarding" volunteer />} />
-        <Route path="volunteer/profile" element={<Account key="volunteer-onboarding" volunteer />} />
-        <Route path="volunteer/apply" element={<Account key="volunteer-onboarding" volunteer />} />
+        <Route
+          path="volunteer/signup"
+          element={<Auth key="volunteer-signup" volunteer />}
+        />
+        <Route
+          path="volunteer/reset-password"
+          element={<Auth key="volunteer-reset" volunteer />}
+        />
+        <Route
+          path="volunteer/account"
+          element={<Account key="volunteer-onboarding" volunteer />}
+        />
+        <Route
+          path="volunteer/profile"
+          element={<Account key="volunteer-onboarding" volunteer />}
+        />
+        <Route
+          path="volunteer/apply"
+          element={<Account key="volunteer-onboarding" volunteer />}
+        />
         <Route element={<UserShell />}>
           <Route index element={<GuidedHome />} />
           <Route path="map" element={<MapView />} />
@@ -90,8 +170,30 @@ export default function UserApp() {
           <Route path="about" element={<About />} />
           <Route path="settings" element={<Settings />} />
           <Route element={<Protected />}>
-            <Route path="sos" element={<Suspense fallback={<LocationLoading>Loading request form…</LocationLoading>}><SosForm /></Suspense>} />
-            <Route path="track" element={<Suspense fallback={<LocationLoading>Loading requests…</LocationLoading>}><Track /></Suspense>} />
+            <Route
+              path="sos"
+              element={
+                <Suspense
+                  fallback={
+                    <LocationLoading>Loading request form…</LocationLoading>
+                  }
+                >
+                  <SosForm />
+                </Suspense>
+              }
+            />
+            <Route
+              path="track"
+              element={
+                <Suspense
+                  fallback={
+                    <LocationLoading>Loading requests…</LocationLoading>
+                  }
+                >
+                  <Track />
+                </Suspense>
+              }
+            />
             <Route path="requests/:id" element={<RequestDetail />} />
             <Route path="requests/:id/received" element={<Received />} />
             <Route path="chat/:id" element={<Chat />} />
@@ -110,12 +212,18 @@ export default function UserApp() {
           <Route element={<Protected volunteer operational />}>
             <Route path="application-status" element={<Account volunteer />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="more" element={<Navigate to="/volunteer/settings" replace />} />
+            <Route
+              path="more"
+              element={<Navigate to="/volunteer/settings" replace />}
+            />
             <Route path="home" element={<GuidedHome volunteer />} />
             <Route path="missions" element={<LiveMissions />} />
             <Route path="missions/:id" element={<LegacyMissionRedirect />} />
             <Route path="map" element={<VolunteerMap />} />
-            <Route path="activity" element={<LegacyMissionRedirect activity />} />
+            <Route
+              path="activity"
+              element={<LegacyMissionRedirect activity />}
+            />
             <Route path="chat/:id" element={<Chat role="volunteer" />} />
           </Route>
         </Route>
