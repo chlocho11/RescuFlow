@@ -15,7 +15,7 @@ it("keeps every station, preserves zero and missing values, and shows actual obs
     { gaugeId: "0232961WL", historyKey: "27233", levelM: null, observedAt: "2026-11-20T01:45:00Z", retrievedAt: "2026-11-20T02:00:00Z", sourceStatus: "read" },
   ] }));
   const result = await loadSelangorWaterLevels(new AbortController().signal);
-  expect(result.records).toHaveLength(67);
+  expect(result.records).toHaveLength(68);
   const zero = result.records.find(row => row.id === "jps-DESAKEMUNING")!;
   expect(zero.waterLevel?.levelM).toBe(0);
   expect(zero.meta).toMatch(/JPS · Last observed .*20 Nov 2026/);
@@ -35,8 +35,16 @@ it("does not colour an old reading green even with station thresholds", async ()
 it("returns unavailable station entries when the manual file cannot load", async () => {
   vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
   const result = await loadSelangorWaterLevels(new AbortController().signal);
-  expect(result.records).toHaveLength(67);
+  expect(result.records).toHaveLength(68);
   expect(result.records.every(row => row.waterLevel?.levelM === null)).toBe(true);
   expect(result.riverUnavailable).toBe(true);
 });
 
+
+it('includes the verified USJ gauge without inventing a reading or an external gauge ID',async()=>{
+ vi.stubGlobal('fetch',async()=>Response.json({schemaVersion:1,stations:[]}));
+ const result=await loadSelangorWaterLevels(new AbortController().signal);
+ const usj=result.records.find(r=>r.id==='jps-27877')!;
+ expect(usj.title).toBe('Sg. Klang di USJ 1 (F2)');expect(usj.waterLevel?.levelM).toBeNull();
+ expect(usj.fields).toContainEqual({label:'History key',value:'27877'});
+});

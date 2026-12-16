@@ -601,5 +601,14 @@
     "lat": 2.855777,
     "lng": 101.681416,
     "sourceUrl": "https://publicinfobanjir.water.gov.my/wl-graph/?stationid=2816041_&lang=en"
+  },
+  {
+    "gaugeId": null,
+    "historyKey": "27877",
+    "name": "Sg. Klang di USJ 1 (F2)",
+    "district": "Petaling",
+    "lat": 3.050118,
+    "lng": 101.608569,
+    "sourceUrl": "https://publicinfobanjir.water.gov.my/wl-graph/?stationid=27877&lang=en"
   }
 ]

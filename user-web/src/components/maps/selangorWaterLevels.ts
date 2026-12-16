@@ -54,7 +54,7 @@ export async function loadSelangorWaterLevels(signal: AbortSignal): Promise<Citi
         waterLevel: { levelM, observedAt, thresholds: validThresholds(row?.thresholds), retrievedAt: row && validTime(row.retrievedAt) ? row.retrievedAt : null,
           district: station.district, condition: row ? waterLevelCondition({ ...row, levelM, observedAt }) : "unknown" },
         fields: [{ label: "Level", value }, { label: "District", value: station.district },
-          { label: "River gauge ID", value: station.gaugeId }, { label: "Source", value: "JPS Public Infobanjir" }],
+          { label: station.gaugeId ? "River gauge ID" : "History key", value: station.gaugeId ?? station.historyKey }, { label: "Source", value: "JPS Public Infobanjir" }],
       };
     }).sort((a, b) => a.title.localeCompare(b.title, "en-MY")),
   };

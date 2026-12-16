@@ -78,11 +78,11 @@ Highest rainfall: latest valid reading per member station, deduplicate by statio
 
 Files to inspect/reuse: `supabase/functions/_shared/homeAreas.ts`, JPS catalogue JSONs under `user-web/src/components/maps/`, `nearbyStationReadings.ts`, existing published monitoring/notification SQL.
 
-- [ ] Produce reviewable Subang Jaya rainfall and river gauge membership with reasons; explicitly check Puchong exclusions. Do not expand to other towns using guessed mappings.
-- [ ] Approve the deterministic table and representative water gauge selection. Decide explicit behaviour for towns without reviewed coverage.
-- [ ] Define shared result: area, level, ruleVersion, inputFingerprint, triggerGaugeIds, reasonCode, observedAt/validUntil, originKind=townCentre, origin coordinates, optional distanceKm, coverage flags. Underlying gauge/source metadata stays accessible.
-- [ ] Define server-side access and public-safe payload; no Citizen contact/IC/SOS location in risk inputs or pushes.
-- [ ] Verify representative samples, boundary exclusions, missing gauges and source coordinate conflicts. Commit the verified coverage/contract increment.
+- [x] Produce reviewable Subang Jaya rainfall and river gauge membership with reasons; explicitly check Puchong exclusions. Do not expand to other towns using guessed mappings.
+- [x] Approve the deterministic table and representative water gauge selection. Decide explicit behaviour for towns without reviewed coverage.
+- [x] Define shared result: area, level, ruleVersion, inputFingerprint, triggerGaugeIds, reasonCode, observedAt/validUntil, originKind=townCentre, origin coordinates, optional distanceKm, coverage flags. Underlying gauge/source metadata stays accessible.
+- [x] Define server-side access and public-safe payload; no Citizen contact/IC/SOS location in risk inputs or pushes.
+- [x] Verify representative samples, boundary exclusions, missing gauges and source coordinate conflicts. Commit the verified coverage/contract increment.
 
 ### 2. Implement shared calculation and Home
 
@@ -129,3 +129,5 @@ Existing files: `supabase/functions/location-forecast/index.ts`, `rainAdvisories
 The same supported input gives the same Home risk and notification level; Subang does not silently include Puchong; distances vary with the trigger; no fabricated radius/countdown; valid fresh forecasts show probability and MYT window; unchanged data stays quiet; source branding is absent from notification copy; missing evidence is visible; implementation, hosted activation and actual-device delivery each have separate evidence.
 
 Planning-only update on 16 December 2026. All implementation boxes remain unchecked.
+
+Implementation evidence16December: owner approved risk table through checklist implementation request. Coverage3rain/1water verified against catalogue and official metadata; no captured readings saved. Tests: coverage1, water loader8, source/validation25 passed. See reports/2026-12-16-subang-gauge-coverage.md. Unsupported risk areas return unavailable; main Home measurement behaviour outside reviewed area is retained.
