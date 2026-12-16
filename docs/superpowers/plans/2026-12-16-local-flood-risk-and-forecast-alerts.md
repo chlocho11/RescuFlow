@@ -46,7 +46,7 @@ Calculate distance to the nearest trigger at the highest risk level, using stati
 
 The 10 km notification filter is existing behaviour, not a new final boundary. Replace the new risk calculation's eligibility with reviewed area membership; retain any defensive maximum only as an explicit configurable rule with a stated reason, not as displayed flood extent. Keep legacy station/PPS notification policies separate unless deliberately superseded to avoid duplicated alerts.
 
-### Proposed deterministic table — approve before implementing
+### Approved deterministic table — owner implementation instruction,16December
 
 | Result | Rule |
 | --- | --- |
@@ -88,38 +88,38 @@ Files to inspect/reuse: `supabase/functions/_shared/homeAreas.ts`, JPS catalogue
 
 Existing files: `nearbyStationReadings.ts`, `NearbyTownReadings.tsx`, `pages/common/FloodHome.tsx`, `CitizenHome.css`. Proposed feature module: `user-web/src/features/flood-risk/`, with shared pure contracts/calculation at the existing trusted/shared boundary rather than duplicate independent formulas.
 
-- [ ] Add meaningful failing tests for maximum rainfall, legitimate zero, missing/stale/future data, different station thresholds, mismatched datums, ties, partial evidence, mixed severities and dynamic distance.
-- [ ] Implement rules once, retain input provenance and expiry, and make trusted/browser results agree through shared fixtures.
-- [ ] Replace arbitrary Home nearest-rain selection with approved area maximum; retain selected town label and exact station Map destination.
-- [ ] Add the reusable risk card above Quick access for Guest, Citizen and Volunteer with existing typography, colour tokens and reduced-motion support.
-- [ ] Verify at 320/375px, text zoom, keyboard, touch, all levels and unavailable/loading states; no horizontal overflow. Commit only verified work.
+- [x] Add meaningful failing tests for maximum rainfall, legitimate zero, missing/stale/future data, different station thresholds, mismatched datums, ties, partial evidence, mixed severities and dynamic distance.
+- [x] Implement rules once, retain input provenance and expiry, and make trusted/browser results agree through shared fixtures.
+- [x] Replace arbitrary Home nearest-rain selection with approved area maximum; retain selected town label and exact station Map destination.
+- [x] Add the reusable risk card above Quick access for Guest, Citizen and Volunteer with existing typography, colour tokens and reduced-motion support.
+- [x] Verify at 320/375px, text zoom, keyboard, touch, all levels and unavailable/loading states; no horizontal overflow. Commit only verified work.
 
 ### 3. Persist risk transitions and queue push
 
 Existing integration: `supabase/functions/monitoring-admin/`, `supabase/migrations/202612090001_monitoring_alert_grouping.sql`, notification events/outbox and `supabase/functions/citizen-push/appPush.ts`.
 
-- [ ] Add one narrowly scoped migration after checking current migration order, with private calculation/audit state and restrictive grants.
-- [ ] Recompute after an approved Admin publication and relevant warning refresh; define expiry/reassessment from saved data without introducing recurring government collection.
-- [ ] Persist per-area risk episodes and recipient presentation receipts. Moderate escalation -> Warning notification; High escalation -> Danger immediately. First eligible result grouped once, unchanged quiet, Warning repeat cooldown60min, recovery quiet.
-- [ ] Avoid risk plus station-alert double push for the same input change; retain station detail in feed/Map. Do not suppress unrelated official weather/chat/SOS/PPS alerts.
-- [ ] Recheck risk level, freshness, area preference, role, consent and actual origin/distance before delivery; atomic publication and idempotency across concurrency/retry.
-- [ ] Verify local DB/RLS/outbox/sender integration, changed preferences, two devices, stale inputs, same publication, escalation and delivery failure. Commit.
+- [x] Add one narrowly scoped migration after checking current migration order, with private calculation/audit state and restrictive grants.
+- [x] Recompute after an approved Admin publication and relevant warning refresh; define expiry/reassessment from saved data without introducing recurring government collection.
+- [x] Persist per-area risk episodes and recipient presentation receipts. Moderate escalation -> Warning notification; High escalation -> Danger immediately. First eligible result grouped once, unchanged quiet, Warning repeat cooldown60min, recovery quiet.
+- [x] Avoid risk plus station-alert double push for the same input change; retain station detail in feed/Map. Do not suppress unrelated official weather/chat/SOS/PPS alerts.
+- [x] Recheck risk level, freshness, area preference, role, consent and actual origin/distance before delivery; atomic publication and idempotency across concurrency/retry.
+- [x] Verify local DB/RLS/outbox/sender integration, changed preferences, two devices, stale inputs, same publication, escalation and delivery failure. Commit.
 
 ### 4. Add forecast browser push
 
 Existing files: `supabase/functions/location-forecast/index.ts`, `rainAdvisories.ts`, `user-web/src/pages/citizen/RainAdvisories.tsx`, shared notifications and `citizen-push` sender.
 
-- [ ] Reuse existing >=80% / next-two-hours qualifying windows; record grouped window ID, probability, validity and forecast fetchedAt.
-- [ ] Create recipient events only from confirmed fresh cache results; decide explicitly what authorised cache-refresh mechanism covers closed-app towns (no silent always-running coverage promise).
-- [ ] Extend trusted job kind/payload/parser/router and sender with concise probability and MYT window copy, no source brand.
-- [ ] Deduplicate same overlapping period across cache refreshes; no push solely because probability changes85->88 within one episode; stale, cancelled or expired forecast suppressed at dispatch.
-- [ ] Verify thresholds79/80/100, time boundaries, adjacent/separate hours, midnight MYT, cache failures, area switches, disabled push and role isolation. Commit.
+- [x] Reuse existing >=80% / next-two-hours qualifying windows; record grouped window ID, probability, validity and forecast fetchedAt.
+- [x] Create recipient events only from confirmed fresh cache results; decide explicitly what authorised cache-refresh mechanism covers closed-app towns (no silent always-running coverage promise).
+- [x] Extend trusted job kind/payload/parser/router and sender with concise probability and MYT window copy, no source brand.
+- [x] Deduplicate same overlapping period across cache refreshes; no push solely because probability changes85->88 within one episode; stale, cancelled or expired forecast suppressed at dispatch.
+- [x] Verify thresholds79/80/100, time boundaries, adjacent/separate hours, midnight MYT, cache failures, area switches, disabled push and role isolation. Commit.
 
 ### 5. Integrated verification and separate activation approval
 
-- [ ] Complete local controlled flow: Admin publish -> shared readings -> Home risk -> one Alerts event -> sender mock acknowledgement, plus forecast event.
-- [ ] Run focused unit/DB/sender/UI checks and both app builds. Review normal routes and phone-width interaction; distinguish mocked transport from actual OS delivery.
-- [ ] Update `docs/RESCUE_FLOW_CHECKLIST.md` with implemented/verified/pending status, commit hashes and controlled records retained.
+- [x] Complete local controlled flow: Admin publish -> shared readings -> Home risk -> one Alerts event -> sender mock acknowledgement, plus forecast event.
+- [x] Run focused unit/DB/sender/UI checks and both app builds. Review normal routes and phone-width interaction; distinguish mocked transport from actual OS delivery.
+- [x] Update `docs/RESCUE_FLOW_CHECKLIST.md` with implemented/verified/pending status, commit hashes and controlled records retained.
 - [ ] Present exact migrations/Edge functions/Firebase site deployment scope for owner approval. Do not apply unrelated pending migrations or change paid budgets.
 - [ ] After approval, deploy exact reviewed artifacts, read back migration/source versions, and verify hosted normal entry points.
 - [ ] With owner-controlled permissions, verify Windows browser and installed iOS PWA receipt, foreground and closed-app scenarios. Report real measured results without guaranteeing delivery timing.
@@ -128,6 +128,15 @@ Existing files: `supabase/functions/location-forecast/index.ts`, `rainAdvisories
 
 The same supported input gives the same Home risk and notification level; Subang does not silently include Puchong; distances vary with the trigger; no fabricated radius/countdown; valid fresh forecasts show probability and MYT window; unchanged data stays quiet; source branding is absent from notification copy; missing evidence is visible; implementation, hosted activation and actual-device delivery each have separate evidence.
 
-Planning-only update on 16 December 2026. All implementation boxes remain unchecked.
+Local implementation completed16December2026. Hosted activation and actual-device push checks intentionally remain unchecked. See docs/reports/2026-12-16-local-flood-risk-implementation.md for evidence and limitations.
 
 Implementation evidence16December: owner approved risk table through checklist implementation request. Coverage3rain/1water verified against catalogue and official metadata; no captured readings saved. Tests: coverage1, water loader8, source/validation25 passed. See reports/2026-12-16-subang-gauge-coverage.md. Unsupported risk areas return unavailable; main Home measurement behaviour outside reviewed area is retained.
+
+
+## Implementation rulings and local completion
+
+- Canonical calculation is one trusted SQL function, consumed through a read-only public-safe RPC. The browser validates/displays its result; it does not duplicate the risk formula. SQL result is exercised through the real Home parser in the controlled Admin-publication harness.
+- Verified missing USJ F2 water gauge was added with a null external gauge ID and known chartkey27877, not a fabricated identifier. Existing public payload validator now accepts null only for that verified key; missing IDs and unrelated null IDs remain rejected. No source reading was saved as current.
+- New kinds flood_risk/rain_forecast use saved selected-town preferences. Browserpush requires existing registereddevice+permission; current risk and forecast remain viewable in Alerts without OS permission. No new GPS persistence.
+- Forecast trigger uses existing forecast cache writes, including existing four-town refresh path and normal on-demand reads. No schedule was activated or government collection expanded. Coverage when the app is closed depends on the existing hosted refresh setup and remains a deployment verification item.
+- All commits local on codex/flood-risk-forecast; no merge, push or deployment in this increment.
