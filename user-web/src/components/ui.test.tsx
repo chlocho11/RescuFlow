@@ -1,11 +1,8 @@
-import { render,screen,within } from "@testing-library/react";
-import { describe,expect,it } from "vitest";
-import { seed,transition } from "../../../dev-mocks/scenario";
+// Tests for ui.
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { seed, transition } from "../../../dev-mocks/scenario";
 import { Timeline } from "./ui";
-
-
-
-
 
 describe("rescue progress presentation", () => {
   it("distinguishes the recorded current stage from future stages without inventing timestamps", () => {
