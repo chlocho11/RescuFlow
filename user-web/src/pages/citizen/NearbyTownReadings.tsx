@@ -11,6 +11,7 @@ import { notificationTime } from './notificationData';
 import { loadOfficialWarningCache } from './officialWeatherWarnings';
 import { nearbyWeatherWarnings } from './nearbyWeatherWarnings';
 import './NearbyTownReadings.css';
+import {selectLocalAreaReadings} from './localAreaReadings';
 import { monitoringUpdatedEvent } from '../../components/data/monitoringRefresh';
 
 function retainObservations(records: CitizenMapRecord[], previous: CitizenMapRecord[] = []) {
@@ -100,6 +101,8 @@ function useTownData(area: HomeArea, enabled: boolean, withWarnings: boolean) {
 export function useTownObservations(area: HomeArea, enabled: boolean): TownObservations | undefined {
   const {current,clock} = useTownData(area, enabled, false);
   if (!enabled || !current) return undefined;
+  const local = selectLocalAreaReadings(current.records, area, clock);
+  if (local.reviewed) return {area, now:clock, rainfall:local.rainfall, river:local.river};
   const readings = lastKnownTownReadings(current.records, area, clock);
   function nearest(kind: "rainfall" | "station") {
     return preferredTownObservation(readings, kind, area, clock);

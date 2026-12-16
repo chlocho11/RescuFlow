@@ -78,7 +78,7 @@ export async function collectStations(stations, { fetcher = fetch, now = Date.no
 async function main() {
   if (process.argv.length > 2) throw new Error('No arguments supported. Run once from the repository root: node scripts/jps-selangor-manual.mjs');
   const catalogue = JSON.parse(await readFile(catalogueUrl, 'utf8'));
-  if (catalogue.length !== 67 || new Set(catalogue.map(station => station.historyKey)).size !== 67) throw new Error('Verified catalogue is invalid');
+  if (catalogue.length !== 68 || new Set(catalogue.map(station => station.historyKey)).size !== 68) throw new Error('Verified catalogue is invalid');
   const result = await collectStations(catalogue, { onStation: (row, station) => {
     console.log(`${station.district} | ${station.name} | ${row.observedAt ?? 'Unavailable'} | ${row.levelM ?? 'Unavailable'} m${row.reason ? ` | ${row.reason}` : ''}`);
   } });

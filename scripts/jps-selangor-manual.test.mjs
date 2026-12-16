@@ -58,10 +58,10 @@ test('partial source failures preserve all station identities with null readings
   assert.equal(result.stations[1].levelM, null);
 });
 
-test('catalogue covers all 67 verified history keys with district and coordinates', async () => {
+test('catalogue covers all 68 verified history keys with district and coordinates', async () => {
   const catalogue = JSON.parse(await readFile(new URL('../user-web/src/components/maps/selangorJpsStations.json', import.meta.url), 'utf8'));
-  assert.equal(catalogue.length, 67);
-  assert.equal(new Set(catalogue.map(station => station.historyKey)).size, 67);
+  assert.equal(catalogue.length, 68);
+  assert.equal(new Set(catalogue.map(station => station.historyKey)).size, 68);
   assert.equal(new Set(catalogue.map(station => station.district)).size, 9);
   assert.ok(catalogue.every(station => station.lat > 2 && station.lat < 4 && station.lng > 100 && station.lng < 103));
 });
