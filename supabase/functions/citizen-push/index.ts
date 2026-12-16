@@ -90,8 +90,11 @@ Deno.serve(async request => {
           if (error) throw new Error("Shared notification device unavailable");
           return data;
         },
-        current: async id => {
-          const { data, error } = await db.rpc("app_notification_push_is_current", { p_id: id });
+        current: async (id, expectedJob) => {
+          const expected = expectedJob as {kind?: string; details?: unknown; expires_at?: string};
+          const localWeather = expected.kind === 'flood_risk' || expected.kind === 'rain_forecast';
+          const { data, error } = await db.rpc(localWeather ? "app_notification_push_payload_is_current" : "app_notification_push_is_current",
+            localWeather ? {p_id:id,p_details:expected.details,p_expires_at:expected.expires_at} : {p_id:id});
           if (error) throw new Error("Shared notification eligibility unavailable");
           return data === true;
         },

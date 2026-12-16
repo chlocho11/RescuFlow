@@ -181,3 +181,26 @@ test('grouped PPS50 stays in app while80 and100 use aggregated capacity counts',
  const result=buildAppPush(job({kind:'pps',reference:null,area:'Klang',severity:'danger',details}),now);assert.match(result.payload.body,/1 full/);assert.match(result.payload.body,/2 at 80%/);
  const only50={...details,capacity50Count:1,capacity80Count:0,capacity100Count:0,warningCount:0,dangerCount:0,totalCount:1,pushEligible:false};assert.equal(buildAppPush(job({kind:'pps',reference:null,area:'Klang',details:only50}),now),null);
 });
+
+
+test('flood risk uses actual trigger distance beyond old radius and fixed concise copy',()=>{
+ const details={level:'high',ruleVersion:'local-risk-v1',originKind:'townCentre',distanceKm:12.4,inputFingerprint:'a'.repeat(32),pushEligible:true};
+ const result=buildAppPush(job({kind:'flood_risk',reference:null,area:'Subang Jaya',severity:'danger',details,body:'SECRET STATION'}),now);
+ assert.ok(result);assert.match(result.payload.body,/High flood risk detected near Subang Jaya/);assert.match(result.payload.body,/12.4 km from town centre/);
+ assert.doesNotMatch(result.payload.body,/SECRET|MET|Avoid|River levels/);
+ assert.equal(result.payload.path,'/alerts');
+ assert.equal(buildAppPush(job({kind:'flood_risk',reference:null,area:'Subang Jaya',severity:'warning',details}),now),null);
+ assert.equal(buildAppPush(job({kind:'flood_risk',reference:null,area:'Subang Jaya',severity:'danger',details:{...details,distanceKm:-1}}),now),null);
+ const noPoint=buildAppPush(job({kind:'flood_risk',reference:null,area:'Subang Jaya',severity:'danger',details:{...details,distanceKm:null}}),now);
+ assert.ok(noPoint);assert.doesNotMatch(noPoint.payload.body,/km/);
+});
+test('forecast push validates probability/window and labels midnight dates in MYT',()=>{
+ const details={periodId:'one',probability:85,startAt:new Date(now+60000).toISOString(),endAt:new Date(now+3600000).toISOString(),pushEligible:true};
+ const result=buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details}),now);
+ assert.ok(result);assert.match(result.payload.body,/85% chance of rain/);assert.match(result.payload.body,/MYT/);assert.equal(result.payload.severity,'warning');
+ for(const probability of [79,101,NaN]) assert.equal(buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details:{...details,probability}}),now),null);
+ assert.equal(buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details:{...details,startAt:new Date(now+7200000).toISOString()}}),now),null);
+ const midnight=Date.parse('2026-12-16T15:00:00Z');
+ const cross=buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',expires_at:new Date(midnight+60000).toISOString(),details:{...details,startAt:'2026-12-16T15:30:00Z',endAt:'2026-12-16T17:00:00Z'}}),midnight);
+ assert.match(cross.payload.body,/16 Dec/);assert.match(cross.payload.body,/17 Dec/);
+});
