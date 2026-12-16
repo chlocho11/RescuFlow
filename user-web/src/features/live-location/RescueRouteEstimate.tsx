@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { supabase } from "../../lib/supabase";
 import { useRescueRoute } from "./useRescueRoute";
 import { validPoint, type RescuePoint } from "../../pages/citizen/sosModel";
+import { findRouteGuidance, prepareRouteSteps } from "./routeGuidance";
 import "./RescueTracking.css";
 
 export function pickupMarker(point: RescuePoint | undefined): Parameters<typeof GoogleBasemap>[0]["items"] {
   return validPoint(point) ? [{
-    id: "confirmed-pickup", kind: "case", liveMarker: "pickup", sample: false, title: "Confirmed pickup",
+    id: "confirmed-pickup", kind: "case", liveMarker: "pickup", sample: false, title: "Submitted SOS location",
     position: point!, summary: "", meta: "", status: "",
   }] : [];
 }
@@ -16,7 +17,7 @@ export function RescueMapLegend() {
   return <div className="rf-rescue-legend" aria-label="Map legend">
     <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer GPS</span>
     <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen GPS</span>
-    <span><i className="admin-location-pin is-pickup" aria-hidden="true">P</i> Confirmed pickup</span>
+    <span><i className="admin-location-pin is-pickup" aria-hidden="true">P</i> Submitted SOS location</span>
   </div>;
 }
 
@@ -35,7 +36,8 @@ export function RouteEstimate({ result }: { result: ReturnType<typeof useRescueR
     </> : <p role="status">{!result ? "Checking road route…" : result.state === "waiting_for_volunteer_gps"
       ? "Waiting for a recent Volunteer GPS fix." : result.state === "waiting_for_citizen_gps"
         ? "Waiting for a recent Citizen GPS fix." : result.state === "positions_close"
-          ? "Both devices report nearly the same position." : result.state === "unconfigured"
+          ? "Volunteer GPS is near the submitted SOS location." : result.state === "missing_destination"
+            ? "The submitted SOS location is unavailable." : result.state === "unconfigured"
             ? "Live routing requires the updated routing service." : ["daily_limit", "provider_limit"].includes(result.state)
         ? "Route request limit reached." : result.state === "cooldown" ? "Route refresh is temporarily rate-limited." : "Road estimate unavailable."}</p>}
   </div>;
@@ -44,8 +46,42 @@ export function RouteEstimate({ result }: { result: ReturnType<typeof useRescueR
 export function RescueRouteEstimate({ reference, pickup, enabled = true, volunteer = false }: {
   reference: string; pickup?: RescuePoint; enabled?: boolean; volunteer?: boolean;
 }) {
-  const result = useRescueRoute(enabled ? reference : undefined);
-  const [positions, setPositions] = useState<{ reference: string; items: Parameters<typeof GoogleBasemap>[0]["items"] }>();
+  const offRoute = useRef(false);
+  const result = useRescueRoute(enabled ? reference : undefined, offRoute);
+  const [positions, setPositions] = useState<{ reference: string; items: (Parameters<typeof GoogleBasemap>[0]["items"][number] & { accuracy: number })[] }>();
+  const [follow, setFollow] = useState(false);
+  const [deviceFix, setDeviceFix] = useState<{ reference: string; position: RescuePoint; accuracy: number }>();
+  const hasFreshSharedFix = positions?.reference === reference &&
+    positions.items.some(item => item.liveMarker === "volunteer" && !item.stale);
+  useEffect(() => {
+    if (!follow || !enabled || !hasFreshSharedFix || !navigator.geolocation?.watchPosition) return;
+    let watch: number | undefined;
+    let expiry: number | undefined;
+    let cancelled = false;
+    function sync() {
+      if (watch !== undefined) navigator.geolocation.clearWatch(watch);
+      window.clearTimeout(expiry);
+      watch = undefined;
+      setDeviceFix(undefined);
+      if (document.hidden) return;
+      watch = navigator.geolocation.watchPosition(({ coords, timestamp }) => {
+        const position = { lat: coords.latitude, lng: coords.longitude };
+        if (!cancelled && !document.hidden && validPoint(position) && Date.now() - timestamp < 10_000) {
+          window.clearTimeout(expiry);
+          setDeviceFix({ reference, position, accuracy: coords.accuracy });
+          expiry = window.setTimeout(() => setDeviceFix(undefined), 10_000);
+        }
+      }, () => { if (!cancelled) setDeviceFix(undefined); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 8_000 });
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(expiry);
+      if (watch !== undefined) navigator.geolocation.clearWatch(watch);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [follow, enabled, reference, hasFreshSharedFix]);
   useEffect(() => {
     if (!enabled) return;
     const controller = new AbortController();
@@ -66,6 +102,7 @@ export function RescueRouteEstimate({ reference, pickup, enabled = true, volunte
         ).map(fix => ({
           id: fix.participant, title: fix.participant === "volunteer" ? "Volunteer" : "Citizen",
           kind: "volunteer", sample: false, liveMarker: fix.participant,
+          accuracy: fix.accuracy,
           stale: Date.now() - Date.parse(fix.observed_at) >= 30_000,
           position: { lat: fix.latitude, lng: fix.longitude }, summary: "", meta: "", status: "",
         })) });
@@ -84,27 +121,44 @@ export function RescueRouteEstimate({ reference, pickup, enabled = true, volunte
       document.removeEventListener("visibilitychange", read);
     };
   }, [reference, enabled]);
-  const items = [...pickupMarker(pickup), ...(enabled && positions?.reference === reference ? positions.items : [])];
-  const citizen = items.find(item => item.liveMarker === "citizen" && !item.stale);
-  const freshVolunteer = items.some(item => item.liveMarker === "volunteer" && !item.stale);
-  const activeRoute = citizen && freshVolunteer ? result?.route : undefined;
-  const directions = volunteer && citizen && activeRoute ? new URLSearchParams({
-    api: "1", destination: `${citizen.position.lat},${citizen.position.lng}`, dir_action: "navigate",
+  const liveItems = enabled && positions?.reference === reference ? positions.items : [];
+  const items = [...pickupMarker(pickup), ...liveItems];
+  const freshVolunteer = liveItems.find(item => item.liveMarker === "volunteer" && !item.stale);
+  const activeRoute = freshVolunteer ? result?.route : undefined;
+  const steps = useMemo(() => prepareRouteSteps(activeRoute?.steps), [activeRoute?.steps]);
+  const following = volunteer && follow && !!freshVolunteer;
+  const navigationFix = following && deviceFix?.reference === reference ? deviceFix : freshVolunteer;
+  const guidance = volunteer && steps && navigationFix && ["ready", "unchanged"].includes(result?.state ?? "")
+    ? findRouteGuidance(steps, navigationFix.position, navigationFix.accuracy) : undefined;
+  useEffect(() => { offRoute.current = guidance?.state === "off_route"; }, [guidance?.state]);
+  const directions = volunteer && validPoint(pickup) ? new URLSearchParams({
+    api: "1", destination: `${pickup!.lat},${pickup!.lng}`, dir_action: "navigate",
   }) : undefined;
-  return <section className="rf-live-location rf-rescue-map-card" aria-label="Route to Citizen">
-    <h3>Route to Citizen</h3>
-    <p>Live Volunteer GPS → live Citizen GPS. The confirmed pickup stays on the map.</p>
+  return <section className="rf-live-location rf-rescue-map-card" aria-label="Route to submitted SOS location">
+    <h3>Route to submitted SOS location</h3>
+    {guidance && <div className="rf-route-guidance" aria-label="Next maneuver">
+      {guidance.state === "ready" ? <>
+        <strong aria-live="polite">{guidance.instruction}</strong>
+        <span>{guidance.metres < 20 ? "Ahead" : `${Math.round(guidance.metres / 10) * 10} m ahead`}</span>
+      </> : <strong>{guidance.state === "off_route" ? "You appear off route. Waiting for a refreshed route." : "Turn guidance is waiting for a clearer GPS fix."}</strong>}
+    </div>}
+    {volunteer && activeRoute && !steps && <small>Turn instructions are unavailable for this route.</small>}
+    {volunteer && <button type="button" className="rf-button" aria-pressed={following} disabled={!freshVolunteer}
+      onClick={() => setFollow(value => !value)}>{following ? "Show whole route" : "Follow my position"}</button>}
     {enabled && <RouteEstimate result={result?.route && !activeRoute ? {
-      ...result, state: !freshVolunteer ? "waiting_for_volunteer_gps" : "waiting_for_citizen_gps", route: undefined,
+      ...result, state: "waiting_for_volunteer_gps", route: undefined,
     } : result} />}
     {(activeRoute || items.length > 0) && <div className="volunteer-case-location-map rf-rescue-route-map">
-      <GoogleBasemap items={items} center={pickup} zoom={14} zoomControl onSelect={() => {}} route={activeRoute?.encoded}
-        routeKey={reference} fitItems={!activeRoute} mapLabel="Road route between live Citizen and Volunteer positions" />
+      <GoogleBasemap items={following && navigationFix ? items.map(item => item.liveMarker === "volunteer"
+        ? { ...item, position: navigationFix.position } : item) : items}
+        center={following ? navigationFix?.position : pickup} zoom={following ? 17 : 14} zoomControl
+        onSelect={() => {}} route={activeRoute?.encoded} routeKey={reference} fitRoute={!following}
+        fitItems={!following && !activeRoute} mapLabel="Road route to submitted SOS location" />
     </div>}
     <RescueMapLegend />
     {directions && <a className="volunteer-case-primary volunteer-case-route"
       href={`https://www.google.com/maps/dir/?${directions}`} target="_blank" rel="noopener noreferrer">
-      Navigate to Citizen’s current location
+      Open in Google Maps
     </a>}
   </section>;
 }

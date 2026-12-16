@@ -1,19 +1,17 @@
+// UI component for Provider.
 import type { ReactNode } from "react";
 import { useState } from "react";
 import type { Command } from "../../../dev-mocks/scenario";
-import type { Session,SosDraft } from "./context";
-import { service,SessionContext } from "./context";
+import type { Session, SosDraft } from "./context";
+import { service, SessionContext } from "./context";
 
-
-
-
-
-
+// Handles Provider for this feature.
 export function Provider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [draft, saveDraft] = useState<SosDraft | null>(null);
+  // Handles run for this feature.
   async function run(command: Command) {
     setError("");
     setNotice("");

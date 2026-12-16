@@ -1,3 +1,4 @@
+// Logic and data helpers for supabase.
 import { createClient } from "@supabase/supabase-js";
 import { firebaseAccessToken } from "./firebaseAccess";
 
@@ -8,6 +9,7 @@ if (!url || !key) {
   throw new Error("Missing Supabase settings in .env.local");
 }
 
+// Handles supabase for this feature.
 export const supabase = createClient(url, key, {
   accessToken: firebaseAccessToken,
 });

@@ -1,5 +1,7 @@
+// Logic and data helpers for notification Sound.
 let playback: HTMLAudioElement | undefined;
 
+// Handles play Notification Sound for this feature.
 export function playNotificationSound() {
   playback ??= new Audio(`${import.meta.env.BASE_URL}notification.wav`);
   // A burst of alerts shares the sound already playing.

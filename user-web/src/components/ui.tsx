@@ -1,32 +1,27 @@
+// UI component for ui.
 import {
-Activity,
-ArrowLeft,
-Check,
-ChevronRight,
-Circle,
-ClipboardList,
-CloudRain,
-MapPin,
-ShieldCheck,
-Users,
-Waves,
-X,
+  Activity,
+  ArrowLeft,
+  Check,
+  ChevronRight,
+  Circle,
+  ClipboardList,
+  CloudRain,
+  MapPin,
+  ShieldCheck,
+  Users,
+  Waves,
+  X,
 } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
-import { useEffect,useRef,useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pageReturn, appBackState } from "../app/navigation";
 import { Link, useLocation } from "react-router";
 import type { Request } from "../../../dev-mocks/scenario";
-import { approximateArea,timeLabel } from "../../../dev-mocks/scenario";
-import { service,useScenario,useSession } from "../app/context";
+import { approximateArea, timeLabel } from "../../../dev-mocks/scenario";
+import { service, useScenario, useSession } from "../app/context";
 
-
-
-
-
-
-
-
+// Handles Brand for this feature.
 export function Brand() {
   return (
     <Link className="rf-brand" to="/">
@@ -35,6 +30,7 @@ export function Brand() {
     </Link>
   );
 }
+// Handles Badge for this feature.
 export function Badge({ children }: { children: ReactNode }) {
   const value = String(children);
   const tone =
@@ -57,6 +53,7 @@ export function Badge({ children }: { children: ReactNode }) {
                 : "neutral";
   return <span className={`rf-badge ${tone}`}>{children}</span>;
 }
+// Handles Heading for this feature.
 export function Heading({
   title,
   subtitle,
@@ -73,7 +70,11 @@ export function Heading({
   return (
     <header className="rf-heading">
       {back && (
-        <Link className="rf-back" to={destination.to} state={appBackState(location.state)}>
+        <Link
+          className="rf-back"
+          to={destination.to}
+          state={appBackState(location.state)}
+        >
           <ArrowLeft size={18} />
           Back
         </Link>
@@ -86,6 +87,7 @@ export function Heading({
     </header>
   );
 }
+// Handles Section for this feature.
 export function Section({
   title,
   children,
@@ -121,6 +123,7 @@ export function Section({
     </section>
   );
 }
+// Handles Empty for this feature.
 export function Empty({
   title,
   children,
@@ -136,6 +139,7 @@ export function Empty({
     </div>
   );
 }
+// Handles Dialog for this feature.
 export function Dialog({
   title,
   children,
@@ -169,7 +173,12 @@ export function Dialog({
     >
       <header>
         {!fullScreen && <h2>{title}</h2>}
-        <button type="button" className={fullScreen ? "rf-rescue-back" : "rf-icon"} onClick={onClose} aria-label={fullScreen ? "Back" : "Close"}>
+        <button
+          type="button"
+          className={fullScreen ? "rf-rescue-back" : "rf-icon"}
+          onClick={onClose}
+          aria-label={fullScreen ? "Back" : "Close"}
+        >
           {fullScreen ? "‹ Back" : <X />}
         </button>
         {fullScreen && <h2>{title}</h2>}
@@ -178,6 +187,7 @@ export function Dialog({
     </dialog>
   );
 }
+// Handles Feedback for this feature.
 export function Feedback() {
   const { error, notice } = useSession();
   const storage = service.storageError();
@@ -197,13 +207,17 @@ export function Feedback() {
     </>
   );
 }
+// Handles Prototype Notice for this feature.
 export function PrototypeNotice({ liveAuth = false }: { liveAuth?: boolean }) {
   return (
     <div className="rf-prototype">
-      {liveAuth ? "Development environment · Sample map and mission layers may be visible." : "Design validation · Synthetic data · No real rescue requests or authentication"}
+      {liveAuth
+        ? "Development environment · Sample map and mission layers may be visible."
+        : "Design validation · Synthetic data · No real rescue requests or authentication"}
     </div>
   );
 }
+// Handles Request Row for this feature.
 export function RequestRow({ request, to }: { request: Request; to: string }) {
   const s = useScenario();
   return (
@@ -229,6 +243,7 @@ export function RequestRow({ request, to }: { request: Request; to: string }) {
     </Link>
   );
 }
+// Handles Timeline for this feature.
 export function Timeline({ request }: { request: Request }) {
   const stages = [
     "Request received",
@@ -298,6 +313,7 @@ export function Timeline({ request }: { request: Request }) {
     </ol>
   );
 }
+// Handles Location Status for this feature.
 export function LocationStatus({ requestId }: { requestId: string }) {
   const s = useScenario();
   const point = s.missionLocations?.[requestId];
@@ -348,6 +364,7 @@ export function LocationStatus({ requestId }: { requestId: string }) {
     </div>
   );
 }
+// Handles Request Facts for this feature.
 export function RequestFacts({ request }: { request: Request }) {
   return (
     <dl className="rf-facts">

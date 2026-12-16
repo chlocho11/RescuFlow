@@ -73,3 +73,12 @@
 @media (max-width: 420px) {
   .rf-rescue-facts .volunteer-case-facts { grid-template-columns: minmax(0, 1fr); }
 }
+.rf-route-guidance {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #123c68;
+  color: white;
+}
+.rf-route-guidance strong { font-size: 1.25rem; line-height: 1.3; }

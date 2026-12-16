@@ -1,12 +1,11 @@
-import { describe,expect,it } from "vitest";
+// Tests for scenario.
+import { describe, expect, it } from "vitest";
 import {
-citizenNotifications,
-publicCases,
-seed,
-transition,
+  citizenNotifications,
+  publicCases,
+  seed,
+  transition,
 } from "../../../../dev-mocks/scenario";
-
-
 
 describe("shared rescue scenario", () => {
   it("records a timestamped synthetic responder position separately from mission status", () => {
