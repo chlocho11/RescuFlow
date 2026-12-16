@@ -1,0 +1,15 @@
+.home-page .home-flood-risk { display:flex; align-items:center; gap:12px; padding:16px; border:1px solid #d7dadd; border-radius:20px; background:#f0f1f2; color:#16181b; min-width:0; }
+.home-page .home-flood-risk[data-risk="high"] { background:#fff0f0; border-color:#efc5c5; }
+.home-page .home-flood-risk[data-risk="moderate"] { background:#fff7dc; border-color:#e9d895; }
+.home-page .home-flood-risk[data-risk="low"] { background:#edf8ef; border-color:#bfdcc5; }
+.home-flood-risk-icon { display:grid; place-items:center; flex:0 0 36px; min-height:44px; }
+.home-flood-risk-copy { flex:1; min-width:0; }
+.home-page .home-flood-risk h2 { font-family:inherit; font-size:1.125rem; font-weight:650; line-height:1.35; margin:0; color:inherit; letter-spacing:normal; }
+.home-page .home-flood-risk p { font-family:inherit; color:inherit; font-size:.8125rem; line-height:1.45; margin:4px 0 0; overflow-wrap:anywhere; }
+.home-flood-risk-map { display:grid; place-items:center; color:inherit; flex:0 0 44px; min-height:44px; border-radius:12px; transition:background-color 150ms ease,transform 150ms ease; }
+.home-flood-risk-map:hover { background:#0000000a; transform:translateY(-1px); }
+.home-flood-risk-map:active { transform:scale(.96); background:#00000012; }
+.home-flood-risk-map:focus-visible { outline:2px solid #235da6; outline-offset:2px; }
+.home-risk-spinner { animation:home-risk-spin .9s linear infinite; }
+@keyframes home-risk-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .home-risk-spinner { animation:none; } .home-flood-risk-map { transition:none; transform:none; } }

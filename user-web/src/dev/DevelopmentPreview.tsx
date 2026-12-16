@@ -1,3 +1,4 @@
+import {FloodRiskPreview} from './FloodRiskPreview';
 import { VolunteerMissionsPreview } from "./VolunteerMissionsPreview";
 import { VolunteerQuestionsPreview } from "./VolunteerQuestionsPreview";
 import { MissionPreparationPreview } from "./MissionPreparationPreview";
@@ -59,6 +60,7 @@ export default function DevelopmentPreview() {
     },
   }), [requests]);
   if (screen === "volunteer-questions") return <VolunteerQuestionsPreview />;
+  if (screen === 'flood-risk') return <FloodRiskPreview />;
   if (screen === 'notifications') return <NotificationsPreview />;
   if (screen === "mission-preparation") return <MissionPreparationPreview />;
   return <div className="rf-preview-root">
