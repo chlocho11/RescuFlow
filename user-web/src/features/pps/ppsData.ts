@@ -14,7 +14,8 @@ let pending: Promise<void> | undefined;
 export const ppsSource: PpsSource = {
   async load(point, signal) {
     try {
-      if (!import.meta.env.DEV) throw Error("Local PPS service unavailable");
+      if (!import.meta.env.DEV)
+        throw Error("Local shelter service unavailable");
       const response = await fetch(
         `${import.meta.env.BASE_URL}api/pps/recommend`,
         {
@@ -24,13 +25,13 @@ export const ppsSource: PpsSource = {
           signal: AbortSignal.any([signal, AbortSignal.timeout(38000)]),
         },
       );
-      if (!response.ok) throw Error("PPS suggestions unavailable");
+      if (!response.ok) throw Error("Shelter suggestions unavailable");
       const result = await response.json();
       if (
         !Array.isArray(result?.options) ||
         !["rules", "ai"].includes(result.mode)
       )
-        throw Error("Invalid PPS suggestions");
+        throw Error("Invalid shelter suggestions");
       return result;
     } catch (error) {
       if (signal.aborted) throw error;
@@ -55,7 +56,7 @@ export const ppsSource: PpsSource = {
         { method: "POST", signal: AbortSignal.timeout(65000) },
       );
       if (!response.ok || (await response.json()).ok !== true)
-        throw Error("PPS refresh failed");
+        throw Error("Shelter refresh failed");
       window.dispatchEvent(new Event(ppsUpdatedEvent));
     })().finally(() => {
       pending = undefined;

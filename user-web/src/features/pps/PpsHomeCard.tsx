@@ -101,7 +101,7 @@ function PpsCard({
       })
       .catch(() => {
         if (!controller.signal.aborted)
-          setError("PPS information is unavailable. Try refreshing.");
+          setError("Shelter information is unavailable. Try refreshing.");
       });
     return () => controller.abort();
   }, [area, gps, attempt, source]);
@@ -117,7 +117,7 @@ function PpsCard({
       if (alive.current && source !== ppsSource) setAttempt((x) => x + 1);
     } catch {
       if (alive.current)
-        setError("Couldn’t refresh PPS. Previous information is kept.");
+        setError("Couldn’t refresh shelters. Previous information is kept.");
     } finally {
       lock.current = false;
       if (alive.current) setBusy(false);
@@ -153,12 +153,12 @@ function PpsCard({
       <header>
         <h2 id="home-pps-title">
           <House size={20} aria-hidden="true" />
-          Nearest PPS
+          Nearest shelter
         </h2>
         <div className="home-pps-tools">
           <button
             type="button"
-            aria-label="Use current location for PPS"
+            aria-label="Use current location for shelters"
             title="Use current location"
             aria-busy={locating}
             aria-disabled={locating || busy}
@@ -169,9 +169,11 @@ function PpsCard({
           <button
             type="button"
             aria-label={
-              refreshAvailable ? "Refresh PPS" : "Refresh unavailable"
+              refreshAvailable ? "Refresh shelters" : "Refresh unavailable"
             }
-            title={refreshAvailable ? "Refresh PPS" : "Refresh unavailable"}
+            title={
+              refreshAvailable ? "Refresh shelters" : "Refresh unavailable"
+            }
             disabled={!refreshAvailable}
             aria-busy={busy}
             aria-disabled={!refreshAvailable || busy || locating}
@@ -192,11 +194,13 @@ function PpsCard({
       )}
       {!result ? (
         error ? (
-          <p className="home-pps-empty">PPS suggestions unavailable.</p>
+          <p className="home-pps-empty">Shelter suggestions unavailable.</p>
         ) : (
           <div className="home-pps-loading" role="status">
             <RefreshCw size={20} aria-hidden="true" />
-            <span className="ios-visually-hidden">Finding nearby PPS…</span>
+            <span className="ios-visually-hidden">
+              Finding nearby shelters…
+            </span>
           </div>
         )
       ) : result.options.length ? (
@@ -240,14 +244,14 @@ function PpsCard({
         </ol>
       ) : (
         <p className="home-pps-empty">
-          No active flood PPS listed in the supported areas.
+          No active flood shelters listed in the supported areas.
         </p>
       )}
       {result && (
         <details className="home-pps-details">
           <summary>About this suggestion</summary>
           <p>
-            Nearest PPS in the JKM listing. Distance is a straight-line
+            Nearest shelter in the JKM listing. Distance is a straight-line
             estimate; opening, acceptance and route safety must be confirmed
             with authorities.
           </p>
@@ -268,7 +272,7 @@ function PpsCard({
             target="_blank"
             rel="noopener noreferrer"
           >
-            JKM PPS information
+            JKM shelter information
           </a>
         </details>
       )}

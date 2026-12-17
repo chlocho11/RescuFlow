@@ -37,15 +37,19 @@ it("uses the selected town fallback, right-side actions and a real map destinati
   expect(
     await screen.findByRole("heading", { name: "School PPS" }),
   ).toBeVisible();
-  expect(screen.getByRole("heading", { name: "Nearest PPS" })).toBeVisible();
+  expect(
+    screen.getByRole("heading", { name: "Nearest shelter" }),
+  ).toBeVisible();
   expect(screen.getByText(/From Klang/)).toBeVisible();
   expect(
-    screen.getByRole("button", { name: "Use current location for PPS" }),
+    screen.getByRole("button", {
+      name: "Use current location for shelters",
+    }),
   ).toBeVisible();
   expect(
     screen.getByRole("link", { name: "View School PPS on map" }),
   ).toHaveAttribute("href", expect.stringContaining("record=jkm-SEL-1"));
-  fireEvent.click(screen.getByRole("button", { name: "Refresh PPS" }));
+  fireEvent.click(screen.getByRole("button", { name: "Refresh shelters" }));
   await waitFor(() => expect(source.refresh).toHaveBeenCalledTimes(1));
   await waitFor(() => expect(source.load).toHaveBeenCalledTimes(2));
 });
@@ -62,11 +66,11 @@ it("keeps the old recommendations on refresh failure with a retryable icon", asy
     </MemoryRouter>,
   );
   await screen.findByRole("heading", { name: "School PPS" });
-  fireEvent.click(screen.getByRole("button", { name: "Refresh PPS" }));
-  expect(await screen.findByText(/Couldn’t refresh PPS/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Refresh shelters" }));
+  expect(await screen.findByText(/Couldn’t refresh shelters/)).toBeVisible();
   expect(screen.getByRole("heading", { name: "School PPS" })).toBeVisible();
   expect(
-    screen.getByRole("button", { name: "Refresh PPS" }),
+    screen.getByRole("button", { name: "Refresh shelters" }),
   ).not.toBeDisabled();
 });
 it("does not invent a shelter when JKM returns no active PPS", async () => {
@@ -83,7 +87,7 @@ it("does not invent a shelter when JKM returns no active PPS", async () => {
   );
   expect(
     await screen.findByText(
-      "No active flood PPS listed in the supported areas.",
+      "No active flood shelters listed in the supported areas.",
     ),
   ).toBeVisible();
 });
