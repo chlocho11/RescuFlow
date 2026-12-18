@@ -16,13 +16,13 @@ export function WeatherWarningNotice({
   area: HomeArea;
   volunteer?: boolean;
 }) {
-  // Weather notices are only loaded for a signed-in user and their selected town.
-  const { feed } = useOfficialWeatherWarnings(uid ? area : undefined);
+  // Public in-app warnings use the selected town; browser push stays account-only.
+  const { feed } = useOfficialWeatherWarnings(area);
   const location = useLocation();
   const [dismissed, setDismissed] = useState<string[]>([]);
 
-  // Read notices are remembered separately for each account and town.
-  const scope = `rescuflow:weather-read:${uid}:${area}`;
+  // Guest dismissal is local to this browser, separate from each account and town.
+  const scope = `rescuflow:weather-read:${uid ?? "guest"}:${area}`;
   let stored: string[] = [];
   try {
     const value: unknown = JSON.parse(localStorage.getItem(scope) || "[]");
@@ -80,7 +80,7 @@ export function WeatherWarningNotice({
       // Opening Alerts should not fail just because browser storage is unavailable.
     }
   });
-  if (!uid || reading || !pending.length) return null;
+  if (reading || !pending.length) return null;
   return (
     <InAppNotice
       key={JSON.stringify([scope, pending.map((item) => item.id)])}
