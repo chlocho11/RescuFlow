@@ -16,8 +16,9 @@ function entry(enabled, options = {}) {
   const calls = [], sent = [];
   let handler;
   const db = {
-    rpc: async (name) => {
-      calls.push(['rpc', name]);
+    rpc: async (name, args) => {
+      calls.push(['rpc', name, args]);
+      if(name === 'app_notification_push_payload_is_current') return {data:!options.stalePayload,error:null};
       if (name === 'claim_citizen_push_batch') return { data: options.sosStatus ? [{ id: 20, device_id: uuid, status: options.sosStatus }] : [], error: null };
       if (name === 'claim_citizen_weather_push_batch') return { data: options.weather ? [{
         id: 10, device_id: uuid, area: 'Klang', title: 'Thunderstorm warning',
@@ -129,4 +130,12 @@ test('weather push keeps location and validity without source branding', async (
   assert.match(e.sent[0].payload.body, /Klang: Thunderstorm warning/);
   assert.match(e.sent[0].payload.body, /Valid until/);
   assert.doesNotMatch(e.sent[0].payload.body, /MET|Malaysia|data\.gov|source/i);
+});
+
+test('local weather claimed payload must still match before transport',async()=>{
+ const details={periodId:'TEST-period',probability:85,startAt:new Date().toISOString(),endAt:new Date(Date.now()+3600000).toISOString(),pushEligible:true};
+ const appJob={kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details};
+ const e=entry('true',{appJob});await e.run();assert.equal(e.sent.length,1);
+ const recheck=e.calls.find(call=>call[1]==='app_notification_push_payload_is_current');assert.deepEqual(recheck[2].p_details,details);assert.ok(recheck[2].p_expires_at);
+ const changed=entry('true',{appJob,stalePayload:true});await changed.run();assert.equal(changed.sent.length,0);
 });

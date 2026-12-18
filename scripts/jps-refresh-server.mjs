@@ -153,7 +153,7 @@ async function localRefreshService() {
     readFile(new URL('../user-web/src/components/maps/selangorJpsStations.json', import.meta.url), 'utf8').then(JSON.parse),
     readFile(new URL('../user-web/src/components/maps/jpsRainfallStations.json', import.meta.url), 'utf8').then(JSON.parse),
   ]);
-  if (waterStations.length !== 67 || new Set(waterStations.map(row => stationKey('water', row))).size !== 67 ||
+  if (waterStations.length !== 68 || new Set(waterStations.map(row => stationKey('water', row))).size !== 68 ||
       rainStations.length !== 306 || new Set(rainStations.map(row => stationKey('rain', row))).size !== 306) {
     throw Error('Verified station catalogues unavailable');
   }

@@ -1,0 +1,16 @@
+{
+  "version": "subang-v1",
+  "areas": {
+    "Subang Jaya": {
+      "rainfall": [
+        "jps-rain-SEL-USJ1",
+        "jps-rain-SEL-27877",
+        "jps-rain-SEL-27395"
+      ],
+      "water": [
+        "jps-27877"
+      ],
+      "representativeWater": "jps-27877"
+    }
+  }
+}

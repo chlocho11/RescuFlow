@@ -1,5 +1,5 @@
 type Role = 'citizen' | 'volunteer' | 'admin';
-type Kind = 'chat' | 'mission' | 'admin_review' | 'monitoring_water' | 'monitoring_rainfall' | 'pps';
+type Kind = 'chat' | 'mission' | 'admin_review' | 'monitoring_water' | 'monitoring_rainfall' | 'pps' | 'flood_risk' | 'rain_forecast';
 type Device = { endpoint: string; p256dh: string; auth_key: string };
 type Payload = { version: 1; id: string; kind: Kind; title: string; body: string; path: string;
   expiresAt: string; tag: string; severity?: 'warning' | 'danger' };
@@ -8,7 +8,7 @@ type Dependencies = {
   now(): number;
   claim(): Promise<unknown>;
   loadDevice(id: string): Promise<Device | null>;
-  current(id: number | string): Promise<boolean>;
+  current(id: number | string, expectedJob: unknown): Promise<boolean>;
   send(device: Device, payload: Payload, ttl: number): Promise<unknown>;
   delivered(id: number | string): Promise<unknown>;
   removeDevice(id: string): Promise<unknown>;
@@ -31,7 +31,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
   const ttl = Math.min(300, Math.floor((expires - now) / 1000));
   if (!Number.isFinite(expires) || ttl <= 0) return null;
   if (!['citizen', 'volunteer', 'admin'].includes(job.role as string) ||
-      !['chat', 'mission', 'admin_review', 'monitoring_water', 'monitoring_rainfall', 'pps'].includes(job.kind as string)) return null;
+      !['chat', 'mission', 'admin_review', 'monitoring_water', 'monitoring_rainfall', 'pps', 'flood_risk', 'rain_forecast'].includes(job.kind as string)) return null;
   const role = job.role as Role, kind = job.kind as Kind;
   const reference = typeof job.reference === 'string' && uuid.test(job.reference) ? job.reference : null;
   const details = object(job.details);
@@ -54,6 +54,26 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
       const validStatus = typeof status === 'string' && ['approved', 'assigned', 'en_route', 'assistance_in_progress', 'completed'].includes(status);
       path = reference && validStatus ? `/volunteer/missions?case=${reference}&tab=${status === 'approved' ? 'available' : 'active'}` : '/volunteer/missions';
     }
+  } else if (kind === 'flood_risk') {
+    if (job.reference !== null || !publicText(job.area,100) || details?.pushEligible !== true || details.ruleVersion !== 'local-risk-v1' || details.originKind !== 'townCentre' ||
+        typeof details.inputFingerprint !== 'string' || !/^[a-f0-9]{32}$/.test(details.inputFingerprint) || !['high','moderate'].includes(details.level as string)) return null;
+    severity = details.level === 'high' ? 'danger' : 'warning';
+    if (job.severity !== severity || !(details.distanceKm === null || typeof details.distanceKm === 'number' && Number.isFinite(details.distanceKm) && details.distanceKm >= 0 && details.distanceKm <= 20040)) return null;
+    const level = details.level === 'high' ? 'High' : 'Moderate';
+    title = `${severity === 'danger' ? '⛔' : '⚠️'} RescuFlow · ${level} flood risk`;
+    body = `${level} flood risk detected near ${job.area.trim()}` + (details.distanceKm === null ? '' : ` · ${Math.round(details.distanceKm * 10) / 10} km from town centre`);
+    path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
+  } else if (kind === 'rain_forecast') {
+    if (job.reference !== null || !publicText(job.area,100) || details?.pushEligible !== true || !publicText(details.periodId,100) ||
+        typeof details.probability !== 'number' || !Number.isFinite(details.probability) || details.probability < 80 || details.probability > 100 ||
+        typeof details.startAt !== 'string' || typeof details.endAt !== 'string' || job.severity !== 'warning') return null;
+    const start = Date.parse(details.startAt), end = Date.parse(details.endAt);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end || end <= now || start >= now + 7200000 || end > now + 26 * 3600000) return null;
+    const date = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'});
+    const clock = new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',hour:'numeric',minute:'2-digit',...(date.format(start) !== date.format(end) ? {day:'numeric',month:'short'} as const : {})});
+    severity = 'warning'; title = '☔ RescuFlow · High chance of rain';
+    body = `${job.area.trim()} · Up to ${details.probability}% chance of rain, ${clock.format(start)}–${clock.format(end)} MYT`;
+    path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   } else if (details?.grouped === true && ['monitoring_water','monitoring_rainfall','pps'].includes(kind)) {
     const expectedKind = kind === 'monitoring_water' ? 'water' : kind === 'monitoring_rainfall' ? 'rainfall' : 'pps';
     const count = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 10000;
@@ -125,7 +145,7 @@ export async function deliverAppPushBatch(deps: Dependencies) {
     let device: Device | null;
     try {
       device = await deps.loadDevice(first.deviceId);
-      if (!validDevice(device) || !await deps.current(first.deliveryId)) return;
+      if (!validDevice(device) || !await deps.current(first.deliveryId, job)) return;
     } catch { failed++; return; }
     const current = buildAppPush(job, deps.now());
     if (!current) return;

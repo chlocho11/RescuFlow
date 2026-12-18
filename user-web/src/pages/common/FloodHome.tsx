@@ -1,3 +1,4 @@
+import { FloodRiskCard } from '../../features/flood-risk/FloodRiskCard';
 import { ChevronRight, CloudRain, Info, TriangleAlert, Waves } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
@@ -147,6 +148,7 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
     {content?.river && <p className="home-observation-note">River level is measured from the station datum, not flood depth.</p>}
 
     </>}
+    <FloodRiskCard area={area} enabled={showLocationForecast} />
     {(!volunteer || primaryShortcut) && <QuickAccess scope={`${variant}:${session?.uid ? `account:${session.uid}` : "guest"}`} actions={[
       { id: "sos", label: volunteer ? "Active mission" : "SOS", content: primaryShortcut || <Link state={navigationOrigin(location)} className="home-shortcut home-shortcut-rescue" to="/sos" aria-label="SOS">
         <span className="home-shortcut-icon"><QuickAccessIcon name="sos" /></span><strong>SOS</strong>
