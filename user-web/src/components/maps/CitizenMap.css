@@ -1,6 +1,6 @@
 .rf-app.rf-citizen-map-screen { padding-bottom:0; }
 
-.rf-citizen-map-screen > .rf-main.map-page { padding:0; height:calc(100dvh - 70px - env(safe-area-inset-bottom)); min-height:320px; }
+.rf-citizen-map-screen > .rf-main.map-page { padding:0; height:calc(100dvh - var(--rf-nav-height, 82px) - env(safe-area-inset-bottom)); min-height:320px; }
 
 .citizen-map { position:relative; width:100%; height:100%; overflow:hidden; isolation:isolate; background:#eaf0f4; color:#1c1c1e; font-family:inherit; }
 
