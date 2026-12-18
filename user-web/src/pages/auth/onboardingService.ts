@@ -84,10 +84,10 @@ export const onboardingService: OnboardingService = {
       .from(volunteer ? "volunteer_applications" : "citizen_profiles")
       .select(
         volunteer
-          ? "uid,profile,status,approval_acknowledged_at"
-          : "uid,profile",
+          ? "uid:firebase_uid,profile:profile_data,status:application_status,approval_acknowledged_at"
+          : "uid:firebase_uid,profile:profile_data",
       )
-      .eq("uid", uid)
+      .eq("firebase_uid", uid)
       .maybeSingle();
     requireOwner(uid);
     if (error)
@@ -229,8 +229,8 @@ export async function readVolunteerApplicationStatus(
   await connect(uid);
   const { data, error } = await supabase
     .from("volunteer_applications")
-    .select("status")
-    .eq("uid", uid)
+    .select("status:application_status")
+    .eq("firebase_uid", uid)
     .abortSignal(signal)
     .maybeSingle();
   requireOwner(uid);

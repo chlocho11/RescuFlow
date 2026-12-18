@@ -35,7 +35,7 @@ function entry(enabled, options = {}) {
       const query = { select: columns => { calls.push(['select', table, columns]); return query; },
         update: values => { calls.push(['update', table, values]); return query; },
         delete: () => { calls.push(['delete', table]); return query; },
-        eq: () => query, is: async () => ({ error: null }),
+        eq: (column, value) => { calls.push(['eq', table, column, value]); return query; }, is: async () => ({ error: null }),
         maybeSingle: async () => ({ data: { endpoint: 'https://fcm.googleapis.com/TEST-ONLY', p256dh: 'TEST-ONLY', auth_key: 'TEST-ONLY', app_role: options.role ?? 'citizen' }, error: null }),
         then: resolve => resolve({ error: null }),
       };
@@ -138,4 +138,18 @@ test('local weather claimed payload must still match before transport',async()=>
  const e=entry('true',{appJob});await e.run();assert.equal(e.sent.length,1);
  const recheck=e.calls.find(call=>call[1]==='app_notification_push_payload_is_current');assert.deepEqual(recheck[2].p_details,details);assert.ok(recheck[2].p_expires_at);
  const changed=entry('true',{appJob,stalePayload:true});await changed.run();assert.equal(changed.sent.length,0);
+});
+
+
+test('renamed delivery storage preserves Web Push payloads and acknowledges the matching primary keys', async () => {
+  const e = entry('true', { weather: true, sosStatus: 'assigned' });
+  assert.equal((await e.run()).status, 204);
+  assert.equal(e.sent.length, 3);
+  const deviceColumns = e.calls.filter(call => call[0] === 'select' && call[1] === 'citizen_push_devices').map(call => call[2]);
+  assert.ok(deviceColumns.every(columns => columns.includes('endpoint:push_endpoint,p256dh:push_public_key,auth_key:push_auth_secret')));
+  assert.ok(e.calls.some(call => call[0] === 'eq' && call[1] === 'citizen_push_queue' && call[2] === 'push_delivery_id' && call[3] === 20));
+  assert.ok(e.calls.some(call => call[0] === 'eq' && call[1] === 'citizen_weather_push_deliveries' && call[2] === 'weather_delivery_id' && call[3] === 10));
+  assert.ok(e.calls.some(call => call[0] === 'eq' && call[1] === 'app_notification_deliveries' && call[2] === 'notification_delivery_id' && call[3] === 1));
+  assert.ok(e.calls.filter(call => call[0] === 'eq' && call[1] === 'citizen_push_devices').every(call => call[2] === 'push_device_id'));
+  assert.ok(e.sent.some(item => item.payload.body === 'A volunteer accepted your SOS.' && !('kind' in item.payload)));
 });

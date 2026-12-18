@@ -91,8 +91,8 @@ def run(without_monitoring=False, conflicting_location=False):
     provider = FixtureProvider(fixture["assessment"])
     with psycopg.connect(**database, autocommit=True, connect_timeout=5) as db:
         with db.transaction(force_rollback=True), synthetic_monitoring_root(worker), local_service(provider) as (url, token):
-            db.execute("insert into public.sos_reviewers(uid) values (%s)", (reviewer,))
-            db.execute("insert into public.citizen_sos_requests(reference, uid, submission_key, original, received_at) "
+            db.execute("insert into public.sos_reviewers(firebase_uid) values (%s)", (reviewer,))
+            db.execute("insert into public.citizen_sos_requests(sos_id, citizen_firebase_uid, submission_key, original_report_data, received_at) "
                        "values (%s, %s, %s, %s, %s)", (reference, "TEST-ONLY-citizen", uuid.uuid4(), Jsonb(original), scenario["reported_at"]))
             store = worker.PostgresStore(db)
             assert store.enqueue(str(reference), cache_candidates=candidates) == store.enqueue(str(reference), cache_candidates=candidates)
@@ -106,10 +106,10 @@ def run(without_monitoring=False, conflicting_location=False):
             assert db.execute("select public.can_review_citizen_sos()").fetchone()[0]
             priority, reason = db.execute(
                 "select public.priority_level(r), public.priority_reason(r) "
-                "from public.citizen_sos_requests r where reference=%s", (reference,)
+                "from public.citizen_sos_requests r where sos_id=%s", (reference,)
             ).fetchone()
             assert priority == "high" and reason, (priority, reason)
-            stored = db.execute("select original from public.citizen_sos_requests where reference=%s",
+            stored = db.execute("select original_report_data from public.citizen_sos_requests where sos_id=%s",
                                 (reference,)).fetchone()[0]
             result = db.execute("select public.get_sos_ai_assessment(%s)", (reference,)).fetchone()[0]
             checks = result["evidence_bundle"]["checks"]
@@ -129,7 +129,7 @@ def run(without_monitoring=False, conflicting_location=False):
             assert result["assessment"] == fixture["assessment"]
             assert result["provenance"]["prompt_version"] == "sos-v2"
             assert not result["resources_reviewed"]
-        assert not db.execute("select exists(select 1 from public.citizen_sos_requests where reference=%s)",
+        assert not db.execute("select exists(select 1 from public.citizen_sos_requests where sos_id=%s)",
                               (reference,)).fetchone()[0]
     return {"original": stored, "assessment": result, "priority_level": priority, "priority_reason": reason}
 

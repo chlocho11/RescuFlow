@@ -71,13 +71,13 @@ def run(case="FIRST-01", fail=False, recorded_output=None, fresh_evidence=False)
     with psycopg.connect(**database, autocommit=True, connect_timeout=5) as db:
         with db.transaction(force_rollback=True), helper.synthetic_monitoring_root(worker), \
                 helper.local_service(provider, assessment_mode="message-only") as (url, token):
-            db.execute("insert into public.sos_reviewers(uid) values (%s)", (reviewer,))
-            db.execute("insert into public.citizen_sos_requests(reference,uid,submission_key,original,received_at) "
+            db.execute("insert into public.sos_reviewers(firebase_uid) values (%s)", (reviewer,))
+            db.execute("insert into public.citizen_sos_requests(sos_id,citizen_firebase_uid,submission_key,original_report_data,received_at) "
                        "values (%s,%s,%s,%s,%s)",
                        (reference, "TEST-ONLY-message-citizen", uuid.uuid4(), Jsonb(original), evidence["reported_at"]))
             store = worker.PostgresStore(db)
             job = store.enqueue(str(reference), cache_candidates=evidence["candidates"])
-            snapshot = db.execute("select evidence_bundle from public.sos_ai_jobs where id=%s", (job,)).fetchone()[0]
+            snapshot = db.execute("select evidence_bundle from public.sos_ai_jobs where job_id=%s", (job,)).fetchone()[0]
             assert store.enqueue(str(reference), cache_candidates=[]) == job
             outcome = worker.run_once(store, [str(reference)], token, worker.http_transport(url))
             assert outcome["state"] == ("failed" if fail else "succeeded"), outcome
@@ -89,7 +89,7 @@ def run(case="FIRST-01", fail=False, recorded_output=None, fresh_evidence=False)
                       "email_verified": True}
             db.execute("select set_config('request.jwt.claims',%s,true)", (json.dumps(claims),))
             result = db.execute("select public.get_sos_ai_assessment(%s)", (reference,)).fetchone()[0]
-            stored = db.execute("select original,status from public.citizen_sos_requests where reference=%s",
+            stored = db.execute("select original_report_data,sos_status from public.citizen_sos_requests where sos_id=%s",
                                 (reference,)).fetchone()
             assert stored == (original, "under_review")
             assert result["state"] == ("failed" if fail else "succeeded"), result
@@ -123,7 +123,7 @@ def run(case="FIRST-01", fail=False, recorded_output=None, fresh_evidence=False)
                 pass
             else:
                 raise AssertionError("Private AI assessment exposed to Citizen")
-        assert not db.execute("select exists(select 1 from public.citizen_sos_requests where reference=%s)",
+        assert not db.execute("select exists(select 1 from public.citizen_sos_requests where sos_id=%s)",
                               (reference,)).fetchone()[0]
     return {"original": original, "assessment": result}
 

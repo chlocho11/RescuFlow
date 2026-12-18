@@ -33,10 +33,10 @@ function VolunteerWorkspace({ uid, id }: { uid: string; id?: string }) {
       const permission = await supabase.rpc("can_review_volunteer_applications").abortSignal(controller.signal);
       if (permission.error) throw new Error("Volunteer reviewer access could not be checked.");
       if (permission.data !== true) throw new Error("This account does not have Volunteer reviewer access.");
-      const query = supabase.from("volunteer_applications").select("uid,status,profile,submitted_at,document_paths");
-      if (id) query.eq("uid", id);
+      const query = supabase.from("volunteer_applications").select("uid:firebase_uid,status:application_status,profile:profile_data,submitted_at,document_paths");
+      if (id) query.eq("firebase_uid", id);
       else {
-        if (filter !== "All") query.eq("status", filter.toLowerCase());
+        if (filter !== "All") query.eq("application_status", filter.toLowerCase());
         query.order("submitted_at", { ascending: false }).limit(100);
       }
       const result = await query.abortSignal(controller.signal);

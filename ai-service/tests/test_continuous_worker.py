@@ -95,14 +95,15 @@ def test_disable_intake_retries_idempotently_and_confirms():
     def upstream(request):
         calls.append(request)
         if len(calls)==1:raise httpx.ReadError('controlled disconnect')
-        return httpx.Response(200,json=[{'singleton':True,'enabled':False}])
+        return httpx.Response(200,json=[{'singleton_key':True,'is_enabled':False}])
     async def run():
         async with worker.RuntimeStore('https://test.supabase.co','TEST',project_ref='test',
                 transport=httpx.MockTransport(upstream)) as store:
             assert await store.set_intake(False)
     asyncio.run(run())
     assert len(calls)==2
-    assert all(request.method=='PATCH' and request.content==b'{"enabled":false}' for request in calls)
+    assert all(request.method=='PATCH' and request.content==b'{"is_enabled":false}' for request in calls)
+    assert all(request.url.params['singleton_key']=='eq.true' for request in calls)
 
 
 def test_enable_intake_lost_reply_is_not_retried():
@@ -162,8 +163,12 @@ def test_lost_activation_race_does_not_disable_confirmed_other_worker():
     calls=[]
     def upstream(request):
         calls.append(request)
-        if request.method=='GET':return httpx.Response(200,json=[{'enabled':False}])
-        assert request.url.params['enabled']=='eq.false'
+        if request.method=='GET':
+            assert request.url.params['select']=='enabled:is_enabled'
+            assert request.url.params['singleton_key']=='eq.true'
+            return httpx.Response(200,json=[{'enabled':False}])
+        assert request.url.params['is_enabled']=='eq.false'
+        assert request.url.params['singleton_key']=='eq.true'
         return httpx.Response(200,json=[])
     async def run():
         async with worker.RuntimeStore('https://test.supabase.co','TEST',project_ref='test',

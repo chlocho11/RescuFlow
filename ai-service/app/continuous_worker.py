@@ -48,12 +48,12 @@ class RuntimeStore(SupabaseSubmissionStore):
         for attempt in range(1 if enabled else 3):
             try:
                 response=await self.client.patch('/rest/v1/sos_ai_submission_settings',
-                    params={'singleton':'eq.true',**({'enabled':'eq.false'} if enabled else {})},json={'enabled':enabled},
+                    params={'singleton_key':'eq.true',**({'is_enabled':'eq.false'} if enabled else {})},json={'is_enabled':enabled},
                     headers={'Prefer':'return=representation'})
                 if response.status_code==200:
                     rows=response.json()
                     if enabled and rows==[]:raise IntakeAlreadyActive('intake_already_active')
-                    if isinstance(rows,list) and len(rows)==1 and rows[0].get('enabled') is enabled:return True
+                    if isinstance(rows,list) and len(rows)==1 and rows[0].get('is_enabled') is enabled:return True
                 if response.status_code in (401,403):return False
             except (httpx.TransportError,ValueError,AttributeError):
                 pass
@@ -90,7 +90,7 @@ async def manage_intake(store,analyzer,ledger,stop,*,poll_seconds=30,process=pro
         elif stop.is_set():reason='stopped'
         else:
             settings=await store.read('/rest/v1/sos_ai_submission_settings',
-                {'select':'enabled','singleton':'eq.true'})
+                {'select':'enabled:is_enabled','singleton_key':'eq.true'})
             if settings.status_code!=200 or len(settings.json())!=1:
                 raise StoreError('intake_configuration_unavailable')
             if settings.json()[0].get('enabled') is not False:

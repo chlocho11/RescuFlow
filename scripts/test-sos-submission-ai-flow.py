@@ -58,10 +58,13 @@ def run(failed=False):
     claims={'sub':citizen,'aud':'rescuflow','iss':'https://securetoken.google.com/rescuflow','email_verified':True}
     with psycopg.connect(**dsn,autocommit=True,connect_timeout=5) as db:
         with db.transaction(force_rollback=True),helper.local_service(provider,assessment_mode='message-only') as (url,token):
-            sql=(ROOT/'supabase/migrations/202611300001_sos_ai_submission_queue.sql').read_text()
-            db.execute(sql.strip().removeprefix('begin;').removesuffix('commit;'))
-            db.execute('update public.sos_ai_submission_settings set enabled=true')
-            db.execute('insert into public.sos_reviewers(uid) values(%s)',(reviewer,))
+            # Run against the current migrated schema; preserve RPC/JSON contracts.
+            if not db.execute("select exists(select 1 from information_schema.columns "
+                    "where table_schema='public' and table_name='sos_ai_submission_settings' "
+                    "and column_name='is_enabled')").fetchone()[0]:
+                raise RuntimeError('Apply the complete current local schema before this test.')
+            db.execute('update public.sos_ai_submission_settings set is_enabled=true')
+            db.execute('insert into public.sos_reviewers(firebase_uid) values(%s)',(reviewer,))
             db.execute('set local role authenticated')
             db.execute("select set_config('request.jwt.claims',%s,true)",(json.dumps(claims),))
             key=uuid.uuid4()
@@ -70,7 +73,7 @@ def run(failed=False):
             assert again==receipt
             reference=receipt['reference']
             db.execute('reset role')
-            assert db.execute('select count(*) from public.sos_ai_jobs where reference=%s',(reference,)).fetchone()[0]==1
+            assert db.execute('select count(*) from public.sos_ai_jobs where sos_id=%s',(reference,)).fetchone()[0]==1
             outcome=asyncio.run(process_one(PgStore(db),fastapi_analyzer(url,token)))
             assert outcome['state']==('failed' if failed else 'succeeded'),outcome
             assert asyncio.run(process_one(PgStore(db),fastapi_analyzer(url,token)))=={'state':'idle'}
@@ -80,16 +83,16 @@ def run(failed=False):
             db.execute("select set_config('request.jwt.claims',%s,true)",(json.dumps({**claims,'sub':reviewer}),))
             result=db.execute('select public.get_sos_ai_assessment(%s)',(reference,)).fetchone()[0]
             assert result['state']==outcome['state']
-            stored=db.execute('select original,status from public.citizen_sos_requests where reference=%s',(reference,)).fetchone()
+            stored=db.execute('select original_report_data,sos_status from public.citizen_sos_requests where sos_id=%s',(reference,)).fetchone()
             assert stored==(original,'under_review')
             db.execute("select public.review_citizen_sos_with_priority(%s,'approved','','medium','TEST ONLY review confirmed safe waiting point')",(reference,))
-            assert db.execute('select status,public.priority_level(r) from public.citizen_sos_requests r where reference=%s',(reference,)).fetchone()==('approved','medium')
+            assert db.execute('select sos_status,public.priority_level(r) from public.citizen_sos_requests r where sos_id=%s',(reference,)).fetchone()==('approved','medium')
             db.execute('reset role')
-            decision=db.execute('select suggested_priority,confirmed_priority,reviewer_uid from public.sos_review_decisions where reference=%s',(reference,)).fetchone()
+            decision=db.execute('select suggested_priority,confirmed_priority,reviewer_firebase_uid from public.sos_review_decisions where sos_id=%s',(reference,)).fetchone()
             assert decision==('high','medium',reviewer)
             exported={'original':original,'assessment':result,'decision':{'suggested':'high','confirmed':'medium'},
                       'verification':'Controlled local trusted submit, automatic queue, authenticated loopback FastAPI, saved Admin read, approval; rollback'}
-        assert db.execute('select count(*) from public.citizen_sos_requests where uid=%s',(citizen,)).fetchone()[0]==0
+        assert db.execute('select count(*) from public.citizen_sos_requests where citizen_firebase_uid=%s',(citizen,)).fetchone()[0]==0
     return exported
 
 

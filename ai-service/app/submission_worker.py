@@ -163,7 +163,7 @@ class SupabaseSubmissionStore:
     async def warnings(self):
         try:
             response = await self.client.get('/rest/v1/weather_forecasts',params={
-                'select':'selangor_warnings,warnings_fetched_at','district_id':'eq.Ds057','limit':'1'})
+                'select':'selangor_warnings:selangor_warning_data,warnings_fetched_at','district_id':'eq.Ds057','limit':'1'})
             if response.status_code!=200 or len(response.content)>131072:
                 return None
             rows = response.json()

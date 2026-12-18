@@ -191,7 +191,7 @@ class PostgresStore:
     def enqueue(self, reference, *, cache_candidates=None):
         from app.contracts import EvidenceBundle
         from psycopg.types.json import Jsonb
-        row = self.connection.execute("select original,received_at from public.citizen_sos_requests where reference=%s::uuid", (reference,)).fetchone()
+        row = self.connection.execute("select original_report_data,received_at from public.citizen_sos_requests where sos_id=%s::uuid", (reference,)).fetchone()
         if row is None or not row[0].get("description", "").startswith("TEST ONLY"):
             raise ValueError("synthetic_report_required")
         adapter_path = REPO_ROOT / "scripts" / "ai-local-evidence.py"
@@ -201,7 +201,7 @@ class PostgresStore:
             spec.loader.exec_module(adapter)
             if cache_candidates is None:
                 cache = self.connection.execute(
-                    "select selangor_warnings,warnings_fetched_at from public.weather_forecasts where district_id='Ds057'"
+                    "select selangor_warning_data,warnings_fetched_at from public.weather_forecasts where district_id='Ds057'"
                 ).fetchone()
                 cache_candidates = adapter.warning_candidates(cache, row[1])
             evidence = adapter.build_evidence_bundle(row[0], row[1], REPO_ROOT, cache_candidates)

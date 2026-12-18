@@ -86,8 +86,8 @@ it("reads only the signed-in applicant status for Volunteer updates", async () =
   expect(
     await readVolunteerApplicationStatus("a", new AbortController().signal),
   ).toBe("pending");
-  expect(read.select).toHaveBeenCalledWith("status");
-  expect(read.eq).toHaveBeenCalledWith("uid", "a");
+  expect(read.select).toHaveBeenCalledWith("status:application_status");
+  expect(read.eq).toHaveBeenCalledWith("firebase_uid", "a");
 });
 it.each([null, "2026-11-21T00:00:00Z"])(
   "allows an approved Volunteer regardless of legacy acknowledgement %s",

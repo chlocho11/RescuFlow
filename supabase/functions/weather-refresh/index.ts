@@ -43,7 +43,7 @@ async function refreshForecast() {
     const forecast = [...daily].sort(([a], [b]) => a.localeCompare(b))
       .slice(0, 7).map(([date, condition]) => ({ date, condition }));
     stage = "database write";
-    await saveWeather({ district_id: districtId, forecast, fetched_at: now.toISOString() }, "POST");
+    await saveWeather({ district_id: districtId, forecast_data: forecast, forecast_fetched_at: now.toISOString() }, "POST");
   } catch {
     throw new Error(`Forecast refresh failed during ${stage}`);
   }
@@ -60,7 +60,7 @@ async function refreshWarnings() {
     const warnings = selangor.filter(warning => warning.districts.includes("Petaling"))
       .map(({ title, detail, issuedAt, validFrom, validTo }) => ({ title, detail, issuedAt, validFrom, validTo }));
     stage = "database write";
-    await saveWeather({ warnings, selangor_warnings: selangor, warnings_fetched_at: now.toISOString() }, "PATCH");
+    await saveWeather({ warning_data: warnings, selangor_warning_data: selangor, warnings_fetched_at: now.toISOString() }, "PATCH");
   } catch {
     throw new Error(`Weather warning refresh failed during ${stage}`);
   }

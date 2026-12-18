@@ -30,7 +30,7 @@ Deno.serve(async request => {
 
   await Promise.all((jobs ?? []).map(async (job: { id: number; device_id: string; status: string }) => {
     const { data: device, error: readError } = await db.from("citizen_push_devices")
-      .select(appPushEnabled ? "endpoint,p256dh,auth_key,app_role" : "endpoint,p256dh,auth_key").eq("id", job.device_id).maybeSingle();
+      .select(appPushEnabled ? "endpoint:push_endpoint,p256dh:push_public_key,auth_key:push_auth_secret,app_role" : "endpoint:push_endpoint,p256dh:push_public_key,auth_key:push_auth_secret").eq("push_device_id", job.device_id).maybeSingle();
     if (readError || !device) return;
     if (appPushEnabled && device.app_role !== "citizen") return;
     const body = messages[job.status];
@@ -41,10 +41,10 @@ Deno.serve(async request => {
         JSON.stringify({ body, tag: `rescuflow-sos-${job.id}` }),
         { TTL: 300, timeout: 8_000, vapidDetails: { subject, publicKey, privateKey } },
       );
-      await db.from("citizen_push_queue").delete().eq("id", job.id);
+      await db.from("citizen_push_queue").delete().eq("push_delivery_id", job.id);
     } catch (issue) {
       const status = (issue as { statusCode?: number } | null)?.statusCode;
-      if (status === 404 || status === 410) await db.from("citizen_push_devices").delete().eq("id", job.device_id);
+      if (status === 404 || status === 410) await db.from("citizen_push_devices").delete().eq("push_device_id", job.device_id);
     }
   }));
 
@@ -55,7 +55,7 @@ Deno.serve(async request => {
   await Promise.all((weatherJobs ?? []).map(async (job: { id: number; device_id: string; area: string; title: string; valid_to: string; expires_at: string }) => {
     if (!Number.isFinite(Date.parse(job.expires_at)) || Date.parse(job.expires_at) <= Date.now()) return;
     const { data: device, error: readError } = await db.from("citizen_push_devices")
-      .select(appPushEnabled ? "endpoint,p256dh,auth_key,app_role" : "endpoint,p256dh,auth_key").eq("id", job.device_id).maybeSingle();
+      .select(appPushEnabled ? "endpoint:push_endpoint,p256dh:push_public_key,auth_key:push_auth_secret,app_role" : "endpoint:push_endpoint,p256dh:push_public_key,auth_key:push_auth_secret").eq("push_device_id", job.device_id).maybeSingle();
     if (readError || !device) return;
     const { data: current, error: currentError } = await db.rpc("citizen_weather_push_is_current", { p_id: job.id, p_area: job.area });
     if (currentError || current !== true) return;
@@ -69,10 +69,10 @@ Deno.serve(async request => {
           tag: `rescuflow-weather-${job.id}`, expiresAt: job.expires_at }),
         { TTL: ttl, timeout: 8_000, vapidDetails: { subject, publicKey, privateKey } },
       );
-      await db.from("citizen_weather_push_deliveries").update({ delivered_at: new Date().toISOString() }).eq("id", job.id);
+      await db.from("citizen_weather_push_deliveries").update({ delivered_at: new Date().toISOString() }).eq("weather_delivery_id", job.id);
     } catch (issue) {
       const status = (issue as { statusCode?: number } | null)?.statusCode;
-      if (status === 404 || status === 410) await db.from("citizen_push_devices").delete().eq("id", job.device_id);
+      if (status === 404 || status === 410) await db.from("citizen_push_devices").delete().eq("push_device_id", job.device_id);
     }
   }));
   if (appPushEnabled) {
@@ -86,7 +86,7 @@ Deno.serve(async request => {
         },
         loadDevice: async id => {
           const { data, error } = await db.from("citizen_push_devices")
-            .select("endpoint,p256dh,auth_key").eq("id", id).maybeSingle();
+            .select("endpoint:push_endpoint,p256dh:push_public_key,auth_key:push_auth_secret").eq("push_device_id", id).maybeSingle();
           if (error) throw new Error("Shared notification device unavailable");
           return data;
         },
@@ -105,11 +105,11 @@ Deno.serve(async request => {
         ),
         delivered: async id => {
           const { error } = await db.from("app_notification_deliveries")
-            .update({ delivered_at: new Date().toISOString() }).eq("id", id).is("delivered_at", null);
+            .update({ delivered_at: new Date().toISOString() }).eq("notification_delivery_id", id).is("delivered_at", null);
           if (error) throw new Error("Shared notification receipt unavailable");
         },
         removeDevice: async id => {
-          const { error } = await db.from("citizen_push_devices").delete().eq("id", id);
+          const { error } = await db.from("citizen_push_devices").delete().eq("push_device_id", id);
           if (error) throw new Error("Shared notification cleanup unavailable");
         },
       });

@@ -94,7 +94,7 @@ export const homeDataSource: HomeDataSource = {
     snapshot.content = content;
     try {
       const response = await fetch(
-        `${url}/rest/v1/weather_forecasts?district_id=eq.Ds057&select=forecast,fetched_at,warnings,selangor_warnings,warnings_fetched_at`,
+        `${url}/rest/v1/weather_forecasts?district_id=eq.Ds057&select=forecast:forecast_data,fetched_at:forecast_fetched_at,warnings:warning_data,selangor_warnings:selangor_warning_data,warnings_fetched_at`,
         {
           headers: { apikey: apiKey },
           signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),

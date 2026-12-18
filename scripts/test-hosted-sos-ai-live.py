@@ -60,11 +60,11 @@ def prepare_claim():
     # sessions continue seeing disabled until this transaction has its own job.
     file.write_text(f"""begin;
 do $guard$ begin
-  perform 1 from public.sos_ai_submission_settings where singleton for update;
-  if (select enabled from public.sos_ai_submission_settings where singleton) then raise exception 'Intake must initially be paused'; end if;
-  if exists(select 1 from public.sos_ai_jobs where origin='submission' and state in ('queued','processing')) then raise exception 'Existing intake work requires separate review'; end if;
+  perform 1 from public.sos_ai_submission_settings where singleton_key for update;
+  if (select is_enabled from public.sos_ai_submission_settings where singleton_key) then raise exception 'Intake must initially be paused'; end if;
+  if exists(select 1 from public.sos_ai_jobs where job_origin='submission' and job_status in ('queued','processing')) then raise exception 'Existing intake work requires separate review'; end if;
 end $guard$;
-update public.sos_ai_submission_settings set enabled=true where singleton;
+update public.sos_ai_submission_settings set is_enabled=true where singleton_key;
 set local role authenticated;
 select set_config('request.jwt.claims',$claims${json.dumps(claims)}$claims$,true);
 select public.submit_citizen_sos('{uid}','{key}',$original${json.dumps(original)}$original$::jsonb) as receipt;
@@ -128,7 +128,7 @@ async def live():
         report['outcome']='test_stopped_no_retry'
     finally:
         pause=FOLDER/'pause-intake.sql'
-        pause.write_text("update public.sos_ai_submission_settings set enabled=false where singleton; select enabled as intake_enabled from public.sos_ai_submission_settings where singleton;",encoding='utf8')
+        pause.write_text("update public.sos_ai_submission_settings set is_enabled=false where singleton_key; select is_enabled as intake_enabled from public.sos_ai_submission_settings where singleton_key;",encoding='utf8')
         try:
             paused=management(pause)
             report['intake_paused']=any(row.get('intake_enabled') is False for row in paused.get('rows',[]))

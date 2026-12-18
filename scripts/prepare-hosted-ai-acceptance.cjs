@@ -40,7 +40,7 @@ for (const coverage of [75, 0]) {
     duration_ms: 0, evidence_ids: bundle.items.map(x=>x.id), token_usage: {input_tokens:0,output_tokens:0,total_tokens:0},
   } };
   manifest.cases.push({reference, coverage, expected_priority:'high'});
-  sql.push(`insert into public.citizen_sos_requests(reference,uid,submission_key,original) values('${reference}','${manifest.uid}','${crypto.randomUUID()}',${jsonSql(original)});`);
+  sql.push(`insert into public.citizen_sos_requests(sos_id,citizen_firebase_uid,submission_key,original_report_data) values('${reference}','${manifest.uid}','${crypto.randomUUID()}',${jsonSql(original)});`);
   sql.push(`do $seed$ declare job uuid; claim jsonb; outcome jsonb; begin
     job := public.enqueue_sos_ai('${reference}',${jsonSql(bundle)});
     claim := public.claim_sos_ai_job(array['${reference}'::uuid]);

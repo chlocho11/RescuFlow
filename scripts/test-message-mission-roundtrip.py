@@ -66,10 +66,10 @@ def run():
                 f"TEST-ONLY-mission-{name}-{suffix}"
                 for name in ("reviewer", "volunteer", "other", "citizen")
             ]
-            db.execute("insert into public.sos_reviewers(uid) values(%s)", (reviewer,))
+            db.execute("insert into public.sos_reviewers(firebase_uid) values(%s)", (reviewer,))
             for uid in (volunteer, outsider):
                 db.execute("insert into public.volunteer_applications"
-                           "(uid,profile,status,attempt_id,document_paths) "
+                           "(firebase_uid,profile_data,application_status,submission_attempt_id,document_paths) "
                            "values(%s,'{}','approved',gen_random_uuid(),'{}')", (uid,))
             for level, description, facts in CASES:
                 reference = uuid.uuid4()
@@ -90,7 +90,7 @@ def run():
                 }
                 provider = FixtureProvider(generated)
                 db.execute("insert into public.citizen_sos_requests"
-                           "(reference,uid,submission_key,original) values(%s,%s,%s,%s)",
+                           "(sos_id,citizen_firebase_uid,submission_key,original_report_data) values(%s,%s,%s,%s)",
                            (reference, citizen, uuid.uuid4(), Jsonb(original)))
                 store = worker.PostgresStore(db)
                 store.enqueue(str(reference), cache_candidates=[])
@@ -102,7 +102,7 @@ def run():
                 db.execute("set local role authenticated")
                 act_as(db, reviewer)
                 priority = db.execute("select public.priority_level(r) from public.citizen_sos_requests r "
-                                      "where reference=%s", (reference,)).fetchone()[0]
+                                      "where sos_id=%s", (reference,)).fetchone()[0]
                 assert priority == level, (level, priority)
                 saved = db.execute("select public.get_sos_ai_assessment(%s)", (reference,)).fetchone()[0]
                 resources = saved["assessment"]["resource_recommendations"]
@@ -137,12 +137,12 @@ def run():
                 act_as(db, outsider)
                 denied(db, "select public.get_mission_ai_resources(%s)", (reference,))
                 db.execute("reset role")
-                assert db.execute("select original from public.citizen_sos_requests where reference=%s",
+                assert db.execute("select original_report_data from public.citizen_sos_requests where sos_id=%s",
                                   (reference,)).fetchone()[0] == original
                 results.append({"priority": level, "resource_count": len(resources),
                                 "assignment": "verified", "guidance_review": "verified"})
         assert not db.execute("select exists(select 1 from public.citizen_sos_requests "
-                              "where reference=any(%s::uuid[]))", (references,)).fetchone()[0]
+                              "where sos_id=any(%s::uuid[]))", (references,)).fetchone()[0]
     return {"cases": results, "high_case": high_case, "records": "rolled_back", "provider_calls": 0}
 
 

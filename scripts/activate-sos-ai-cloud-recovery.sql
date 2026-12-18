@@ -11,7 +11,7 @@ begin
     or to_regprocedure('public.wake_sos_ai_cloud_runtime()') is null then
     raise exception 'Approved pg_cron, pg_net and runtime migration are required.';
   end if;
-  if not exists(select 1 from public.sos_ai_cloud_wake_settings where singleton and not enabled) then
+  if not exists(select 1 from public.sos_ai_cloud_wake_settings where singleton_key and not is_enabled) then
     raise exception 'Keep runtime wake disabled while configuring recovery.';
   end if;
 end $$;

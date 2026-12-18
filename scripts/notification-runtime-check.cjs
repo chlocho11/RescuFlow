@@ -15,7 +15,7 @@ async function main(){
   const match=fs.readFileSync(file,'utf8').match(/^VITE_SUPABASE_PUBLISHABLE_KEY\s*=\s*(.+)$/m);if(match)publicKey=match[1].trim().replace(/^['"]|['"]$/g,'');
  }
  if(!publicKey)throw Error('Public client key missing.');
- for(const route of ['/rest/v1/app_notification_events?select=id&limit=0','/rest/v1/app_notification_deliveries?select=id&limit=0']){
+ for(const route of ['/rest/v1/app_notification_events?select=notification_id&limit=0','/rest/v1/app_notification_deliveries?select=notification_delivery_id&limit=0']){
   const response=await fetch(`${base}${route}`,{headers:{apikey:publicKey},signal:AbortSignal.timeout(15000)});
   console.log(JSON.stringify({anonymousTable:route.split('?')[0],status:response.status,denied:[401,403].includes(response.status)}));
   if(![401,403].includes(response.status))throw Error('Private notification table was not denied.');
@@ -24,7 +24,7 @@ async function main(){
  console.log(JSON.stringify({anonymousFeed:rpc.status,denied:[401,403].includes(rpc.status)}));
  if(![401,403].includes(rpc.status))throw Error('Anonymous notification feed was not denied.');
  // Server-only method existence read: use no write RPC or queued send here.
- const response=await fetch(`${base}/rest/v1/app_notification_events?select=id&limit=0`,{headers:{apikey:serverKey()},signal:AbortSignal.timeout(15000)});
+ const response=await fetch(`${base}/rest/v1/app_notification_events?select=notification_id&limit=0`,{headers:{apikey:serverKey()},signal:AbortSignal.timeout(15000)});
  console.log(JSON.stringify({serviceMetadataRead:response.status}));
  if(!response.ok)throw Error('Trusted notification table read unavailable.');
 }

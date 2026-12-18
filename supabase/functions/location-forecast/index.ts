@@ -21,12 +21,12 @@ async function database<T>(route: string, init: RequestInit = {}): Promise<T> {
 }
 
 function areaQuery(area: HomeArea) {
-  return new URLSearchParams({ area: `eq.${area}` });
+  return new URLSearchParams({ area_name: `eq.${area}` });
 }
 
 async function readCache(area: HomeArea) {
   const query = areaQuery(area);
-  query.set("select", "forecast,refresh_token");
+  query.set("select", "forecast:forecast_data,refresh_token:refresh_lease_token");
   const [row] = await database<{ forecast: CachedForecast | null; refresh_token: string | null }[]>(`location_forecast_cache?${query}`);
   return row;
 }
@@ -37,11 +37,11 @@ async function refreshForecast(area: HomeArea) {
   });
   if (!token) return null;
   const query = areaQuery(area);
-  query.set("refresh_token", `eq.${token}`);
-  query.set("select", "area");
+  query.set("refresh_lease_token", `eq.${token}`);
+  query.set("select", "area:area_name");
   const complete = (forecast?: CachedForecast) => database<{ area: HomeArea }[]>(`location_forecast_cache?${query}`, {
     method: "PATCH", headers: { Prefer: "return=representation" },
-    body: JSON.stringify({ refresh_token: null, ...(forecast && { forecast }) }),
+    body: JSON.stringify({ refresh_lease_token: null, ...(forecast && { forecast_data: forecast }) }),
   });
   try {
     const previous = (await readCache(area))?.forecast?.rainAdvisories ?? [];

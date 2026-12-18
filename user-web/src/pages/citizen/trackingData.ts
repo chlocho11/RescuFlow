@@ -78,9 +78,9 @@ async function loadPhoto(
 ) {
   const { data, error } = await supabase
     .from("citizen_sos_photos")
-    .select("mime,base64")
-    .eq("reference", reference)
-    .eq("ordinal", ordinal)
+    .select("mime:mime_type,base64:image_base64")
+    .eq("sos_id", reference)
+    .eq("photo_sequence", ordinal)
     .abortSignal(signal)
     .single();
   if (
@@ -142,16 +142,16 @@ export const trackingSource: TrackingSource = {
     if (!actorUid || auth.currentUser?.uid !== actorUid)
       return { status: "unavailable", records: [] };
     const baseFields =
-      "reference,received_at,original,citizen_sos_photos(ordinal,name)";
+      "reference:sos_id,received_at,original:original_report_data,citizen_sos_photos(ordinal:photo_sequence,name:file_name)";
     // Handles read for this feature.
     const read = (fields: string) =>
       supabase
         .from("citizen_sos_requests")
         .select(fields)
-        .eq("uid", actorUid)
+        .eq("citizen_firebase_uid", actorUid)
         .order("received_at", { ascending: false })
         .abortSignal(signal);
-    const reviewFields = `${baseFields},status,reviewed_at,review_note`;
+    const reviewFields = `${baseFields},status:sos_status,reviewed_at,review_note`;
     const assignmentFields = `${reviewFields},assigned_at`;
     let latest = await read(`${assignmentFields},mission_progress`);
     if (latest.error?.code === "42703") latest = await read(assignmentFields);

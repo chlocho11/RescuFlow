@@ -434,7 +434,7 @@ it("requests newest date order and reflects the worker's new assessment on the n
   await tick();
   expect(fake.order.mock.calls.map(([column]) => column)).toEqual([
     "received_at",
-    "reference",
+    "sos_id",
   ]);
   expect(screen.getByText("Needs Admin review")).toBeVisible();
   fake.rows = [{ ...row, priority_level: "high" }];

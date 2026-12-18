@@ -109,23 +109,23 @@ function ReviewWorkspace({ id, selected, mode }: {
       const permission = await supabase.rpc("can_review_citizen_sos").abortSignal(signal);
       if (permission.error) throw new Error("SOS reviewer access could not be checked.");
       if (permission.data !== true) throw new Error("This account does not have SOS reviewer access.");
-      const fields = "reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason";
+      const fields = "reference:sos_id,received_at,assigned_at,status:sos_status,review_note,original:original_report_data,citizen_sos_photos(ordinal:photo_sequence,name:file_name),priority_level,priority_reason";
       const table = supabase.from("citizen_sos_requests");
       const request = mode === "queue" || mode === "dashboard"
-        ? table.select("reference,received_at,assigned_at,status,review_note,original,citizen_sos_photos(ordinal,name),priority_level,priority_reason,priority_order")
+        ? table.select("reference:sos_id,received_at,assigned_at,status:sos_status,review_note,original:original_report_data,citizen_sos_photos(ordinal:photo_sequence,name:file_name),priority_level,priority_reason,priority_order")
         : table.select(fields);
-      if (id) request.eq("reference", id);
+      if (id) request.eq("sos_id", id);
       else {
-        if (mode === "operations") request.in("status", dispatchStatuses);
+        if (mode === "operations") request.in("sos_status", dispatchStatuses);
         if (mode === "missions") {
-          request.in("status", filter === "Completed" ? ["completed"] : ongoingStatuses);
+          request.in("sos_status", filter === "Completed" ? ["completed"] : ongoingStatuses);
         }
         if (mode === "queue") {
-          if (filter === "Pending") request.eq("status", "under_review");
-          if (filter === "Approved") request.in("status", ["approved", ...missionStatuses]);
-          if (filter === "Rejected") request.eq("status", "rejected");
+          if (filter === "Pending") request.eq("sos_status", "under_review");
+          if (filter === "Approved") request.in("sos_status", ["approved", ...missionStatuses]);
+          if (filter === "Rejected") request.eq("sos_status", "rejected");
         }
-        request.order("received_at", { ascending: false }).order("reference");
+        request.order("received_at", { ascending: false }).order("sos_id");
         request.limit(100);
       }
       const result = await request.abortSignal(signal);
@@ -385,7 +385,7 @@ function ReviewWorkspace({ id, selected, mode }: {
         <ReportPhotos photos={row.citizen_sos_photos.map(photo => ({
           name: photo.name,
           async loadUrl(signal) {
-            const { data, error: issue } = await supabase.from("citizen_sos_photos").select("mime,base64").eq("reference", row.reference).eq("ordinal", photo.ordinal).abortSignal(signal).single();
+            const { data, error: issue } = await supabase.from("citizen_sos_photos").select("mime:mime_type,base64:image_base64").eq("sos_id", row.reference).eq("photo_sequence", photo.ordinal).abortSignal(signal).single();
             if (issue || !data || !["image/png", "image/jpeg"].includes(data.mime)) throw new Error("Photo unavailable.");
             return `data:${data.mime};base64,${data.base64}`;
           },

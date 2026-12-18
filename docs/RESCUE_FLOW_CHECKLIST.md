@@ -1,3 +1,7 @@
+# Descriptive database columns — 18 December 2026
+
+Owner-approved column-only rename implemented locally with a forward, transactional migration and unchanged table names, JSONB members, RPC inputs/outputs and business rules. Direct frontend, Edge, AI-worker and current operator-script dependencies updated. Verified: 39 focused frontend tests; 84 Edge/sender/capture/wake checks; 302 Python tests; schema/type/default/constraint/RLS/grant invariants; synthetic-row preservation; exact rollout rehearsal; hosted-routine replay. Local full-schema differential SQL run: 19 suites pass before and after, six unchanged baseline failures. Hosted-routine differential replay: 20 pass before and after, five unchanged fixture/environment failures. Builds passed; unrelated UI edits remain excluded. **Hosted rename, release deployment and signed-in acceptance remain pending until rollout verification.**
+
 # Flutter prototype retirement — 15 December 2026
 
 Removed the historical `mobile/` source from the checkout with owner approval. Git history at `3a183ca` retains the prototype, and the local archive matches all 87 tracked files. Both web production builds and all five Hosting assembly tests passed. At 390 px in Edge, the Volunteer application form, sample mission card and detail sheet rendered without horizontal overflow. Verification used local builds and example data.

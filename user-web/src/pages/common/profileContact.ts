@@ -38,9 +38,9 @@ export const profileContactSource: ProfileContactSource = {
     const { data, error } = await supabase
       .from("citizen_profiles")
       .select(
-        "uid,profileUid:profile->>uid,schemaVersion:profile->schemaVersion,fullName:profile->>fullName,phone:profile->>phone",
+        "uid:firebase_uid,profileUid:profile_data->>uid,schemaVersion:profile_data->schemaVersion,fullName:profile_data->>fullName,phone:profile_data->>phone",
       )
-      .eq("uid", actorUid)
+      .eq("firebase_uid", actorUid)
       .abortSignal(requestSignal)
       .maybeSingle();
     requireOwner();

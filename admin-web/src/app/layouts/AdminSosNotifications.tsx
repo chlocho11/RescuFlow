@@ -53,9 +53,9 @@ export function AdminSosNotifications({
         const { data, error } = await supabase
           .from("citizen_sos_requests")
           .select(
-            "reference,received_at,report_title:original->>emergency,priority_level",
+            "reference:sos_id,received_at,report_title:original_report_data->>emergency,priority_level",
           )
-          .eq("status", "under_review")
+          .eq("sos_status", "under_review")
           .order("received_at", { ascending: false })
           .limit(30)
           .abortSignal(

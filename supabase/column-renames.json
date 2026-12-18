@@ -1,0 +1,229 @@
+{
+  "citizen_profiles": {
+    "uid": "firebase_uid",
+    "profile": "profile_data"
+  },
+  "volunteer_applications": {
+    "uid": "firebase_uid",
+    "profile": "profile_data",
+    "status": "application_status",
+    "attempt_id": "submission_attempt_id"
+  },
+  "registration_locks": {
+    "uid": "firebase_uid",
+    "attempt_id": "submission_attempt_id"
+  },
+  "volunteer_reviewers": {
+    "uid": "firebase_uid"
+  },
+  "volunteer_approval_audit": {
+    "applicant_uid": "firebase_uid",
+    "reviewer_uid": "reviewer_firebase_uid",
+    "volunteer_id": "volunteer_operational_id"
+  },
+  "sos_reviewers": {
+    "uid": "firebase_uid"
+  },
+  "citizen_sos_requests": {
+    "reference": "sos_id",
+    "uid": "citizen_firebase_uid",
+    "original": "original_report_data",
+    "status": "sos_status"
+  },
+  "citizen_sos_photos": {
+    "reference": "sos_id",
+    "ordinal": "photo_sequence",
+    "name": "file_name",
+    "mime": "mime_type",
+    "base64": "image_base64"
+  },
+  "sos_review_decisions": {
+    "reference": "sos_id",
+    "reviewer_uid": "reviewer_firebase_uid",
+    "status": "decision_status"
+  },
+  "sos_mission_assignments": {
+    "reference": "sos_id",
+    "volunteer_uid": "volunteer_firebase_uid"
+  },
+  "sos_messages": {
+    "id": "message_id",
+    "reference": "sos_id",
+    "sender_uid": "sender_firebase_uid",
+    "client_id": "client_message_id",
+    "body": "message_text"
+  },
+  "sos_live_locations": {
+    "reference": "sos_id",
+    "participant": "participant_role",
+    "session_id": "location_session_id",
+    "accuracy": "accuracy_meters"
+  },
+  "rescue_route_budget": {
+    "requests": "request_count"
+  },
+  "rescue_route_cooldown": {
+    "reference": "sos_id",
+    "audience": "audience_role",
+    "origin_lat": "origin_latitude",
+    "origin_lng": "origin_longitude",
+    "destination_lat": "destination_latitude",
+    "destination_lng": "destination_longitude"
+  },
+  "weather_forecasts": {
+    "forecast": "forecast_data",
+    "fetched_at": "forecast_fetched_at",
+    "warnings": "warning_data",
+    "selangor_warnings": "selangor_warning_data",
+    "previous_selangor_warnings": "previous_selangor_warning_data"
+  },
+  "location_forecast_cache": {
+    "area": "area_name",
+    "forecast": "forecast_data",
+    "refresh_token": "refresh_lease_token"
+  },
+  "monitoring_towns": {
+    "area": "area_name"
+  },
+  "monitoring_station_catalogue": {
+    "kind": "observation_type"
+  },
+  "monitoring_station_observations": {
+    "value": "observation_value",
+    "source_snapshot": "source_snapshot_id"
+  },
+  "monitoring_snapshot_ingestions": {
+    "result": "ingestion_result_data"
+  },
+  "monitoring_published_snapshots": {
+    "kind": "source_type",
+    "payload": "snapshot_data",
+    "revision": "snapshot_revision"
+  },
+  "monitoring_snapshot_drafts": {
+    "id": "snapshot_draft_id",
+    "owner_uid": "owner_firebase_uid",
+    "kind": "source_type",
+    "payload": "snapshot_data",
+    "readings": "observation_data",
+    "report": "validation_report_data",
+    "complete": "is_complete_snapshot"
+  },
+  "monitoring_publish_audit": {
+    "command_id": "publication_command_id",
+    "draft_id": "snapshot_draft_id",
+    "actor_uid": "publisher_firebase_uid",
+    "result": "publication_result_data"
+  },
+  "monitoring_capture_claims": {
+    "uid": "reviewer_firebase_uid"
+  },
+  "monitoring_pps_observations": {
+    "station_id": "shelter_id",
+    "shelter": "shelter_data",
+    "active": "is_active",
+    "band": "occupancy_band",
+    "change": "change_type",
+    "event_band": "event_occupancy_band"
+  },
+  "monitoring_group_push_state": {
+    "recipient_uid": "recipient_firebase_uid",
+    "area": "area_name",
+    "kind": "source_type"
+  },
+  "citizen_push_devices": {
+    "id": "push_device_id",
+    "uid": "subscriber_firebase_uid",
+    "endpoint": "push_endpoint",
+    "p256dh": "push_public_key",
+    "auth_key": "push_auth_secret"
+  },
+  "citizen_push_queue": {
+    "id": "push_delivery_id",
+    "device_id": "push_device_id",
+    "status": "sos_status",
+    "attempts": "delivery_attempt_count",
+    "next_attempt": "next_attempt_at"
+  },
+  "citizen_weather_push_preferences": {
+    "device_id": "push_device_id",
+    "area": "area_name",
+    "district": "district_name"
+  },
+  "citizen_weather_push_deliveries": {
+    "id": "weather_delivery_id",
+    "device_id": "push_device_id",
+    "area": "area_name",
+    "title": "warning_title",
+    "valid_to": "warning_valid_until",
+    "attempts": "delivery_attempt_count",
+    "next_attempt": "next_attempt_at",
+    "cancelled": "is_cancelled"
+  },
+  "app_notification_events": {
+    "id": "notification_id",
+    "recipient_uid": "recipient_firebase_uid",
+    "kind": "notification_type",
+    "reference": "sos_id",
+    "area": "area_name",
+    "title": "notification_title",
+    "body": "notification_text",
+    "details": "notification_details"
+  },
+  "app_notification_deliveries": {
+    "id": "notification_delivery_id",
+    "device_id": "push_device_id",
+    "attempts": "delivery_attempt_count",
+    "next_attempt": "next_attempt_at",
+    "cancelled": "is_cancelled"
+  },
+  "sos_ai_input_versions": {
+    "reference": "sos_id",
+    "original_hash": "original_report_hash"
+  },
+  "sos_ai_jobs": {
+    "id": "job_id",
+    "reference": "sos_id",
+    "original_hash": "original_report_hash",
+    "report": "report_data",
+    "state": "job_status",
+    "attempts": "processing_attempt_count",
+    "lease_until": "lease_expires_at",
+    "origin": "job_origin"
+  },
+  "sos_ai_assessments": {
+    "id": "assessment_id",
+    "reference": "sos_id",
+    "result": "assessment_data"
+  },
+  "sos_ai_resource_reviews": {
+    "reviewer_uid": "reviewer_firebase_uid"
+  },
+  "area_ai_briefings": {
+    "id": "briefing_id",
+    "audience": "audience_role",
+    "payload": "briefing_data"
+  },
+  "sos_ai_submission_settings": {
+    "singleton": "singleton_key",
+    "enabled": "is_enabled"
+  },
+  "sos_ai_runtime_budgets": {
+    "id": "budget_id",
+    "usd": "budget_usd",
+    "enabled": "is_enabled"
+  },
+  "sos_ai_runtime_reservations": {
+    "id": "reservation_id",
+    "amount": "accounted_amount_usd",
+    "settled": "is_settled"
+  },
+  "sos_ai_cloud_wake_settings": {
+    "singleton": "singleton_key",
+    "enabled": "is_enabled",
+    "dispatch_token_secret_name": "public_anon_jwt_secret_name"
+  },
+  "sos_landmark_snapshots": {
+    "places": "landmark_data"
+  }
+}

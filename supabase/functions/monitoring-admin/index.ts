@@ -14,7 +14,7 @@ async function service(path: string, body?: unknown) {
 const origins=(Deno.env.get('ALLOWED_ORIGINS')||'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174').split(',').map(value=>value.trim()).filter(Boolean);
 export default { fetch: createHandler({
  verify:firebase.verify,lookup:firebase.lookup,
- isReviewer:async(uid:string)=>{const rows=await service(`sos_reviewers?uid=eq.${encodeURIComponent(uid)}&select=uid&limit=1`);return Array.isArray(rows)&&rows.length===1&&rows[0].uid===uid;},
+ isReviewer:async(uid:string)=>{const rows=await service(`sos_reviewers?firebase_uid=eq.${encodeURIComponent(uid)}&select=uid:firebase_uid&limit=1`);return Array.isArray(rows)&&rows.length===1&&rows[0].uid===uid;},
  claim:async(uid:string)=>{await service('rpc/claim_monitoring_capture',{p_uid:uid});},
  previous:async(kind:string)=>(await service('rpc/get_monitoring_snapshot',{p_kind:kind}))?.payload??null,
  collect:(kind:string)=>collectSnapshot(kind,{water,rainfall}),

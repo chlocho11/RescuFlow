@@ -76,10 +76,10 @@ export function createWakeHandler(env: Environment, fetcher: typeof fetch = fetc
       if (budget?.enabled !== true || budget?.available !== true) return reply('accepted', 202);
       const jobsUrl = new URL('/rest/v1/sos_ai_jobs', supabase);
       jobsUrl.search = new URLSearchParams({
-        select: 'id', origin: 'eq.submission', limit: '1',
+        select: 'id:job_id', job_origin: 'eq.submission', limit: '1',
         // Expired attempts need the trusted worker's uncertainty cleanup;
         // active leases must never create supplementary wake traffic.
-        or: `(state.eq.queued,and(state.eq.processing,lease_until.lte.${new Date().toISOString()}))`,
+        or: `(job_status.eq.queued,and(job_status.eq.processing,lease_expires_at.lte.${new Date().toISOString()}))`,
       }).toString();
       const jobsResponse = await fetcher(jobsUrl, {
         headers: dbHeaders, redirect: 'error', signal: AbortSignal.timeout(12000),

@@ -195,7 +195,7 @@ export async function loadOfficialWarningCache(
       headers: { apikey: key },
       signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
     };
-    const url = `${base}/rest/v1/weather_forecasts?district_id=eq.Ds057&limit=1&select=warnings_fetched_at,selangor_warnings,warnings`;
+    const url = `${base}/rest/v1/weather_forecasts?district_id=eq.Ds057&limit=1&select=warnings_fetched_at,selangor_warnings:selangor_warning_data,warnings:warning_data`;
     const response = await fetch(url, options);
     if (!response.ok) return null;
     return await response.json();

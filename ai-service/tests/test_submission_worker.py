@@ -163,6 +163,23 @@ def test_store_calls_only_private_commands_and_disables_retry_on_failure():
     assert all(r.headers['authorization']=='Bearer TEST-SECRET' for r in observed)
 
 
+def test_weather_read_aliases_renamed_columns_to_existing_evidence_contract():
+    observed = []
+    def handle(request):
+        observed.append(request)
+        assert request.url.path == '/rest/v1/weather_forecasts'
+        assert request.url.params['select'] == 'selangor_warnings:selangor_warning_data,warnings_fetched_at'
+        return httpx.Response(200, json=[{'selangor_warnings': [], 'warnings_fetched_at': '2026-12-18T01:00:00Z'}])
+    async def run():
+        async with SupabaseSubmissionStore('https://test.supabase.co', 'TEST', project_ref='test',
+                transport=httpx.MockTransport(handle)) as store:
+            warnings, fetched_at = await store.warnings()
+            assert warnings == []
+            assert fetched_at.isoformat() == '2026-12-18T01:00:00+00:00'
+    asyncio.run(run())
+    assert len(observed) == 1
+
+
 def test_multilingual_message_reaches_confirmed_finish_without_provider_retry():
     store = Store()
     store.job['report']['description'] = '我们三个人被困，水到膝盖。'

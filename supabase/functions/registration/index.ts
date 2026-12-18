@@ -20,7 +20,7 @@ function checked<T>(result: { data: T; error: { code?: string } | null }): T {
   }
   return result.data;
 }
-async function application(uid: string) { return checked(await admin().from('volunteer_applications').select('attempt_id,status').eq('uid', uid).maybeSingle()); }
+async function application(uid: string) { return checked(await admin().from('volunteer_applications').select('attempt_id:submission_attempt_id,status:application_status').eq('firebase_uid', uid).maybeSingle()); }
 const paths = (uid: string, attempt: string) => ['identity', 'certificate'].map(kind => `${uid}/${attempt}/${kind}`);
 async function removeAttempt(uid: string, attempt: string) {
   const saved = await application(uid);
@@ -61,7 +61,7 @@ async function run(req: Request) {
   if (action === 'citizen') {
     if (rawAttempt !== undefined) throw new RegistrationError(400, 'Unexpected submission reference.');
     const profile = { ...validateProfile(input), uid, schemaVersion: 1, phoneVerified: false, email: user.email || '' };
-    checked(await admin().from('citizen_profiles').upsert({ uid, profile, updated_at: new Date().toISOString() }, { onConflict: 'uid' }));
+    checked(await admin().from('citizen_profiles').upsert({ firebase_uid: uid, profile_data: profile, updated_at: new Date().toISOString() }, { onConflict: 'firebase_uid' }));
     return { saved: true };
   }
   const attempt = validateAttempt(rawAttempt);

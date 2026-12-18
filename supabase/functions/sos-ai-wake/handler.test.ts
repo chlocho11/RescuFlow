@@ -46,12 +46,12 @@ test('forwards only an empty wake with private token confined to configured Clou
   assert.equal(calls[0].init.body, JSON.stringify({ p_budget_id: env.SOS_AI_BUDGET_ID }));
   assert.equal(new Headers(calls[0].init.headers).get('authorization'), 'Bearer PRIVATE-SERVICE');
   const jobs = new URL(calls[1].url);
-  assert.equal(jobs.searchParams.get('select'), 'id');
-  assert.equal(jobs.searchParams.get('origin'), 'eq.submission');
+  assert.equal(jobs.searchParams.get('select'), 'id:job_id');
+  assert.equal(jobs.searchParams.get('job_origin'), 'eq.submission');
   assert.equal(jobs.searchParams.get('state'), null);
   const recovery = jobs.searchParams.get('or')!;
-  assert.match(recovery, /^\(state\.eq\.queued,and\(state\.eq\.processing,lease_until\.lte\.[0-9TZ:.\-]+\)\)$/);
-  const cutoff = recovery.split('lease_until.lte.')[1].slice(0, -2);
+  assert.match(recovery, /^\(job_status\.eq\.queued,and\(job_status\.eq\.processing,lease_expires_at\.lte\.[0-9TZ:.\-]+\)\)$/);
+  const cutoff = recovery.split('lease_expires_at.lte.')[1].slice(0, -2);
   assert.ok(Number.isFinite(Date.parse(cutoff)));
   assert.ok(Math.abs(Date.now() - Date.parse(cutoff)) < 5000);
   assert.equal(jobs.searchParams.get('limit'), '1');
@@ -80,7 +80,7 @@ test('an expired-processing metadata candidate wakes cleanup without exposing jo
   const response = await handler(request());
   assert.deepEqual(await response.json(), { state: 'accepted' });
   assert.equal(calls.length, 3);
-  assert.equal(new URL(calls[1].url).searchParams.get('select'), 'id');
+  assert.equal(new URL(calls[1].url).searchParams.get('select'), 'id:job_id');
   assert.equal(calls[2].init.body, '{}');
 });
 for (const [body, key, method, status] of [

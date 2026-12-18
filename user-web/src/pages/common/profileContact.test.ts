@@ -48,9 +48,9 @@ it("reads only the verified owner contact JSON projection", async () => {
   });
   expect(state.from).toHaveBeenCalledWith("citizen_profiles");
   expect(state.select).toHaveBeenCalledWith(
-    "uid,profileUid:profile->>uid,schemaVersion:profile->schemaVersion,fullName:profile->>fullName,phone:profile->>phone",
+    "uid:firebase_uid,profileUid:profile_data->>uid,schemaVersion:profile_data->schemaVersion,fullName:profile_data->>fullName,phone:profile_data->>phone",
   );
-  expect(state.eq).toHaveBeenCalledWith("uid", "owner");
+  expect(state.eq).toHaveBeenCalledWith("firebase_uid", "owner");
 });
 it.each([
   null,

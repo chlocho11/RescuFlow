@@ -72,11 +72,11 @@ class BrowserTestStore(SupabaseSubmissionStore):
         # Setting false is idempotent, including after a lost HTTP reply.
         for attempt in range(3):
             try:
-                response=await self.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton':'eq.true'},
-                    json={'enabled':False},headers={'Prefer':'return=representation'})
+                response=await self.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton_key':'eq.true'},
+                    json={'is_enabled':False},headers={'Prefer':'return=representation'})
                 if response.status_code==200:
                     rows=response.json()
-                    if isinstance(rows,list) and len(rows)==1 and rows[0].get('enabled') is False:return True
+                    if isinstance(rows,list) and len(rows)==1 and rows[0].get('is_enabled') is False:return True
                 if response.status_code in (401,403):return False
             except (httpx.TransportError,ValueError):
                 pass
@@ -85,8 +85,8 @@ class BrowserTestStore(SupabaseSubmissionStore):
 
     async def claim(self):
         response=await self.read('/rest/v1/sos_ai_jobs',params={
-            'select':'reference,report','origin':'eq.submission','state':'eq.queued',
-            'order':'created_at.asc,id.asc','limit':'1'})
+            'select':'reference:sos_id,report:report_data','job_origin':'eq.submission','job_status':'eq.queued',
+            'order':'created_at.asc,job_id.asc','limit':'1'})
         if response.status_code!=200:raise StoreError('queue_unavailable')
         candidates=response.json()
         if not candidates:return None
@@ -133,14 +133,14 @@ async def session(args):
                 if server.started:break
                 await asyncio.sleep(.02)
             if not server.started:raise StoreError('local_service_unavailable')
-            settings=await store.read('/rest/v1/sos_ai_submission_settings',params={'select':'enabled','singleton':'eq.true'})
-            pending=await store.read('/rest/v1/sos_ai_jobs',params={'select':'id','origin':'eq.submission','state':'in.(queued,processing)','limit':'1'})
+            settings=await store.read('/rest/v1/sos_ai_submission_settings',params={'select':'enabled:is_enabled','singleton_key':'eq.true'})
+            pending=await store.read('/rest/v1/sos_ai_jobs',params={'select':'id:job_id','job_origin':'eq.submission','job_status':'in.(queued,processing)','limit':'1'})
             if settings.status_code!=200 or settings.json()!=[{'enabled':False}] or pending.status_code!=200 or pending.json():
                 raise StoreError('existing_processing_requires_review')
             activated=True  # Also pause if activation succeeds but its reply is lost.
-            enabled=await store.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton':'eq.true','enabled':'eq.false'},
-                json={'enabled':True},headers={'Prefer':'return=representation'})
-            if enabled.status_code!=200 or len(enabled.json())!=1 or not enabled.json()[0]['enabled']:
+            enabled=await store.client.patch('/rest/v1/sos_ai_submission_settings',params={'singleton_key':'eq.true','is_enabled':'eq.false'},
+                json={'is_enabled':True},headers={'Prefer':'return=representation'})
+            if enabled.status_code!=200 or len(enabled.json())!=1 or not enabled.json()[0]['is_enabled']:
                 raise StoreError('intake_activation_unconfirmed')
             activated=True
             state['state']='ready';save()

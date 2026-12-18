@@ -71,6 +71,10 @@ def test_queue_read_recovers_from_transient_disconnect_without_claiming():
     calls=[]
     async def upstream(request):
         calls.append(request.method)
+        assert request.url.params['select']=='reference:sos_id,report:report_data'
+        assert request.url.params['job_origin']=='eq.submission'
+        assert request.url.params['job_status']=='eq.queued'
+        assert request.url.params['order']=='created_at.asc,job_id.asc'
         if len(calls)==1:raise httpx.ReadError('controlled disconnect')
         return httpx.Response(200,json=[])
     async def run():
@@ -100,8 +104,10 @@ def test_intake_pause_recovers_from_disconnect_and_confirms_state():
     calls=[]
     def upstream(request):
         calls.append(request.method)
+        assert request.url.params['singleton_key']=='eq.true'
+        assert request.content==b'{"is_enabled":false}'
         if len(calls)<3:raise httpx.ReadError('controlled disconnect')
-        return httpx.Response(200,json=[{'enabled':False}])
+        return httpx.Response(200,json=[{'is_enabled':False}])
     async def run():
         async with module.BrowserTestStore('https://test.supabase.co','TEST',project_ref='test',
                 transport=httpx.MockTransport(upstream)) as store:
