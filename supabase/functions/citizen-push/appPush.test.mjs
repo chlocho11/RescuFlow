@@ -186,7 +186,7 @@ test('grouped PPS50 stays in app while80 and100 use aggregated capacity counts',
 test('flood risk uses actual trigger distance beyond old radius and fixed concise copy',()=>{
  const details={level:'high',ruleVersion:'local-risk-v1',originKind:'townCentre',distanceKm:12.4,inputFingerprint:'a'.repeat(32),pushEligible:true};
  const result=buildAppPush(job({kind:'flood_risk',reference:null,area:'Subang Jaya',severity:'danger',details,body:'SECRET STATION'}),now);
- assert.ok(result);assert.match(result.payload.body,/High flood risk detected near Subang Jaya/);assert.match(result.payload.body,/12.4 km from town centre/);
+ assert.ok(result);assert.equal(result.payload.title,'⛔ High flood risk');assert.match(result.payload.body,/High flood risk detected near Subang Jaya/);assert.match(result.payload.body,/12.4 km from town centre/);
  assert.doesNotMatch(result.payload.body,/SECRET|MET|Avoid|River levels/);
  assert.equal(result.payload.path,'/alerts');
  assert.equal(buildAppPush(job({kind:'flood_risk',reference:null,area:'Subang Jaya',severity:'warning',details}),now),null);
@@ -197,7 +197,7 @@ test('flood risk uses actual trigger distance beyond old radius and fixed concis
 test('forecast push validates probability/window and labels midnight dates in MYT',()=>{
  const details={periodId:'one',probability:85,startAt:new Date(now+60000).toISOString(),endAt:new Date(now+3600000).toISOString(),pushEligible:true};
  const result=buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details}),now);
- assert.ok(result);assert.match(result.payload.body,/85% chance of rain/);assert.match(result.payload.body,/MYT/);assert.equal(result.payload.severity,'warning');
+ assert.ok(result);assert.equal(result.payload.title,'☔ High chance of rain');assert.match(result.payload.body,/85% chance of rain/);assert.match(result.payload.body,/MYT/);assert.equal(result.payload.severity,'warning');
  for(const probability of [79,101,NaN]) assert.equal(buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details:{...details,probability}}),now),null);
  assert.equal(buildAppPush(job({kind:'rain_forecast',reference:null,area:'Subang Jaya',severity:'warning',details:{...details,startAt:new Date(now+7200000).toISOString()}}),now),null);
  const midnight=Date.parse('2026-12-16T15:00:00Z');

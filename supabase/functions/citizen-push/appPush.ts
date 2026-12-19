@@ -60,7 +60,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
     severity = details.level === 'high' ? 'danger' : 'warning';
     if (job.severity !== severity || !(details.distanceKm === null || typeof details.distanceKm === 'number' && Number.isFinite(details.distanceKm) && details.distanceKm >= 0 && details.distanceKm <= 20040)) return null;
     const level = details.level === 'high' ? 'High' : 'Moderate';
-    title = `${severity === 'danger' ? '⛔' : '⚠️'} RescuFlow · ${level} flood risk`;
+    title = `${severity === 'danger' ? '⛔' : '⚠️'} ${level} flood risk`;
     body = `${level} flood risk detected near ${job.area.trim()}` + (details.distanceKm === null ? '' : ` · ${Math.round(details.distanceKm * 10) / 10} km from town centre`);
     path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   } else if (kind === 'rain_forecast') {
@@ -71,7 +71,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
     if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end || end <= now || start >= now + 7200000 || end > now + 26 * 3600000) return null;
     const date = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'});
     const clock = new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',hour:'numeric',minute:'2-digit',...(date.format(start) !== date.format(end) ? {day:'numeric',month:'short'} as const : {})});
-    severity = 'warning'; title = '☔ RescuFlow · High chance of rain';
+    severity = 'warning'; title = '☔ High chance of rain';
     body = `${job.area.trim()} · Up to ${details.probability}% chance of rain, ${clock.format(start)}–${clock.format(end)} MYT`;
     path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   } else if (details?.grouped === true && ['monitoring_water','monitoring_rainfall','pps'].includes(kind)) {
@@ -92,7 +92,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
       if(details.warningCount) summaries.push(details.warningCount+' at Warning');
     }
     const label = kind === 'pps' ? 'PPS update' : kind === 'monitoring_water' ? 'Water level update' : 'Rainfall update';
-    title = (severity === 'danger' ? '⛔' : severity === 'warning' ? '⚠️' : 'ℹ️')+' RescuFlow · '+label;
+    title = (severity === 'danger' ? '⛔' : severity === 'warning' ? '⚠️' : 'ℹ️')+' '+label;
     body = summaries.join(' · ')+'. Nearest: '+details.stationName.trim()+' ('+(Math.round(details.distanceKm*10)/10)+' km from '+job.area.trim()+').';
     path = role === 'admin' ? '/admin/alerts' : role === 'volunteer' ? '/volunteer/alerts' : '/alerts';
   } else if (kind === 'pps') {
@@ -103,7 +103,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
     if (change === 'capacity' && (![50, 80, 100].includes(band as number) || typeof occupancy !== 'number' ||
         !Number.isFinite(occupancy) || occupancy < (band as number))) return null;
     severity = change === 'capacity' && band === 100 ? 'danger' : change === 'capacity' && band === 80 ? 'warning' : undefined;
-    title = `${severity === 'danger' ? '⛔' : severity === 'warning' ? '⚠️' : 'ℹ️'} RescuFlow · PPS ${change === 'capacity' ? 'capacity' : 'update'}`;
+    title = `${severity === 'danger' ? '⛔' : severity === 'warning' ? '⚠️' : 'ℹ️'} PPS ${change === 'capacity' ? 'capacity' : 'update'}`;
     const location = `${details!.stationName.trim()} (${Math.round(details!.distanceKm * 10) / 10} km from ${job.area.trim()})`;
     body = change === 'capacity' ? `${location}: occupancy reached ${band}% capacity.` :
       `${location}: ${change === 'closed' ? 'no longer listed as open' : 'listed as open'}.`;
@@ -113,7 +113,7 @@ export function buildAppPush(value: unknown, now = Date.now()): Prepared | null 
         /[\u0000-\u001f\u007f]/.test(job.area) || !['warning', 'danger'].includes(job.severity as string)) return null;
     severity = job.severity as 'warning' | 'danger';
     const label = kind === 'monitoring_water' ? 'Water level' : 'Rainfall';
-    title = `${severity === 'danger' ? '⛔' : '⚠️'} RescuFlow · ${label} ${severity}`;
+    title = `${severity === 'danger' ? '⛔' : '⚠️'} ${label} ${severity}`;
     body = `${job.area.trim()}: ${label.toLowerCase()} ${severity}. Open RescuFlow for station details.`;
     // Older queued jobs remain deliverable without guessing missing proximity.
     if (publicText(details?.stationName, 160) && distance(details?.distanceKm)) {
