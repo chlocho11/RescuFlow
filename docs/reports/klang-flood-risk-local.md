@@ -48,3 +48,16 @@ Audit current migration history to confirm190004 is still free, apply only the
 coverage migration, and deploy the matching frontend mapping. Real notifications
 require normal Admin publication or applicable forecast/warning refresh and fresh
 source evidence. Physical-phone delivery remains a separate acceptance check.
+
+## Hosted activation
+Merged current main and pushed52dac61. Applied only202612190004, verified exact
+stored migration source and unchanged prior history. Deployed Firebase Hosting
+only; no sender/AI function changes. Both production builds and main CI passed
+(https://github.com/chlocho11/RescuFlow/actions/runs/50483686956).
+Rollback-only hosted fixture verified High risk,0.7–0.9km Bandar Klang trigger
+distance, one correctly selected Klang device, notification body and repeated
+refresh deduplication. All synthetic records/observation changes rolled back;
+no real push was sent. Hosted375px Guest selected Klang through normal search;
+risk RPC returned200 and Home displayed Risk unavailable, no overflow,16px nav
+bottom padding. Current live High-risk/physical-phone push receipt not claimed.
+User/Admin assets, worker and PWA manifest matched the assembled build.
