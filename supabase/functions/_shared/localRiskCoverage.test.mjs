@@ -15,3 +15,14 @@ test('Subang coverage has exact catalogue identities and excludes Puchong',()=>{
  assert.equal(usj.lat,paired.lat);assert.equal(usj.lng,paired.lng);assert.equal(usj.gaugeId,null);
  assert.deepEqual(read('../../functions/monitoring-admin/water-catalog.json'),water);
 });
+
+test('Klang includes only its explicit 22 rain and 8 water catalogue entries',()=>{
+ const coverage=read('./localRiskCoverage.json').areas;
+ const rain=read('../../../user-web/src/components/maps/jpsRainfallStations.json').filter(r=>r.district==='Klang');
+ const water=read('../../../user-web/src/components/maps/selangorJpsStations.json').filter(r=>r.district==='Klang');
+ assert.equal(coverage.Klang.rainfall.length,22);assert.equal(coverage.Klang.water.length,8);
+ assert.deepEqual(coverage.Klang.rainfall,rain.map(r=>'jps-rain-'+r.state+'-'+r.historyKey));
+ assert.deepEqual(coverage.Klang.water,water.map(r=>'jps-'+r.historyKey));
+ assert.equal(coverage.Klang.representativeWater,'jps-3014080_');
+ for(const id of [...coverage.Klang.rainfall,...coverage.Klang.water])assert.ok(![...coverage['Subang Jaya'].rainfall,...coverage['Subang Jaya'].water].includes(id));
+});

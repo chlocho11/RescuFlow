@@ -1,5 +1,5 @@
 {
-  "version": "subang-v1",
+  "version": "subang-klang-v1",
   "areas": {
     "Subang Jaya": {
       "rainfall": [
@@ -11,6 +11,43 @@
         "jps-27877"
       ],
       "representativeWater": "jps-27877"
+    },
+    "Klang": {
+      "rainfall": [
+        "jps-rain-SEL-3014080_",
+        "jps-rain-SEL-27928",
+        "jps-rain-SEL-JLNBENTENGKAPAR",
+        "jps-rain-SEL-KGDELEK",
+        "jps-rain-SEL-27946",
+        "jps-rain-SEL-27233",
+        "jps-rain-SEL-26558",
+        "jps-rain-SEL-KGRANTAUPANJANG",
+        "jps-rain-SEL-27234",
+        "jps-rain-SEL-PANDAMARAN",
+        "jps-rain-SEL-28397",
+        "jps-rain-SEL-PEKANMERU",
+        "jps-rain-SEL-SELATMUARA",
+        "jps-rain-SEL-28043",
+        "jps-rain-SEL-27948",
+        "jps-rain-SEL-2414401_",
+        "jps-rain-SEL-SMKRAJALUMU",
+        "jps-rain-SEL-DESAKEMUNING",
+        "jps-rain-SEL-26038",
+        "jps-rain-SEL-3015084_",
+        "jps-rain-SEL-TELOKGONG",
+        "jps-rain-SEL-3015089_"
+      ],
+      "water": [
+        "jps-27233",
+        "jps-3015084_",
+        "jps-DESAKEMUNING",
+        "jps-3015089_",
+        "jps-3014080_",
+        "jps-PEKANMERU",
+        "jps-26558",
+        "jps-PANDAMARAN"
+      ],
+      "representativeWater": "jps-3014080_"
     }
   }
 }
