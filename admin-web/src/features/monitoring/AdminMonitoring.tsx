@@ -35,7 +35,9 @@ function Workspace({uid,source}:{uid?:string;source:MonitoringAdminSource}){
  const [kind,setKind]=useState<MonitoringKind>('water'),[state,setState]=useState<MonitoringState>({published:[],drafts:[]});
  const [loading,setLoading]=useState(!!uid),[busy,setBusy]=useState<'capture'|'import'|'publish'|null>(null),[error,setError]=useState(''),[message,setMessage]=useState('');
  const [query,setQuery]=useState(''),[area,setArea]=useState(''),[preview,setPreview]=useState(true),[confirm,setConfirm]=useState(false),[revision,setRevision]=useState(0),[now,setNow]=useState(Date.now);
- const [retryAt,setRetryAt]=useState(0),[errorAction,setErrorAction]=useState<'load'|'collect'|'import'>('load');
+ const [retryTimes,setRetryTimes]=useState<Partial<Record<MonitoringKind,number>>>({}),[errorAction,setErrorAction]=useState<'load'|'collect'|'import'>('load');
+ const retryAt=retryTimes[kind]??0;
+ const setRetryAt=(at:number)=>setRetryTimes(previous=>({...previous,[kind]:at}));
  const wait=Math.max(0,Math.ceil((retryAt-now)/1000));
  useEffect(()=>{if(!wait)return;const timer=window.setInterval(()=>setNow(Date.now()),250);return()=>window.clearInterval(timer);},[wait]);
  const [fallback,setFallback]=useState<{kind:MonitoringKind;payload:Record<string,unknown>}>();
@@ -88,7 +90,10 @@ function Workspace({uid,source}:{uid?:string;source:MonitoringAdminSource}){
      {draft&&<div className="am-view" role="group" aria-label="Snapshot view"><button aria-pressed={showingDraft} onClick={()=>setPreview(true)}>Preview</button><button aria-pressed={!showingDraft} onClick={()=>setPreview(false)}>Published</button></div>}</header>
     <div className="am-stats"><strong>{records.length} {kind==='pps'?'centres':'stations'}</strong>{showingDraft&&<><span>{String(draft.report.available??0)} with data</span><span>{String(draft.report.retained??0)} previous readings retained</span></>}</div>
     {showingDraft&&<div className="am-publish"><p>Publishing shares this snapshot with users and checks nearby notification thresholds. Older observations retain their original dates.</p><button className="am-primary" disabled={!!busy} onClick={()=>setConfirm(true)}>Publish preview</button></div>}
-    <div className="am-filters"><label>Search<input type="search" aria-label="Filter stations" placeholder="Station or area" value={query} onChange={event=>setQuery(event.target.value)}/></label><label>Area<select aria-label="Filter monitoring area" value={area} onChange={event=>setArea(event.target.value)}><option value="">All areas</option>{areas.map(value=><option key={value}>{value}</option>)}</select></label></div>
+    <div className="am-filters"><label>Search<input type="search" aria-label="Filter stations" placeholder="Station or area" value={query} onChange={event=>setQuery(event.target.value)}/></label></div>
+    <div className="am-districts" role="group" aria-label="Filter monitoring district">
+     {['',...areas].map(value=><button key={value} type="button" aria-pressed={area===value} onClick={()=>setArea(value)}><span>{value||'All areas'}</span>{' '}<span className="am-district-count">{value?records.filter(item=>item.area===value).length:records.length}</span></button>)}
+    </div>
     <div className="am-list" role="region" aria-label={`${titles[kind]} station data`} tabIndex={0}><div className="am-list-head" aria-hidden="true"><span>Station / centre</span><span>Area</span><span>Reading</span><span>Status</span><span>Observed</span></div>{visible.length?visible.map(item=><article key={item.id} className="am-row"><strong>{item.name}</strong><span>{item.area}</span><b>{item.reading}</b><span className="am-status" data-tone={item.tone}>{item.status}</span><time>{date(item.at)}</time></article>):<p className="am-empty">{query||area?'No matching stations.':kind==='pps'?'No PPS listed in this snapshot.':'No readings available.'}</p>}</div>
    </section>
   </div>
