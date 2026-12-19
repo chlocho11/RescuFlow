@@ -31,3 +31,19 @@
 .wl-cutoffs{line-height:1.35;display:flex;justify-content:space-between;gap:8px}
 .wl-cutoffs span{color:#69757c}
 .citizen-map .wl-cutoffs~.data-updated{margin:0}
+
+/* Keep warning/danger readings easy to scan without changing card geometry. */
+.citizen-map .water-level-card:is(.is-warning,:has(.wl-badge.is-warning)) {
+  --station-tint:#fff9e7; --station-edge:#ead28a; --station-glow:#c7961f24; --wl-ink:#715500;
+}
+.citizen-map .water-level-card:is(.is-danger,:has(.wl-badge.is-danger)) {
+  --station-tint:#fff1f3; --station-edge:#e8adb7; --station-glow:#b72d4426; --wl-ink:#a02636;
+}
+.citizen-map .water-level-card:is(.is-warning,.is-danger,:has(.wl-badge.is-warning),:has(.wl-badge.is-danger)) {
+  background:var(--station-tint); border-color:var(--station-edge); box-shadow:0 0 12px var(--station-glow);
+}
+.citizen-map .water-level-card:is(.is-warning,.is-danger,:has(.wl-badge.is-warning),:has(.wl-badge.is-danger))[aria-pressed=true] {
+  border-color:var(--wl-ink); box-shadow:inset 0 0 0 1px var(--station-edge),0 0 12px var(--station-glow);
+}
+.citizen-map .water-level-card:is(.is-warning,.is-danger,:has(.wl-badge.is-warning),:has(.wl-badge.is-danger)) :is(.wl-value b,.rain-hour-value b) { color:var(--wl-ink); }
+.citizen-map .water-level-card[aria-pressed]:focus-visible { outline:3px solid var(--rf-blue-strong); outline-offset:2px; }
