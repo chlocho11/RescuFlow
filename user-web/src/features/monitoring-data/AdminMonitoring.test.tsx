@@ -71,7 +71,7 @@ it("previews every station and publishes only after explicit confirmation", asyn
   );
   await screen.findByText("Unpublished preview");
   expect(source.publish).not.toHaveBeenCalled();
-  expect(screen.getByText("67 stations")).toBeInTheDocument();
+  expect(screen.getByText(`${stations.length} stations`)).toBeInTheDocument();
   fireEvent.change(screen.getByRole("searchbox", { name: "Filter stations" }), {
     target: { value: stations[0].name },
   });
@@ -176,7 +176,7 @@ it("keeps old PPS occupancy visible without presenting it as a current Full stat
   expect(screen.queryByText("Full")).not.toBeInTheDocument();
 });
 
-it("shows a shared cooldown instead of an error and prevents repeated source calls across tabs", async () => {
+it("keeps a dataset cooldown across tab switches without blocking other datasets", async () => {
   const { source } = scenario();
   vi.mocked(source.prepare).mockRejectedValueOnce(
     new MonitoringCommandError("Wait", 429, 2),
@@ -196,8 +196,10 @@ it("shows a shared cooldown instead of an error and prevents repeated source cal
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   expect(screen.queryByText(/Manual capture only/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Rainfall" }));
+  expect(screen.getByRole("button", { name: "Refresh from source" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Import JSON" })).toBeEnabled();
+  fireEvent.click(screen.getByRole("button", { name: "Water level" }));
   expect(screen.getByRole("button", { name: /Refresh in/ })).toBeDisabled();
-  expect(screen.getByRole("button", { name: "Import JSON" })).toBeDisabled();
   await waitFor(
     () =>
       expect(
@@ -209,4 +211,29 @@ it("shows a shared cooldown instead of an error and prevents repeated source cal
   fireEvent.click(screen.getByRole("button", { name: "Refresh from source" }));
   await screen.findByText("Unpublished preview");
   expect(source.prepare).toHaveBeenCalledTimes(2);
+});
+
+it("filters all three datasets with counted district buttons and independent refresh waits", async () => {
+ const user=userEvent.setup();const {source,draft}=scenario();
+ source.load=vi.fn(async()=>({published:[],drafts:[{...draft,kind:"pps" as const,payload:{shelters:[{id:"s1",name:"Test shelter",district:"Klang",occupancyPercent:20,sourceUpdatedAt:new Date().toISOString()}]}}]}));
+ source.prepare=vi.fn(async(_uid,kind)=>({...draft,kind}));
+ render(<MemoryRouter><MonitoringWorkspace uid="admin" source={source}/></MemoryRouter>);
+ await screen.findByRole("button",{name:/All areas/});
+ const district=screen.getByRole("button",{name:new RegExp(`^${stations[0].district} `)});
+ await user.click(district);expect(district).toHaveAttribute("aria-pressed","true");
+ await user.type(screen.getByRole("searchbox",{name:"Filter stations"}),"not-a-real-station");
+ expect(screen.getByText("No matching stations.")).toBeVisible();
+ await user.clear(screen.getByRole("searchbox",{name:"Filter stations"}));
+ await user.click(screen.getByRole("button",{name:"Refresh from source"}));
+ expect(await screen.findByRole("button",{name:/Refresh in/})).toBeDisabled();
+ await user.click(screen.getByRole("button",{name:"Rainfall"}));
+ expect(screen.getByRole("button",{name:"Refresh from source"})).toBeEnabled();
+ expect(screen.getByRole("group",{name:"Filter monitoring district"})).toBeVisible();
+ await user.click(screen.getByRole("button",{name:"Refresh from source"}));
+ await screen.findByRole("button",{name:/Refresh in/});
+ await user.click(screen.getByRole("button",{name:"PPS"}));
+ expect(screen.getByRole("button",{name:"Refresh from source"})).toBeEnabled();
+ expect(screen.getByRole("button",{name:"Klang 1"})).toBeVisible();
+ await user.click(screen.getByRole("button",{name:"Water level"}));
+ expect(screen.getByRole("button",{name:/Refresh in/})).toBeDisabled();
 });

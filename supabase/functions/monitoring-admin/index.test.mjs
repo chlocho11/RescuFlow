@@ -12,7 +12,7 @@ test('real Edge entry authenticates then reviewer/cooldown/prior/stage in order 
   assert.equal(options.headers.apikey,'SERVER-TEST');assert.equal(options.headers.Authorization,'Bearer SERVER-TEST');
   const name=new URL(url).pathname.split('/').at(-1);calls.push(name);
   if(name==='sos_reviewers')return Response.json([{uid:'trusted-uid'}]);
-  if(name==='claim_monitoring_capture')return Response.json(true);
+  if(name==='claim_monitoring_capture'){assert.deepEqual(JSON.parse(options.body),{p_uid:'trusted-uid',p_kind:'water'});return Response.json(true);}
   if(name==='get_monitoring_snapshot')return Response.json(null);
   if(name==='stage_monitoring_snapshot'){const args=JSON.parse(options.body);assert.equal(args.p_uid,'trusted-uid');assert.equal(args.p_complete,false);assert.equal(args.p_readings[0].stationName,'Synthetic Station');return Response.json({id:'test-draft'});}
   throw Error('Unexpected request');
