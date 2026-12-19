@@ -31,3 +31,8 @@ explicit owner approval under the requested function-only deployment scope.
 Forecast is not marked fixed until the migration is applied and normal hosted
 refresh returns fresh current conditions with full horizons. No paid AI call,
 website deployment, source publication, or unrelated function/schema change.
+
+## Migration version correction
+Hosted version202612190001 already belongs to monitoring_dataset_cooldowns.
+The guard rejected the initial attempt before any write. The forecast-only
+correction is now version202612190002; the existing migration is preserved.

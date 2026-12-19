@@ -23,7 +23,7 @@ try {
  console.log('PASS reproduced actual renamed-schema forecast save failure: NEW.area missing');
  const metadata=async()=>(await db.query(`select proowner,prosecdef,proconfig,proacl::text from pg_proc where oid='public.refresh_local_weather_cache()'::regprocedure`)).rows[0];
  const before=await metadata();
- await db.exec(await readFile(new URL('../migrations/202612190001_forecast_cache_trigger_column.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../migrations/202612190002_forecast_cache_trigger_column.sql',import.meta.url),'utf8'));
  assert.deepEqual(await metadata(),before);
  await save();
  const saved=(await db.query(`select forecast_data from public.location_forecast_cache where area_name='Klang'`)).rows[0].forecast_data;
