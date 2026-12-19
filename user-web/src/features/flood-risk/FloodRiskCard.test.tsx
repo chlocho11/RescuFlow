@@ -34,3 +34,11 @@ it('keeps the map action keyboard focusable and routes Volunteer to its map',asy
  render(<MemoryRouter initialEntries={['/volunteer/home']}><FloodRiskCard area="Subang Jaya" source={async()=>risk()}/></MemoryRouter>);
  const link=await screen.findByRole('link',{name:'View risk on map'});await user.tab();expect(link).toHaveFocus();expect(link).toHaveAttribute('href',expect.stringContaining('/volunteer/map?'));
 });
+
+it('Klang keeps the correct town, distance and triggering gauge map link',async()=>{
+ vi.setSystemTime(now);
+ render(<MemoryRouter><FloodRiskCard area="Klang" source={async()=>({...risk(),area:'Klang',triggerGaugeIds:['jps-3014080_'],distanceKm:0.76})}/></MemoryRouter>);
+ expect(await screen.findByRole('heading',{name:'High flood risk'})).toBeVisible();
+ expect(screen.getByText('0.8 km from Klang town centre')).toBeVisible();
+ expect(screen.getByRole('link',{name:'View risk on map'})).toHaveAttribute('href',expect.stringContaining('record=jps-3014080_'));
+});
