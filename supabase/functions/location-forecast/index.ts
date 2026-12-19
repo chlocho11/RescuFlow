@@ -2,6 +2,8 @@ import { homeAreas, type HomeArea } from "../_shared/homeAreas.ts";
 import { fetchLocationForecast, type LocationForecastResponse, type StoredForecast } from "./provider.ts";
 import { rainForecastFreshMs, updateRainAdvisories, type RainAdvisory } from "./rainAdvisories.ts";
 
+import { forecastFailure, logForecastFailure } from "./diagnostics.mjs";
+
 type CachedForecast = StoredForecast & { rainAdvisories?: RainAdvisory[] };
 
 const scheduledAreas = ["Petaling Jaya", "Subang Jaya", "Klang", "Kuala Lumpur"] satisfies HomeArea[];
@@ -16,7 +18,7 @@ async function database<T>(route: string, init: RequestInit = {}): Promise<T> {
     headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...init.headers },
     signal: AbortSignal.timeout(4000),
   });
-  if (!response.ok) throw new Error("Forecast database request failed");
+  if (!response.ok) throw forecastFailure("database_http", response.status);
   return await response.json() as T;
 }
 
@@ -31,7 +33,7 @@ async function readCache(area: HomeArea) {
   return row;
 }
 
-async function refreshForecast(area: HomeArea) {
+async function refreshForecastData(area: HomeArea) {
   const token = await database<string | null>("rpc/claim_location_forecast_refresh", {
     method: "POST", body: JSON.stringify({ location_name: area }),
   });
@@ -54,6 +56,11 @@ async function refreshForecast(area: HomeArea) {
     await complete().catch(() => {});
     throw error;
   }
+}
+
+async function refreshForecast(area: HomeArea) {
+  try { return await refreshForecastData(area); }
+  catch (error) { logForecastFailure(area, error); throw error; }
 }
 
 function availableForecast(forecast: StoredForecast | null, now = Date.now()): LocationForecastResponse | null {

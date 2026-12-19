@@ -96,7 +96,7 @@ it("saves and serves one advisory through the scheduled forecast handler", async
       );
     }
     if (options?.method === "PATCH") {
-      cache = JSON.parse(String(options.body)).forecast;
+      cache = JSON.parse(String(options.body)).forecast_data;
       return Response.json([{ area: "Subang Jaya" }]);
     }
     return Response.json([{ forecast: cache, refresh_token: null }]);

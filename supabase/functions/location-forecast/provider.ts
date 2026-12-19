@@ -1,5 +1,7 @@
 import { homeAreas, type HomeArea } from "../_shared/homeAreas.ts";
 
+import { forecastFailure } from "./diagnostics.mjs";
+
 const timezone = "Asia/Kuala_Lumpur";
 const hourMs = 60 * 60 * 1000;
 type Series = { time: string[] } & Record<string, number[] | string[]>;
@@ -26,7 +28,7 @@ export async function fetchLocationForecast(area: HomeArea) {
   const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, {
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok) throw new Error("Open-Meteo forecast unavailable");
+  if (!response.ok) throw forecastFailure("provider_http", response.status);
   const { timezone: zone, utc_offset_seconds: offset, hourly, daily, current } = await response.json() as ForecastPayload;
   if (zone !== timezone || offset !== 28800 || !Array.isArray(hourly?.time) || daily?.time?.length !== 7) {
     throw new Error("Unexpected Open-Meteo forecast coverage");
