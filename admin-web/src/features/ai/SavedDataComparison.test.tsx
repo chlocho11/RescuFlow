@@ -20,30 +20,12 @@ const data: SavedComparisonData = {
   water: null,
   warnings: null,
 };
-it("shows neutral coverage, keeps times behind one Sources disclosure and exposes keyboard details", async () => {
+it("shows monitoring sources without an accuracy percentage", async () => {
   render(<SavedDataComparison report={report} source={async () => data} />);
-  await waitFor(() =>
-    expect(
-      screen.getByRole("progressbar", { name: "Evidence coverage" }),
-    ).toHaveAttribute("aria-valuenow", "25"),
-  );
-  expect(screen.queryByText(/test comparison|app data/i)).toBeNull();
-  expect(
-    screen.getByRole("heading", { name: "Evidence coverage" }),
-  ).toBeVisible();
-  expect(
-    screen.getByText("1 of 4 inputs available for comparison"),
-  ).toBeVisible();
-  const user = userEvent.setup();
-  await user.tab();
-  expect(screen.getByText("Show details")).toHaveFocus();
-  await user.click(screen.getByText("Show details"));
-  expect(screen.getByText(/Nearest supported town:/)).toBeVisible();
-  expect(screen.getAllByText("Sources")).toHaveLength(1);
-  expect(
-    screen.getByText(/Saved confirmed report coordinates/),
-  ).not.toBeVisible();
-  await user.click(screen.getByText("Sources"));
+  expect(await screen.findByText(/Nearest supported town:/)).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Monitoring context" })).toBeVisible();
+  expect(screen.queryByRole("progressbar")).toBeNull();
+  await userEvent.click(screen.getByText("Sources"));
   expect(screen.getByText(/Saved confirmed report coordinates/)).toBeVisible();
 });
 it("shows zero while loading and supports retry after failure", async () => {
@@ -52,16 +34,11 @@ it("shows zero while loading and supports retry after failure", async () => {
     .mockRejectedValueOnce(new Error("TEST failure"))
     .mockResolvedValue(data);
   render(<SavedDataComparison report={report} source={source} />);
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+  expect(screen.getByText(/Loading monitoring data/)).toBeVisible();
   await userEvent.click(
     await screen.findByRole("button", { name: "Retry monitoring data" }),
   );
-  await waitFor(() =>
-    expect(screen.getByRole("progressbar")).toHaveAttribute(
-      "aria-valuenow",
-      "25",
-    ),
-  );
+  await screen.findByText(/Nearest supported town:/);
   expect(source).toHaveBeenCalledTimes(2);
 });
 it("aborts and ignores late results when the report changes or unmounts", async () => {
@@ -85,7 +62,7 @@ it("aborts and ignores late results when the report changes or unmounts", async 
   expect(signals[0].aborted).toBe(true);
   await act(async () => oldFinish?.(data));
   await waitFor(() => expect(signals).toHaveLength(2));
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+  expect(screen.getByText(/Loading monitoring data/)).toBeVisible();
   view.unmount();
   expect(signals.at(-1)?.aborted).toBe(true);
 });

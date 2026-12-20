@@ -1,5 +1,5 @@
 // UI component for Saved Data Comparison.
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { ReviewReport } from "./MessageReview";
 import {
   compareSavedData,
@@ -55,8 +55,6 @@ export function SavedDataComparison({
   const result = current?.data
     ? compareSavedData(report, current.data)
     : undefined;
-  const available = result?.available ?? 0;
-  const percent = available * 25;
   const loading = !current || current.status === "loading";
   const failed = current?.status === "failed";
   const partial =
@@ -68,7 +66,6 @@ export function SavedDataComparison({
       current.data.water.status === "unavailable" ||
       current.data.water.riverUnavailable ||
       result?.checks[1].available === false);
-  const label = `${available} of 4 inputs available for comparison`;
   return (
     <section
       className="ai-evidence-review ai-saved-comparison"
@@ -76,34 +73,12 @@ export function SavedDataComparison({
       aria-busy={loading}
     >
       <div className="ai-evidence-coverage">
-        <header>
-          <h2>Evidence coverage</h2>
-          <strong>{percent}%</strong>
-        </header>
-        <div
-          className="ai-evidence-track"
-          role="progressbar"
-          aria-label="Evidence coverage"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-          aria-valuetext={label}
-        >
-          {!loading && (
-            <span
-              key={`${attempt}-${report.location?.point?.lat}-${report.location?.point?.lng}`}
-              className="ai-evidence-fill"
-              style={{ "--evidence-coverage": available / 4 } as CSSProperties}
-            />
-          )}
-        </div>
-        <p aria-live="polite">{label}</p>
+        <header><h2>Monitoring context</h2></header>
         {loading && <p role="status">Loading monitoring data…</p>}
         {failed && <p role="status">Monitoring data could not load.</p>}
       </div>
       {!loading && (
-        <details className="ai-evidence-details">
-          <summary>Show details</summary>
+        <div className="ai-evidence-details">
           <ul className="ai-evidence-findings">
             {(
               result?.checks ??
@@ -125,6 +100,9 @@ export function SavedDataComparison({
                   <span>{check.available ? "Available" : "Unavailable"}</span>
                 </header>
                 <p>{check.detail}</p>
+                {check.sources.map((sourceText, index) => (
+                  <small key={`${check.kind}-${index}`}>{sourceText}</small>
+                ))}
               </li>
             ))}
           </ul>
@@ -136,8 +114,7 @@ export function SavedDataComparison({
             <summary>Sources</summary>
             {sourceOptions}
             <p>
-              Coverage measures availability of the selected monitoring inputs,
-              not report accuracy.
+              These inputs provide context, not a measure of report accuracy.
             </p>
             <p>
               Saved observations may be old or describe a different time from
@@ -146,21 +123,11 @@ export function SavedDataComparison({
               depth. This comparison does not change the saved assessment or
               approve reports.
             </p>
-            <ul>
-              {result?.checks.flatMap((check) =>
-                check.sources.map((sourceText, index) => (
-                  <li key={`${check.kind}-${index}`}>
-                    <strong>{check.title}: </strong>
-                    {sourceText}
-                  </li>
-                )),
-              )}
-            </ul>
             {!result?.checks.some((check) => check.sources.length) && (
               <p>No valid source metadata available.</p>
             )}
           </details>
-        </details>
+        </div>
       )}
       {(failed || partial) && (
         <button

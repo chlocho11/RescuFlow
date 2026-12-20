@@ -22,9 +22,7 @@ it("shows one case card, evidence disclosure and cleaned message in review order
   );
   await screen.findByText(captured.assessment.assessment.summary);
   const analysis = screen.getByRole("region", { name: "Case details" });
-  const coverage = screen.getByRole("progressbar", {
-    name: "Evidence coverage",
-  });
+  const coverage = screen.getByRole("heading", { name: "Monitoring context" });
   const review = screen.getByRole("region", { name: "Resource review" });
   const message = screen.getByRole("region", { name: "Cleaned message" });
   expect(
@@ -38,8 +36,7 @@ it("shows one case card, evidence disclosure and cleaned message in review order
     review.compareDocumentPosition(message) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
   expect(within(analysis).getByText("3")).toBeVisible();
-  await userEvent.click(screen.getByText("Show details"));
-  expect(screen.getByText("Flood context and sources")).toBeVisible();
+  expect(screen.getByText("Official warning")).toBeVisible();
   await userEvent.click(within(message).getByText("View original message"));
   expect(
     within(message).getByText(captured.original.description),
@@ -55,13 +52,13 @@ it("keeps actual zero coverage and original report available after AI failure", 
       report={captured.original}
     />,
   );
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+  expect(screen.getByRole("heading", { name: "Monitoring context" })).toBeVisible();
   expect(
     await screen.findByText(
       /AI assessment unavailable because processing failed/,
     ),
   ).toBeVisible();
-  expect(screen.getByText("0%")).toBeVisible();
+  expect(screen.queryByRole("progressbar")).toBeNull();
   expect(screen.getByRole("button", { name: "Retry loading" })).toBeEnabled();
   expect(screen.queryByRole("region", { name: "Cleaned message" })).toBeNull();
   await userEvent.click(screen.getByText("View original message"));

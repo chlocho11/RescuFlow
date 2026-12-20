@@ -43,9 +43,7 @@ it("lets Admin select a test comparison without overwriting the report-time asse
   ).toHaveAttribute("aria-valuenow", "0");
   await userEvent.click(screen.getByText("Show details"));
   await userEvent.click(screen.getByText("Sources and dates"));
-  await userEvent.click(
-    screen.getByRole("button", { name: "Monitoring sources" }),
-  );
+  await userEvent.click(screen.getByRole("button", { name: "Monitoring sources" }));
   expect(screen.getByText("Controlled saved-data comparison")).toBeVisible();
   expect(source).toHaveBeenCalledTimes(1);
   expect(
@@ -64,11 +62,6 @@ it("keeps independent monitoring sources reachable after AI assessment failure",
   );
   await screen.findByText(
     /AI assessment unavailable because processing failed/,
-  );
-  await userEvent.click(screen.getByText("Show details"));
-  await userEvent.click(screen.getByText("Sources and dates"));
-  await userEvent.click(
-    screen.getByRole("button", { name: "Monitoring sources" }),
   );
   expect(screen.getByText("Controlled saved-data comparison")).toBeVisible();
   expect(source).toHaveBeenCalledTimes(1);
