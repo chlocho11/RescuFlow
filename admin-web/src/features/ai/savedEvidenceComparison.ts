@@ -12,6 +12,7 @@ import {
 } from "../../../../user-web/src/pages/citizen/officialWeatherWarnings";
 import { loadJpsRainfall } from "../../../../user-web/src/components/maps/jpsRainfall";
 import { loadSelangorWaterLevels } from "../../../../user-web/src/components/maps/selangorWaterLevels";
+import { readPublishedMonitoring } from "../../../../user-web/src/features/monitoring-data/publishedMonitoring";
 import {
   classifyWaterLevel,
   type CitizenMapRecord,
@@ -36,8 +37,12 @@ export type SavedComparisonCheck = {
 // Handles saved Comparison Source for this feature.
 export const savedComparisonSource: SavedComparisonSource = async (signal) => {
   const results = await Promise.allSettled([
-    loadJpsRainfall(signal),
-    loadSelangorWaterLevels(signal),
+    readPublishedMonitoring("rainfall", signal, true).then((published) =>
+      published ? loadJpsRainfall(signal, published.payload) : null,
+    ),
+    readPublishedMonitoring("water", signal, true).then((published) =>
+      published ? loadSelangorWaterLevels(signal, published.payload) : null,
+    ),
     loadOfficialWarningCache(signal),
   ]);
   return {

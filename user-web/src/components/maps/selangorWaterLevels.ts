@@ -23,11 +23,11 @@ export function waterLevelCondition(row: Row): NonNullable<CitizenMapRecord["wat
   if (!validTime(row.observedAt) || Date.now() - Date.parse(row.observedAt) >= 30 * 60_000) return "unknown";
   return classifyWaterLevel(row.levelM, validThresholds(row.thresholds));
 }
-export async function loadSelangorWaterLevels(signal: AbortSignal): Promise<CitizenMapSnapshot> {
+export async function loadSelangorWaterLevels(signal: AbortSignal, publishedPayload?: Record<string, unknown>): Promise<CitizenMapSnapshot> {
   let rows: Row[] = [];
   let unavailable = false;
   try {
-    const payload = await loadMonitoringPayload('water',`${import.meta.env.BASE_URL}data/jps-water-levels.json`,signal);
+    const payload = publishedPayload ?? await loadMonitoringPayload('water',`${import.meta.env.BASE_URL}data/jps-water-levels.json`,signal);
     if (payload?.schemaVersion !== 1 || !Array.isArray(payload.stations)) throw new Error("Invalid water level file");
     rows = payload.stations;
   } catch (error) {

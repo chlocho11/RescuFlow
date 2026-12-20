@@ -31,11 +31,12 @@ const validTime = (value: unknown): value is string =>
 // Handles load Jps Rainfall for this feature.
 export async function loadJpsRainfall(
   signal: AbortSignal,
+  publishedPayload?: Record<string, unknown>,
 ): Promise<CitizenMapSnapshot> {
   let rows: Row[] = [];
   let rainfallUnavailable = false;
   try {
-    const data = await loadMonitoringPayload(
+    const data = publishedPayload ?? await loadMonitoringPayload(
       "rainfall",
       `${import.meta.env.BASE_URL}data/jps-rainfall.json`,
       signal,
