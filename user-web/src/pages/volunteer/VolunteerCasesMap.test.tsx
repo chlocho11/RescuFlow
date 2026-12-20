@@ -281,3 +281,18 @@ it("uses device distance only after an explicit request and handles denial",asyn
   expect(screen.getByText(/Straight-line estimates from Klang/)).toBeVisible();
  }finally{vi.unstubAllGlobals();}
 });
+
+it("opens details by tapping a card and directs owned cards to ongoing missions",async()=>{
+ vi.mocked(loadCaseMap).mockResolvedValue({records:[{...row,reference:"AVAILABLE",emergency:"Available rescue",status:"approved"},{...row,reference:"OWN",emergency:"Owned rescue",status:"assigned",isOwnAssignment:true,approximate:false}],total:2,limit:200,offset:0});
+ function Route(){const location=useLocation();return <><output>{location.pathname+location.search}</output><VolunteerCasesMap area="Klang"/></>}
+ render(<MemoryRouter><Route/></MemoryRouter>);
+ const available=await screen.findByRole("link",{name:"Open mission: Available rescue"});
+ expect(available).toHaveTextContent("View details & accept");
+ await userEvent.click(available);
+ expect(screen.getByText("/volunteer/missions?tab=available&case=AVAILABLE")).toBeVisible();
+ const owned=screen.getByRole("link",{name:"Open mission: Owned rescue"});
+ expect(owned).toHaveTextContent("Open mission");
+ await userEvent.click(owned);
+ expect(screen.getByText("/volunteer/missions?tab=active&case=OWN")).toBeVisible();
+ expect(acceptMapMission).not.toHaveBeenCalled();
+});

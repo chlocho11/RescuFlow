@@ -1,4 +1,5 @@
 // UI component for Volunteer Cases Map.
+import {MapPin,Users,ChevronRight} from "lucide-react";
 import {CasePriority} from "./CasePriority";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -187,14 +188,17 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
             <div className="case-map-distance-origin"><small>Straight-line estimates {origin?"from your location":`from ${selectedArea}`}</small><button type="button" disabled={locating} onClick={useMyLocation}>{locating?"Locating…":"Use my location"}</button></div>
             {locationIssue&&<small role="status">{locationIssue}</small>}
             <ul className="case-map-list">
-              {visible.map(row=><li key={row.reference} className="case-summary-card">
-                <header><CasePriority value={row.priority}/><strong className="case-card-distance">{cardDistance(row)}</strong></header>
-                <span className="case-map-status" data-status={row.status}>{caseStatuses[row.status]}{row.isOwnAssignment?" · Your mission":""}</span>
-                <h2>{row.emergency}</h2>
-                <p>{row.people??"Unknown"} people</p>
-                <small>{cardLocation(row)}</small>
-                {row.status==="approved"||row.isOwnAssignment?<Link className="case-card-open" aria-label={`Open mission: ${row.emergency}`} to={`/volunteer/missions?${new URLSearchParams({tab:row.status==="approved"?"available":"active",case:row.reference})}`}>View details</Link>:<button className="case-card-open" type="button" aria-label={`View case ${row.reference}`} onClick={()=>showCase(row.reference)}>View details</button>}
-              </li>)}
+              {visible.map(row=>{
+                const own=row.isOwnAssignment;
+                const available=row.status==="approved";
+                const content=<>
+                  <span className="case-card-top"><span className="case-card-badges"><CasePriority value={row.priority}/><span className="case-map-status" data-status={row.status}>{caseStatuses[row.status]}{own?" · Your mission":""}</span></span><span className="case-card-distance"><MapPin size={17} aria-hidden="true"/>{cardDistance(row)||"—"}</span></span>
+                  <span role="heading" aria-level={2} className="case-card-title">{row.emergency}</span>
+                  <span className="case-card-meta"><span><Users size={18} aria-hidden="true"/>{row.people??"Unknown"} people</span><span><MapPin size={18} aria-hidden="true"/>{cardLocation(row)}</span></span>
+                  <span className="case-card-action">{own?"Open mission":available?"View details & accept":"View details"}<ChevronRight size={18} aria-hidden="true"/></span>
+                </>;
+                return <li key={row.reference} className="case-summary-card">{available||own?<Link className="case-summary-link" aria-label={`Open mission: ${row.emergency}`} to={`/volunteer/missions?${new URLSearchParams({tab:available?"available":"active",case:row.reference})}`}>{content}</Link>:<button className="case-summary-link" type="button" aria-label={`View case ${row.reference}`} onClick={()=>showCase(row.reference)}>{content}</button>}</li>;
+              })}
             </ul>
             {records.length < total && count < 100200 && (
               <button

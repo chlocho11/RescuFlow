@@ -301,6 +301,8 @@ it("opens a selected case inside the canonical workspace and keeps it open after
   expect(
     await within(dialog).findByRole("button", { name: "Mark on the way" }),
   ).toBeVisible();
+  expect(within(dialog).queryByRole("button",{name:"Accept mission"})).toBeNull();
+  expect(rpc.mock.calls.filter(([command])=>command==="accept_sos_mission")).toHaveLength(1);
   expect(screen.getByRole("button", { name: /^Ongoing$/ })).toHaveAttribute(
     "aria-pressed",
     "true",
