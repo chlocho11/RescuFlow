@@ -769,3 +769,7 @@ progress stages. Closed-tab browser push remains unverified.
 ### Admin dashboard redesign — 20 December 2026
 - Local overview places pending SOS, cases awaiting Volunteers, active missions and completed cases above a short priority-ordered queue and monitoring summary. Counts cover at most the latest 100 requests; links open existing workflows. Admin build and a focused status/count/order check passed. Browser sizing, hosted deployment and physical-device checks remain unverified. Existing alert freshness checks are unchanged.
 
+### Admin visual refresh — 20 December 2026
+- Local Admin navigation, dashboard, rescue workspaces, Volunteers, Weather and Monitoring were restyled for stronger contrast and readability. Mission details show a list and progress derived from the confirmed status; no transition or AI logic changed. Manual capture/import and publish remain in place. Monitoring hides the stale label while retaining freshness rules.
+- Admin build passed; 9 focused dashboard/queue/mission tests and 13 monitoring/weather tests passed. Signed-in local desktop review covered dashboard, SOS, mission, map and monitoring controls without submitting decisions or publishing. Map loaded, but live movement, full publishing, narrow layouts and physical devices were not tested. No hosted deployment or data writes.
+
