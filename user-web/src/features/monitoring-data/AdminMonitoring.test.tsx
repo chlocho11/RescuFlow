@@ -1,11 +1,5 @@
 // Tests for Admin Monitoring.
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
@@ -71,10 +65,15 @@ it("previews every station and publishes only after explicit confirmation", asyn
   );
   await screen.findByText("Unpublished preview");
   expect(source.publish).not.toHaveBeenCalled();
-  expect(screen.getByText(`${stations.length} stations`)).toBeInTheDocument();
+  expect(
+    screen.queryByText(`${stations.length} stations`),
+  ).not.toBeInTheDocument();
   fireEvent.change(screen.getByRole("searchbox", { name: "Filter stations" }), {
     target: { value: stations[0].name },
   });
+  await user.click(
+    screen.getByRole("button", { name: "Search monitoring data" }),
+  );
   expect(screen.getByText("12.00 m")).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Publish preview" }));
   expect(screen.getByRole("dialog")).toBeVisible();
@@ -111,7 +110,7 @@ it("keeps the preview after ambiguous failure and reuses the publication command
   const calls = vi.mocked(source.publish).mock.calls;
   expect(calls[0][2]).toBe(calls[1][2]);
 });
-it("withdraws previous account data and rejects oversized imports before the server call", async () => {
+it("removes JSON import and withdraws previous account data on sign-out", async () => {
   const { source } = scenario();
   const view = render(
     <MemoryRouter>
@@ -119,15 +118,9 @@ it("withdraws previous account data and rejects oversized imports before the ser
     </MemoryRouter>,
   );
   await screen.findByRole("button", { name: "Refresh from source" });
-  const file = new File(["x".repeat(1048577)], "oversized.json", {
-    type: "application/json",
-  });
-  await act(async () =>
-    fireEvent.change(screen.getByLabelText("Import snapshot JSON"), {
-      target: { files: [file] },
-    }),
-  );
-  await screen.findByText("Maximum import size is 1 MB.");
+  expect(
+    screen.queryByRole("button", { name: "Import JSON" }),
+  ).not.toBeInTheDocument();
   expect(source.prepare).not.toHaveBeenCalled();
   view.rerender(
     <MemoryRouter>
@@ -174,6 +167,9 @@ it("keeps old PPS occupancy visible without presenting it as a current Full stat
   await screen.findByText("100% occupied");
   expect(screen.getByText("—", { selector: ".am-status" })).toHaveAttribute("data-tone", "unknown");
   expect(screen.queryByText("Full")).not.toBeInTheDocument();
+  expect(screen.getByText(/^Published /)).toHaveTextContent("MYT");
+  expect(screen.queryByText(/revision 1/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/^\d+ (stations|centres)$/)).not.toBeInTheDocument();
 });
 
 it("keeps a dataset cooldown across tab switches without blocking other datasets", async () => {
@@ -197,7 +193,7 @@ it("keeps a dataset cooldown across tab switches without blocking other datasets
   expect(screen.queryByText(/Manual capture only/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Rainfall" }));
   expect(screen.getByRole("button", { name: "Refresh from source" })).toBeEnabled();
-  expect(screen.getByRole("button", { name: "Import JSON" })).toBeEnabled();
+  expect(screen.queryByRole("button", { name: "Import JSON" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Water level" }));
   expect(screen.getByRole("button", { name: /Refresh in/ })).toBeDisabled();
   await waitFor(
@@ -222,8 +218,10 @@ it("filters all three datasets with counted district buttons and independent ref
  const district=screen.getByRole("button",{name:new RegExp(`^${stations[0].district} `)});
  await user.click(district);expect(district).toHaveAttribute("aria-pressed","true");
  await user.type(screen.getByRole("searchbox",{name:"Filter stations"}),"not-a-real-station");
+ await user.click(screen.getByRole("button",{name:"Search monitoring data"}));
  expect(screen.getByText("No matching stations.")).toBeVisible();
  await user.clear(screen.getByRole("searchbox",{name:"Filter stations"}));
+ await user.click(screen.getByRole("button",{name:"Search monitoring data"}));
  await user.click(screen.getByRole("button",{name:"Refresh from source"}));
  expect(await screen.findByRole("button",{name:/Refresh in/})).toBeDisabled();
  await user.click(screen.getByRole("button",{name:"Rainfall"}));

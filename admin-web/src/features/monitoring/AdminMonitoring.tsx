@@ -6,7 +6,7 @@ import {
   CloudRain,
   House,
   RefreshCw,
-  Upload,
+  Search,
   Waves,
 } from "lucide-react";
 import { Dialog } from "../../../../user-web/src/components/ui";
@@ -185,19 +185,18 @@ function Workspace({
       drafts: [],
     });
   const [loading, setLoading] = useState(!!uid),
-    [busy, setBusy] = useState<"capture" | "import" | "publish" | null>(null),
+    [busy, setBusy] = useState<"capture" | "publish" | null>(null),
     [error, setError] = useState(""),
     [message, setMessage] = useState("");
   const [query, setQuery] = useState(""),
+    [searchText, setSearchText] = useState(""),
     [area, setArea] = useState(""),
     [preview, setPreview] = useState(true),
     [confirm, setConfirm] = useState(false),
     [revision, setRevision] = useState(0),
     [now, setNow] = useState(Date.now);
   const [retryTimes, setRetryTimes] = useState<Partial<Record<MonitoringKind, number>>>({}),
-    [errorAction, setErrorAction] = useState<"load" | "collect" | "import">(
-      "load",
-    );
+    [errorAction, setErrorAction] = useState<"load" | "collect">("load");
   const retryAt = retryTimes[kind] ?? 0;
   const setRetryAt = (at: number) => setRetryTimes(previous => ({ ...previous, [kind]: at }));
   const wait = Math.max(0, Math.ceil((retryAt - now) / 1000));
@@ -210,8 +209,7 @@ function Workspace({
     kind: MonitoringKind;
     payload: Record<string, unknown>;
   }>();
-  const file = useRef<HTMLInputElement>(null),
-    cancel = useRef<HTMLButtonElement>(null),
+  const cancel = useRef<HTMLButtonElement>(null),
     lifetime = useRef<AbortController | null>(null),
     commands = useRef(new Map<string, string>()),
     locked = useRef(false);
@@ -295,16 +293,16 @@ function Workspace({
         .includes(query.trim().toLowerCase()),
   );
   // Handles prepare for this feature.
-  async function prepare(action: "collect" | "import", input?: unknown) {
+  async function prepare() {
     const signal = lifetime.current?.signal;
     if (!uid || !signal || locked.current || retryAt > Date.now()) return;
     const started = Date.now();
     locked.current = true;
-    setBusy(action === "collect" ? "capture" : "import");
+    setBusy("capture");
     setError("");
     setMessage("");
     try {
-      const ready = await source.prepare(uid, kind, action, input, signal);
+      const ready = await source.prepare(uid, kind, "collect", undefined, signal);
       if (signal.aborted) return;
       setState((previous) => ({
         ...previous,
@@ -323,7 +321,7 @@ function Workspace({
           setNow(Date.now());
           setError("");
         } else {
-          setErrorAction(action);
+          setErrorAction("collect");
           setError(
             reason instanceof Error
               ? reason.message
@@ -334,22 +332,6 @@ function Workspace({
     } finally {
       locked.current = false;
       if (!signal.aborted) setBusy(null);
-    }
-  }
-  // Handles import File for this feature.
-  async function importFile(input: File | undefined) {
-    if (!input) return;
-    if (input.size > 1048576) {
-      setError("Maximum import size is 1 MB.");
-      return;
-    }
-    try {
-      const raw = JSON.parse(await input.text());
-      await prepare("import", raw);
-    } catch {
-      setError("Choose a valid version-1 snapshot JSON file.");
-    } finally {
-      if (file.current) file.current.value = "";
     }
   }
   // Handles publish for this feature.
@@ -433,6 +415,7 @@ function Workspace({
                 onClick={() => {
                   setKind(value);
                   setQuery("");
+                  setSearchText("");
                   setArea("");
                   setError("");
                   setMessage("");
@@ -444,38 +427,6 @@ function Workspace({
             );
           })}
         </div>
-        <div className="am-actions">
-          <button
-            className="am-primary"
-            disabled={!uid || !!busy || loading || wait > 0}
-            onClick={() => void prepare("collect")}
-          >
-            <RefreshCw
-              size={18}
-              className={busy === "capture" ? "am-spin" : ""}
-            />
-            {busy === "capture"
-              ? "Preparing preview…"
-              : wait > 0
-                ? `Refresh in ${wait}s`
-                : "Refresh from source"}
-          </button>
-          <button
-            disabled={!uid || !!busy || loading || wait > 0}
-            onClick={() => file.current?.click()}
-          >
-            <Upload size={18} />
-            {busy === "import" ? "Validating import…" : "Import JSON"}
-          </button>
-          <input
-            ref={file}
-            className="am-file"
-            type="file"
-            accept="application/json,.json"
-            aria-label="Import snapshot JSON"
-            onChange={(event) => void importFile(event.target.files?.[0])}
-          />
-        </div>
         {loading && <p role="status">Loading published data…</p>}
         {error && !confirm && (
           <div className="am-error" role="alert">
@@ -484,14 +435,14 @@ function Workspace({
               <button onClick={() => setRevision((value) => value + 1)}>
                 Retry connection
               </button>
-            ) : errorAction === "collect" ? (
+            ) : (
               <button
                 disabled={!!busy || wait > 0}
-                onClick={() => void prepare("collect")}
+                onClick={() => void prepare()}
               >
                 Try again
               </button>
-            ) : null}
+            )}
           </div>
         )}
         {message && (
@@ -503,13 +454,11 @@ function Workspace({
         <section className="am-snapshot" aria-label="Snapshot preview">
           <header>
             <div>
-              <span className="am-eyebrow">
-                {showingDraft
-                  ? "Unpublished preview"
-                  : published
-                    ? `Published · revision ${published.revision}`
-                    : "No publication yet"}
-              </span>
+              {(showingDraft || !published) && (
+                <span className="am-eyebrow">
+                  {showingDraft ? "Unpublished preview" : "No publication yet"}
+                </span>
+              )}
               <h2>{titles[kind]}</h2>
               <p>
                 {showingDraft
@@ -536,20 +485,6 @@ function Workspace({
               </div>
             )}
           </header>
-          <div className="am-stats">
-            <strong>
-              {records.length} {kind === "pps" ? "centres" : "stations"}
-            </strong>
-            {showingDraft && (
-              <>
-                <span>{String(draft.report.available ?? 0)} with data</span>
-                <span>
-                  {String(draft.report.retained ?? 0)} previous readings
-                  retained
-                </span>
-              </>
-            )}
-          </div>
           {showingDraft && (
             <div className="am-publish">
               <p>
@@ -567,17 +502,42 @@ function Workspace({
             </div>
           )}
           <div className="am-filters">
-            <label>
-              Search
-              <input
-                type="search"
-                aria-label="Filter stations"
-                placeholder="Station or area"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                setQuery(searchText);
+              }}
+            >
+              <label htmlFor="monitoring-search">Search</label>
+              <div className="am-search-controls">
+                <input
+                  id="monitoring-search"
+                  type="search"
+                  aria-label="Filter stations"
+                  placeholder="Station or area"
+                  value={searchText}
+                  onChange={(event) => setSearchText(event.target.value)}
+                />
+                <button type="submit" aria-label="Search monitoring data">
+                  <Search size={18} aria-hidden="true" />
+                </button>
+              </div>
+            </form>
+            <button
+              className="am-primary"
+              disabled={!uid || !!busy || loading || wait > 0}
+              onClick={() => void prepare()}
+            >
+              <RefreshCw
+                size={18}
+                className={busy === "capture" ? "am-spin" : ""}
               />
-            </label>
-
+              {busy === "capture"
+                ? "Preparing preview…"
+                : wait > 0
+                  ? `Refresh in ${wait}s`
+                  : "Refresh from source"}
+            </button>
           </div>
           <div className="am-districts" role="group" aria-label="Filter monitoring district">
             {["", ...areas].map(value => (

@@ -14,3 +14,4 @@
 .admin-monitoring .am-row>strong { font-size:16px; }
 .admin-monitoring .am-row>time,.admin-monitoring .am-status { font-size:14px; }
 .admin-monitoring .am-districts button[aria-pressed=true] { background:#153b68; color:#fff; }
+.admin-monitoring .am-filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.admin-monitoring .am-filters>form{display:grid;gap:7px;flex:1 1 300px;min-width:0}.admin-monitoring .am-search-controls{display:flex;align-items:center;gap:8px;min-width:0}.admin-monitoring .am-search-controls input{box-sizing:border-box;flex:1}.admin-monitoring .am-search-controls button{box-sizing:border-box;flex:0 0 44px;width:44px;padding:8px}.admin-monitoring .am-filters>.am-primary{flex:0 0 auto;white-space:nowrap}
