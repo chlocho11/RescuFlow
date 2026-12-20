@@ -766,3 +766,6 @@ progress stages. Closed-tab browser push remains unverified.
 - Local Admin review highlights AI-assisted content and shows monitoring inputs as a source list with timestamps instead of an accuracy-like percentage. SOS reads the published rainfall and water payloads directly, or shows them unavailable. Admin build passed; 46 review and queue checks and 14 monitoring source checks passed. Live browser, real GPS and paid provider verification remain pending. Alert freshness rules are unchanged.
 - Side-by-side pending queue committed locally. Priority extraction, generated volunteer reminders and the remaining Admin pages are not yet completed in this increment. No deployment, hosted writes or paid AI calls.
 
+### Admin dashboard redesign — 20 December 2026
+- Local overview places pending SOS, cases awaiting Volunteers, active missions and completed cases above a short priority-ordered queue and monitoring summary. Counts cover at most the latest 100 requests; links open existing workflows. Admin build and a focused status/count/order check passed. Browser sizing, hosted deployment and physical-device checks remain unverified. Existing alert freshness checks are unchanged.
+

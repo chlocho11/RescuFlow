@@ -1,8 +1,6 @@
 // UI component for Dashboard Preview.
-import {
-  OperationsDashboard,
-  type DashboardCase,
-} from "../pages/OperationsDashboard";
+import { DashboardOverview } from "../pages/DashboardOverview";
+import type { DashboardCase } from "../pages/OperationsDashboard";
 import type { CitizenMapRecord } from "../../../user-web/src/components/maps/citizenMapData";
 import { waterLevelCondition } from "../../../user-web/src/components/maps/selangorWaterLevels";
 
@@ -78,7 +76,7 @@ export default function DashboardPreview() {
       <header className="admin-page-heading">
         <h1>Operations overview</h1>
       </header>
-      <OperationsDashboard
+      <DashboardOverview
         rows={cases}
         revision={0}
         sampleStations={stations}

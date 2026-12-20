@@ -1,4 +1,4 @@
-import { OperationsDashboard } from "./OperationsDashboard";
+import { DashboardOverview } from "./DashboardOverview";
 import { SosReviewQueue } from "./SosReviewQueue";
 import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
 import { useEffect, useState } from "react";
@@ -354,7 +354,7 @@ function ReviewWorkspace({ id, selected, mode }: {
     </div>}
     {error && <p role="alert">{error}</p>}
     {!rows && !error && <p role="status">Loading requests…</p>}
-    {mode === "dashboard" && rows && <OperationsDashboard rows={rows} revision={revision} />}
+    {mode === "dashboard" && rows && <DashboardOverview rows={rows} revision={revision} />}
     {id && rows?.length === 0 && <p>Request not found.</p>}
     {!id && mode !== "dashboard" && rows && <div className="admin-table-wrap"><table className="admin-table">
       <thead><tr><th>{mode === "missions" ? "Mission" : "Request"}</th><th>Location</th><th>{mode === "missions" ? "Started (MYT)" : "Submitted (MYT)"}</th>{mode === "queue" && <th>Priority</th>}<th>Status</th><th><span className="admin-visually-hidden">Action</span></th></tr></thead>
