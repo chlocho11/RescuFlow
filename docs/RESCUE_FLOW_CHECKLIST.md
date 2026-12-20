@@ -763,6 +763,6 @@ progress stages. Closed-tab browser push remains unverified.
 - Verified 23 focused map/mission tests, including card taps, owned routing and removal of Accept after server-confirmed acceptance; production user build passed. No migration, push, deployment or paid calls. Unrelated working edits retained.
 # SOS review increment — 20 December 2026
 
-- Local Admin review highlights AI-assisted content and shows monitoring inputs as a source list with timestamps instead of an accuracy-like percentage. Admin build passed; 46 focused review and queue tests passed. Live browser, real GPS and paid provider verification remain pending. Monitoring inputs may fall back to retained data; latest publication is not yet guaranteed. Alert freshness rules are unchanged.
-- Side-by-side pending queue is a local work in progress and is not committed. Priority extraction, generated volunteer reminders and the remaining Admin pages are not yet completed in this increment. No deployment, hosted writes or paid AI calls.
+- Local Admin review highlights AI-assisted content and shows monitoring inputs as a source list with timestamps instead of an accuracy-like percentage. SOS reads the published rainfall and water payloads directly, or shows them unavailable. Admin build passed; 46 review and queue checks and 14 monitoring source checks passed. Live browser, real GPS and paid provider verification remain pending. Alert freshness rules are unchanged.
+- Side-by-side pending queue committed locally. Priority extraction, generated volunteer reminders and the remaining Admin pages are not yet completed in this increment. No deployment, hosted writes or paid AI calls.
 
