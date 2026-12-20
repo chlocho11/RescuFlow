@@ -761,3 +761,8 @@ progress stages. Closed-tab browser push remains unverified.
 - Equal-size priority filter buttons retain dimensions when selected. Plain white cards group priority/status separately from distance, use readable case titles, people/location icons and consistent spacing, and wrap at narrow widths.
 - Replaced the invisible positioned overlay with a full-size semantic card link/button and visible View details & accept / Open mission actions. Owned cards link to the active mission; the existing trusted acceptance flow and atomic assignment remain unchanged.
 - Verified 23 focused map/mission tests, including card taps, owned routing and removal of Accept after server-confirmed acceptance; production user build passed. No migration, push, deployment or paid calls. Unrelated working edits retained.
+# SOS review increment — 20 December 2026
+
+- Local Admin review highlights AI-assisted content and shows monitoring inputs as a source list with timestamps instead of an accuracy-like percentage. Admin build passed; 46 focused review and queue tests passed. Live browser, real GPS and paid provider verification remain pending. Monitoring inputs may fall back to retained data; latest publication is not yet guaranteed. Alert freshness rules are unchanged.
+- Side-by-side pending queue is a local work in progress and is not committed. Priority extraction, generated volunteer reminders and the remaining Admin pages are not yet completed in this increment. No deployment, hosted writes or paid AI calls.
+
