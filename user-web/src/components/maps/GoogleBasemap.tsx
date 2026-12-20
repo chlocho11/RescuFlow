@@ -95,7 +95,7 @@ function GoogleBasemapCanvas({
   activeStationId,
   onPickPosition,
   onDragPosition,
-  gestureHandling = "cooperative",
+  gestureHandling = "greedy",
   zoomControl = false,
   mapLabel = "Google map of Selangor",
   radarMode,
