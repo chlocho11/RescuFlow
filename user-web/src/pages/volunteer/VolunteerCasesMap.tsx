@@ -1,13 +1,12 @@
 // UI component for Volunteer Cases Map.
-import { ActionSpinner } from "../../components/ActionSpinner";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {CasePriority} from "./CasePriority";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { Dialog } from "../../components/ui";
 import { homeAreas, resolveHomeArea } from "../citizen/homeAreas";
 import {
-  acceptMapMission,
   caseMapItems,
   caseStatuses,
   loadCaseMap,
@@ -36,47 +35,11 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
   );
   const [selected, setSelected] = useState<string>();
   const navigate = useNavigate();
-  const pending = useRef(false);
-  const mounted = useRef(true);
-  const [claim, setClaim] = useState<
-    "idle" | "saving" | "unavailable" | "error"
-  >("idle");
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  // Handles show Case for this feature.
-  function showCase(reference: string) {
-    setSelected(reference);
-    setClaim("idle");
-  }
-  // Handles close Preview for this feature.
-  function closePreview() {
-    if (!pending.current) {
-      setSelected(undefined);
-      setClaim("idle");
-    }
-  }
-  // Handles accept for this feature.
-  async function accept(reference: string) {
-    if (!uid || pending.current) return;
-    pending.current = true;
-    setClaim("saving");
-    try {
-      const result = await acceptMapMission(uid, reference);
-      if (!mounted.current) return;
-      if (result === "unavailable") setClaim("unavailable");
-      else
-        navigate(
-          `/volunteer/missions?${new URLSearchParams({ tab: "active", case: reference })}`,
-        );
-    } catch {
-      if (mounted.current) setClaim("error");
-    } finally {
-      pending.current = false;
-    }
+  function showCase(reference:string) {
+    const row=records.find(item=>item.reference===reference);
+    if(row && (row.status==="approved" || row.isOwnAssignment)) {
+      navigate(`/volunteer/missions?${new URLSearchParams({tab:row.status==="approved"?"available":"active",case:reference})}`);
+    } else setSelected(reference);
   }
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -173,12 +136,7 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
           assigned locations.
         </p>
         <div className="case-map-legend" aria-label="Case map legend">
-          {Object.entries(caseStatuses).map(([status, label]) => (
-            <span className="case-map-status" key={status} data-status={status}>
-              {label}
-            </span>
-          ))}
-          <span className="case-map-status case-map-own">Your mission</span>
+          <CasePriority value="high" /><CasePriority value="medium" /><CasePriority value="low" />
         </div>
         {state === "loading" && <p role="status">Loading cases…</p>}
         {state === "unavailable" && (
@@ -201,9 +159,9 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
             {!records.length && <p>No available or ongoing cases.</p>}
             <ul className="case-map-list">
               {records
-                .filter((row) => !row.position)
                 .map((row) => (
                   <li key={row.reference}>
+                    <CasePriority value={row.priority} />
                     <span className="case-map-status" data-status={row.status}>
                       {caseStatuses[row.status]}
                       {row.isOwnAssignment ? " · Your mission" : ""}
@@ -251,69 +209,16 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
         )}
       </section>
       {selected && (
-        <Dialog title="Case summary" onClose={closePreview}>
-          {claim === "unavailable" || (!chosen && claim !== "saving") ? (
-            <div className="volunteer-case-preview">
-              <p role="status">This case is no longer available.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  closePreview();
-                  setRevision((value) => value + 1);
-                }}
-              >
-                Return to available cases
-              </button>
-            </div>
-          ) : (
-            <div
-              className="volunteer-case-preview"
-              aria-busy={claim === "saving"}
-            >
-              {chosen && (
-                <>
-                  <h2>{chosen.emergency}</h2>
-                  <span className="case-map-status" data-status={chosen.status}>
-                    {caseStatuses[chosen.status]}
-                    {chosen.isOwnAssignment ? " · Your mission" : ""}
-                  </span>
-                  <p>
-                    {chosen.people ?? "Unknown"} people reported ·{" "}
-                    {chosen.position
-                      ? chosen.approximate
-                        ? "Approximate area"
-                        : "Assigned location"
-                      : "Location unavailable"}
-                  </p>
-                  <small>Priority unavailable</small>
-                </>
-              )}
-              {claim === "error" && (
-                <p role="alert">
-                  Acceptance could not be confirmed. Check this case and try
-                  again.
-                </p>
-              )}
-              {(chosen?.status === "approved" || claim === "saving") && (
-                <button
-                  type="button"
-                  disabled={claim === "saving"}
-                  onClick={() => void accept(selected)}
-                  aria-busy={claim === "saving"}
-                >
-                  {claim === "saving" && <ActionSpinner />}
-                  {claim === "saving" ? "Accepting mission…" : "Accept mission"}
-                </button>
-              )}
-              {chosen?.isOwnAssignment && (
-                <Link
-                  to={`/volunteer/missions?${new URLSearchParams({ tab: "active", case: chosen.reference })}`}
-                >
-                  Open mission
-                </Link>
-              )}
-            </div>
-          )}
+        <Dialog title="Case summary" onClose={()=>setSelected(undefined)}>
+          <div className="volunteer-case-preview">
+            {chosen ? <>
+              <CasePriority value={chosen.priority} />
+              <h2>{chosen.emergency}</h2>
+              <span className="case-map-status" data-status={chosen.status}>{caseStatuses[chosen.status]}</span>
+              <p>{chosen.people ?? "Unknown"} people reported</p>
+              <p>{chosen.position ? "Approximate area" : "Location unavailable"}</p>
+            </> : <p role="status">This case is no longer available.</p>}
+          </div>
         </Dialog>
       )}
     </div>

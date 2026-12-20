@@ -510,7 +510,7 @@ function GoogleBasemapCanvas({
           case: '<path d="M12 4v16M4 12h16"/>',
         };
         content.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[item.kind] || shapes.case}</svg>`;
-        if (item.kind === "case" && !item.caseStatus) {
+        if (item.kind === "case") {
           const urgency = ["High", "Medium", "Low"].includes(item.status)
             ? item.status.toLowerCase()
             : "unassessed";

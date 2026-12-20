@@ -1,3 +1,4 @@
+import {CasePriority} from "./CasePriority";
 import { LocationLoading } from "../../components/LocationLoading";
 import { ActionSpinner } from "../../components/ActionSpinner";
 import { RescueCommunication } from '../../features/rescue-communication/RescueCommunication';
@@ -33,6 +34,7 @@ export type Mission = {
   status: "approved" | "assigned" | Progress;
   emergency: string;
   people: number;
+  priority?: string | null;
   location?: RescueLocation;
   description?: string;
   waterLevel?: string;
@@ -58,7 +60,7 @@ function MissionDetails({ mission, busy, save, decline, sharing, liveRouting }: 
     {status !== "approved" && status !== "completed" && <RescueRouteEstimate reference={mission.reference} pickup={point} enabled={liveRouting} volunteer />}
     {sharing}
     <section className="rf-rescue-facts" aria-label="Rescue details">
-    <header><h3>Rescue details</h3><span className="volunteer-mission-status" data-status={status}>{missionStatus(mission)}</span></header>
+    <header><h3>Rescue details</h3><CasePriority value={mission.priority} /><span className="volunteer-mission-status" data-status={status}>{missionStatus(mission)}</span></header>
     <dl className="volunteer-case-facts">
       <div><dt>People reported</dt><dd>{mission.people}</dd></div>
       <div><dt>Rescue location</dt><dd>{location?.address || coordinates || "Location unavailable"}</dd></div>

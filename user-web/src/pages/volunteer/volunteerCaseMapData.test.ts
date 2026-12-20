@@ -17,6 +17,7 @@ const row = {
   status: "en_route",
   emergency: "Flood help",
   people: 2,
+  priority: "high",
   position: { lat: 3.04, lng: 101.44 },
   isOwnAssignment: false,
   approximate: true,
@@ -32,6 +33,7 @@ it("projects only bounded validated safe summaries and preserves missing positio
   expect(caseMapItems(page.records)).toHaveLength(1);
   expect(caseMapItems(page.records)[0]).toMatchObject({
     id: "TEST-1",
+    status: "High",
     caseStatus: "en_route",
     ownAssignment: false,
   });
@@ -41,6 +43,7 @@ it("rejects precise unowned points, contradictory ownership, invalid statuses an
     { ...row, position: { lat: 3.04123, lng: 101.44 } },
     { ...row, approximate: false },
     { ...row, status: "completed" },
+    { ...row, priority: "critical" },
     { ...row, isOwnAssignment: true, approximate: true },
   ]) {
     expect(() =>

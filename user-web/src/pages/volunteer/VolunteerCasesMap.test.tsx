@@ -1,7 +1,7 @@
 // Tests for Volunteer Cases Map.
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { VolunteerCasesMap } from "./VolunteerCasesMap";
 import { acceptMapMission, loadCaseMap } from "./volunteerCaseMapData";
@@ -35,6 +35,7 @@ const row = {
   status: "en_route" as const,
   emergency: "Flood help",
   people: 2,
+  priority: "high",
   position: null,
   isOwnAssignment: false,
   approximate: true,
@@ -69,6 +70,7 @@ it("shows workflow statuses as colored status pills", async () => {
         ...row,
         reference: "AVAILABLE",
         emergency: "Available case",
+        position: {lat:3.05,lng:101.45},
         status: "approved",
       },
       {
@@ -98,6 +100,7 @@ it("shows workflow statuses as colored status pills", async () => {
     ?.querySelector(".case-map-status");
   expect(availableStatus).toHaveAttribute("data-status", "approved");
   expect(availableStatus).toHaveTextContent("Available");
+  expect(availableCard.closest("li")?.querySelector(".case-priority")).toHaveTextContent("High priority");
 
   const assignedCard = screen.getByRole("heading", { name: "Assigned case" });
   const assignedStatus = assignedCard
@@ -241,43 +244,11 @@ it("refreshes only while visible, does not overlap, and aborts stalled requests"
   expect(signal?.aborted).toBe(true);
 });
 
-it("keeps the stale acceptance result at the selected map pin", async () => {
-  const located = {
-    ...row,
-    status: "approved" as const,
-    position: { lat: 3.1, lng: 101.6 },
-  };
-  vi.mocked(loadCaseMap).mockResolvedValue({
-    records: [located],
-    total: 1,
-    limit: 200,
-    offset: 0,
-  });
-  let finish!: (value: "unavailable") => void;
-  vi.mocked(acceptMapMission).mockImplementation(
-    () =>
-      new Promise<"unavailable">((resolve) => {
-        finish = resolve;
-      }),
-  );
-  render(
-    <MemoryRouter>
-      <VolunteerCasesMap area="Klang" />
-    </MemoryRouter>,
-  );
-  await userEvent.click(
-    await screen.findByRole("button", { name: "Available: Flood help" }),
-  );
-  await userEvent.click(screen.getByRole("button", { name: "Accept mission" }));
-  expect(
-    screen.getByRole("button", { name: "Accepting mission…" }),
-  ).toBeDisabled();
-  await act(async () => finish("unavailable"));
-  expect(screen.getByRole("dialog")).toHaveTextContent(
-    "This case is no longer available",
-  );
-  await userEvent.click(
-    screen.getByRole("button", { name: "Return to available cases" }),
-  );
-  expect(screen.queryByRole("dialog")).toBeNull();
+it("opens the full pre-accept detail from a priority map pin",async()=>{
+ vi.mocked(loadCaseMap).mockResolvedValue({records:[{...row,status:"approved",position:{lat:3.1,lng:101.6}}],total:1,limit:200,offset:0});
+ function Route(){const location=useLocation();return <><output>{location.pathname+location.search}</output><VolunteerCasesMap area="Klang"/></>}
+ render(<MemoryRouter><Route/></MemoryRouter>);
+ await userEvent.click(await screen.findByRole("button",{name:"High priority / Available: Flood help"}));
+ expect(screen.getByText("/volunteer/missions?tab=available&case=TEST-1").textContent).toContain("/volunteer/missions?tab=available&case=TEST-1");
+ expect(acceptMapMission).not.toHaveBeenCalled();
 });

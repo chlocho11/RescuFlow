@@ -1,4 +1,5 @@
 // Logic and data helpers for volunteer Case Map Data.
+import {casePriorityLabel} from "./CasePriority";
 import { auth } from "../../lib/firebase";
 import { supabase } from "../../lib/supabase";
 import type { MapItem } from "../../../../dev-mocks/awareness";
@@ -15,6 +16,7 @@ export type CaseMapRecord = {
   status: keyof typeof caseStatuses;
   emergency: string;
   people: number | null;
+  priority?: string | null;
   position: { lat: number; lng: number } | null;
   isOwnAssignment: boolean;
   approximate: boolean;
@@ -74,6 +76,7 @@ export function parseCaseMap(value: unknown): CaseMapPage {
       (row.status === "approved" && row.isOwnAssignment)
     )
       throw invalid();
+    if(row.priority != null && !["high","medium","low","unassessed"].includes(String(row.priority))) throw invalid();
     seen.add(row.reference);
     let position: CaseMapRecord["position"] = null;
     if (row.position !== null) {
@@ -99,6 +102,7 @@ export function parseCaseMap(value: unknown): CaseMapPage {
       status: row.status as CaseMapRecord["status"],
       emergency: row.emergency,
       people: row.people as number | null,
+      priority: row.priority as string | null | undefined,
       position,
       isOwnAssignment: row.isOwnAssignment,
       approximate: row.approximate,
@@ -122,12 +126,12 @@ export function caseMapItems(records: CaseMapRecord[]): (MapItem & {
       ? [
           {
             id: row.reference,
-            title: `${caseStatuses[row.status]}${row.isOwnAssignment ? " · Your mission" : ""}: ${row.emergency}`,
+            title: `${casePriorityLabel(row.priority)} priority / ${caseStatuses[row.status]}${row.isOwnAssignment ? " · Your mission" : ""}: ${row.emergency}`,
             kind: "case",
             position: row.position,
             summary: row.emergency,
             meta: row.approximate ? "Approximate area" : "Assigned location",
-            status: caseStatuses[row.status],
+            status: casePriorityLabel(row.priority),
             sample: false,
             caseStatus: row.status,
             ownAssignment: row.isOwnAssignment,

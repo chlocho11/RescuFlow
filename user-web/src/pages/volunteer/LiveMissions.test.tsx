@@ -35,6 +35,7 @@ it("shows the confirmed rescue pin and SOS facts before a Volunteer accepts", as
           reference: "case-preview",
           emergency: "Trapped by floodwater",
           people: 4,
+          priority: "high",
           status: "approved",
           location: {
             address: "Jalan Meru, Klang",
@@ -61,6 +62,7 @@ it("shows the confirmed rescue pin and SOS facts before a Volunteer accepts", as
     within(sheet).getByLabelText("Citizen confirmed rescue location"),
   ).toBeInTheDocument();
   expect(within(sheet).getByText("Jalan Meru, Klang")).toBeVisible();
+  expect(within(sheet).getByText("High priority")).toBeVisible();
   expect(within(sheet).getByText("Knee to waist")).toBeVisible();
   expect(within(sheet).getByText("Child, Older person")).toBeVisible();
   expect(
