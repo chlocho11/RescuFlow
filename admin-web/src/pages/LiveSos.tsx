@@ -1,5 +1,7 @@
 import { DashboardOverview } from "./DashboardOverview";
 import { SosReviewQueue } from "./SosReviewQueue";
+import { MissionReviewList } from "./MissionReviewList";
+import { MissionProgress } from "./MissionProgress";
 import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -230,9 +232,9 @@ function ReviewWorkspace({ id, selected, mode }: {
       setFollow(undefined);
       navigate(`/operations/${reference}`);
     }
-    return <section className="admin-live-ops" aria-label="Live Dispatch">
+    return <section className="admin-live-ops" aria-label="Live Operations">
       <header className="admin-ops-heading">
-        <div><h1>Live Dispatch</h1>
+        <div><h1>Live Operations</h1>
           {checkedAt && !error && <small>Cases checked <time dateTime={checkedAt}>{formatAdminTime(checkedAt)} MYT</time></small>}
         </div>
         <div className="admin-ops-feed">
@@ -369,8 +371,9 @@ function ReviewWorkspace({ id, selected, mode }: {
       {!rows.length && <tr><td colSpan={mode === "queue" ? 6 : 5}>{mode === "missions" ? "No missions in this view." : "No requests in this view."}</td></tr>}
       </tbody>
     </table></div>}
-    {id && row && facts && <div className={`admin-review-layout${mode === "queue" ? " admin-review-with-queue" : ""}`}>
+    {id && row && facts && <div className={`admin-review-layout${mode === "queue" || mode === "missions" ? " admin-review-with-queue" : ""}`}>
       {mode === "queue" && <SosReviewQueue selected={id} revision={revision + broadcastRevision} />}
+      {mode === "missions" && <MissionReviewList selected={id} status={row.status} revision={revision + broadcastRevision} />}
       <div className="admin-review-column">
         <PriorityComparison reported={facts.reportedUrgency} level={row.priority_level} reason={row.priority_reason} reviewed={row.status !== "under_review"} />
         <div className="admin-review-scroll" role="region" aria-label="Case review content" tabIndex={0}>
@@ -395,7 +398,7 @@ function ReviewWorkspace({ id, selected, mode }: {
       </div>} />
         </div>
       </div>
-      <aside className="admin-review-decision" aria-label="Case decision">
+      {mode === "missions" ? <MissionProgress status={row.status} /> : <aside className="admin-review-decision" aria-label="Case decision">
       <Section title="Review decision">
         {mode === "queue" && row.status === "under_review" ? <>
           {decisionError && <p role="alert">{decisionError}</p>}
@@ -408,7 +411,7 @@ function ReviewWorkspace({ id, selected, mode }: {
           {row.review_note && <p className="admin-report-text">{row.review_note}</p>}
         </>}
       </Section>
-      </aside>
+      </aside>}
     </div>}
     </div>
   </section>;

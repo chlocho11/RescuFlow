@@ -53,6 +53,36 @@
 .admin-review-queue a[aria-current="page"] { background: #e8efff; outline: 2px solid #536fca; }
 .admin-review-queue a:focus-visible { outline: 2px solid #274eb7; }
 .admin-review-queue span, .admin-review-queue time { font-size: .83rem; overflow-wrap: anywhere; }
+
+/* Rescue workspaces: readable, high-contrast operational hierarchy. */
+.admin-review-queue { padding:16px; border-color:#bccbdd; background:#f6f9fc; color:#102849; }
+.admin-review-queue h2 { font-size:1.1rem; color:#102849; }
+.admin-review-queue li + li { margin-top:8px; }
+.admin-review-queue a { padding:13px; background:#fff; border:1px solid #c6d4e2; line-height:1.45; }
+.admin-review-queue a[aria-current="page"] { background:#e1f1ff; outline:2px solid #145aa2; }
+.admin-review-queue span, .admin-review-queue time { color:#354e69; font-size:.95rem; }
+.admin-mission-tabs { display:flex; gap:8px; margin-bottom:12px; }
+.admin-mission-tabs button { min-width:0; flex:1; padding:8px; }
+.admin-mission-tabs button[aria-pressed="true"] { background:#103d70; border-color:#103d70; color:#fff; }
+.mission-progress ol { list-style:none; margin:0; padding:0; display:grid; gap:18px; }
+.mission-progress li { display:flex; align-items:center; gap:12px; color:#536477; font-weight:600; }
+.mission-progress li span { width:28px; height:28px; display:grid; place-items:center; border:2px solid #9babbc; border-radius:50%; flex:none; }
+.mission-progress li[data-state=done] { color:#17633d; }
+.mission-progress li[data-state=done] span { border-color:#20734a; background:#e5f5eb; }
+.mission-progress li[data-state=current] { color:#104c89; font-weight:750; }
+.mission-progress li[data-state=current] span { border-color:#145fa8; background:#e9f3ff; }
+.admin-review-workspace .rf-section { border-color:#bdccda; box-shadow:0 2px 8px #1028490d; }
+.admin-review-workspace .rf-section-title { background:#f2f7fc; }
+.admin-review-workspace .rf-section-title h2 { color:#102849; font-size:1.08rem; }
+.admin-review-workspace .admin-review-scroll, .admin-review-workspace .admin-review-decision { font-size:1rem; line-height:1.5; }
+.admin-ops-metrics > div { background:#fff; border:1px solid #becfdf; color:#102849; }
+.admin-ops-metrics dt { color:#344e69; font-size:.95rem; font-weight:650; }
+.admin-ops-metrics dd { color:#103f79; }
+.admin-active-cases, .admin-case-detail, .admin-ops-map { border-color:#b9cbdc; background:#fff; }
+.admin-active-cases h2, .admin-map-tools h2, .admin-ops-telemetry h2 { color:#102849; font-size:1.1rem; }
+.admin-ops-search input { color:#102849; font-size:1rem; }
+.admin-ops-legend { color:#263e59; font-size:.9rem; }
+.admin-review-workspace a:focus-visible, .admin-map-workspace a:focus-visible { outline:3px solid #1264ae; outline-offset:3px; }
 @media (min-width: 1150px) and (min-height: 720px) {
   .admin-review-workspace .admin-review-with-queue { grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) 300px; }
 }
