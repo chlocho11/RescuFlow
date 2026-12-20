@@ -32,19 +32,20 @@ type Access =
   | "unavailable"
   | "allowed";
 const navigation = [
-  { path: "/operations", label: "Live Dispatch", icon: Map, permission: "sos" },
-  { path: "/sos", label: "SOS Queue", icon: ShieldAlert, permission: "sos" },
-  {
-    path: "/volunteers",
-    label: "Volunteers",
-    icon: Users,
-    permission: "volunteers",
-  },
+  { path: "/overview", label: "Dashboard", icon: Activity, permission: "sos" },
+  { path: "/sos", label: "SOS Review", icon: ShieldAlert, permission: "sos" },
+  { path: "/operations", label: "Live Operations", icon: Map, permission: "sos" },
   {
     path: "/missions",
     label: "Missions",
     icon: ClipboardList,
     permission: "sos",
+  },
+  {
+    path: "/volunteers",
+    label: "Volunteers",
+    icon: Users,
+    permission: "volunteers",
   },
   { path: "/alerts", label: "Weather & Alerts", icon: CloudRain },
   {
@@ -53,7 +54,6 @@ const navigation = [
     icon: Activity,
     permission: "sos",
   },
-  { path: "/overview", label: "Dashboard", icon: Activity, permission: "sos" },
 ] as const;
 
 // Handles Admin Shell for this feature.
