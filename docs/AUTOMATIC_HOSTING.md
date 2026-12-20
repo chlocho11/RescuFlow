@@ -8,5 +8,5 @@
 - Intended identity: keyless GitHub OIDC, restricted to this repository ID, owner ID, main push and this workflow. Firebase Hosting Admin + Service Usage Consumer only.
 - Required repository variables: `HOSTING_PUBLIC_CONFIG` (four public Vite settings), `FIREBASE_WORKLOAD_IDENTITY_PROVIDER`.
 - Local verification: workflow YAML parsed; main/CI gates checked; missing config rejected; valid public config accepted; five Hosting assembly tests passed.
-- Activation pending: automatic approval review requires explicit approval for persistent IAM setup. Do not merge into main until identity and variables are configured and branch CI passes.
-- Hosted deployment/authentication not yet verified. Firebase release rollback remains available.
+- Owner approved the keyless Hosting account, its two roles and GitHub public variables. Main push activates the gated deployment; branch CI passed before activation.
+- Verify the main Actions run for the actual production deployment outcome. Firebase release rollback remains available.
