@@ -1,3 +1,4 @@
+import "./AdminSupport.css";
 import { formatAdminDateTime } from "./adminDateTime";
 import { useEffect, useState } from "react";
 import { Link, useOutletContext, useParams } from "react-router";
@@ -85,7 +86,7 @@ function VolunteerWorkspace({ uid, id }: { uid: string; id?: string }) {
   const application = id ? applications?.[0] : undefined;
   const volunteerId = application?.profile.volunteerCode || application?.profile.volunteerId;
   const refresh = () => { setError(""); setApplications(undefined); setConfirmed(false); setRevision(value => value + 1); };
-  return <section className="admin-page">
+  return <section className="admin-page admin-support-page admin-volunteers-page">
     <header className="admin-page-heading">
       <h1>{application?.profile.fullName || "Volunteer Approvals"}</h1>
       {id ? <Link className="admin-heading-back" to="/volunteers"><ArrowLeft size={24} aria-hidden="true" />Back</Link> : <button disabled={busy} onClick={refresh}>Refresh</button>}

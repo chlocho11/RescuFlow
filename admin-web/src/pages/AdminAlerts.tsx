@@ -1,3 +1,4 @@
+import "./AdminSupport.css";
 import { useEffect, useState } from "react";
 import { UpdatedAt } from '../../../user-web/src/components/data/UpdatedAt';
 import { selangorDistricts, warningAreas } from "../../../supabase/functions/weather-refresh/petaling-warnings";
@@ -74,14 +75,12 @@ export function AdminAlerts() {
     }
   }
 
-  return <section className="admin-page">
+  return <section className="admin-page admin-support-page admin-alerts-page">
     <header className="admin-page-heading">
       <h1>Weather &amp; Alerts</h1>
       <button onClick={() => { setSnapshot(undefined); setRevision(value => value + 1); }}>Refresh</button>
     </header>
     <div className="admin-content admin-weather">
-      <section className="admin-weather-panel admin-notification-settings" aria-label="Browser notifications"><h2>Browser notifications</h2><CitizenPushSettings uid={uid} role="admin" /></section>
-      <AppNotificationFeed role="admin" includeMonitoring />
       <div className="admin-weather-filters">
         <label className="admin-field">Warning district
           <select value={district} onChange={event => selectDistrict(event.target.value)}>
@@ -117,6 +116,8 @@ export function AdminAlerts() {
         <p><a href="https://publicinfobanjir.water.gov.my/" target="_blank" rel="noreferrer">Open JPS Public InfoBanjir ↗</a></p>
         <p className="admin-weather-source">Check JPS directly for current river levels and flood warnings.</p>
       </section>
+      <section className="admin-weather-panel admin-notification-settings" aria-label="Browser notifications"><h2>Browser notifications</h2><CitizenPushSettings uid={uid} role="admin" /></section>
+      <AppNotificationFeed role="admin" includeMonitoring />
     </div>
   </section>;
 }
