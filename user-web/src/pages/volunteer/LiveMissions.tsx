@@ -1,3 +1,4 @@
+import { MissionShelter } from "../../features/pps/MissionShelter";
 import {CasePriority} from "./CasePriority";
 import { LocationLoading } from "../../components/LocationLoading";
 import { ActionSpinner } from "../../components/ActionSpinner";
@@ -70,6 +71,7 @@ function MissionDetails({ mission, busy, save, decline, sharing, liveRouting }: 
       {mission.description && <div><dt>Citizen message</dt><dd>{mission.description}</dd></div>}
     </dl>
     </section>
+    {status !== "approved" && status !== "completed" && <MissionShelter key={mission.reference} point={point} />}
     {status === "approved" && hasPoint && <div className="volunteer-case-location-map"><GoogleBasemap items={[{
       id:mission.reference, kind:"case", title:mission.emergency, position:point!, summary:location?.address || "Rescue location",
       meta:"Citizen confirmed location", status:"Available", sample:false, caseStatus:"approved",
