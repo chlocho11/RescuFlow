@@ -738,3 +738,8 @@ progress stages. Closed-tab browser push remains unverified.
 - Klang local extension: explicit22rain/8water Klang-district membership, Bandar Klang representative Home gauge, unchanged thresholds/freshness/dedup and actual trigger distance. Both builds, catalogue checks, focused UI and disposable SQL-to-Home/sender regressions verified. No push/deployment/paidAI/hosteddata changes. See [local Klang report](reports/klang-flood-risk-local.md); migration190004 remains unapplied and must be re-audited before activation.
 
 - 19 December 2026 — Station-card styling only: water/rain Warning uses pale yellow and Danger pale red, matching reading numbers and subtle static glow. Existing severity rules/layout retained; selected state and keyboard outline remain visible. User production build passed; controlled card preview at375px/reduced-motion verified colours, selected ring, focus and no overflow. Only WaterLevelCard.css changed; no push/deployment/data changes.
+
+### Home saved-measurement display — 20 December 2026
+- Fixed the Home-only 30-minute display cutoff. Reviewed locality membership and representative water gauge remain enforced; latest reporting-period rainfall takes precedence over older peaks. Missing observations stay missing; source zero remains zero.
+- Removed Home stale/historical status wording; source observation date remains accessible and station details remain available on Map. Risk and notification freshness checks are unchanged.
+- Public snapshot read confirmed Subang rain 0 mm and USJ water 11.95 m. Focused selector/render tests: 7 passed; user production build passed (source refresh retained its saved water snapshot). No hosted changes in this increment.

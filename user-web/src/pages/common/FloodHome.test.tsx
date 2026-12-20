@@ -73,7 +73,7 @@ it("uses the same awareness content and changes only the role-specific slots", a
   ).toHaveAttribute("aria-haspopup", "dialog");
 });
 
-it("visibly dates previous readings instead of presenting historical rainfall as current", () => {
+it("keeps saved measurements visible with accessible observation date and no stale label", () => {
   const stamp = "2026-11-30T08:00:00+08:00";
   observed.value = {
     area: "Klang",
@@ -109,10 +109,9 @@ it("visibly dates previous readings instead of presenting historical rainfall as
         />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/Historical reading/)).toBeVisible();
-    expect(screen.getByText(/Historical reading/).textContent).toMatch(
-      /30 Nov/,
-    );
+    expect(screen.getByText("35.0 mm")).toBeVisible();
+    expect(screen.queryByText(/Historical reading|out of date/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/TEST ONLY station/).textContent).toMatch(/30 Nov/);
   } finally {
     observed.value = undefined;
   }

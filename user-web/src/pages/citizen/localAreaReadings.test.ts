@@ -25,3 +25,13 @@ it('Klang selects its peak rain and Bandar Klang river while rejecting Subang me
  expect(result.reviewed).toBe(true);expect(result.rainfall?.record.id).toBe('jps-rain-SEL-27928');expect(result.river?.record.id).toBe('jps-3014080_');
  expect(selectLocalAreaReadings([rain('jps-rain-SEL-27928',15,30)],'Klang',now).rainfall).toBeUndefined();
 });
+
+it('Home retains dated measured values without weakening fresh-only selection',()=>{
+ const rows=[rain('jps-rain-SEL-USJ1',50,1440),rain('jps-rain-SEL-27395',0,60)];
+ expect(selectLocalAreaReadings(rows,'Subang Jaya',now).rainfall).toBeUndefined();
+ expect(selectLocalAreaReadings(rows,'Subang Jaya',now,true).rainfall?.value).toBe('0.0 mm in the last hour');
+ expect(selectLocalAreaReadings([],'Subang Jaya',now,true).rainfall).toBeUndefined();
+ const water:CitizenMapRecord={...rain('jps-27877',0,60),kind:'station',rainfall:undefined,waterLevel:{levelM:8.2,condition:'unknown',observedAt:new Date(now-3600000).toISOString(),retrievedAt:null,district:'Petaling'}};
+ expect(selectLocalAreaReadings([water],'Subang Jaya',now,true).river?.value).toBe('8.20 m at station datum');
+ expect(selectLocalAreaReadings([rain('jps-rain-SEL-USJ1',null,60)],'Subang Jaya',now,true).rainfall).toBeUndefined();
+});

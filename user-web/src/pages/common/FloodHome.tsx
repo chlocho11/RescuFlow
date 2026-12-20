@@ -94,13 +94,11 @@ export function FloodHome({ dataSource = homeDataSource, variant = "citizen", co
       {(["rainfall", "river"] as const).map(kind => {
         const item = observed?.[kind];
         const Icon = kind === "rainfall" ? CloudRain : Waves;
-        const stale = item && observed && observed.now - Date.parse(item.observedAt) >= 30 * 60000;
         return <Link className="home-measured-reading" key={kind} state={navigationOrigin(location)} to={awarenessPath(mapDestination(area, kind === "rainfall" ? "rainfall" : "station", item?.record.id))}>
           <div><h2><Icon size={18} aria-hidden="true" />{kind === "rainfall" ? "Rainfall" : "Water level"}</h2>
             <strong className="home-hero-number">{item?.value.replace(/ (at station datum|in the last hour)$/, "") ?? "—"}</strong>
             {!item && <small>{observed ? "Unavailable" : "Checking…"}</small>}
-            {item && stale && <small>{item.record.rainfall?.historicalPeak ? `Historical ${item.record.rainfall.historicalArea || area} peak` : 'Historical reading'} · <SourceTime value={item.observedAt} /></small>}
-            {item && <span className="citizen-map-sr">{item.record.title} · JPS · <SourceTime value={item.observedAt} />{stale ? " · Reading is out of date" : ""}</span>}
+            {item && <span className="citizen-map-sr">{item.record.title} · JPS · <SourceTime value={item.observedAt} /></span>}
           </div>
         </Link>;
       })}
