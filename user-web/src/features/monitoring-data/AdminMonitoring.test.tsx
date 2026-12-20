@@ -170,9 +170,9 @@ it("keeps old PPS occupancy visible without presenting it as a current Full stat
       <MonitoringWorkspace uid="admin" source={source} />
     </MemoryRouter>,
   );
-  await user.click(screen.getByRole("button", { name: "PPS" }));
+  await user.click(screen.getByRole("button", { name: "Shelter" }));
   await screen.findByText("100% occupied");
-  expect(screen.getByText("Stale")).toHaveAttribute("data-tone", "unknown");
+  expect(screen.getByText("—", { selector: ".am-status" })).toHaveAttribute("data-tone", "unknown");
   expect(screen.queryByText("Full")).not.toBeInTheDocument();
 });
 
@@ -231,7 +231,7 @@ it("filters all three datasets with counted district buttons and independent ref
  expect(screen.getByRole("group",{name:"Filter monitoring district"})).toBeVisible();
  await user.click(screen.getByRole("button",{name:"Refresh from source"}));
  await screen.findByRole("button",{name:/Refresh in/});
- await user.click(screen.getByRole("button",{name:"PPS"}));
+ await user.click(screen.getByRole("button",{name:"Shelter"}));
  expect(screen.getByRole("button",{name:"Refresh from source"})).toBeEnabled();
  expect(screen.getByRole("button",{name:"Klang 1"})).toBeVisible();
  await user.click(screen.getByRole("button",{name:"Water level"}));

@@ -74,7 +74,7 @@ function rows(
         status: !Number.isFinite(at)
           ? "No observation time"
           : !fresh
-            ? "Stale"
+            ? "—"
             : occupancy !== null && occupancy >= 100
               ? "Full"
               : occupancy !== null && occupancy >= 80
@@ -109,7 +109,7 @@ function rows(
         : NaN;
     const fresh =
       Number.isFinite(observed) && observed <= now && now - observed < 1800000;
-    let status = value === null ? "No reading" : !fresh ? "Stale" : "Normal",
+    let status = value === null ? "No reading" : !fresh ? "—" : "Normal",
       tone = value === null || !fresh ? "unknown" : "normal";
     if (value !== null && fresh) {
       const limits = entry?.thresholds as Record<string, unknown> | null;
