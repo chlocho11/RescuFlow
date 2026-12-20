@@ -1,4 +1,5 @@
 import { OperationsDashboard } from "./OperationsDashboard";
+import { SosReviewQueue } from "./SosReviewQueue";
 import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -368,7 +369,8 @@ function ReviewWorkspace({ id, selected, mode }: {
       {!rows.length && <tr><td colSpan={mode === "queue" ? 6 : 5}>{mode === "missions" ? "No missions in this view." : "No requests in this view."}</td></tr>}
       </tbody>
     </table></div>}
-    {id && row && facts && <div className="admin-review-layout">
+    {id && row && facts && <div className={`admin-review-layout${mode === "queue" ? " admin-review-with-queue" : ""}`}>
+      {mode === "queue" && <SosReviewQueue selected={id} revision={revision + broadcastRevision} />}
       <div className="admin-review-column">
         <PriorityComparison reported={facts.reportedUrgency} level={row.priority_level} reason={row.priority_reason} reviewed={row.status !== "under_review"} />
         <div className="admin-review-scroll" role="region" aria-label="Case review content" tabIndex={0}>
