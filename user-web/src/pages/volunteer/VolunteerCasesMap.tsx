@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useSession } from "../../app/context";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
+import {townDistanceKm} from "../citizen/nearbyStationReadings";
 import { Dialog } from "../../components/ui";
 import { homeAreas, resolveHomeArea } from "../citizen/homeAreas";
 import {
@@ -33,6 +34,10 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
   const [state, setState] = useState<"loading" | "ready" | "unavailable">(
     "loading",
   );
+  const [priorityFilter,setPriorityFilter]=useState<string>();
+  const [origin,setOrigin]=useState<{lat:number;lng:number}>();
+  const [locating,setLocating]=useState(false);
+  const [locationIssue,setLocationIssue]=useState("");
   const [selected, setSelected] = useState<string>();
   const navigate = useNavigate();
   function showCase(reference:string) {
@@ -111,7 +116,28 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [uid, count, revision]);
-  const items = useMemo(() => caseMapItems(records), [records]);
+  const visible=useMemo(()=>records.filter(row=>!priorityFilter||row.priority===priorityFilter),[records,priorityFilter]);
+  const items = useMemo(() => caseMapItems(visible), [visible]);
+  const selectedArea=resolveHomeArea(area);
+  function useMyLocation(){
+    if(!navigator.geolocation){setLocationIssue("Location unavailable");return;}
+    setLocating(true);setLocationIssue("");
+    navigator.geolocation.getCurrentPosition(({coords,timestamp})=>{
+      setLocating(false);
+      if(!Number.isFinite(timestamp)||Date.now()-timestamp>30000||timestamp>Date.now()+5000||!Number.isFinite(coords.accuracy)||coords.accuracy<0||coords.accuracy>1000||!Number.isFinite(coords.latitude)||!Number.isFinite(coords.longitude)||Math.abs(coords.latitude)>90||Math.abs(coords.longitude)>180){setLocationIssue("Try location again");return;}
+      setOrigin({lat:coords.latitude,lng:coords.longitude});
+    },()=>{setLocating(false);setLocationIssue("Location unavailable");},{maximumAge:0,timeout:10000,enableHighAccuracy:true});
+  }
+  function cardLocation(row:CaseMapRecord){
+    if(!row.position)return "Location unavailable";
+    const nearest=Object.entries(homeAreas).sort((a,b)=>townDistanceKm(a[1],row.position!)-townDistanceKm(b[1],row.position!))[0];
+    return `Near ${nearest[0]}`;
+  }
+  function cardDistance(row:CaseMapRecord){
+    if(!row.position)return "";
+    const km=townDistanceKm(origin??homeAreas[selectedArea],row.position);
+    return Number.isFinite(km)?`~${km.toFixed(1)} km`:"";
+  }
   const chosen = records.find((row) => row.reference === selected);
   return (
     <div className="volunteer-cases-view">
@@ -136,7 +162,8 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
           assigned locations.
         </p>
         <div className="case-map-legend" aria-label="Case map legend">
-          <CasePriority value="high" /><CasePriority value="medium" /><CasePriority value="low" />
+          <button type="button" aria-pressed={!priorityFilter} onClick={()=>setPriorityFilter(undefined)}>All</button>
+          {["high","medium","low"].map(level=><button type="button" key={level} aria-pressed={priorityFilter===level} onClick={()=>setPriorityFilter(priorityFilter===level?undefined:level)}><CasePriority value={level}/></button>)}
         </div>
         {state === "loading" && <p role="status">Loading cases…</p>}
         {state === "unavailable" && (
@@ -153,45 +180,21 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
         {state === "ready" && (
           <>
             <p role="status">
-              Showing {records.length} of {total} cases
+              Showing {visible.length} of {total} cases
               {busy ? " · Refreshing…" : ""}
             </p>
-            {!records.length && <p>No available or ongoing cases.</p>}
+            {!visible.length && <p>No matching cases.</p>}
+            <div className="case-map-distance-origin"><small>Straight-line estimates {origin?"from your location":`from ${selectedArea}`}</small><button type="button" disabled={locating} onClick={useMyLocation}>{locating?"Locating…":"Use my location"}</button></div>
+            {locationIssue&&<small role="status">{locationIssue}</small>}
             <ul className="case-map-list">
-              {records
-                .map((row) => (
-                  <li key={row.reference}>
-                    <CasePriority value={row.priority} />
-                    <span className="case-map-status" data-status={row.status}>
-                      {caseStatuses[row.status]}
-                      {row.isOwnAssignment ? " · Your mission" : ""}
-                    </span>
-                    <h2>{row.emergency}</h2>
-                    <p>
-                      {row.people ?? "Unknown"} people reported ·{" "}
-                      {row.position
-                        ? row.approximate
-                          ? "Approximate area"
-                          : "Assigned location"
-                        : "Location unavailable"}
-                    </p>
-                    <small>Reference {row.reference}</small>
-                    {row.status === "approved" || row.isOwnAssignment ? (
-                      <Link
-                        to={`/volunteer/missions?${new URLSearchParams({ tab: row.status === "approved" ? "available" : "active", case: row.reference })}`}
-                      >
-                        Open mission
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => showCase(row.reference)}
-                      >
-                        View case {row.reference}
-                      </button>
-                    )}
-                  </li>
-                ))}
+              {visible.map(row=><li key={row.reference} className="case-summary-card">
+                <header><CasePriority value={row.priority}/><strong className="case-card-distance">{cardDistance(row)}</strong></header>
+                <span className="case-map-status" data-status={row.status}>{caseStatuses[row.status]}{row.isOwnAssignment?" · Your mission":""}</span>
+                <h2>{row.emergency}</h2>
+                <p>{row.people??"Unknown"} people</p>
+                <small>{cardLocation(row)}</small>
+                {row.status==="approved"||row.isOwnAssignment?<Link className="case-card-open" aria-label={`Open mission: ${row.emergency}`} to={`/volunteer/missions?${new URLSearchParams({tab:row.status==="approved"?"available":"active",case:row.reference})}`}>View details</Link>:<button className="case-card-open" type="button" aria-label={`View case ${row.reference}`} onClick={()=>showCase(row.reference)}>View details</button>}
+              </li>)}
             </ul>
             {records.length < total && count < 100200 && (
               <button
@@ -216,7 +219,7 @@ function CaseWorkspace({ uid, area }: { uid?: string; area: string | null }) {
               <h2>{chosen.emergency}</h2>
               <span className="case-map-status" data-status={chosen.status}>{caseStatuses[chosen.status]}</span>
               <p>{chosen.people ?? "Unknown"} people reported</p>
-              <p>{chosen.position ? "Approximate area" : "Location unavailable"}</p>
+              <p>{cardLocation(chosen)} {cardDistance(chosen)}</p>
             </> : <p role="status">This case is no longer available.</p>}
           </div>
         </Dialog>

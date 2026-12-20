@@ -140,7 +140,7 @@ it("links own and available cases to the canonical mission workspace", async () 
       <VolunteerCasesMap area="Klang" />
     </MemoryRouter>,
   );
-  const links = await screen.findAllByRole("link", { name: "Open mission" });
+  const links = await screen.findAllByRole("link", { name: /^Open mission:/ });
   expect(links[0]).toHaveAttribute(
     "href",
     "/volunteer/missions?tab=active&case=OWN",
@@ -251,4 +251,33 @@ it("opens the full pre-accept detail from a priority map pin",async()=>{
  await userEvent.click(await screen.findByRole("button",{name:"High priority / Available: Flood help"}));
  expect(screen.getByText("/volunteer/missions?tab=available&case=TEST-1").textContent).toContain("/volunteer/missions?tab=available&case=TEST-1");
  expect(acceptMapMission).not.toHaveBeenCalled();
+});
+
+it("filters cards and pins by priority and toggles back to all",async()=>{
+ vi.mocked(loadCaseMap).mockResolvedValue({records:[{...row,reference:"HIGH",emergency:"High case",position:{lat:3.05,lng:101.45}},{...row,reference:"LOW",priority:"low",emergency:"Low case",position:{lat:3.1,lng:101.6}}],total:2,limit:200,offset:0});
+ render(<MemoryRouter><VolunteerCasesMap area="Klang"/></MemoryRouter>);
+ expect(await screen.findByRole("heading",{name:"Low case"})).toBeVisible();
+ await userEvent.click(screen.getByRole("button",{name:"High priority"}));
+ expect(screen.queryByRole("heading",{name:"Low case"})).toBeNull();
+ expect(screen.getByText("Map markers: 1 custom")).toBeVisible();
+ expect(screen.getByRole("button",{name:"High priority"})).toHaveAttribute("aria-pressed","true");
+ expect(screen.getByText(/Straight-line estimates from Klang/)).toBeVisible();
+ expect(screen.getByText(/^Near /)).toBeVisible();
+ expect(screen.getByText(/~[0-9.]+ km/)).toBeVisible();
+ await userEvent.click(screen.getByRole("button",{name:"High priority"}));
+ expect(screen.getByRole("heading",{name:"Low case"})).toBeVisible();
+});
+it("uses device distance only after an explicit request and handles denial",async()=>{
+ const getCurrentPosition=vi.fn((_success,error)=>error({code:1}));
+ vi.stubGlobal("navigator",Object.assign(Object.create(navigator),{geolocation:{getCurrentPosition}}));
+ try{
+  vi.mocked(loadCaseMap).mockResolvedValue({records:[row],total:1,limit:200,offset:0});
+  render(<MemoryRouter><VolunteerCasesMap area="Klang"/></MemoryRouter>);
+  const button=await screen.findByRole("button",{name:"Use my location"});
+  expect(getCurrentPosition).not.toHaveBeenCalled();
+  await userEvent.click(button);
+  expect(getCurrentPosition).toHaveBeenCalledTimes(1);
+  expect(screen.getAllByText("Location unavailable").length).toBeGreaterThan(0);
+  expect(screen.getByText(/Straight-line estimates from Klang/)).toBeVisible();
+ }finally{vi.unstubAllGlobals();}
 });
