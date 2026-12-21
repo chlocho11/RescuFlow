@@ -15,11 +15,7 @@ import {
 } from "../../../../user-web/src/lib/googleAuth";
 import { supabase } from "../../../../user-web/src/lib/supabase";
 import { AdminEntry } from "../../pages/AdminEntry";
-import { AdminSosNotifications } from "./AdminSosNotifications";
-import {
-  AppNotificationsProvider,
-  useAppNotifications,
-} from "../../../../user-web/src/features/shared-notifications/AppNotifications";
+import { AppNotificationsProvider } from "../../../../user-web/src/features/shared-notifications/AppNotifications";
 import { AppNotificationNotice } from "../../../../user-web/src/features/shared-notifications/AppNotificationViews";
 import { disableCitizenPush } from "../../../../user-web/src/lib/citizenPush";
 import "./AdminNotifications.css";
@@ -203,15 +199,6 @@ export function AdminShell() {
           </div>
         </aside>
         <main id="admin-main" tabIndex={-1} key={account?.uid}>
-          {account && (
-            <div className="admin-topbar">
-              <AdminActivity
-                uid={account.uid}
-                pathname={pathname}
-                allowSosFallback={permissions.sos}
-              />
-            </div>
-          )}
           <Outlet context={account?.uid} />
         </main>
         <div className="rf-in-app-notices">
@@ -219,29 +206,5 @@ export function AdminShell() {
         </div>
       </div>
     </AppNotificationsProvider>
-  );
-}
-// Handles Admin Activity for this feature.
-function AdminActivity({
-  uid,
-  pathname,
-  allowSosFallback,
-}: {
-  uid: string;
-  pathname: string;
-  allowSosFallback: boolean;
-}) {
-  const feed = useAppNotifications();
-  return feed.status === "unavailable" && allowSosFallback ? (
-    <AdminSosNotifications uid={uid} pathname={pathname} />
-  ) : (
-    <NavLink
-      to="/alerts"
-      className="admin-alerts-link"
-      aria-label={`Alerts${feed.unread ? `, ${feed.unread} unread` : ""}`}
-    >
-      <ShieldAlert size={22} aria-hidden="true" /> Alerts
-      {feed.unread > 0 && <strong>{feed.unread}</strong>}
-    </NavLink>
   );
 }
