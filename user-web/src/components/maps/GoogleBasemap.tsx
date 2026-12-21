@@ -476,7 +476,7 @@ function GoogleBasemapCanvas({
     if (!ready || !map.current) return;
     const markers = items.map((item) => {
       const content =
-        publicMarkers || item.liveMarker
+        publicMarkers || item.liveMarker || item.kind === "case"
           ? document.createElement("div")
           : undefined;
       if (content && item.liveMarker) {

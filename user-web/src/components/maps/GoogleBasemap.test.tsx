@@ -377,6 +377,48 @@ it("uses status and ownership styling for real case markers", async () => {
   expect(nodes[1]).not.toHaveClass("is-own-assignment");
 });
 
+it.each([
+  ["High", "urgency-high"],
+  ["Medium", "urgency-medium"],
+  ["Low", "urgency-low"],
+  ["", "urgency-unassessed"],
+])(
+  "creates a priority marker for an admin case pin with %s priority",
+  async (priority, urgencyClass) => {
+    vi.stubEnv("VITE_GOOGLE_MAPS_API_KEY", "test-key");
+    const nodes: HTMLElement[] = [];
+    Object.assign(google.maps, {
+      marker: {
+        AdvancedMarkerElement: class {
+          constructor(options: { content: HTMLElement }) {
+            nodes.push(options.content);
+          }
+          addEventListener() {}
+          removeEventListener() {}
+        },
+      },
+    });
+    const item = {
+      id: "approved-case",
+      title: "Submitted SOS location",
+      kind: "case" as const,
+      position: { lat: 3, lng: 101 },
+      summary: "",
+      meta: "",
+      status: priority,
+      sample: false,
+    };
+    render(<GoogleBasemap {...props} items={[item]} />);
+    await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+    act(() => tilesLoaded());
+    expect(nodes[0]).toHaveClass(
+      "citizen-map-marker",
+      "case",
+      urgencyClass,
+    );
+  },
+);
+
 it("fits loaded cases once and does not reset a manually panned map on identical polling results", async () => {
   vi.stubEnv("VITE_GOOGLE_MAPS_API_KEY", "test-key");
   Object.assign(google.maps, {

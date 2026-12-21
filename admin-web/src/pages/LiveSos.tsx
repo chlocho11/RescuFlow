@@ -546,6 +546,7 @@ function ReviewWorkspace({
               {shown?.map((item) => (
                 <Link
                   className="admin-case-card"
+                  data-priority={item.priority_level ?? "unassessed"}
                   aria-current={
                     selected === item.reference ? "true" : undefined
                   }
@@ -556,16 +557,14 @@ function ReviewWorkspace({
                   <strong>{item.original.emergency}</strong>
                   <small>{item.original.location.address}</small>
                   <div className="admin-case-meta">
-                    <span className="admin-status" data-status={item.status}>
-                      {dispatchStatus(item.status)}
-                    </span>
+                    <span>{dispatchStatus(item.status)}</span>
                     <small>
                       {item.original.people}{" "}
                       {item.original.people === 1 ? "person" : "people"}
                     </small>
-                    {item.priority_level === "high" && (
-                      <PriorityBadge level="high" />
-                    )}
+                    <span className="admin-visually-hidden">
+                      Priority: {item.priority_level ?? "unassessed"}
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -639,150 +638,153 @@ function ReviewWorkspace({
                 Stale GPS
               </span>
             </div>
-          </section>
-          <aside className="admin-case-detail" aria-label="Case details">
             {selected && (
-              <section
-                className="admin-ops-telemetry admin-dispatch-summary"
-                aria-label="Rescue summary"
-              >
-                <Link
-                  to="/operations"
-                  className="admin-heading-back"
-                  onClick={() => setFollow(undefined)}
+              <aside className="admin-case-detail" aria-label="Case details">
+                <section
+                  className="admin-ops-telemetry admin-dispatch-summary"
+                  aria-label="Rescue summary"
                 >
-                  <X size={17} aria-hidden="true" /> Close case
-                </Link>
-                {selectedCase ? (
-                  <>
-                    <h2>{selectedCase.original.emergency}</h2>
-                    <span
-                      className="admin-status"
-                      data-status={selectedCase.status}
-                      aria-live="polite"
-                    >
-                      {dispatchStatus(selectedCase.status)}
-                    </span>
-                    {assigned && (
-                      <section
-                        className="admin-dispatch-route"
-                        aria-label="Route overview"
+                  <Link
+                    to="/operations"
+                    className="admin-heading-back"
+                    onClick={() => setFollow(undefined)}
+                  >
+                    <X size={17} aria-hidden="true" /> Close case
+                  </Link>
+                  {selectedCase ? (
+                    <>
+                      <h2>{selectedCase.original.emergency}</h2>
+                      <span
+                        className="admin-status"
+                        data-status={selectedCase.status}
+                        aria-live="polite"
                       >
-                        <h3>Route to submitted SOS location</h3>
-                        <RouteEstimate
-                          result={
-                            route?.route && !activeRoute
-                              ? {
-                                  ...route,
-                                  state: "waiting_for_volunteer_gps",
-                                  route: undefined,
-                                }
-                              : route
-                          }
-                        />
-                        <p>Live Volunteer GPS → submitted SOS location</p>
-                      </section>
-                    )}
-                    <dl className="admin-dispatch-facts">
-                      <div>
-                        <dt>Submitted SOS location</dt>
-                        <dd>{selectedCase.original.location.address}</dd>
-                      </div>
-                      <div>
-                        <dt>People reported</dt>
-                        <dd>{selectedCase.original.people}</dd>
-                      </div>
-                      <div>
-                        <dt>Case reference</dt>
-                        <dd>{selectedCase.reference}</dd>
-                      </div>
-                    </dl>
-                  </>
-                ) : (
-                  <p role="status">
-                    {rows
-                      ? "This case is outside the current dispatch list."
-                      : error
-                        ? "Case details are unavailable."
-                        : "Checking case status…"}
-                  </p>
-                )}
-              </section>
-            )}
-            <section
-              className="admin-ops-telemetry"
-              aria-label="Live location status"
-            >
-              <h2>Location status</h2>
-              {locationFeed.error ? (
-                <p role="status">Live GPS feed unavailable.</p>
-              ) : !selectedCase ? (
-                <p>Select an approved rescue to see its shared positions.</p>
-              ) : !locationFeed.locations ? (
-                <p role="status">Checking for shared locations…</p>
-              ) : (
-                (["volunteer", "citizen"] as const).map((participant) => {
-                  const fix = selectedLocations.find(
-                    (location) => location.participant === participant,
-                  );
-                  const label =
-                    participant === "volunteer" ? "Volunteer" : "Citizen";
-                  const following =
-                    !!followed && followed.participant === participant;
-                  return (
-                    <div className="admin-ops-fix" key={participant}>
-                      <strong>{label}</strong>
-                      {fix ? (
-                        <>
-                          <span
-                            className="admin-status"
-                            data-status={stale(fix) ? "stale" : "ready"}
-                          >
-                            {stale(fix) ? "Stale GPS" : "Recent GPS"}
-                          </span>
-                          <small>
-                            GPS fix at{" "}
-                            <time dateTime={fix.observed_at}>
-                              {formatAdminTime(fix.observed_at)} MYT
-                            </time>{" "}
-                            · ±{Math.round(fix.accuracy)} m
-                          </small>
-                          <button
-                            type="button"
-                            aria-pressed={following}
-                            onClick={() => {
-                              setFollow(
-                                following
-                                  ? undefined
-                                  : { reference: fix.reference, participant },
-                              );
-                            }}
-                          >
-                            {following
-                              ? `Stop following ${label}`
-                              : `Follow ${label}`}
-                          </button>
-                        </>
-                      ) : (
-                        <small>
-                          {participant === "volunteer" &&
-                          selectedCase.status === "approved"
-                            ? "Awaiting assignment"
-                            : "No recent location shared"}
-                        </small>
+                        {dispatchStatus(selectedCase.status)}
+                      </span>
+                      {assigned && (
+                        <section
+                          className="admin-dispatch-route"
+                          aria-label="Route overview"
+                        >
+                          <h3>Route to submitted SOS location</h3>
+                          <RouteEstimate
+                            result={
+                              route?.route && !activeRoute
+                                ? {
+                                    ...route,
+                                    state: "waiting_for_volunteer_gps",
+                                    route: undefined,
+                                  }
+                                : route
+                            }
+                          />
+                          <p>Live Volunteer GPS → submitted SOS location</p>
+                        </section>
                       )}
-                    </div>
-                  );
-                })
-              )}
-              {selected && selectedLocations.length > 0 && (
-                <p>
-                  GPS shows a device position. Check in with the Volunteer to
-                  confirm their safety.
-                </p>
-              )}
-            </section>
-          </aside>
+                      <dl className="admin-dispatch-facts">
+                        <div>
+                          <dt>Submitted SOS location</dt>
+                          <dd>{selectedCase.original.location.address}</dd>
+                        </div>
+                        <div>
+                          <dt>People reported</dt>
+                          <dd>{selectedCase.original.people}</dd>
+                        </div>
+                        <div>
+                          <dt>Case reference</dt>
+                          <dd>{selectedCase.reference}</dd>
+                        </div>
+                      </dl>
+                    </>
+                  ) : (
+                    <p role="status">
+                      {rows
+                        ? "This case is outside the current dispatch list."
+                        : error
+                          ? "Case details are unavailable."
+                          : "Checking case status…"}
+                    </p>
+                  )}
+                </section>
+                <section
+                  className="admin-ops-telemetry"
+                  aria-label="Live location status"
+                >
+                  <h2>Location status</h2>
+                  {locationFeed.error ? (
+                    <p role="status">Live GPS feed unavailable.</p>
+                  ) : !selectedCase ? (
+                    <p>Select an approved rescue to see its shared positions.</p>
+                  ) : !locationFeed.locations ? (
+                    <p role="status">Checking for shared locations…</p>
+                  ) : (
+                    (["volunteer", "citizen"] as const).map((participant) => {
+                      const fix = selectedLocations.find(
+                        (location) => location.participant === participant,
+                      );
+                      const label =
+                        participant === "volunteer" ? "Volunteer" : "Citizen";
+                      const following =
+                        !!followed && followed.participant === participant;
+                      return (
+                        <div className="admin-ops-fix" key={participant}>
+                          <strong>{label}</strong>
+                          {fix ? (
+                            <>
+                              <span
+                                className="admin-status"
+                                data-status={stale(fix) ? "stale" : "ready"}
+                              >
+                                {stale(fix) ? "Stale GPS" : "Recent GPS"}
+                              </span>
+                              <small>
+                                GPS fix at{" "}
+                                <time dateTime={fix.observed_at}>
+                                  {formatAdminTime(fix.observed_at)} MYT
+                                </time>{" "}
+                                · ±{Math.round(fix.accuracy)} m
+                              </small>
+                              <button
+                                type="button"
+                                aria-pressed={following}
+                                onClick={() => {
+                                  setFollow(
+                                    following
+                                      ? undefined
+                                      : {
+                                          reference: fix.reference,
+                                          participant,
+                                        },
+                                  );
+                                }}
+                              >
+                                {following
+                                  ? `Stop following ${label}`
+                                  : `Follow ${label}`}
+                              </button>
+                            </>
+                          ) : (
+                            <small>
+                              {participant === "volunteer" &&
+                              selectedCase.status === "approved"
+                                ? "Awaiting assignment"
+                                : "No recent location shared"}
+                            </small>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                  {selectedLocations.length > 0 && (
+                    <p>
+                      GPS shows a device position. Check in with the Volunteer
+                      to confirm their safety.
+                    </p>
+                  )}
+                </section>
+              </aside>
+            )}
+          </section>
         </div>
       </section>
     );
