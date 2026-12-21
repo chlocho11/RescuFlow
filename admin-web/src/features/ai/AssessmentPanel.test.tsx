@@ -62,7 +62,9 @@ it("orders a single case review before evidence, Volunteer suggestions and clean
       headings[i - 1].compareDocumentPosition(headings[i]) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-  await userEvent.click(screen.getByRole("button", { name: "At submission" }));
+  await userEvent.click(
+    screen.getByRole("button", { name: "At SOS submission" }),
+  );
   const limitation = screen.getByText(
     "TEST ONLY controlled output; no operational clearance.",
   );
@@ -772,7 +774,9 @@ it("keeps the cleaned message visible beside adverse and missing evidence", asyn
   expect(
     screen.getByText("TEST ONLY household requests assistance."),
   ).toBeVisible();
-  await userEvent.click(screen.getByRole("button", { name: "At submission" }));
+  await userEvent.click(
+    screen.getByRole("button", { name: "At SOS submission" }),
+  );
   await userEvent.click(screen.getByText("Show details"));
   expect(screen.getByText("Discrepancy to review")).toBeVisible();
   expect(screen.getAllByText("Unavailable")).toHaveLength(3);
@@ -821,7 +825,9 @@ it("retains extracted counts under evidence while the main card shows only the s
     />,
   );
   await screen.findByText(data.assessment.summary);
-  await userEvent.click(screen.getByRole("button", { name: "At submission" }));
+  await userEvent.click(
+    screen.getByRole("button", { name: "At SOS submission" }),
+  );
   expect(
     within(screen.getByRole("region", { name: "Case details" })).getByText("3"),
   ).toBeVisible();

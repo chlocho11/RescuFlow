@@ -56,6 +56,27 @@ export type ReviewPriority = {
   reason?: string | null;
   reviewed?: boolean;
 };
+export function PrioritySummary({ level }: { level?: Priority | null }) {
+  const label =
+    level === "high"
+      ? "High Risk"
+      : level === "medium"
+        ? "Medium Risk"
+        : level === "low"
+          ? "Low Risk"
+          : "Needs Admin review";
+  return (
+    <section
+      className="ai-priority-summary"
+      data-level={level ?? "unassessed"}
+      aria-label="Priority assessment"
+    >
+      <strong>Priority</strong>
+      <span>{label}</span>
+    </section>
+  );
+}
+
 // Handles Priority Comparison for this feature.
 export function PriorityComparison({
   reported,

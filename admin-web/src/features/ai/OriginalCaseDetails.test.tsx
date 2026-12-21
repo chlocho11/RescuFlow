@@ -1,6 +1,5 @@
 // Tests for Original Case Details.
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 import fixture from "../../../../dev-mocks/panic-review.json";
 import { CaseDetails, type ReviewReport } from "./MessageReview";
@@ -103,16 +102,10 @@ it("preserves Not sure and exposes absent form fields truthfully", () => {
   expect(value("Extra help")).toHaveTextContent(/^Not provided$/);
 });
 
-it("shows the submitted contact with a Call control that cannot initiate a call", async () => {
+it("shows submitted contact details without an unconnected Call control", () => {
   render(<CaseDetails report={report} />);
   const contact = value("Contact");
   expect(contact).toHaveTextContent("TEST ONLY Citizen");
   expect(contact).toHaveTextContent("TEST ONLY phone");
-  const call = within(contact).getByRole("button", { name: /Call/ });
-  expect(call).toBeDisabled();
-  expect(call).toHaveAccessibleDescription("Calling is not connected");
-  const before = window.location.href;
-  await userEvent.click(call);
-  expect(window.location.href).toBe(before);
-  expect(document.querySelector('a[href^="tel:"]')).toBeNull();
+  expect(within(contact).queryByRole("button", { name: /Call/ })).toBeNull();
 });

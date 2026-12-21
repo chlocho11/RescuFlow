@@ -5,8 +5,17 @@ import { EvidenceReview } from "./EvidenceReview";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { loadAssessment, reviewResources } from "./assessmentData";
 import type { Assessment } from "./assessmentData";
-import { CaseDetails, MessageReview, type ReviewReport } from "./MessageReview";
-import { PriorityComparison, type ReviewPriority } from "./PriorityReview";
+import {
+  CaseDetails,
+  MessageReview,
+  OriginalReportDetails,
+  type ReviewReport,
+} from "./MessageReview";
+import {
+  PriorityComparison,
+  PrioritySummary,
+  type ReviewPriority,
+} from "./PriorityReview";
 import "./AssessmentPanel.css";
 
 type PanelProps = {
@@ -18,6 +27,7 @@ type PanelProps = {
   source?: typeof loadAssessment;
   initialEvidenceMode?: "saved" | "live";
   showPriority?: boolean;
+  reviewLayout?: boolean;
 };
 // Handles Assessment Panel for this feature.
 export function AssessmentPanel({
@@ -29,6 +39,7 @@ export function AssessmentPanel({
   source = loadAssessment,
   initialEvidenceMode = "saved",
   showPriority = true,
+  reviewLayout = false,
 }: PanelProps) {
   return (
     <AssessmentContent
@@ -40,6 +51,7 @@ export function AssessmentPanel({
       source={source}
       initialEvidenceMode={initialEvidenceMode}
       showPriority={showPriority}
+      reviewLayout={reviewLayout}
     />
   );
 }
@@ -81,6 +93,7 @@ function AssessmentContent({
   source,
   initialEvidenceMode = "saved",
   showPriority = true,
+  reviewLayout = false,
 }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
   const [evidenceMode, setEvidenceMode] = useState(initialEvidenceMode);
   const [data, setData] = useState<Assessment>();
@@ -210,34 +223,77 @@ function AssessmentContent({
         aria-pressed={evidenceMode === "saved"}
         onClick={() => setEvidenceMode("saved")}
       >
-        Monitoring sources
+        Saved monitoring
       </button>
       <button
         type="button"
         aria-pressed={evidenceMode === "live"}
         onClick={() => setEvidenceMode("live")}
       >
-        At submission
+        At SOS submission
       </button>
     </div>
   );
   const ready = data?.state === "succeeded" ? data : undefined;
+  const conciseReview = reviewLayout && !!report;
+  const unavailableMessage =
+    data?.state === "queued"
+      ? "AI analysis is queued. The original report is still available below."
+      : data?.state === "processing"
+        ? "AI analysis is in progress. The original report is still available below."
+        : data?.state === "failed" || data?.state === "unavailable" || loadError
+          ? "AI-cleaned message is unavailable. Review the submitted details below."
+          : "Loading the AI-cleaned message…";
   return (
-    <section className="ai-assessment" aria-label="AI case assessment">
-      {showPriority && (
+    <section
+      className={`ai-assessment${conciseReview ? " ai-assessment-review" : ""}`}
+      aria-label="AI case assessment"
+    >
+      {conciseReview &&
+        (ready ? (
+          <MessageReview
+            report={report}
+            assessment={ready.assessment}
+            showOriginal={false}
+          />
+        ) : (
+          <section
+            className="ai-message-review ai-cleaned ai-cleaned-unavailable"
+            aria-label="Cleaned message"
+          >
+            <h2>AI-cleaned message</h2>
+            <p role="status">{unavailableMessage}</p>
+            {(loadError ||
+              data?.state === "failed" ||
+              data?.state === "unavailable") && (
+              <button
+                type="button"
+                className="ai-review-retry"
+                onClick={() => setRefresh((value) => value + 1)}
+              >
+                Retry AI analysis
+              </button>
+            )}
+          </section>
+        ))}
+      {conciseReview && <PrioritySummary level={priority?.level} />}
+      {!conciseReview && showPriority && (
         <PriorityComparison reported={report?.reportedUrgency} {...priority} />
       )}
       {report && (
-        <CaseDetails report={report} assessment={ready?.assessment}>
-          {attachments}
-        </CaseDetails>
+        <CaseDetails report={report} assessment={ready?.assessment} />
       )}
       {report && evidenceMode === "saved" ? (
-        <SavedDataComparison report={report} sourceOptions={sourceOptions} />
+        <SavedDataComparison
+          report={report}
+          sourceOptions={sourceOptions}
+          simpleReview={conciseReview}
+        />
       ) : (
         <EvidenceReview
           sourceOptions={sourceOptions}
           checks={ready?.evidence_bundle.checks}
+          simpleReview={conciseReview}
           availability={
             ready
               ? undefined
@@ -363,18 +419,18 @@ function AssessmentContent({
           }
         />
       )}
-      {!data && <p role="status">Loading AI assessment…</p>}
-      {data?.state === "queued" && (
+      {!conciseReview && !data && <p role="status">Loading AI assessment…</p>}
+      {!conciseReview && data?.state === "queued" && (
         <p role="status">
           Assessment queued. The original report can still be reviewed.
         </p>
       )}
-      {data?.state === "processing" && (
+      {!conciseReview && data?.state === "processing" && (
         <p role="status">
           Assessment processing. The original report can still be reviewed.
         </p>
       )}
-      {data?.state === "failed" && (
+      {!conciseReview && data?.state === "failed" && (
         <p role="status">
           {data.error_code === "invalid_output"
             ? "Automatic analysis did not produce a validated result."
@@ -382,7 +438,7 @@ function AssessmentContent({
           Continue reviewing the original report.
         </p>
       )}
-      {data?.state === "unavailable" && (
+      {!conciseReview && data?.state === "unavailable" && (
         <p role="status">
           {loadError
             ? "AI assessment unavailable: it could not be loaded. Retry loading to try again."
@@ -390,17 +446,20 @@ function AssessmentContent({
           Continue reviewing the original report.
         </p>
       )}
-      {report &&
+      {!conciseReview &&
+        report &&
         (loadError ||
           data?.state === "failed" ||
           data?.state === "unavailable") && (
           <AssessmentFallback report={report} />
         )}
-      {ready && ready.assessment.resource_recommendations.length > 0 && (
-        <section
-          className="ai-volunteer-suggestions"
-          aria-label="Resource review"
-        >
+      {!conciseReview &&
+        ready &&
+        ready.assessment.resource_recommendations.length > 0 && (
+          <section
+            className="ai-volunteer-suggestions"
+            aria-label="Resource review"
+          >
           <h2>Volunteer suggestions</h2>
           <p className="ai-muted">
             For Admin review before sharing with the assigned Volunteer.
@@ -455,24 +514,25 @@ function AssessmentContent({
             )
           )}
           {reviewError && <p role="alert">{reviewError}</p>}
-        </section>
-      )}
-      {(loadError ||
-        data?.state === "failed" ||
-        data?.state === "unavailable") && (
-        <button
-          type="button"
-          className="ai-refresh"
-          onClick={() => {
-            setReviewError("");
-            setRefresh((value) => value + 1);
-          }}
-          disabled={busy}
-        >
-          Retry loading
-        </button>
-      )}
-      {ready ? (
+          </section>
+        )}
+      {!conciseReview &&
+        (loadError ||
+          data?.state === "failed" ||
+          data?.state === "unavailable") && (
+          <button
+            type="button"
+            className="ai-refresh"
+            onClick={() => {
+              setReviewError("");
+              setRefresh((value) => value + 1);
+            }}
+            disabled={busy}
+          >
+            Retry loading
+          </button>
+        )}
+      {!conciseReview && ready ? (
         report ? (
           <MessageReview report={report} assessment={ready.assessment} />
         ) : (
@@ -484,6 +544,7 @@ function AssessmentContent({
           </section>
         )
       ) : (
+        !conciseReview &&
         report && (
           <section className="ai-message-review" aria-label="Original message">
             <details>
@@ -494,6 +555,11 @@ function AssessmentContent({
             </details>
           </section>
         )
+      )}
+      {conciseReview && report && (
+        <OriginalReportDetails report={report}>
+          {attachments}
+        </OriginalReportDetails>
       )}
     </section>
   );

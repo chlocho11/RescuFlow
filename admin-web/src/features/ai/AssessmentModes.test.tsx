@@ -34,16 +34,20 @@ it("lets Admin select a test comparison without overwriting the report-time asse
   expect(screen.getByText("Controlled saved-data comparison")).toBeVisible();
   await userEvent.click(screen.getByText("Sources"));
   expect(
-    screen.getByRole("button", { name: "Monitoring sources" }),
+    screen.getByRole("button", { name: "Saved monitoring" }),
   ).toHaveAttribute("aria-pressed", "true");
-  await userEvent.click(screen.getByRole("button", { name: "At submission" }));
+  await userEvent.click(
+    screen.getByRole("button", { name: "At SOS submission" }),
+  );
   expect(screen.queryByText("Controlled saved-data comparison")).toBeNull();
   expect(
     screen.getByRole("progressbar", { name: "Evidence coverage" }),
   ).toHaveAttribute("aria-valuenow", "0");
   await userEvent.click(screen.getByText("Show details"));
   await userEvent.click(screen.getByText("Sources and dates"));
-  await userEvent.click(screen.getByRole("button", { name: "Monitoring sources" }));
+  await userEvent.click(
+    screen.getByRole("button", { name: "Saved monitoring" }),
+  );
   expect(screen.getByText("Controlled saved-data comparison")).toBeVisible();
   expect(source).toHaveBeenCalledTimes(1);
   expect(

@@ -21,10 +21,12 @@ export function SavedDataComparison({
   report,
   source = savedComparisonSource,
   sourceOptions,
+  simpleReview = false,
 }: {
   report: ReviewReport;
   source?: SavedComparisonSource;
   sourceOptions?: ReactNode;
+  simpleReview?: boolean;
 }) {
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<State>();
@@ -66,6 +68,78 @@ export function SavedDataComparison({
       current.data.water.status === "unavailable" ||
       current.data.water.riverUnavailable ||
       result?.checks[1].available === false);
+  const checks =
+    result?.checks ??
+    [
+      { kind: "location", title: "Location" },
+      { kind: "warning", title: "Official warning" },
+      { kind: "rainfall", title: "Rainfall" },
+      { kind: "water_level", title: "Water level" },
+    ].map((check) => ({
+      ...check,
+      available: false,
+      detail: "Monitoring data unavailable.",
+      sources: [],
+    }));
+
+  if (simpleReview) {
+    return (
+      <section
+        className="ai-saved-comparison ai-saved-comparison-review"
+        aria-label="Monitoring context"
+        aria-busy={loading}
+      >
+        <h2>Monitoring context</h2>
+        {sourceOptions}
+        {loading && <p role="status">Loading monitoring data…</p>}
+        {failed && <p role="status">Monitoring data could not load.</p>}
+        {!loading && (
+          <>
+            <ul className="ai-evidence-findings">
+              {checks.map((check) => (
+                <li
+                  key={check.kind}
+                  data-available={check.available ? "true" : "false"}
+                >
+                  <header>
+                    <strong>{check.title}</strong>
+                    <span>
+                      {check.available ? "Context available" : "Unavailable"}
+                    </span>
+                  </header>
+                  <p>{check.detail}</p>
+                  {!!check.sources.length && (
+                    <details>
+                      <summary>Source and time</summary>
+                      <ul className="ai-evidence-sources">
+                        {check.sources.map((sourceText, index) => (
+                          <li key={`${check.kind}-${index}`}>{sourceText}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="ai-saved-context-note">
+              Monitoring provides context; it does not prove the report or
+              measure water inside the home.
+            </p>
+          </>
+        )}
+        {(failed || partial) && (
+          <button
+            type="button"
+            className="ai-saved-retry"
+            onClick={() => setAttempt((value) => value + 1)}
+          >
+            Retry monitoring data
+          </button>
+        )}
+      </section>
+    );
+  }
+
   return (
     <section
       className="ai-evidence-review ai-saved-comparison"
@@ -80,20 +154,7 @@ export function SavedDataComparison({
       {!loading && (
         <div className="ai-evidence-details">
           <ul className="ai-evidence-findings">
-            {(
-              result?.checks ??
-              [
-                { kind: "location", title: "Location" },
-                { kind: "warning", title: "Official warning" },
-                { kind: "rainfall", title: "Rainfall" },
-                { kind: "water_level", title: "Water level" },
-              ].map((check) => ({
-                ...check,
-                available: false,
-                detail: "Monitoring data unavailable.",
-                sources: [],
-              }))
-            ).map((check) => (
+            {checks.map((check) => (
               <li key={check.kind}>
                 <header>
                   <strong>{check.title}</strong>

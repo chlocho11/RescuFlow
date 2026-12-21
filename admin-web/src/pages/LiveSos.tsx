@@ -1,6 +1,5 @@
 // UI component for Live Sos.
 import { DashboardOverview } from "./DashboardOverview";
-import { SosReviewQueue } from "./SosReviewQueue";
 import { MissionReviewList } from "./MissionReviewList";
 import { MissionProgress } from "./MissionProgress";
 import { MissionLiveMap } from "./MissionLiveMap";
@@ -41,9 +40,6 @@ import { pickupMarker } from "../../../user-web/src/features/live-location/Rescu
 
 import {
   PriorityBadge,
-  PriorityComparison,
-  PrioritySelection,
-  type AssignedPriority,
   type Priority,
 } from "../features/ai/PriorityReview";
 
@@ -147,8 +143,6 @@ function ReviewWorkspace({
   }, [mode, id, rows, notifications.records, notifications.markRead]);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
-  const [priority, setPriority] = useState<AssignedPriority | "">("");
-  const [priorityReason, setPriorityReason] = useState("");
   const [decisionError, setDecisionError] = useState("");
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -328,12 +322,6 @@ function ReviewWorkspace({
       setDecisionError("Enter a reason the Citizen can see.");
       return;
     }
-    const override =
-      priority && priority !== rows?.[0]?.priority_level ? priority : null;
-    if (override && !priorityReason.trim()) {
-      setDecisionError("Enter a reason for changing priority.");
-      return;
-    }
     setBusy(true);
     setDecisionError("");
     try {
@@ -343,8 +331,8 @@ function ReviewWorkspace({
           p_reference: reference,
           p_decision: decision,
           p_note: note,
-          p_priority: override,
-          p_priority_reason: override ? priorityReason.trim() : null,
+          p_priority: null,
+          p_priority_reason: null,
         },
       );
       if (issue)
@@ -787,42 +775,23 @@ function ReviewWorkspace({
           </div>
         )}
         {id && row && facts && (
-          <div className={`admin-review-layout${mode === "queue" || mode === "missions" ? " admin-review-with-queue" : ""}`}>
-            {mode === "queue" && <SosReviewQueue selected={id} unreadReferences={unreadReferences} revision={revision + broadcastRevision} />}
+          <div className={`admin-review-layout${mode === "missions" ? " admin-review-with-queue" : ""}`}>
             {mode === "missions" && <MissionReviewList selected={id} status={row.status} revision={revision + broadcastRevision} />}
             <div className="admin-review-column">
               {mode === "missions" ? <MissionLiveMap reference={row.reference} point={row.original.location.confirmed ? row.original.location.point : undefined} /> : <>
-              <PriorityComparison
-                reported={facts.reportedUrgency}
-                level={row.priority_level}
-                reason={row.priority_reason}
-                reviewed={row.status !== "under_review"}
-              />
               <div
                 className="admin-review-scroll"
                 role="region"
                 aria-label="Case review content"
                 tabIndex={0}
               >
-                <Section title="Citizen report">
-                  <div className="admin-record-meta">
-                    <span className="admin-status" data-status={row.status}>
-                      {labels[row.status]}
-                    </span>
-                    <time dateTime={row.received_at}>
-                      {formatAdminDateTime(row.received_at)} MYT
-                    </time>
-                    <span className="admin-record-reference">
-                      {row.reference}
-                    </span>
-                  </div>
-                </Section>
                 <AssessmentPanel
                   reference={row.reference}
                   report={facts}
                   revision={revision}
                   showPriority={false}
                   initialEvidenceMode="saved"
+                  reviewLayout
                   priority={{
                     level: row.priority_level,
                     reason: row.priority_reason,
@@ -861,22 +830,10 @@ function ReviewWorkspace({
               </>}
             </div>
             {mode === "missions" ? <aside className="admin-mission-side"><MissionProgress status={row.status} /><MissionContact reference={row.reference} /></aside> : <aside className="admin-review-decision" aria-label="Case decision">
-              <Section title="Review decision">
+              <Section title="Decision">
                 {mode === "queue" && row.status === "under_review" ? (
                   <>
                     {decisionError && <p role="alert">{decisionError}</p>}
-                    <PrioritySelection
-                      level={row.priority_level}
-                      value={priority === row.priority_level ? "" : priority}
-                      reason={priorityReason}
-                      disabled={busy}
-                      onChange={(value) => {
-                        setPriority(value);
-                        setPriorityReason("");
-                        setDecisionError("");
-                      }}
-                      onReason={setPriorityReason}
-                    />
                     <DecisionNote
                       value={note}
                       onChange={setNote}
@@ -894,7 +851,7 @@ function ReviewWorkspace({
                         disabled={busy}
                         onClick={() => void review(row.reference, "approved")}
                       >
-                        Approve request
+                        Approve
                       </button>
                     </div>
                   </>

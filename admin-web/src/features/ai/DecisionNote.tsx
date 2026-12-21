@@ -20,9 +20,9 @@ export function DecisionNote({
   const empty = value.length === 0;
   return (
     <div className="admin-note">
-      <label htmlFor={id}>Decision note</label>
+      <label htmlFor={id}>Message to Citizen</label>
       <p id={`${id}-help`}>
-        Visible to the Citizen after your decision. Give a specific reason when
+        The Citizen can see this after your decision. Give a clear reason when
         rejecting.
       </p>
       <textarea

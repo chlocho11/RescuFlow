@@ -24,11 +24,9 @@ const provided = (value: string | undefined) =>
 // Handles Case Details for this feature.
 export function CaseDetails({
   report,
-  children,
 }: {
   assessment?: Interpretation;
   report: ReviewReport;
-  children?: ReactNode;
 }) {
   // Original submitted selections remain separate from AI-extracted message facts.
   const fields = [
@@ -74,24 +72,32 @@ export function CaseDetails({
           </dt>
           <dd style={{ overflowWrap: "anywhere" }}>
             {provided(report.contact?.fullName)}
-            <small
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                flexWrap: "wrap",
-              }}
-            >
-              <span>{provided(report.contact?.phone)}</span>
-              <button type="button" disabled title="Calling is not connected">
-                <Phone aria-hidden="true" size={14} /> Call
-              </button>
-            </small>
+            <small>{provided(report.contact?.phone)}</small>
           </dd>
         </div>
       </dl>
-      {children}
     </section>
+  );
+}
+
+export function OriginalReportDetails({
+  report,
+  children,
+}: {
+  report: ReviewReport;
+  children?: ReactNode;
+}) {
+  return (
+    <details className="ai-original-report-details">
+      <summary>View original submitted details</summary>
+      <div>
+        <h3>Original description</h3>
+        <p className="ai-original">
+          {report.description.trim() || "No description submitted."}
+        </p>
+        {children}
+      </div>
+    </details>
   );
 }
 
@@ -99,20 +105,24 @@ export function CaseDetails({
 export function MessageReview({
   assessment,
   report,
+  showOriginal = true,
 }: {
   assessment: Interpretation;
   report: ReviewReport;
+  showOriginal?: boolean;
 }) {
   return (
     <section className="ai-message-review" aria-label="Cleaned message">
       <div className="ai-cleaned">
-        <h2>Cleaned message</h2>
+        <h2>{showOriginal ? "Cleaned message" : "AI-cleaned message"}</h2>
         <p>{assessment.summary}</p>
       </div>
-      <details>
-        <summary>View original message</summary>
-        <p className="ai-original">{report.description}</p>
-      </details>
+      {showOriginal && (
+        <details>
+          <summary>View original message</summary>
+          <p className="ai-original">{report.description}</p>
+        </details>
+      )}
     </section>
   );
 }

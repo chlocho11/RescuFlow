@@ -70,12 +70,14 @@ export function EvidenceReview({
   context,
   availability,
   sourceOptions,
+  simpleReview = false,
 }: {
   checks?: EvidenceCheck[];
   analysis?: ReactNode;
   context?: ReactNode;
   sourceOptions?: ReactNode;
   availability?: "pending" | "unavailable";
+  simpleReview?: boolean;
 }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -198,6 +200,80 @@ export function EvidenceReview({
       {!analysis && context}
     </details>
   );
+  if (simpleReview) {
+    return (
+      <section
+        className="ai-evidence-review ai-evidence-review-simple"
+        aria-label="Monitoring context"
+        aria-busy={availability === "pending"}
+      >
+        <h2>Monitoring context</h2>
+        {sourceOptions}
+        {availability === "pending" && (
+          <p role="status">Checking monitoring evidence…</p>
+        )}
+        {availability === "unavailable" && (
+          <p role="status">AI monitoring checks are unavailable.</p>
+        )}
+        <ul className="ai-evidence-findings">
+          {categories.map(([kind, title]) => {
+            const check = checks?.find((item) => item.kind === kind);
+            const freshness = coverageState(check, now);
+            const status = check?.status ?? "insufficient";
+            const label =
+              freshness === "stale"
+                ? "Stale"
+                : freshness !== "usable"
+                  ? "Unavailable"
+                  : status === "supporting"
+                    ? "Supporting context"
+                    : status === "discrepancy"
+                      ? "Needs review"
+                      : "Inconclusive";
+            const tone =
+              freshness !== "usable"
+                ? freshness
+                : status === "supporting"
+                  ? "supporting"
+                  : status === "discrepancy"
+                    ? "discrepancy"
+                    : "insufficient";
+            return (
+              <li key={kind} data-status={tone}>
+                <header>
+                  <strong>{title}</strong>
+                  <span>{label}</span>
+                </header>
+                <p>{check?.detail ?? "No check was recorded for this report."}</p>
+                {check?.coverage && (
+                  <details>
+                    <summary>Source and time</summary>
+                    <p>
+                      Checked: {displayTime(check.coverage.checked_at)}
+                      {" · "}
+                      Valid until: {displayTime(check.coverage.valid_until)}
+                    </p>
+                    {check.coverage.sources.map((source, index) => (
+                      <p key={`${source.name}-${index}`}>
+                        {source.name} · {displayTime(source.timestamp)}
+                      </p>
+                    ))}
+                    {check.coverage.reason && (
+                      <p>{check.coverage.reason}</p>
+                    )}
+                  </details>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="ai-evidence-context-note">
+          Monitoring provides context only. It does not confirm the report or
+          measure conditions inside the home.
+        </p>
+      </section>
+    );
+  }
   return (
     <section
       className={`ai-evidence-review${analysis ? " ai-evidence-workspace" : ""}`}

@@ -64,3 +64,65 @@ it("keeps actual zero coverage and original report available after AI failure", 
   await userEvent.click(screen.getByText("View original message"));
   expect(screen.getByText(captured.original.description)).toBeVisible();
 });
+
+it("shows the short SOS review layout and keeps original details at the bottom", async () => {
+  const source = async () => parseAssessment(captured.assessment);
+  render(
+    <AssessmentPanel
+      reference="TEST-review-layout"
+      source={source}
+      report={captured.original}
+      priority={{ level: "high" }}
+      reviewLayout
+      attachments={<p>TEST original image preview</p>}
+    />,
+  );
+
+  await screen.findByText(captured.assessment.assessment.summary);
+  expect(
+    screen.getByRole("heading", { name: "AI-cleaned message" }),
+  ).toBeVisible();
+  const cleaned = screen.getByRole("region", { name: "Cleaned message" });
+  const priority = screen.getByRole("region", { name: "Priority assessment" });
+  const details = screen.getByRole("region", { name: "Case details" });
+  const monitoring = screen.getByRole("region", { name: "Monitoring context" });
+  const original = screen.getByText("View original submitted details");
+  const ordered = [cleaned, priority, details, monitoring, original];
+  for (let index = 1; index < ordered.length; index++) {
+    expect(
+      ordered[index - 1].compareDocumentPosition(ordered[index]) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  }
+  expect(within(priority).getByText("High Risk")).toBeVisible();
+  expect(screen.queryByRole("region", { name: "Resource review" })).toBeNull();
+  expect(screen.queryByRole("progressbar")).toBeNull();
+
+  await userEvent.click(original);
+  expect(screen.getByText(captured.original.description)).toBeVisible();
+  expect(screen.getByText("TEST original image preview")).toBeVisible();
+});
+
+it("keeps original details and retry available when concise review AI analysis fails", async () => {
+  render(
+    <AssessmentPanel
+      reference="TEST-review-failed"
+      source={async () => ({ state: "failed" })}
+      report={captured.original}
+      reviewLayout
+    />,
+  );
+
+  expect(
+    await screen.findByText(
+      "AI-cleaned message is unavailable. Review the submitted details below.",
+    ),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: "Retry AI analysis" }),
+  ).toBeEnabled();
+  await userEvent.click(
+    screen.getByText("View original submitted details"),
+  );
+  expect(screen.getByText(captured.original.description)).toBeVisible();
+});
