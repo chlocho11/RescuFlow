@@ -110,6 +110,7 @@ function GoogleBasemapCanvas({
   onFlashFloodSelect,
   overviewBounds,
   onOverviewZoom,
+  warningDistrictPolygons,
 }: {
   items: (MapItem & {
     sample?: boolean;
@@ -151,6 +152,7 @@ function GoogleBasemapCanvas({
   onFlashFloodSelect?: (id: string) => void;
   overviewBounds?: google.maps.LatLngBoundsLiteral;
   onOverviewZoom?: (zoom: number) => void;
+  warningDistrictPolygons?: google.maps.LatLngLiteral[][][];
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -165,6 +167,12 @@ function GoogleBasemapCanvas({
   }, [onForecastState]);
   const [ready, setReady] = useState(false);
   const fittedRoute = useRef<string>(undefined);
+  useEffect(() => {
+    const currentMap = map.current;
+    if (!ready || !currentMap || !warningDistrictPolygons?.length) return;
+    const polygons = warningDistrictPolygons.map((paths) => new google.maps.Polygon({ map: currentMap, paths, fillColor: "#1685eb", fillOpacity: 0.2, strokeColor: "#1262b4", strokeOpacity: 0.7, strokeWeight: 1, clickable: false }));
+    return () => { polygons.forEach((polygon) => polygon.setMap(null)); };
+  }, [ready, warningDistrictPolygons]);
   useEffect(() => {
     if (!ready || !route || !routeKey || !map.current) return;
     const current = map.current;

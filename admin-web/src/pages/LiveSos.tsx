@@ -3,8 +3,9 @@ import { SosReviewQueue } from "./SosReviewQueue";
 import { MissionReviewList } from "./MissionReviewList";
 import { MissionProgress } from "./MissionProgress";
 import { operationCasePins } from "./operationCasePins";
+import { districtPolygonsFor, useWarningDistricts } from "../features/weather/useWarningDistricts";
 import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Activity, ArrowLeft, LocateFixed, MapPin, Radio, Search, X } from "lucide-react";
 import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
@@ -68,6 +69,8 @@ function ReviewWorkspace({ id, selected, mode }: {
   const [liveConnected, setLiveConnected] = useState(false);
   const [checkedAt, setCheckedAt] = useState<string>();
   const locationFeed = useLiveRescueLocations(mode === "operations");
+  const warningState = useWarningDistricts(mode === "operations");
+  const warningDistricts = useMemo(() => districtPolygonsFor(warningState.districts), [warningState.districts]);
   const routeCase = mode === "operations" ? rows?.find(item => item.reference === selected && ongoingStatuses.includes(item.status)) : undefined;
   const route = useRescueRoute(routeCase?.reference);
   const refreshLocations = locationFeed.refresh;
@@ -277,7 +280,7 @@ function ReviewWorkspace({ id, selected, mode }: {
       </aside>
       <section className="admin-ops-map" aria-label="Operations map">
       <header className="admin-map-tools"><h2>Operations map</h2></header>
-      <div className="admin-basemap"><GoogleBasemap items={!selected ? [...casePins, ...markers] : assigned ? [...markers, ...pickupMarker(rescuePoint)] : markers} center={followPoint || rescuePoint || center}
+      <div className="admin-basemap"><GoogleBasemap warningDistrictPolygons={warningDistricts} items={!selected ? [...casePins, ...markers] : assigned ? [...markers, ...pickupMarker(rescuePoint)] : markers} center={followPoint || rescuePoint || center}
         route={activeRoute?.encoded} routeKey={routeCase?.reference}
         fitItems={(!selected && casePins.length > 0) || (assigned && !followed && !activeRoute)}
         zoom={followed || rescuePoint ? 15 : 9}
@@ -290,6 +293,7 @@ function ReviewWorkspace({ id, selected, mode }: {
           } else if (id !== "confirmed-pickup") select(id);
         }} /></div>
       <div className="admin-ops-legend" aria-label="Map legend">
+        {warningState.status !== "ready" ? <span>MET warning information unavailable.</span> : warningDistricts.length > 0 ? <span>Blue: active MET rain warning districts (administrative boundaries, not precise warning extent). Boundaries: DOSM. Latest issued {warningState.latestIssue ? formatAdminDateTime(warningState.latestIssue) : "unknown"}; earliest expiry {warningState.earliestExpiry ? formatAdminDateTime(warningState.earliestExpiry) : "unknown"}; checked {warningState.fetchedAt ? formatAdminDateTime(warningState.fetchedAt) : "unknown"} MYT.</span> : <span>No active MET rain warnings in the latest check.</span>}
         <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer</span>
         <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen</span>
         {((!selected && casePins.length > 0) || (assigned && rescuePoint)) && <span>{!selected ? <MapPin size={18} aria-hidden="true" /> : <i className="admin-location-pin is-pickup" aria-hidden="true">P</i>} Submitted SOS location</span>}

@@ -35,6 +35,20 @@ const mapConstructor = vi.fn(function () {
 });
 const props = { items: [], onSelect: vi.fn(), zoom: 9 };
 
+it("shows noninteractive warning districts and removes them when cleared", async () => {
+  vi.stubEnv("VITE_GOOGLE_MAPS_API_KEY", "test-key");
+  const setMap = vi.fn();
+  const polygon = vi.fn(function () { return { setMap }; });
+  Object.assign(google.maps, { Polygon: polygon });
+  const paths = [[[{ lat: 3, lng: 101 }, { lat: 3.1, lng: 101 }, { lat: 3, lng: 101.1 }]]];
+  const { rerender } = render(<GoogleBasemap {...props} warningDistrictPolygons={paths} />);
+  await waitFor(() => expect(mapConstructor).toHaveBeenCalled());
+  act(() => tilesLoaded());
+  expect(polygon).toHaveBeenCalledWith(expect.objectContaining({ paths: paths[0], fillOpacity: 0.2, clickable: false }));
+  rerender(<GoogleBasemap {...props} warningDistrictPolygons={[]} />);
+  expect(setMap).toHaveBeenCalledWith(null);
+});
+
 it("fits the nationwide overview on entry and does not refit during manual zoom", async () => {
   vi.stubEnv("VITE_GOOGLE_MAPS_API_KEY", "test-key");
   const overviewBounds = { south: 0.8, west: 98.8, north: 7.6, east: 119.6 };

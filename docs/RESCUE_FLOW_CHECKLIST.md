@@ -780,3 +780,7 @@ progress stages. Closed-tab browser push remains unverified.
 ### Admin operations case pins — 21 December 2026
 - The unselected operations map displays and fits confirmed submitted SOS locations from the existing approved/active case list, with clickable Google Maps pins. Signed-in local desktop view showed pins in multiple locations. The Admin build passed; focused case and live-location tests cover confirmed and unconfirmed coordinates. No hosted deployment or data writes.
 
+### Admin warning districts — 21 December 2026
+- Removed the Admin top alert bar. The operations map shades districts named in current MET rain/thunderstorm warnings using DOSM administrative boundaries; it does not imply a precise rain or flood footprint. The layer clears on expiry or unavailable data and shows warning times. Source and licence are recorded in `admin-web/src/features/weather/BOUNDARIES.md`.
+- Admin build and 23 focused map/selector checks passed, including synthetic active, stale and expired warnings and polygon cleanup. Signed-in local map showed no active-warning shade and no header bar; no real active-warning event, deployment or data write was tested. The illustrative demo is not included in the application.
+
