@@ -6,7 +6,7 @@ import type { DashboardCase } from "../../pages/OperationsDashboard";
 
 vi.mock("../../../../user-web/src/features/flood-risk/useLocalFloodRisk", () => ({ useLocalFloodRisk: () => ({ status: "ready", data: { area: "Subang Jaya", level: "high", observedAt: "2026-12-20T01:00:00Z" } }) }));
 vi.mock("../../pages/dashboardWarnings", () => ({ loadDashboardWarnings: async () => ({ water: [], rainfall: null, waterValidUntil: Date.now() + 60000, rainfallValidUntil: null }) }));
-vi.mock("react-router", () => ({ Link: ({ to, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; children: ReactNode }) => <a href={to} {...props}>{children}</a> }));
+vi.mock("react-router", () => ({ useNavigate: () => vi.fn(), Link: ({ to, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; children: ReactNode }) => <a href={to} {...props}>{children}</a> }));
 afterEach(cleanup);
 const row = (reference: string, status: string, priority: DashboardCase["priority_level"] = null): DashboardCase => ({ reference, status, priority_level: priority, received_at: "2026-12-20T01:00:00Z", assigned_at: null, original: { emergency: reference, people: 1, location: { address: "Klang" } } });
 

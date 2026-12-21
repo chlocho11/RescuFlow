@@ -1,0 +1,157 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/test/AdminAiRoute.test.tsx > shows AI unavailable beside the original normal-route report and keeps manual SOS approval separate 1130ms
+   → Unable to find an element with the text: TEST ONLY original report is preserved.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"admin-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"admin-page-heading"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mSOS Approval Queue[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/sos"[39m
+        [36m>[39m
+          [0mBack[0m
+        [36m</a>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"admin-content admin-record"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0msupabase.rpc(...).abortSignal is not a function[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"admin-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"admin-page-heading"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mSOS Approval Queue[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/sos"[39m
+        [36m>[39m
+          [0mBack[0m
+        [36m</a>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"admin-content admin-record"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0msupabase.rpc(...).abortSignal is not a function[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/AdminAiRoute.test.tsx > shows AI unavailable beside the original normal-route report and keeps manual SOS approval separate
+TestingLibraryElementError: Unable to find an element with the text: TEST ONLY original report is preserved.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="admin-page"
+    >
+      <header
+        class="admin-page-heading"
+      >
+        <h1>
+          SOS Approval Queue
+        </h1>
+        <a
+          data-discover="true"
+          href="/sos"
+        >
+          Back
+        </a>
+      </header>
+      <div
+        class="admin-content admin-record"
+      >
+        <p
+          role="alert"
+        >
+          supabase.rpc(...).abortSignal is not a function
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="admin-page"
+    >
+      <header
+        class="admin-page-heading"
+      >
+        <h1>
+          SOS Approval Queue
+        </h1>
+        <a
+          data-discover="true"
+          href="/sos"
+        >
+          Back
+        </a>
+      </header>
+      <div
+        class="admin-content admin-record"
+      >
+        <p
+          role="alert"
+        >
+          supabase.rpc(...).abortSignal is not a function
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/test/AdminAiRoute.test.tsx:33:23
+     31| it('shows AI unavailable beside the original normal-route report and k…
+     32|   render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes>…
+     33|   expect(await screen.findByText('TEST ONLY original report is preserv…
+       |                       ^
+     34|   expect(await screen.findByText('AI assessment unavailable. Continue …
+     35|   await userEvent.click(screen.getByRole('button', { name: 'Approve re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:09:51
+   Duration  10.37s (environment 52%, import 22%, setup 12%, tests 11%, transform 3%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-openai/admin-route-red/results.json

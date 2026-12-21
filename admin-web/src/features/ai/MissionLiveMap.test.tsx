@@ -1,0 +1,11 @@
+import { render, screen, cleanup } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { MissionLiveMap } from "../../pages/MissionLiveMap";
+const fixture = vi.hoisted(() => ({ stale: false, state: "unavailable" }));
+vi.mock("../../pages/liveRescueLocations", () => ({ useLiveRescueLocations: () => ({ error: false, now: 100, locations: [{ reference: "case", participant: "volunteer", latitude: 3, longitude: 101, observed_at: "2026-01-01T00:00:00Z" }] }), rescueLocationIsStale: () => fixture.stale }));
+vi.mock("../../../../user-web/src/features/live-location/useRescueRoute", () => ({ useRescueRoute: () => ({ reference: "case", state: fixture.state }) }));
+vi.mock("../../../../user-web/src/features/live-location/RescueRouteEstimate", () => ({ pickupMarker: () => [], RouteEstimate: ({ result }: { result: { state: string } }) => <div>{result.state}</div> }));
+vi.mock("../../../../user-web/src/components/maps/GoogleBasemap", () => ({ GoogleBasemap: () => <div>Map</div> }));
+afterEach(() => { cleanup(); fixture.stale = false; });
+it("shows route service failure with fresh volunteer GPS", () => { render(<MissionLiveMap reference="case" />); expect(screen.getByText("unavailable")).toBeVisible(); });
+it("hides route when volunteer GPS is old", () => { fixture.stale = true; render(<MissionLiveMap reference="case" />); expect(screen.getByText("waiting_for_volunteer_gps")).toBeVisible(); });

@@ -1,0 +1,2719 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/components/data/UpdatedAt.test.tsx > shows one Malaysia-local update line with the actual date and year 707ms
+ ✓ src/components/data/UpdatedAt.test.tsx > does not invent an update time for missing or invalid source timestamps 81ms
+ ✓ src/components/data/UpdatedAt.test.tsx > keeps the required forecast credit accessible without a source-text paragraph 174ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /map 1734ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /volunteer/map 443ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > switches Forecast and radar independently without showing both playback panels 616ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > enables the requested observation layer when leaving Forecast 888ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows compact shelter facts and point-to-point navigation without displaying disaster type 556ms
+ × src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet 2137ms
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Last observed
+Received:
+  Nearby rain gaugePetalingLast updated: 20 Nov 2026, 10:00 am MYTLast hour: 0.0 mm
+ × src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows a water reading in the list and focuses the larger map without opening details 2756ms
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Last observed
+Received:
+  Sg. RasauKlangLast updated: 20 Nov 2026, 9:45 am MYT2.51 m
+ × src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows manually saved Selangor stations on the normal Water level layer 3720ms
+   → Unable to find an element with the text: Pin Sg. Rasau di Taman Desa Kemuning. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"citizen-map has-expanded-sheet"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"citizen-map-sr"[39m
+      [36m>[39m
+        [0mFlood map[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"citizen-map-basemap"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Test map"[39m
+          [33mdata-zoom[39m=[32m"10"[39m
+        [36m/>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Map mode"[39m
+        [33mclass[39m=[32m"citizen-map-modes"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mFlood[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mCases[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Flood map layers"[39m
+        [33mclass[39m=[32m"citizen-map-flood-layers"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Rain radar"[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mRadar[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Flood warnings"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-triangle-alert lucide-alert-triangle"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 9v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 17h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mWarnings[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Water level"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-waves-horizontal lucide-waves"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 12q2.5 2 5 0t5 0 5 0 5 0"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 19q2.5 2 5 0t5 0 5 0 5 0"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 5q2.5 2 5 0t5 0 5 0 5 0"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mWater level[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Rainfall"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mRainfall[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Shelters / PPS"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-house lucide-home"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mShelters[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Forecast"[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mForecast[0m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Map controls"[39m
+        [33mclass[39m=[32m"citizen-map-controls"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"citizen-map-zoom"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Zoom in"[39m
+            [33mclass[39m=[32m"citizen-map-tool"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Zoom out"[39m
+            [33mclass[39m=[32m"citizen-map-tool"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-minus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Use my location"[39m
+          [33mclass[39m=[32m"citizen-map-tool"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-crosshair"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"22"[39m
+              [33mx2[39m=[32m"18"[39m
+              [33my1[39m=[32m"12"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"6"[39m
+              [33mx2[39m=[32m"2"[39m
+              [33my1[39m=[32m"12"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"6"[39m
+              [33my2[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"22"[39m
+              [33my2[39m=[32m"18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Map information"[39m
+        [33mclass[39m=[32m"citizen-map-sheet is-expanded"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"citizen-map-sheet-content"[39m
+          [33maria-expanded[39m=[32m"true"[39m
+          [33maria-label[39m=[32m"Collapse map information"[39m
+          [33mclass[39m=[32m"citizen-map-sheet-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"citizen-map-grabber"[39m
+          [36m/>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Information categories"[39m
+          [33mclass[39m=[32m"citizen-map-categories"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mFlood warnings[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"true"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mWater level[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRainfall[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mShelters / PPS[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mForecast[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"false"[39m
+          [33mclass[39m=[32m"citizen-map-sheet-content"[39m
+          [33mid[39m=[32m"citizen-map-sheet-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"citizen-map-sheet-header"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0mWater level[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mLoading map information…[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"citizen-map-list-group"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"citizen-map has-expanded-sheet"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"citizen-map-sr"[39m
+      [36m>[39m
+        [0mFlood map[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"citizen-map-basemap"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Test map"[39m
+          [33mdata-zoom[39m=[32m"10"[39m
+        [36m/>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Map mode"[39m
+        [33mclass[39m=[32m"citizen-map-modes"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mFlood[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mCases[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Flood map layers"[39m
+        [33mclass[39m=[32m"citizen-map-flood-layers"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Rain radar"[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mRadar[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Flood warnings"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-triangle-alert lucide-alert-triangle"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 9v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 17h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mWarnings[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Water level"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-waves-horizontal lucide-waves"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 12q2.5 2 5 0t5 0 5 0 5 0"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 19q2.5 2 5 0t5 0 5 0 5 0"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 5q2.5 2 5 0t5 0 5 0 5 0"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mWater level[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Rainfall"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mRainfall[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Shelters / PPS"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-house lucide-home"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mShelters[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Forecast"[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"citizen-map-tool citizen-map-layer-button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"20"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"20"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mForecast[0m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Map controls"[39m
+        [33mclass[39m=[32m"citizen-map-controls"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"citizen-map-zoom"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Zoom in"[39m
+            [33mclass[39m=[32m"citizen-map-tool"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Zoom out"[39m
+            [33mclass[39m=[32m"citizen-map-tool"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-minus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Use my location"[39m
+          [33mclass[39m=[32m"citizen-map-tool"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-crosshair"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"22"[39m
+              [33mx2[39m=[32m"18"[39m
+              [33my1[39m=[32m"12"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"6"[39m
+              [33mx2[39m=[32m"2"[39m
+              [33my1[39m=[32m"12"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"6"[39m
+              [33my2[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"22"[39m
+              [33my2[39m=[32m"18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Map information"[39m
+        [33mclass[39m=[32m"citizen-map-sheet is-expanded"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"citizen-map-sheet-content"[39m
+          [33maria-expanded[39m=[32m"true"[39m
+          [33maria-label[39m=[32m"Collapse map information"[39m
+          [33mclass[39m=[32m"citizen-map-sheet-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"citizen-map-grabber"[39m
+          [36m/>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Information categories"[39m
+          [33mclass[39m=[32m"citizen-map-categories"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mFlood warnings[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"true"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mWater level[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRainfall[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mShelters / PPS[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mForecast[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"false"[39m
+          [33mclass[39m=[32m"citizen-map-sheet-content"[39m
+          [33mid[39m=[32m"citizen-map-sheet-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"citizen-map-sheet-header"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0mWater level[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mLoading map information…[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"citizen-map-list-group"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens regional radar, plays timestamped frames and restores the previous zoom 3237ms
+ × src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows no coverage without displaying radar tiles 6365ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > keeps its sheet collapsed while multiple map layers change 1990ms
+ × src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens grouped list details and returns to the list without a delayed badge 685ms
+   → Unable to find an element with the text: /Source delayed/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"Map information"[39m
+  [33mclass[39m=[32m"citizen-map-sheet is-expanded"[39m
+[36m>[39m
+  [36m<button[39m
+    [33maria-controls[39m=[32m"citizen-map-sheet-content"[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"Collapse map information"[39m
+    [33mclass[39m=[32m"citizen-map-sheet-toggle"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"citizen-map-grabber"[39m
+    [36m/>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"18"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"18"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<path[39m
+        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+  [36m</button>[39m
+  [36m<div[39m
+    [33maria-label[39m=[32m"Information categories"[39m
+    [33mclass[39m=[32m"citizen-map-categories"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33maria-pressed[39m=[32m"false"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mFlood warnings[0m
+    [36m</button>[39m
+    [36m<button[39m
+      [33maria-pressed[39m=[32m"true"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mWater level[0m
+    [36m</button>[39m
+    [36m<button[39m
+      [33maria-pressed[39m=[32m"false"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mRainfall[0m
+    [36m</button>[39m
+    [36m<button[39m
+      [33maria-pressed[39m=[32m"false"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mShelters / PPS[0m
+    [36m</button>[39m
+    [36m<button[39m
+      [33maria-pressed[39m=[32m"false"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mForecast[0m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"false"[39m
+    [33mclass[39m=[32m"citizen-map-sheet-content"[39m
+    [33mid[39m=[32m"citizen-map-sheet-content"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"citizen-map-sheet-header"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"Back to list"[39m
+        [33mclass[39m=[32m"citizen-map-back"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-arrow-left"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"20"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"20"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m12 19-7-7 7-7"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M19 12H5"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+      [36m</button>[39m
+      [36m<h2>[39m
+        [0mWater level[0m
+      [36m</h2>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"citizen-map-details"[39m
+    [36m>[39m
+      [36m<h3>[39m
+        [0mStation SJ-01[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0mRiver level 4.20 m[0m
+      [36m</p>[39m
+      [36m<dl>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mLevel[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0m4.20 m[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+      [36m</dl>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"data-updated"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"data-updated-copy"[39m
+        [36m>[39m
+          [0mLast updated: [0m
+          [0mUnavailable[0m
+        [36m</span>[39m
+      [36m</span>[39m
+      [36m<small>[39m
+        [0mExample data · Not live[0m
+      [36m</small>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</section>[39m
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens details directly from a pin and preserves details when its layer is removed 569ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > retains category lists after clearing layers and collapses through Escape 926ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows public case cards with status and opens details without leaving the map 612ms
+ ✓ src/components/maps/CitizenMap.test.tsx > opens the observation requested by a page link 434ms
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows the actual remaining hours, retained-data failure and retry after an elapsed refresh 1587ms
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows 24 hours, rain chances and seven days for each location selected on Citizen Home 3341ms
+ × src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 6347ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 292ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 274ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 180ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 324ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps dated history separate from fresh warnings and resets expansion on town changes 509ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 208ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation and actual update timestamp during manual refresh failure 241ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > opens real warnings from Volunteer Nearby without loading Citizen or scenario SOS updates 1307ms
+ × src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with source and MYT validity, then removes it on district change 1609ms
+   → Unable to find an accessible element with the role "link" and name `/MET Malaysia/`
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Official weather warnings":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Official weather warnings"[39m
+    [33mclass[39m=[32m"official-weather-section"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Official weather warnings":
+  [36m<h2 />[39m
+
+  Name "THUNDERSTORMS WARNING":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Refresh latest":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"official-weather-location"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "Active official weather warnings":
+  [36m<ul[39m
+    [33maria-label[39m=[32m"Active official weather warnings"[39m
+    [33mclass[39m=[32m"notification-list"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li[39m
+    [33mclass[39m=[32m"notification-row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details />[39m
+
+  --------------------------------------------------
+  time:
+
+  Name "":
+  [36m<time[39m
+    [33mdatetime[39m=[32m"2026-11-21T06:30:00.000Z"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<time[39m
+    [33mdatetime[39m=[32m"2026-11-21T07:00:00.000Z"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Official weather warnings"[39m
+      [33mclass[39m=[32m"official-weather-section"[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0mOfficial weather warnings[0m
+      [36m</h2>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRefresh latest[0m
+      [36m</button>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"official-weather-location"[39m
+      [36m>[39m
+        [0mSubang Jaya[0m
+        [0m · Petaling district[0m
+      [36m</p>[39m
+      [36m<ul[39m
+        [33maria-label[39m=[32m"Active official weather warnings"[39m
+        [33mclass[39m=[32m"notification-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"notification-row"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"notification-icon warning"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-triangle-alert lucide-alert-triangle"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"23"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"23"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 9v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 17h.01"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"notification-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"notification-type"[39m
+            [36m>[39m
+              [0mOfficial weather warning[0m
+            [36m</span>[39m
+            [36m<h3>[39m
+              [0mTHUNDERSTORMS WARNING[0m
+            [36m</h3>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"weather-warning-facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mArea[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mSubang Jaya[0m
+                  [0m · Petaling district[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mExpected[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mSee the original MET bulletin for expected conditions.[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+            [36m<p>[39m
+              [0mValid until [0m
+              [0m21 Nov, 06:00 pm MYT[0m
+            [36m</p>[39m
+            [36m<details>[39m
+              [36m<summary>[39m
+                [0mRead official warning[0m
+              [36m</summary>[39m
+              [36m<p>[39m
+                [0mTEST ONLY: Selangor (Petaling)[0m
+              [36m</p>[39m
+              [36m<p>[39m
+                [0mValid from [0m
+                [0m21 Nov, 02:00 pm MYT[0m
+              [36m</p>[39m
+            [36m</details>[39m
+            [36m<time[39m
+              [33mdatetime[39m=[32m"2026-11-21T06:30:00.000Z"[39m
+            [36m>[39m
+              [0mIssued [0m
+              [0m21 Nov, 02:30 pm MYT[0m
+            [36m</time>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"data-updated"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"data-updated-copy"[39m
+        [36m>[39m
+          [0mLast updated: [0m
+          [36m<time[39m
+            [33mdatetime[39m=[32m"2026-11-21T07:00:00.000Z"[39m
+          [36m>[39m
+            [0m21 Nov 2026, 3:00 pm[0m
+            [0m MYT[0m
+          [36m</time>[39m
+        [36m</span>[39m
+      [36m</span>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > expires displayed warnings at the validity boundary without needing another request 458ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > suppresses stale warnings and shows an unavailable check without fabricating an all-clear 488ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows official warnings alongside SOS updates and excludes development weather samples 617ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > replaces the same warning during polling rather than appending duplicate cards 60ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > ignores a late response for the previous town after switching districts 38ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > refreshes all mounted warning consumers from one public provider request without clearing the current card 208ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > retains a cached warning as dated history after expiry and the first empty manual refresh 122ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > labels forecast times in MYT, keeps zero rainfall and separates the forecast source from radar 1739ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > sends play, seek and close actions to the controller 550ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > distinguishes loading, missing readings, stale data and source failure 959ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /about 3742ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /volunteer/about 895ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Last observed
+Received:
+  Nearby rain gaugePetalingLast updated: 20 Nov 2026, 10:00 am MYTLast hour: 0.0 mm
+ ❯ src/components/maps/CitizenMap.test.tsx:110:17
+    108|     render(<MemoryRouter initialEntries={["/map?category=rainfall"]}><…
+    109|     const row = await screen.findByRole("button", { name: /Nearby rain…
+    110|     expect(row).toHaveTextContent("Last observed");
+       |                 ^
+    111|     await userEvent.selectOptions(screen.getByRole("combobox", { name:…
+    112|     expect(screen.queryByRole("button", { name: /KL rain gauge.*Unavai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows a water reading in the list and focuses the larger map without opening details
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Last observed
+Received:
+  Sg. RasauKlangLast updated: 20 Nov 2026, 9:45 am MYT2.51 m
+ ❯ src/components/maps/CitizenMap.test.tsx:127:17
+    125|     render(<MemoryRouter initialEntries={["/map?category=station"]}><C…
+    126|     const row = await screen.findByRole("button", { name: /Sg. Rasau.*…
+    127|     expect(row).toHaveTextContent("Last observed");
+       |                 ^
+    128|     await userEvent.click(row);
+    129|     expect(screen.getByRole("button", { name: "Expand map information"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows manually saved Selangor stations on the normal Water level layer
+TestingLibraryElementError: Unable to find an element with the text: Pin Sg. Rasau di Taman Desa Kemuning. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="citizen-map has-expanded-sheet"
+    >
+      <h1
+        class="citizen-map-sr"
+      >
+        Flood map
+      </h1>
+      <div
+        class="citizen-map-basemap"
+      >
+        <div
+          aria-label="Test map"
+          data-zoom="10"
+        />
+      </div>
+      <div
+        aria-label="Map mode"
+        class="citizen-map-modes"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Flood
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Cases
+        </button>
+      </div>
+      <div
+        aria-label="Flood map layers"
+        class="citizen-map-flood-layers"
+        role="group"
+      >
+        <button
+          aria-label="Rain radar"
+          aria-pressed="false"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <span>
+            Radar
+          </span>
+        </button>
+        <button
+          aria-label="Flood warnings"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-triangle-alert lucide-alert-triangle"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+            />
+            <path
+              d="M12 9v4"
+            />
+            <path
+              d="M12 17h.01"
+            />
+          </svg>
+          <span>
+            Warnings
+          </span>
+        </button>
+        <button
+          aria-label="Water level"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-waves-horizontal lucide-waves"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 12q2.5 2 5 0t5 0 5 0 5 0"
+            />
+            <path
+              d="M2 19q2.5 2 5 0t5 0 5 0 5 0"
+            />
+            <path
+              d="M2 5q2.5 2 5 0t5 0 5 0 5 0"
+            />
+          </svg>
+          <span>
+            Water level
+          </span>
+        </button>
+        <button
+          aria-label="Rainfall"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <span>
+            Rainfall
+          </span>
+        </button>
+        <button
+          aria-label="Shelters / PPS"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-house lucide-home"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
+            />
+            <path
+              d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+            />
+          </svg>
+          <span>
+            Shelters
+          </span>
+        </button>
+        <button
+          aria-label="Forecast"
+          aria-pressed="false"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <span>
+            Forecast
+          </span>
+        </button>
+      </div>
+      <div
+        aria-label="Map controls"
+        class="citizen-map-controls"
+      >
+        <div
+          class="citizen-map-zoom"
+        >
+          <button
+            aria-label="Zoom in"
+            class="citizen-map-tool"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-plus"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 12h14"
+              />
+              <path
+                d="M12 5v14"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Zoom out"
+            class="citizen-map-tool"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-minus"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 12h14"
+              />
+            </svg>
+          </button>
+        </div>
+        <button
+          aria-label="Use my location"
+          class="citizen-map-tool"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-crosshair"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+            <line
+              x1="22"
+              x2="18"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="6"
+              x2="2"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="6"
+              y2="2"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="22"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+      <section
+        aria-label="Map information"
+        class="citizen-map-sheet is-expanded"
+      >
+        <button
+          aria-controls="citizen-map-sheet-content"
+          aria-expanded="true"
+          aria-label="Collapse map information"
+          class="citizen-map-sheet-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="citizen-map-grabber"
+          />
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-down"
+            fill="none"
+            height="18"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="18"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m6 9 6 6 6-6"
+            />
+          </svg>
+        </button>
+        <div
+          aria-label="Information categories"
+          class="citizen-map-categories"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Flood warnings
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            Water level
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Rainfall
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Shelters / PPS
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Forecast
+          </button>
+        </div>
+        <div
+          aria-hidden="false"
+          class="citizen-map-sheet-content"
+          id="citizen-map-sheet-content"
+        >
+          <div
+            class="citizen-map-sheet-header"
+          >
+            <h2>
+              Water level
+            </h2>
+          </div>
+          <p>
+            Loading map information…
+          </p>
+          <div
+            class="citizen-map-list-group"
+          />
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="citizen-map has-expanded-sheet"
+    >
+      <h1
+        class="citizen-map-sr"
+      >
+        Flood map
+      </h1>
+      <div
+        class="citizen-map-basemap"
+      >
+        <div
+          aria-label="Test map"
+          data-zoom="10"
+        />
+      </div>
+      <div
+        aria-label="Map mode"
+        class="citizen-map-modes"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Flood
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Cases
+        </button>
+      </div>
+      <div
+        aria-label="Flood map layers"
+        class="citizen-map-flood-layers"
+        role="group"
+      >
+        <button
+          aria-label="Rain radar"
+          aria-pressed="false"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <span>
+            Radar
+          </span>
+        </button>
+        <button
+          aria-label="Flood warnings"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-triangle-alert lucide-alert-triangle"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+            />
+            <path
+              d="M12 9v4"
+            />
+            <path
+              d="M12 17h.01"
+            />
+          </svg>
+          <span>
+            Warnings
+          </span>
+        </button>
+        <button
+          aria-label="Water level"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-waves-horizontal lucide-waves"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 12q2.5 2 5 0t5 0 5 0 5 0"
+            />
+            <path
+              d="M2 19q2.5 2 5 0t5 0 5 0 5 0"
+            />
+            <path
+              d="M2 5q2.5 2 5 0t5 0 5 0 5 0"
+            />
+          </svg>
+          <span>
+            Water level
+          </span>
+        </button>
+        <button
+          aria-label="Rainfall"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <span>
+            Rainfall
+          </span>
+        </button>
+        <button
+          aria-label="Shelters / PPS"
+          aria-pressed="true"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-house lucide-home"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
+            />
+            <path
+              d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+            />
+          </svg>
+          <span>
+            Shelters
+          </span>
+        </button>
+        <button
+          aria-label="Forecast"
+          aria-pressed="false"
+          class="citizen-map-tool citizen-map-layer-button"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <span>
+            Forecast
+          </span>
+        </button>
+      </div>
+      <div
+        aria-label="Map controls"
+        class="citizen-map-controls"
+      >
+        <div
+          class="citizen-map-zoom"
+        >
+          <button
+            aria-label="Zoom in"
+            class="citizen-map-tool"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-plus"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 12h14"
+              />
+              <path
+                d="M12 5v14"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Zoom out"
+            class="citizen-map-tool"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-minus"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 12h14"
+              />
+            </svg>
+          </button>
+        </div>
+        <button
+          aria-label="Use my location"
+          class="citizen-map-tool"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-crosshair"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+            <line
+              x1="22"
+              x2="18"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="6"
+              x2="2"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="6"
+              y2="2"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="22"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+      <section
+        aria-label="Map information"
+        class="citizen-map-sheet is-expanded"
+      >
+        <button
+          aria-controls="citizen-map-sheet-content"
+          aria-expanded="true"
+          aria-label="Collapse map information"
+          class="citizen-map-sheet-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="citizen-map-grabber"
+          />
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-chevron-down"
+            fill="none"
+            height="18"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="18"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m6 9 6 6 6-6"
+            />
+          </svg>
+        </button>
+        <div
+          aria-label="Information categories"
+          class="citizen-map-categories"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Flood warnings
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            Water level
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Rainfall
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Shelters / PPS
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            Forecast
+          </button>
+        </div>
+        <div
+          aria-hidden="false"
+          class="citizen-map-sheet-content"
+          id="citizen-map-sheet-content"
+        >
+          <div
+            class="citizen-map-sheet-header"
+          >
+            <h2>
+              Water level
+            </h2>
+          </div>
+          <p>
+            Loading map information…
+          </p>
+          <div
+            class="citizen-map-list-group"
+          />
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/maps/CitizenMap.test.tsx:143:27
+    141|     try {
+    142|       render(<MemoryRouter initialEntries={["/map?area=Klang&category=…
+    143|       expect(await screen.findByText("Pin Sg. Rasau di Taman Desa Kemu…
+       |                           ^
+    144|       expect(screen.getByText("2.51 m")).toBeVisible();
+    145|       await userEvent.click(screen.getByText("Pin Sg. Rasau di Taman D…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows no coverage without displaying radar tiles
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/maps/CitizenMap.test.tsx:185:3
+    183|   });
+    184|
+    185|   it("shows no coverage without displaying radar tiles", async () => {
+       |   ^
+    186|     vi.mocked(loadRadarFrames).mockResolvedValue([{ time: 1794207600, …
+    187|     vi.mocked(readRadarCoverage).mockResolvedValue(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens grouped list details and returns to the list without a delayed badge
+TestingLibraryElementError: Unable to find an element with the text: /Source delayed/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Map information"
+  class="citizen-map-sheet is-expanded"
+>
+  <button
+    aria-controls="citizen-map-sheet-content"
+    aria-expanded="true"
+    aria-label="Collapse map information"
+    class="citizen-map-sheet-toggle"
+    type="button"
+  >
+    <span
+      aria-hidden="true"
+      class="citizen-map-grabber"
+    />
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-chevron-down"
+      fill="none"
+      height="18"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="18"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="m6 9 6 6 6-6"
+      />
+    </svg>
+  </button>
+  <div
+    aria-label="Information categories"
+    class="citizen-map-categories"
+    role="group"
+  >
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Flood warnings
+    </button>
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Water level
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Rainfall
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Shelters / PPS
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Forecast
+    </button>
+  </div>
+  <div
+    aria-hidden="false"
+    class="citizen-map-sheet-content"
+    id="citizen-map-sheet-content"
+  >
+    <div
+      class="citizen-map-sheet-header"
+    >
+      <button
+        aria-label="Back to list"
+        class="citizen-map-back"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-arrow-left"
+          fill="none"
+          height="20"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m12 19-7-7 7-7"
+          />
+          <path
+            d="M19 12H5"
+          />
+        </svg>
+      </button>
+      <h2>
+        Water level
+      </h2>
+    </div>
+    <div
+      class="citizen-map-details"
+    >
+      <h3>
+        Station SJ-01
+      </h3>
+      <p>
+        River level 4.20 m
+      </p>
+      <dl>
+        <div>
+          <dt>
+            Level
+          </dt>
+          <dd>
+            4.20 m
+          </dd>
+        </div>
+      </dl>
+      <span
+        class="data-updated"
+      >
+        <span
+          class="data-updated-copy"
+        >
+          Last updated: 
+          Unavailable
+        </span>
+      </span>
+      <small>
+        Example data · Not live
+      </small>
+    </div>
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/maps/CitizenMap.test.tsx:231:26
+    229|     expect(within(sheet).queryByText("Delayed", { exact: true })).not.…
+    230|
+    231|     expect(within(sheet).getByText(/Source delayed/)).toBeInTheDocumen…
+       |                          ^
+    232|
+    233|     await userEvent.click(within(sheet).getByRole("button", { name: "B…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/pages/citizen/NearbyTownReadings.test.tsx:22:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with source and MYT validity, then removes it on district change
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/MET Malaysia/`
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Official weather warnings":
+  <section
+    aria-label="Official weather warnings"
+    class="official-weather-section"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Official weather warnings":
+  <h2 />
+
+  Name "THUNDERSTORMS WARNING":
+  <h3 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Refresh latest":
+  <button
+    type="button"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="official-weather-location"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  list:
+
+  Name "Active official weather warnings":
+  <ul
+    aria-label="Active official weather warnings"
+    class="notification-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li
+    class="notification-row"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  time:
+
+  Name "":
+  <time
+    datetime="2026-11-21T06:30:00.000Z"
+  />
+
+  Name "":
+  <time
+    datetime="2026-11-21T07:00:00.000Z"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Official weather warnings"
+      class="official-weather-section"
+    >
+      <h2>
+        Official weather warnings
+      </h2>
+      <button
+        type="button"
+      >
+        Refresh latest
+      </button>
+      <p
+        class="official-weather-location"
+      >
+        Subang Jaya
+         · Petaling district
+      </p>
+      <ul
+        aria-label="Active official weather warnings"
+        class="notification-list"
+      >
+        <li
+          class="notification-row"
+        >
+          <span
+            aria-hidden="true"
+            class="notification-icon warning"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-triangle-alert lucide-alert-triangle"
+              fill="none"
+              height="23"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="23"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+              />
+              <path
+                d="M12 9v4"
+              />
+              <path
+                d="M12 17h.01"
+              />
+            </svg>
+          </span>
+          <div
+            class="notification-copy"
+          >
+            <span
+              class="notification-type"
+            >
+              Official weather warning
+            </span>
+            <h3>
+              THUNDERSTORMS WARNING
+            </h3>
+            <dl
+              class="weather-warning-facts"
+            >
+              <div>
+                <dt>
+                  Area
+                </dt>
+                <dd>
+                  Subang Jaya
+                   · Petaling district
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Expected
+                </dt>
+                <dd>
+                  See the original MET bulletin for expected conditions.
+                </dd>
+              </div>
+            </dl>
+            <p>
+              Valid until 
+              21 Nov, 06:00 pm MYT
+            </p>
+            <details>
+              <summary>
+                Read official warning
+              </summary>
+              <p>
+                TEST ONLY: Selangor (Petaling)
+              </p>
+              <p>
+                Valid from 
+                21 Nov, 02:00 pm MYT
+              </p>
+            </details>
+            <time
+              datetime="2026-11-21T06:30:00.000Z"
+            >
+              Issued 
+              21 Nov, 02:30 pm MYT
+            </time>
+          </div>
+        </li>
+      </ul>
+      <span
+        class="data-updated"
+      >
+        <span
+          class="data-updated-copy"
+        >
+          Last updated: 
+          <time
+            datetime="2026-11-21T07:00:00.000Z"
+          >
+            21 Nov 2026, 3:00 pm
+             MYT
+          </time>
+        </span>
+      </span>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/citizen/OfficialWeatherWarnings.test.tsx:42:17
+     40|   expect(screen.getAllByRole('heading', { name: 'THUNDERSTORMS WARNING…
+     41|   expect(screen.getByText(/Valid until.*6:00 pm/)).toBeVisible();
+     42|   expect(screen.getByRole('link', { name: /MET Malaysia/ })).toHaveAtt…
+       |                 ^
+     43|   rerender(<Feed area="Kajang" />);
+     44|   expect(screen.queryByRole('heading', { name: 'THUNDERSTORMS WARNING'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 36 passed (43)
+   Start at  11:09:27
+   Duration  277.13s (environment 61%, tests 21%, setup 11%, import 6%, transform 1%)
+
+    Isolate  7 workers spawned · ~24.48s startup each (spawn + environment, per file)
+             at least ~146.86s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-data-footers/verified/results.json

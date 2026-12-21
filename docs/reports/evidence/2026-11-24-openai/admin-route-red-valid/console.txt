@@ -1,0 +1,1201 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/test/AdminAiRoute.test.tsx > shows AI unavailable beside the original normal-route report and keeps manual SOS approval separate 1349ms
+   → Unable to find an element with the text: AI assessment unavailable. Continue reviewing the original report.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"admin-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"admin-page-heading"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mTEST ONLY evacuation[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/sos"[39m
+        [36m>[39m
+          [0mBack[0m
+        [36m</a>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"admin-content admin-record"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0mCitizen report[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"admin-record-meta"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"admin-status"[39m
+                [33mdata-status[39m=[32m"under_review"[39m
+              [36m>[39m
+                [0mUnder review[0m
+              [36m</span>[39m
+              [36m<time[39m
+                [33mdatetime[39m=[32m"2026-11-23T16:00:00Z"[39m
+              [36m>[39m
+                [0m24 Nov 2026, 00:00[0m
+                [0m MYT[0m
+              [36m</time>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"admin-record-reference"[39m
+              [36m>[39m
+                [0m00000000-0000-4000-8000-000000000024[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"admin-report-text"[39m
+            [36m>[39m
+              [0mTEST ONLY original report is preserved.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-clipboard-list"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"4"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mry[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"8"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 11h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 16h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 11h.01"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 16h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCase details[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"rf-facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mWater level[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNot sure[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mPeople[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0m2[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mExtra help[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNone reported[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mReported urgency[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNot specified[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-fact-wide"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mLocation[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mTEST ONLY Klang[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0mPhotos[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"report-photos-empty"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-image"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"23"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"23"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"18"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"18"[39m
+                  [33mx[39m=[32m"3"[39m
+                  [33my[39m=[32m"3"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"9"[39m
+                  [33mr[39m=[32m"2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span>[39m
+                [0mNo photos attached.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-clipboard-list"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"4"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mry[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"8"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 11h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 16h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 11h.01"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 16h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mReview decision[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"admin-field"[39m
+            [36m>[39m
+              [0mDecision note[0m
+              [36m<small>[39m
+                [0mVisible to the citizen. Required when rejecting.[0m
+              [36m</small>[39m
+              [36m<textarea[39m
+                [33mmaxlength[39m=[32m"1000"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rf-toolbar"[39m
+            [36m>[39m
+              [36m<button>[39m
+                [0mReject[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"admin-primary"[39m
+              [36m>[39m
+                [0mApprove request[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"admin-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"admin-page-heading"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mTEST ONLY evacuation[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/sos"[39m
+        [36m>[39m
+          [0mBack[0m
+        [36m</a>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"admin-content admin-record"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0mCitizen report[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"admin-record-meta"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"admin-status"[39m
+                [33mdata-status[39m=[32m"under_review"[39m
+              [36m>[39m
+                [0mUnder review[0m
+              [36m</span>[39m
+              [36m<time[39m
+                [33mdatetime[39m=[32m"2026-11-23T16:00:00Z"[39m
+              [36m>[39m
+                [0m24 Nov 2026, 00:00[0m
+                [0m MYT[0m
+              [36m</time>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"admin-record-reference"[39m
+              [36m>[39m
+                [0m00000000-0000-4000-8000-000000000024[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"admin-report-text"[39m
+            [36m>[39m
+              [0mTEST ONLY original report is preserved.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-clipboard-list"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"4"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mry[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"8"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 11h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 16h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 11h.01"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 16h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCase details[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"rf-facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mWater level[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNot sure[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mPeople[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0m2[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mExtra help[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNone reported[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mReported urgency[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNot specified[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-fact-wide"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mLocation[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mTEST ONLY Klang[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0mPhotos[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"report-photos-empty"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-image"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"23"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"23"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"18"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"18"[39m
+                  [33mx[39m=[32m"3"[39m
+                  [33my[39m=[32m"3"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"9"[39m
+                  [33mr[39m=[32m"2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span>[39m
+                [0mNo photos attached.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rf-section"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-title"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-clipboard-list"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"4"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mry[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"8"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 11h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 16h4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 11h.01"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 16h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mReview decision[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rf-section-body"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"admin-field"[39m
+            [36m>[39m
+              [0mDecision note[0m
+              [36m<small>[39m
+                [0mVisible to the citizen. Required when rejecting.[0m
+              [36m</small>[39m
+              [36m<textarea[39m
+                [33mmaxlength[39m=[32m"1000"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rf-toolbar"[39m
+            [36m>[39m
+              [36m<button>[39m
+                [0mReject[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"admin-primary"[39m
+              [36m>[39m
+                [0mApprove request[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/AdminAiRoute.test.tsx > shows AI unavailable beside the original normal-route report and keeps manual SOS approval separate
+TestingLibraryElementError: Unable to find an element with the text: AI assessment unavailable. Continue reviewing the original report.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="admin-page"
+    >
+      <header
+        class="admin-page-heading"
+      >
+        <h1>
+          TEST ONLY evacuation
+        </h1>
+        <a
+          data-discover="true"
+          href="/sos"
+        >
+          Back
+        </a>
+      </header>
+      <div
+        class="admin-content admin-record"
+      >
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              Citizen report
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <div
+              class="admin-record-meta"
+            >
+              <span
+                class="admin-status"
+                data-status="under_review"
+              >
+                Under review
+              </span>
+              <time
+                datetime="2026-11-23T16:00:00Z"
+              >
+                24 Nov 2026, 00:00
+                 MYT
+              </time>
+              <span
+                class="admin-record-reference"
+              >
+                00000000-0000-4000-8000-000000000024
+              </span>
+            </div>
+            <p
+              class="admin-report-text"
+            >
+              TEST ONLY original report is preserved.
+            </p>
+          </div>
+        </section>
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-clipboard-list"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="18"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="4"
+                  rx="1"
+                  ry="1"
+                  width="8"
+                  x="8"
+                  y="2"
+                />
+                <path
+                  d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                />
+                <path
+                  d="M12 11h4"
+                />
+                <path
+                  d="M12 16h4"
+                />
+                <path
+                  d="M8 11h.01"
+                />
+                <path
+                  d="M8 16h.01"
+                />
+              </svg>
+              Case details
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <dl
+              class="rf-facts"
+            >
+              <div>
+                <dt>
+                  Water level
+                </dt>
+                <dd>
+                  Not sure
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  People
+                </dt>
+                <dd>
+                  2
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Extra help
+                </dt>
+                <dd>
+                  None reported
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Reported urgency
+                </dt>
+                <dd>
+                  Not specified
+                </dd>
+              </div>
+              <div
+                class="admin-fact-wide"
+              >
+                <dt>
+                  Location
+                </dt>
+                <dd>
+                  TEST ONLY Klang
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              Photos
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <div
+              class="report-photos-empty"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-image"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="18"
+                  rx="2"
+                  ry="2"
+                  width="18"
+                  x="3"
+                  y="3"
+                />
+                <circle
+                  cx="9"
+                  cy="9"
+                  r="2"
+                />
+                <path
+                  d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+                />
+              </svg>
+              <span>
+                No photos attached.
+              </span>
+            </div>
+          </div>
+        </section>
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-clipboard-list"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="18"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="4"
+                  rx="1"
+                  ry="1"
+                  width="8"
+                  x="8"
+                  y="2"
+                />
+                <path
+                  d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                />
+                <path
+                  d="M12 11h4"
+                />
+                <path
+                  d="M12 16h4"
+                />
+                <path
+                  d="M8 11h.01"
+                />
+                <path
+                  d="M8 16h.01"
+                />
+              </svg>
+              Review decision
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <label
+              class="admin-field"
+            >
+              Decision note
+              <small>
+                Visible to the citizen. Required when rejecting.
+              </small>
+              <textarea
+                maxlength="1000"
+              />
+            </label>
+            <div
+              class="rf-toolbar"
+            >
+              <button>
+                Reject
+              </button>
+              <button
+                class="admin-primary"
+              >
+                Approve request
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="admin-page"
+    >
+      <header
+        class="admin-page-heading"
+      >
+        <h1>
+          TEST ONLY evacuation
+        </h1>
+        <a
+          data-discover="true"
+          href="/sos"
+        >
+          Back
+        </a>
+      </header>
+      <div
+        class="admin-content admin-record"
+      >
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              Citizen report
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <div
+              class="admin-record-meta"
+            >
+              <span
+                class="admin-status"
+                data-status="under_review"
+              >
+                Under review
+              </span>
+              <time
+                datetime="2026-11-23T16:00:00Z"
+              >
+                24 Nov 2026, 00:00
+                 MYT
+              </time>
+              <span
+                class="admin-record-reference"
+              >
+                00000000-0000-4000-8000-000000000024
+              </span>
+            </div>
+            <p
+              class="admin-report-text"
+            >
+              TEST ONLY original report is preserved.
+            </p>
+          </div>
+        </section>
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-clipboard-list"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="18"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="4"
+                  rx="1"
+                  ry="1"
+                  width="8"
+                  x="8"
+                  y="2"
+                />
+                <path
+                  d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                />
+                <path
+                  d="M12 11h4"
+                />
+                <path
+                  d="M12 16h4"
+                />
+                <path
+                  d="M8 11h.01"
+                />
+                <path
+                  d="M8 16h.01"
+                />
+              </svg>
+              Case details
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <dl
+              class="rf-facts"
+            >
+              <div>
+                <dt>
+                  Water level
+                </dt>
+                <dd>
+                  Not sure
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  People
+                </dt>
+                <dd>
+                  2
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Extra help
+                </dt>
+                <dd>
+                  None reported
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Reported urgency
+                </dt>
+                <dd>
+                  Not specified
+                </dd>
+              </div>
+              <div
+                class="admin-fact-wide"
+              >
+                <dt>
+                  Location
+                </dt>
+                <dd>
+                  TEST ONLY Klang
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              Photos
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <div
+              class="report-photos-empty"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-image"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="18"
+                  rx="2"
+                  ry="2"
+                  width="18"
+                  x="3"
+                  y="3"
+                />
+                <circle
+                  cx="9"
+                  cy="9"
+                  r="2"
+                />
+                <path
+                  d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+                />
+              </svg>
+              <span>
+                No photos attached.
+              </span>
+            </div>
+          </div>
+        </section>
+        <section
+          class="rf-section"
+        >
+          <div
+            class="rf-section-title"
+          >
+            <h2>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-clipboard-list"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="18"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="4"
+                  rx="1"
+                  ry="1"
+                  width="8"
+                  x="8"
+                  y="2"
+                />
+                <path
+                  d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                />
+                <path
+                  d="M12 11h4"
+                />
+                <path
+                  d="M12 16h4"
+                />
+                <path
+                  d="M8 11h.01"
+                />
+                <path
+                  d="M8 16h.01"
+                />
+              </svg>
+              Review decision
+            </h2>
+          </div>
+          <div
+            class="rf-section-body"
+          >
+            <label
+              class="admin-field"
+            >
+              Decision note
+              <small>
+                Visible to the citizen. Required when rejecting.
+              </small>
+              <textarea
+                maxlength="1000"
+              />
+            </label>
+            <div
+              class="rf-toolbar"
+            >
+              <button>
+                Reject
+              </button>
+              <button
+                class="admin-primary"
+              >
+                Approve request
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/test/AdminAiRoute.test.tsx:36:23
+     34|   render(<MemoryRouter initialEntries={[`/sos/${reference}`]}><Routes>…
+     35|   expect(await screen.findByText('TEST ONLY original report is preserv…
+     36|   expect(await screen.findByText('AI assessment unavailable. Continue …
+       |                       ^
+     37|   await userEvent.click(screen.getByRole('button', { name: 'Approve re…
+     38|   await waitFor(() => expect(controlled.rpc).toHaveBeenCalledWith('rev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:11:14
+   Duration  9.85s (environment 62%, tests 14%, setup 12%, import 10%, transform 2%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-openai/admin-route-red-valid/results.json

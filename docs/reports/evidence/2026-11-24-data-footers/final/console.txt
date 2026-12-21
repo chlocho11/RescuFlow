@@ -1,0 +1,89 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /map 2474ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /volunteer/map 1061ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > switches Forecast and radar independently without showing both playback panels 1639ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > enables the requested observation layer when leaving Forecast 509ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows compact shelter facts and point-to-point navigation without displaying disaster type 2072ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet 2087ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows a water reading in the list and focuses the larger map without opening details 1755ms
+ × src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows manually saved Selangor stations on the normal Water level layer 5326ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens regional radar, plays timestamped frames and restores the previous zoom 4555ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows no coverage without displaying radar tiles 239ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > keeps its sheet collapsed while multiple map layers change 2133ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens grouped list details and returns to the list without a delayed badge 1835ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens details directly from a pin and preserves details when its layer is removed 310ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > retains category lists after clearing layers and collapses through Escape 782ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows public case cards with status and opens details without leaving the map 562ms
+ ✓ src/components/maps/CitizenMap.test.tsx > opens the observation requested by a page link 116ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 4160ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 128ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 79ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 126ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 145ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps dated history separate from fresh warnings and resets expansion on town changes 691ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 212ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation and actual update timestamp during manual refresh failure 341ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > opens real warnings from Volunteer Nearby without loading Citizen or scenario SOS updates 2898ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with a compact update time and MYT validity, then removes it on district change 540ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > expires displayed warnings at the validity boundary without needing another request 890ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > suppresses stale warnings and shows an unavailable check without fabricating an all-clear 364ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows official warnings alongside SOS updates and excludes development weather samples 1441ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > replaces the same warning during polling rather than appending duplicate cards 1694ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > ignores a late response for the previous town after switching districts 471ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > refreshes all mounted warning consumers from one public provider request without clearing the current card 1186ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > retains a cached warning as dated history after expiry and the first empty manual refresh 522ms
+ × src/pages/citizen/LocationForecast.test.tsx > shows the actual remaining hours, retained-data failure and retry after an elapsed refresh 5469ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows 24 hours, rain chances and seven days for each location selected on Citizen Home 2017ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /about 882ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /volunteer/about 338ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > labels forecast times in MYT, keeps zero rainfall and separates the forecast source from radar 782ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > sends play, seek and close actions to the controller 189ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > distinguishes loading, missing readings, stale data and source failure 292ms
+ ✓ src/components/data/UpdatedAt.test.tsx > shows one Malaysia-local update line with the actual date and year 725ms
+ ✓ src/components/data/UpdatedAt.test.tsx > does not invent an update time for missing or invalid source timestamps 47ms
+ ✓ src/components/data/UpdatedAt.test.tsx > keeps the required forecast credit accessible without a source-text paragraph 140ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows manually saved Selangor stations on the normal Water level layer
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/maps/CitizenMap.test.tsx:136:3
+    134|     expect(screen.getByRole("button", { name: /Sg. Rasau.*2.51 m/ })).…
+    135|   });
+    136|   it("shows manually saved Selangor stations on the normal Water level…
+       |   ^
+    137|     vi.stubEnv("VITE_LOCAL_JPS_PUBLISHABLE_KEY", "local-test-key");
+    138|     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ schemaVer…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/citizen/LocationForecast.test.tsx > shows the actual remaining hours, retained-data failure and retry after an elapsed refresh
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/pages/citizen/LocationForecast.test.tsx:18:1
+     16| });
+     17|
+     18| it("shows the actual remaining hours, retained-data failure and retry …
+       | ^
+     19|   vi.useFakeTimers();
+     20|   vi.setSystemTime(new Date("2026-11-22T00:30:00Z"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 41 passed (43)
+   Start at  11:14:53
+   Duration  252.67s (environment 58%, tests 22%, setup 9%, import 9%, transform 2%)
+
+    Isolate  7 workers spawned · ~21.13s startup each (spawn + environment, per file)
+             at least ~126.78s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-data-footers/final/results.json

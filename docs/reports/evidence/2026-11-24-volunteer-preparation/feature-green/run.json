@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-24T10:54:22.6720508+08:00",
+  "finishedAt": "2026-11-24T10:55:30.6862962+08:00",
+  "exitCode": 1,
+  "powerRequestReleased": true,
+  "testFiles": [
+    "src/features/mission-resources"
+  ]
+}

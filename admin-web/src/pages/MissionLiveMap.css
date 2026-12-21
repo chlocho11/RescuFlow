@@ -1,0 +1,5 @@
+.mission-live-map { min-width:0; padding:16px; border:1px solid #c4d1df; border-radius:10px; background:#fff; }
+.mission-live-map h2 { margin:0 0 12px; font-size:18px; }
+.mission-live-map-canvas { height:360px; min-height:260px; border-radius:8px; overflow:hidden; }
+.mission-live-map-legend,.mission-live-map p { font-size:14px; color:#334a62; }
+.mission-live-map-legend { padding-top:8px; }

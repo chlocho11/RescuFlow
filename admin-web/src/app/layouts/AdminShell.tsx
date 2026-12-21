@@ -15,7 +15,7 @@ import {
 } from "../../../../user-web/src/lib/googleAuth";
 import { supabase } from "../../../../user-web/src/lib/supabase";
 import { AdminEntry } from "../../pages/AdminEntry";
-import { AppNotificationsProvider } from "../../../../user-web/src/features/shared-notifications/AppNotifications";
+import { AppNotificationsProvider, useAppNotifications } from "../../../../user-web/src/features/shared-notifications/AppNotifications";
 import { AppNotificationNotice } from "../../../../user-web/src/features/shared-notifications/AppNotificationViews";
 import { disableCitizenPush } from "../../../../user-web/src/lib/citizenPush";
 import "./AdminNotifications.css";
@@ -160,19 +160,7 @@ export function AdminShell() {
             <span className="admin-wordmark">RescuFlow</span>
             <span>Admin</span>
           </div>
-          <nav aria-label="Admin navigation">
-            {navigation
-              .filter(
-                (item) =>
-                  !("permission" in item) || permissions[item.permission],
-              )
-              .map(({ path, label, icon: Icon }) => (
-                <NavLink key={path} to={path}>
-                  <Icon size={24} aria-hidden="true" />
-                  <span>{label}</span>
-                </NavLink>
-              ))}
-          </nav>
+          <AdminNavigation permissions={permissions} />
           <div className="admin-account">
             <span className="admin-avatar" aria-hidden="true">
               {account?.name.slice(0, 1).toUpperCase()}
@@ -207,4 +195,18 @@ export function AdminShell() {
       </div>
     </AppNotificationsProvider>
   );
+}
+
+function AdminNavigation({ permissions }: { permissions: { sos: boolean; volunteers: boolean } }) {
+  const feed = useAppNotifications();
+  const counts: Record<string, number> = {};
+  if (feed.status === "ready") for (const item of feed.records) {
+    if (item.read || Date.parse(item.expiresAt) <= Date.now()) continue;
+    const path = item.kind === "admin_review" ? "/sos" : item.kind === "mission" ? "/missions" : item.kind === "chat" ? null : "/alerts";
+    if (path) counts[path] = (counts[path] ?? 0) + 1;
+  }
+  return <nav aria-label="Admin navigation">{navigation.filter(item => !("permission" in item) || permissions[item.permission]).map(({ path, label, icon: Icon }) => {
+    const count = counts[path] ?? 0;
+    return <NavLink key={path} to={path} aria-label={count ? `${label}, ${count} unread updates` : label}><Icon size={24} aria-hidden="true" /><span>{label}</span>{count > 0 && <strong className="admin-nav-count" aria-hidden="true">{count > 99 ? "99+" : count}</strong>}</NavLink>;
+  })}</nav>;
 }

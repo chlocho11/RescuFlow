@@ -225,7 +225,7 @@ function OperationalMapView({
               <option value="warning">Official warnings</option>
               <option value="station">Water level</option>
               <option value="rainfall">Rainfall</option>
-              <option value="shelter">Shelters / PPS</option>
+              <option value="shelter">Shelters</option>
             </select>
           ) : (
             <select

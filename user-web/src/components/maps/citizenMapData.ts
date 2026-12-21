@@ -155,7 +155,7 @@ export const citizenMapSource: CitizenMapSource = {
         const record: CitizenMapRecord = {
           ...item,
           title: item.title
-            .replace(/^Sample PPS · |^Sample /, "")
+            .replace(/^Sample shelter · |^Sample /, "")
             .replace(/^station /, "Station ")
             .replace(/^rainfall station /, "Rainfall station "),
           kind: item.kind as CitizenMapKind,
@@ -189,7 +189,7 @@ export const citizenMapSource: CitizenMapSource = {
           record.fields = [
             { label: "Opening", value: "Unverified directory example" },
             { label: "Distance", value: "Not calculated" },
-            { label: "Source", value: "PPS-style sample" },
+            { label: "Source", value: "Shelter-style sample" },
           ];
         }
         if (item.kind === "station")

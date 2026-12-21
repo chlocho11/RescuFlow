@@ -1,0 +1,547 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/features/mission-resources/MissionResources.test.tsx > shows the reviewed preparation, reason, confirmation needs and MYT timestamps 1156ms
+   → Unable to find role="heading" and name "Preparation"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > does not invent resources when no Admin-reviewed result exists 1033ms
+   → Unable to find an element with the text: /No Admin-reviewed recommendations yet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > shows an unavailable state on failure and retries through an explicit action 1033ms
+   → Unable to find an element with the text: /Preparation guidance unavailable/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > replaces a reviewed version automatically and removes old guidance after denial 26ms
+   → Unable to find an element with the text: Mobility assistance. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > does not overlap reads and refreshes on visibility and reconnect 19ms
+   → expected "vi.fn()" to be called 1 times, but got 0 times
+ × src/features/mission-resources/MissionResources.test.tsx > clears the prior mission/account immediately and ignores late old responses 1015ms
+   → Unable to find an element with the text: /No Admin-reviewed recommendations yet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > clears already displayed recommendations on sign-out 1024ms
+   → Unable to find an element with the text: Mobility assistance. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > labels stale guidance as previous recommendations and completed guidance as history 1020ms
+   → Unable to find an element with the text: Previous recommendations. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > distinguishes an empty reviewed result from an unreviewed case 1018ms
+   → Unable to find an element with the text: /Admin reviewed this case without resource recommendations/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × src/features/mission-resources/MissionResources.test.tsx > recovers through StrictMode and cancels reads on unmount 1021ms
+   → Unable to find an element with the text: Mobility assistance. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Preparation"[39m
+    [36m>[39m
+      [0mPreparation is not implemented.[0m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > shows the reviewed preparation, reason, confirmation needs and MYT timestamps
+TestingLibraryElementError: Unable to find role="heading" and name "Preparation"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:25:23
+     23|   const source = sourceWith(guidance());
+     24|   render(<MissionResources reference={reference} source={source} />);
+     25|   expect(await screen.findByRole('heading', { name: 'Preparation' })).…
+       |                       ^
+     26|   expect(await screen.findByText('Mobility assistance')).toBeVisible();
+     27|   expect(screen.getByText('TEST ONLY: limited mobility reported.')).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > does not invent resources when no Admin-reviewed result exists
+TestingLibraryElementError: Unable to find an element with the text: /No Admin-reviewed recommendations yet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:37:23
+     35| it('does not invent resources when no Admin-reviewed result exists', a…
+     36|   render(<MissionResources reference={reference} source={sourceWith({ …
+     37|   expect(await screen.findByText(/No Admin-reviewed recommendations ye…
+       |                       ^
+     38|   expect(screen.queryByText('Mobility assistance')).toBeNull();
+     39|   expect(screen.queryByText('Admin reviewed')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > shows an unavailable state on failure and retries through an explicit action
+TestingLibraryElementError: Unable to find an element with the text: /Preparation guidance unavailable/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:45:23
+     43|   const source = sourceWith(guidance()); source.load.mockRejectedValue…
+     44|   render(<MissionResources reference={reference} source={source} />);
+     45|   expect(await screen.findByText(/Preparation guidance unavailable/)).…
+       |                       ^
+     46|   await userEvent.click(screen.getByRole('button', { name: 'Try again'…
+     47|   expect(await screen.findByText('Mobility assistance')).toBeVisible();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > replaces a reviewed version automatically and removes old guidance after denial
+TestingLibraryElementError: Unable to find an element with the text: Mobility assistance. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/mission-resources/MissionResources.test.tsx:57:17
+     55|   const source = sourceWith(guidance()); source.load.mockResolvedValue…
+     56|   render(<MissionResources reference={reference} source={source} />); …
+     57|   expect(screen.getByText('Mobility assistance')).toBeVisible();
+       |                 ^
+     58|   await act(() => vi.advanceTimersByTimeAsync(15_000));
+     59|   expect(screen.getByText('Medical support')).toBeVisible(); expect(sc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > does not overlap reads and refreshes on visibility and reconnect
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/features/mission-resources/MissionResources.test.tsx:72:23
+     70|   render(<MissionResources reference={reference} source={source} />); …
+     71|   fireEvent(window, new Event('online')); await act(() => vi.advanceTi…
+     72|   expect(source.load).toHaveBeenCalledTimes(1);
+       |                       ^
+     73|   await act(async () => finish(guidance()));
+     74|   visible.mockReturnValue('hidden'); fireEvent(document, new Event('vi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > clears the prior mission/account immediately and ignores late old responses
+TestingLibraryElementError: Unable to find an element with the text: /No Admin-reviewed recommendations yet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:87:23
+     85|   actor.uid = 'OTHER-volunteer';
+     86|   view.rerender(<MissionResources reference="00000000-0000-4000-8000-0…
+     87|   expect(await screen.findByText(/No Admin-reviewed recommendations ye…
+       |                       ^
+     88|   await act(async () => finish(guidance())); expect(screen.queryByText…
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > clears already displayed recommendations on sign-out
+TestingLibraryElementError: Unable to find an element with the text: Mobility assistance. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:94:23
+     92|   const source = sourceWith(guidance());
+     93|   const view = render(<MissionResources reference={reference} source={…
+     94|   expect(await screen.findByText('Mobility assistance')).toBeVisible();
+       |                       ^
+     95|   actor.uid = ''; view.rerender(<MissionResources reference={reference…
+     96|   expect(screen.queryByText('Mobility assistance')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > labels stale guidance as previous recommendations and completed guidance as history
+TestingLibraryElementError: Unable to find an element with the text: Previous recommendations. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:103:23
+    101|   const stale = guidance(); if (stale.state !== 'reviewed') throw Erro…
+    102|   const view = render(<MissionResources reference={reference} source={…
+    103|   expect(await screen.findByText('Previous recommendations')).toBeVisi…
+       |                       ^
+    104|   expect(screen.getByText(/Evidence is no longer current/)).toBeVisibl…
+    105|   view.rerender(<MissionResources reference={reference} completed sour…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > distinguishes an empty reviewed result from an unreviewed case
+TestingLibraryElementError: Unable to find an element with the text: /Admin reviewed this case without resource recommendations/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:114:23
+    112|   const empty = guidance(); if (empty.state !== 'reviewed') throw Erro…
+    113|   render(<MissionResources reference={reference} source={sourceWith(em…
+    114|   expect(await screen.findByText(/Admin reviewed this case without res…
+       |                       ^
+    115|   expect(screen.getByText('Admin reviewed')).toBeVisible();
+    116| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/features/mission-resources/MissionResources.test.tsx > recovers through StrictMode and cancels reads on unmount
+TestingLibraryElementError: Unable to find an element with the text: Mobility assistance. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Preparation"
+    >
+      Preparation is not implemented.
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/mission-resources/MissionResources.test.tsx:121:23
+    119|   const source = sourceWith(guidance());
+    120|   const view = render(<StrictMode><MissionResources reference={referen…
+    121|   expect(await screen.findByText('Mobility assistance')).toBeVisible();
+       |                       ^
+    122|   const signal = source.load.mock.calls.at(-1)![1].signal;
+    123|   view.unmount(); expect(signal.aborted).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  10:52:21
+   Duration  18.25s (tests 48%, environment 37%, import 7%, setup 7%, transform 2%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-volunteer-preparation/ui-red/results.json

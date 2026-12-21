@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { supabase } from "../../../user-web/src/lib/supabase";
 import { formatAdminDateTime } from "./adminDateTime";
+import { useMissionVolunteerNames } from "./useMissionVolunteerNames";
 
 type Mission = { reference: string; received_at: string; status: string; original: { emergency?: string; location?: { address?: string } } | null };
 export function MissionReviewList({ selected, revision, status }: { selected: string; revision: number; status: string }) {
   const [filter, setFilter] = useState<"Ongoing" | "Completed">(status === "completed" ? "Completed" : "Ongoing");
   const [items, setItems] = useState<Mission[]>();
+  const volunteerNames = useMissionVolunteerNames((items ?? []).map((item) => item.reference));
   const [error, setError] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
@@ -30,7 +32,7 @@ export function MissionReviewList({ selected, revision, status }: { selected: st
     {error ? <p role="alert">Missions unavailable.</p> : !items ? <p role="status">Loading missions…</p> : !items.length ? <p>No {filter.toLowerCase()} missions.</p> : <ul>{items.map((item) => <li key={item.reference}>
       <Link to={`/missions/${encodeURIComponent(item.reference)}`} aria-current={item.reference === selected ? "page" : undefined}>
         <strong>{item.original?.emergency || "Mission"}</strong><span>{item.original?.location?.address || "Location unavailable"}</span>
-        <span>{item.status.replaceAll("_", " ")}</span><time dateTime={item.received_at}>{formatAdminDateTime(item.received_at)} MYT</time>
+        <span>Volunteer: {volunteerNames[item.reference] ?? "Name unavailable"}</span><span>{item.status.replaceAll("_", " ")}</span><time dateTime={item.received_at}>{formatAdminDateTime(item.received_at)} MYT</time>
       </Link>
     </li>)}</ul>}
   </aside>;

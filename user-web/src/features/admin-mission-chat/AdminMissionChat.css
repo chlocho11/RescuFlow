@@ -1,0 +1,8 @@
+.admin-mission-chat { padding:16px; background:#fff; border:1px solid #c5d3e1; border-radius:10px; color:#142b48; }
+.admin-mission-chat h3 { margin:0 0 12px; }
+.admin-mission-chat-messages { max-height:260px; overflow:auto; }
+.admin-mission-chat-messages p { display:grid; gap:4px; padding:10px; margin:6px 0; background:#f0f5fa; border-radius:8px; overflow-wrap:anywhere; }
+.admin-mission-chat-messages time { font-size:12px; color:#465c73; }
+.admin-mission-chat form label { display:grid; gap:6px; }
+.admin-mission-chat textarea { min-height:70px; width:100%; font:inherit; }
+.admin-mission-chat button { margin-top:8px; min-height:44px; }

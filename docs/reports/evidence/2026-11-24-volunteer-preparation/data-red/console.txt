@@ -1,0 +1,70 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ × src/features/mission-resources/resourceData.test.ts > reads the reviewed assigned projection through the trusted RPC without private Admin fields 19ms
+   → Preparation read is not implemented.
+ × src/features/mission-resources/resourceData.test.ts > suppresses unreviewed responses and never supplies sample equipment 2ms
+   → Preparation read is not implemented.
+ ✓ src/features/mission-resources/resourceData.test.ts > fails honestly on denied access or unavailable migration (42501) 7ms
+ ✓ src/features/mission-resources/resourceData.test.ts > fails honestly on denied access or unavailable migration (PGRST202) 2ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: missing_review 3ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: false_confirmation 1ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: malformed_time 1ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: future_review 1ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: unknown_resource 1ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: oversized 1ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: negative_order 1ms
+ ✓ src/features/mission-resources/resourceData.test.ts > rejects malformed reviewed guidance: bad_id 1ms
+ × src/features/mission-resources/resourceData.test.ts > keeps stale and empty reviewed responses explicit 1ms
+   → Preparation read is not implemented.
+ ✓ src/features/mission-resources/resourceData.test.ts > checks verified identity before and after reading and rejects invalid references 2ms
+ ✓ src/features/mission-resources/resourceData.test.ts > bounds a hung transport and honours caller cancellation 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/mission-resources/resourceData.test.ts > reads the reviewed assigned projection through the trusted RPC without private Admin fields
+Error: Preparation read is not implemented.
+ ❯ Object.load src/features/mission-resources/resourceData.ts:9:24
+      7| export interface MissionResourceSource { load(reference: string, conte…
+      8| export const resourceSource: MissionResourceSource = {
+      9|   async load() { throw new Error('Preparation read is not implemented.…
+       |                        ^
+     10| };
+     11|
+ ❯ src/features/mission-resources/resourceData.test.ts:25:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/features/mission-resources/resourceData.test.ts > suppresses unreviewed responses and never supplies sample equipment
+Error: Preparation read is not implemented.
+ ❯ Object.load src/features/mission-resources/resourceData.ts:9:24
+      7| export interface MissionResourceSource { load(reference: string, conte…
+      8| export const resourceSource: MissionResourceSource = {
+      9|   async load() { throw new Error('Preparation read is not implemented.…
+       |                        ^
+     10| };
+     11|
+ ❯ src/features/mission-resources/resourceData.test.ts:40:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/features/mission-resources/resourceData.test.ts > keeps stale and empty reviewed responses explicit
+Error: Preparation read is not implemented.
+ ❯ Object.load src/features/mission-resources/resourceData.ts:9:24
+      7| export interface MissionResourceSource { load(reference: string, conte…
+      8| export const resourceSource: MissionResourceSource = {
+      9|   async load() { throw new Error('Preparation read is not implemented.…
+       |                        ^
+     10| };
+     11|
+ ❯ src/features/mission-resources/resourceData.test.ts:66:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  10:50:46
+   Duration  19.79s (environment 79%, setup 19%, transform 1%)
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-volunteer-preparation/data-red/results.json

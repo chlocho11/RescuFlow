@@ -1,0 +1,459 @@
+
+ RUN  v5.0.4 C:/Users/chloe/RescuFlow/user-web
+
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /map 886ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens Forecast playback inside the shared map on /volunteer/map 381ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > switches Forecast and radar independently without showing both playback panels 600ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > enables the requested observation layer when leaving Forecast 235ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows compact shelter facts and point-to-point navigation without displaying disaster type 298ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows measured last-hour rainfall, filters districts and focuses a pin without a details sheet 523ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows a water reading in the list and focuses the larger map without opening details 742ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows manually saved Selangor stations on the normal Water level layer 1013ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens regional radar, plays timestamped frames and restores the previous zoom 606ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows no coverage without displaying radar tiles 300ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > keeps its sheet collapsed while multiple map layers change 297ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens grouped list details and returns to the list without a delayed badge 380ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > opens details directly from a pin and preserves details when its layer is removed 406ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > retains category lists after clearing layers and collapses through Escape 1093ms
+ ✓ src/components/maps/CitizenMap.test.tsx > Citizen map browsing > shows public case cards with status and opens details without leaving the map 466ms
+ ✓ src/components/maps/CitizenMap.test.tsx > opens the observation requested by a page link 150ms
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows the actual remaining hours, retained-data failure and retry after an elapsed refresh 803ms
+ ✓ src/pages/citizen/LocationForecast.test.tsx > shows 24 hours, rain chances and seven days for each location selected on Citizen Home 1783ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > opens real warnings from Volunteer Nearby without loading Citizen or scenario SOS updates 387ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows one official card with a compact update time and MYT validity, then removes it on district change 126ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > expires displayed warnings at the validity boundary without needing another request 65ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > suppresses stale warnings and shows an unavailable check without fabricating an all-clear 71ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > shows official warnings alongside SOS updates and excludes development weather samples 151ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > replaces the same warning during polling rather than appending duplicate cards 86ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > ignores a late response for the previous town after switching districts 41ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > refreshes all mounted warning consumers from one public provider request without clearing the current card 177ms
+ ✓ src/pages/citizen/OfficialWeatherWarnings.test.tsx > retains a cached warning as dated history after expiry and the first empty manual refresh 90ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > combines official warnings with observations, shows three priority updates and expands all inside the list 662ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > shows structured nearby observations with a station map destination 57ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > uses Volunteer map destinations and preserves partial source failures 69ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > does not show a late response for the previous town 155ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains dated observations neutrally when they become 30 minutes old 91ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps dated history separate from fresh warnings and resets expansion on town changes 187ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > retains old zero rainfall without presenting a current alert 104ms
+ ✓ src/pages/citizen/NearbyTownReadings.test.tsx > keeps the numeric observation and actual update timestamp during manual refresh failure 141ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > keeps the original content in the requested order without the slogan 1318ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not present sample weather or someone else's request as real data 275ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > retries a failed adapter without claiming successful conditions or a saved request 216ms
+ × src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > accepts real-shaped data through the interface and retains source provenance 90ms
+   → Unable to find an element with the text: /Test source/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"home-page"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"home-page-title"[39m
+      [36m>[39m
+        [0mHome[0m
+      [36m</h1>[39m
+      [36m<section[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-labelledby[39m=[32m"home-rainfall-title"[39m
+        [33mclass[39m=[32m"home-rainfall-panel"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"home-rainfall-title"[39m
+        [36m>[39m
+          [0mRainfall data & forecast[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"home-current-rain"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-cloud-rain"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"36"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"36"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14v6"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0mModerate rain[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0m2.6 mm over the past hour[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"home-forecast-empty"[39m
+        [36m>[39m
+          [0mForecast unavailable[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"home-weather-source"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"data-updated"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"data-updated-copy"[39m
+            [36m>[39m
+              [0mLast updated: [0m
+              [36m<time[39m
+                [33mdatetime[39m=[32m"2026-10-25T01:00:00.000Z"[39m
+              [36m>[39m
+                [0m25 Oct 2026, 9:00 am[0m
+                [0m MYT[0m
+              [36m</time>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"home-river-observation"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/map?area=Subang+Jaya&category=station"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-waves-horizontal lucide-waves"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"22"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"22"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M2 12q2.5 2 5 0t5 0 5 0 5 0"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M2 19q2.5 2 5 0t5 0 5 0 5 0"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M2 5q2.5 2 5 0t5 0 5 0 5 0"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [36m<strong>[39m
+            [0mRiver level[0m
+          [36m</strong>[39m
+          [36m<small>[39m
+            [0mNo current observation[0m
+          [36m</small>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"home-river-reading"[39m
+        [36m/>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-chevron-right"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"16"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"16"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m9 18 6-6-6-6"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+      [36m</a>[39m
+      [36m<section[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-labelledby[39m=[32m"home-advisory-title"[39m
+        [33mclass[39m=[32m"home-advisory"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"home-advisory-icon"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"21"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"21"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</span>[39m
+        [36m<div>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"home-advisory-title"[39m
+          [36m>[39m
+            [0mNo advisory in the latest update[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0mCheck official guidance and local conditions.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [...
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > discards a previous account's delayed response after an identity change 104ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > does not display a returned request without a signed-in UID 235ms
+ ✓ src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > labels Kuala Lumpur as its federal territory instead of Selangor 68ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > labels forecast times in MYT, keeps zero rainfall and separates the forecast source from radar 755ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > sends play, seek and close actions to the controller 101ms
+ ✓ src/components/maps/ForecastPlayback.test.tsx > distinguishes loading, missing readings, stale data and source failure 118ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /about 700ms
+ ✓ src/pages/common/About.test.tsx > describes connected features and actual limits on /volunteer/about 109ms
+ ✓ src/components/data/UpdatedAt.test.tsx > shows one Malaysia-local update line with the actual date and year 276ms
+ ✓ src/components/data/UpdatedAt.test.tsx > does not invent an update time for missing or invalid source timestamps 23ms
+ ✓ src/components/data/UpdatedAt.test.tsx > keeps the required forecast credit accessible without a source-text paragraph 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/citizen/CitizenHome.test.tsx > Citizen Home integration boundary > accepts real-shaped data through the interface and retains source provenance
+TestingLibraryElementError: Unable to find an element with the text: /Test source/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="home-page"
+    >
+      <h1
+        class="home-page-title"
+      >
+        Home
+      </h1>
+      <section
+        aria-busy="false"
+        aria-labelledby="home-rainfall-title"
+        class="home-rainfall-panel"
+      >
+        <h2
+          id="home-rainfall-title"
+        >
+          Rainfall data & forecast
+        </h2>
+        <div
+          class="home-current-rain"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-cloud-rain"
+            fill="none"
+            height="36"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="36"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+            />
+            <path
+              d="M16 14v6"
+            />
+            <path
+              d="M8 14v6"
+            />
+            <path
+              d="M12 16v6"
+            />
+          </svg>
+          <div>
+            <strong>
+              Moderate rain
+            </strong>
+            <span>
+              2.6 mm over the past hour
+            </span>
+          </div>
+        </div>
+        <p
+          class="home-forecast-empty"
+        >
+          Forecast unavailable
+        </p>
+        <div
+          class="home-weather-source"
+        >
+          <span
+            class="data-updated"
+          >
+            <span
+              class="data-updated-copy"
+            >
+              Last updated: 
+              <time
+                datetime="2026-10-25T01:00:00.000Z"
+              >
+                25 Oct 2026, 9:00 am
+                 MYT
+              </time>
+            </span>
+          </span>
+        </div>
+      </section>
+      <a
+        class="home-river-observation"
+        data-discover="true"
+        href="/map?area=Subang+Jaya&category=station"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-waves-horizontal lucide-waves"
+          fill="none"
+          height="22"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2 12q2.5 2 5 0t5 0 5 0 5 0"
+          />
+          <path
+            d="M2 19q2.5 2 5 0t5 0 5 0 5 0"
+          />
+          <path
+            d="M2 5q2.5 2 5 0t5 0 5 0 5 0"
+          />
+        </svg>
+        <span>
+          <strong>
+            River level
+          </strong>
+          <small>
+            No current observation
+          </small>
+        </span>
+        <span
+          class="home-river-reading"
+        />
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-chevron-right"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m9 18 6-6-6-6"
+          />
+        </svg>
+      </a>
+      <section
+        aria-busy="false"
+        aria-labelledby="home-advisory-title"
+        class="home-advisory"
+      >
+        <span
+          class="home-advisory-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-info"
+            fill="none"
+            height="21"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="21"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+            <path
+              d="M12 16v-4"
+            />
+            <path
+              d="M12 8h.01"
+            />
+          </svg>
+        </span>
+        <div>
+          <h2
+            id="home-advisory-title"
+          >
+            No advisory in the latest update
+          </h2>
+          <p>
+            Check official guidance and local conditions.
+          </p>
+        </div>
+      </section>
+      [...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/citizen/CitizenHome.test.tsx:79:19
+     77|     render(<MemoryRouter><CitizenHome dataSource={dataSource} /></Memo…
+     78|     expect(await screen.findByText("Moderate rain")).toBeInTheDocument…
+     79|     expect(screen.getByText(/Test source/)).toBeInTheDocument();
+       |                   ^
+     80|     expect(screen.getByRole("link", { name: /RF-0248/ })).toHaveAttrib…
+     81|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 49 passed (50)
+   Start at  11:19:31
+   Duration  115.23s (environment 64%, tests 16%, setup 11%, import 8%, transform 1%)
+
+    Isolate  8 workers spawned · ~9.35s startup each (spawn + environment, per file)
+             at least ~65.48s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/chloe/RescuFlow/docs/reports/evidence/2026-11-24-data-footers/confirmed/results.json

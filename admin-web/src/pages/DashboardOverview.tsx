@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2, Radio, Users } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { PriorityBadge } from "../features/ai/PriorityReview";
 import type { CitizenMapRecord } from "../../../user-web/src/components/maps/citizenMapData";
 import { DashboardWarningsPanel } from "./DashboardWarningsPanel";
@@ -13,6 +13,7 @@ const ongoing = ["assigned", "en_route", "assistance_in_progress"];
 export function DashboardOverview({ rows, revision, demo = false }: {
   rows: DashboardCase[]; revision: number; sampleStations?: CitizenMapRecord[]; demo?: boolean;
 }) {
+  const navigate = useNavigate();
   const pending = rows.filter((r) => r.status === "under_review").sort((a, b) =>
     priorityOrder[a.priority_level ?? "unassessed"] - priorityOrder[b.priority_level ?? "unassessed"] || a.received_at.localeCompare(b.received_at));
   const waiting = rows.filter((r) => r.status === "approved");
@@ -34,7 +35,7 @@ export function DashboardOverview({ rows, revision, demo = false }: {
       <section className="overview-attention">
         <header><div><h2>Needs attention</h2><p>Reports waiting for an Admin decision</p></div>{!demo && <Link to="/sos">View SOS queue</Link>}</header>
         <div className="overview-table-wrap"><table><thead><tr><th>Request</th><th>Location</th><th>Received</th><th>Suggested priority</th></tr></thead><tbody>
-          {pending.slice(0, 4).map((r) => <tr key={r.reference}><td>{demo ? r.original.emergency : <Link to={`/sos/${encodeURIComponent(r.reference)}`}>{r.original.emergency}</Link>}</td><td>{r.original.location.address}</td><td><time dateTime={r.received_at}>{formatAdminDateTime(r.received_at)}</time></td><td><PriorityBadge level={r.priority_level} /></td></tr>)}
+          {pending.slice(0, 4).map((r) => <tr key={r.reference} className={demo ? undefined : "admin-clickable-row"} onClick={(event) => { if (!demo && !(event.target as HTMLElement).closest("a,button")) navigate(`/sos/${encodeURIComponent(r.reference)}`); }}><td>{demo ? r.original.emergency : <Link to={`/sos/${encodeURIComponent(r.reference)}`}>{r.original.emergency}</Link>}</td><td>{r.original.location.address}</td><td><time dateTime={r.received_at}>{formatAdminDateTime(r.received_at)}</time></td><td><PriorityBadge level={r.priority_level} /></td></tr>)}
         </tbody></table></div>
         {!pending.length && <p className="overview-empty">No SOS reports awaiting review in this view.</p>}
         {pending.length > 4 && <p className="overview-more">Showing 4 of {pending.length} pending reports. Open the queue for all reports.</p>}

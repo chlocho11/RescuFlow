@@ -1,8 +1,6 @@
-.ios-conversation-person { text-align:center; padding:4px 0 16px; border-bottom:1px solid #dedee1; }.ios-conversation-person>span { display:flex; align-items:center; justify-content:center; width:48px; height:48px; background:#dce8fc; color:var(--rf-blue-strong); border-radius:50%; margin:auto; font-size:22px; }.ios-conversation-person h2 { font-size:17px; margin:8px 0 4px; }.ios-conversation-person p { font-size:12px; margin:0; color:#636368; }
-.ios-page .ios-conversation .rf-chat { background:transparent; border:0; border-radius:0; padding:20px 0; min-height:280px; }.ios-page .ios-conversation .rf-message { background:#e5e5ea; border:0; border-radius:18px 18px 18px 4px; padding:10px 14px; max-width:84%; margin:0 auto 14px 0; }.ios-page .ios-conversation .rf-message.own { background:var(--rf-blue-strong); border-radius:18px 18px 4px 18px; margin-left:auto; margin-right:0; color:white; }.ios-conversation .rf-message strong { font-size:12px; }.ios-page .ios-conversation .rf-message p { font-size:17px; line-height:1.35; margin:4px 0; color:inherit; }.ios-page .ios-conversation .rf-message small { font-size:11px; color:#636368; }.ios-page .ios-conversation .rf-message.own small { color:#e5edff; }
-.ios-page .ios-conversation .rf-chat-compose { display:flex; align-items:center; border:0; background:#f2f2f7; padding:10px 0; gap:8px; bottom:calc(60px + env(safe-area-inset-bottom)); }.ios-page .ios-conversation .rf-chat-compose input { min-height:42px; border:1px solid #c6c6c8; background:white; border-radius:22px; padding:8px 14px; font-size:17px; }.ios-page .ios-conversation .rf-chat-compose button { width:44px; min-width:44px; height:44px; min-height:44px; border-radius:50%; padding:0; box-shadow:none; }.ios-conversation>.rf-note { font-size:13px; line-height:1.4; color:#636368; background:transparent; text-align:center; }
-.ios-page .ios-conversation .rf-chat-compose { position:fixed; left:50%; transform:translateX(-50%); width:calc(100% - 32px); max-width:728px; }
-.ios-page .ios-conversation .rf-chat { padding-bottom:84px; }
-
-.ios-page .ios-conversation .rf-chat[aria-live] { padding-bottom:84px; }
-.rf-app:has(.ios-conversation) .rf-feedback { top:76px; bottom:auto; }
+.mission-chat-switch { display:flex; flex-direction:column; flex:1; min-height:0; width:100%; }
+.mission-chat-tabs { display:flex; gap:8px; padding:8px 12px; background:#fff; border-bottom:1px solid #d7e1ea; }
+.mission-chat-tabs button { min-height:44px; padding:8px 16px; border:1px solid #7990a7; border-radius:8px; background:#fff; color:#153759; font:inherit; font-weight:650; }
+.mission-chat-tabs button[aria-pressed="true"] { background:#17467b; border-color:#17467b; color:#fff; }
+.mission-chat-tabs button:focus-visible { outline:3px solid #2973c2; outline-offset:2px; }
+.mission-chat-back { display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; color:#17467b; background:#fff; font-weight:650; }

@@ -16,7 +16,7 @@ vi.mock("react-router", () => ({ Link: ({ to, children, ...props }: AnchorHTMLAt
 // Chain methods return the same builder, including abortSignal.
 Object.assign(chain, { abortSignal: query.abortSignal });
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
-const view = () => render(<SosReviewQueue selected="case-2" revision={0} />);
+const view = () => render(<SosReviewQueue selected="case-2" revision={0} unreadReferences={new Set(["case-1", "case-2"])} />);
 
 it("shows pending cases and marks the selected case", async () => {
   query.abortSignal.mockResolvedValue({ data: [
@@ -27,6 +27,8 @@ it("shows pending cases and marks the selected case", async () => {
   const selected = await screen.findByRole("link", { name: /Trapped/ });
   expect(selected).toHaveAttribute("aria-current", "page");
   expect(selected).toHaveAttribute("href", "/sos/case-2");
+  expect(selected).not.toHaveClass("is-unread");
+  expect(screen.getByRole("link", { name: /Flooded house/ })).toHaveClass("is-unread");
   expect(screen.getByText("Klang")).toBeVisible();
   expect(chain.eq).toHaveBeenCalledWith("sos_status", "under_review");
 });
