@@ -13,3 +13,4 @@ createRoot(document.getElementById("root")!).render(
 );
 
 import "./styles/admin.css";
+import "./styles/admin-scroll-containment.css";

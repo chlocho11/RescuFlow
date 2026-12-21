@@ -1,0 +1,213 @@
+html:has(.admin-layout),
+body:has(.admin-layout) {
+  height: 100%;
+}
+
+body:has(.admin-layout) {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.admin-layout {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-layout > main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-page-heading {
+  flex: none;
+}
+
+.admin-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-content:has(> .admin-table-wrap) {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-content:has(> .admin-table-wrap) > .admin-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.admin-page:not(.admin-review-workspace) > .admin-record {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.admin-review-workspace {
+  min-height: 0;
+}
+
+.admin-review-workspace > .admin-record {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-review-workspace .admin-review-layout {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-content.admin-weather {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.admin-content:has(> .overview-board) {
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-board {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.overview-table-wrap {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-live-ops {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-live-ops > .admin-map-workspace {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.admin-active-cases {
+  max-height: none;
+  min-height: 0;
+}
+
+.admin-ops-case-list {
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior-y: contain;
+}
+
+.admin-case-detail {
+  min-height: 0;
+  overscroll-behavior-y: contain;
+}
+
+.admin-ops-map,
+.admin-basemap {
+  min-height: 0;
+}
+
+.admin-content.am-workspace {
+  display: flex;
+  flex-direction: column;
+}
+
+.am-snapshot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.am-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 640px) {
+  .admin-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-height: 30dvh;
+    overflow-y: auto;
+  }
+
+  .admin-layout > main {
+    flex: 1;
+  }
+
+  .admin-review-workspace .admin-review-layout {
+    display: block;
+  }
+
+  .admin-live-ops > .admin-map-workspace {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    grid-auto-rows: auto;
+  }
+
+  .admin-live-ops .admin-active-cases {
+    max-height: 340px;
+  }
+
+  .admin-live-ops .admin-case-detail {
+    max-height: 340px;
+  }
+
+  .admin-content.am-workspace {
+    overflow-y: auto;
+  }
+
+  .am-snapshot {
+    flex: none;
+    min-height: 400px;
+  }
+
+  .am-list {
+    min-height: 180px;
+    max-height: 40dvh;
+  }
+}
