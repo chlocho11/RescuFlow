@@ -453,7 +453,7 @@ function Workspace({
         )}
         <section className="am-snapshot" aria-label="Snapshot preview">
           <header>
-            <div>
+            <div className="am-snapshot-title">
               {(showingDraft || !published) && (
                 <span className="am-eyebrow">
                   {showingDraft ? "Unpublished preview" : "No publication yet"}
@@ -468,22 +468,62 @@ function Workspace({
                     : "Saved observations remain available until an Admin publishes."}
               </p>
             </div>
-            {draft && (
-              <div className="am-view" role="group" aria-label="Snapshot view">
-                <button
-                  aria-pressed={showingDraft}
-                  onClick={() => setPreview(true)}
+            <div className="am-header-tools">
+              {draft && (
+                <div className="am-view" role="group" aria-label="Snapshot view">
+                  <button
+                    aria-pressed={showingDraft}
+                    onClick={() => setPreview(true)}
+                  >
+                    Preview
+                  </button>
+                  <button
+                    aria-pressed={!showingDraft}
+                    onClick={() => setPreview(false)}
+                  >
+                    Published
+                  </button>
+                </div>
+              )}
+              <div className="am-filters">
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    setQuery(searchText);
+                  }}
                 >
-                  Preview
-                </button>
+                  <label htmlFor="monitoring-search">Search</label>
+                  <div className="am-search-controls">
+                    <input
+                      id="monitoring-search"
+                      type="search"
+                      aria-label="Filter stations"
+                      placeholder="Station or area"
+                      value={searchText}
+                      onChange={(event) => setSearchText(event.target.value)}
+                    />
+                    <button type="submit" aria-label="Search monitoring data">
+                      <Search size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                </form>
                 <button
-                  aria-pressed={!showingDraft}
-                  onClick={() => setPreview(false)}
+                  className="am-primary"
+                  disabled={!uid || !!busy || loading || wait > 0}
+                  onClick={() => void prepare()}
                 >
-                  Published
+                  <RefreshCw
+                    size={18}
+                    className={busy === "capture" ? "am-spin" : ""}
+                  />
+                  {busy === "capture"
+                    ? "Preparing preview…"
+                    : wait > 0
+                      ? `Refresh in ${wait}s`
+                      : "Refresh from source"}
                 </button>
               </div>
-            )}
+            </div>
           </header>
           {showingDraft && (
             <div className="am-publish">
@@ -501,44 +541,6 @@ function Workspace({
               </button>
             </div>
           )}
-          <div className="am-filters">
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                setQuery(searchText);
-              }}
-            >
-              <label htmlFor="monitoring-search">Search</label>
-              <div className="am-search-controls">
-                <input
-                  id="monitoring-search"
-                  type="search"
-                  aria-label="Filter stations"
-                  placeholder="Station or area"
-                  value={searchText}
-                  onChange={(event) => setSearchText(event.target.value)}
-                />
-                <button type="submit" aria-label="Search monitoring data">
-                  <Search size={18} aria-hidden="true" />
-                </button>
-              </div>
-            </form>
-            <button
-              className="am-primary"
-              disabled={!uid || !!busy || loading || wait > 0}
-              onClick={() => void prepare()}
-            >
-              <RefreshCw
-                size={18}
-                className={busy === "capture" ? "am-spin" : ""}
-              />
-              {busy === "capture"
-                ? "Preparing preview…"
-                : wait > 0
-                  ? `Refresh in ${wait}s`
-                  : "Refresh from source"}
-            </button>
-          </div>
           <div className="am-districts" role="group" aria-label="Filter monitoring district">
             {["", ...areas].map(value => (
               <button key={value} type="button" aria-pressed={area === value} onClick={() => setArea(value)}>
