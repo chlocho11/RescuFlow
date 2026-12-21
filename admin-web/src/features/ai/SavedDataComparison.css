@@ -1,5 +1,5 @@
 .ai-saved-comparison { min-width:0; }
-.ai-saved-comparison .ai-saved-label { margin:0 0 12px; font-size:.8rem; font-weight:700; color:#515d6b; }
+.ai-saved-comparison .ai-saved-label { margin:0 0 12px; font-size:calc(.8rem + 2px); font-weight:700; color:#515d6b; }
 .ai-saved-comparison .ai-evidence-findings header { flex-wrap:wrap; gap:6px; }
 .ai-saved-comparison p, .ai-saved-comparison li { overflow-wrap:anywhere; }
 .ai-saved-sources { margin-top:14px; }
@@ -10,6 +10,6 @@
 .ai-saved-comparison summary:focus-visible, .ai-saved-retry:focus-visible { outline:2px solid #24589a; outline-offset:4px; }
 
 .ai-saved-comparison .ai-evidence-coverage header { flex-wrap:nowrap; align-items:center; }
-.ai-saved-comparison .ai-evidence-coverage header h2 { min-width:0; font-size:1rem; }
+.ai-saved-comparison .ai-evidence-coverage header h2 { min-width:0; font-size:calc(1rem + 2px); }
 .ai-saved-comparison .ai-evidence-coverage header > strong { flex:none; }
-.ai-saved-comparison .ai-evidence-findings header > span { font-size:.84rem; color:#515d6b; }
+.ai-saved-comparison .ai-evidence-findings header > span { font-size:calc(.84rem + 2px); color:#515d6b; }

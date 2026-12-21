@@ -2,11 +2,11 @@
 .admin-support-page .admin-page-heading { background:#fff; }
 .admin-support-page .admin-content { gap:18px; }
 .admin-support-page .admin-table-wrap,.admin-support-page .admin-weather-panel { background:#fff; border:1px solid #cbd9e7; border-radius:12px; box-shadow:0 4px 16px #183a5a10; }
-.admin-support-page .admin-table th { background:#eaf1f8; color:#163858; font-size:14px; }
-.admin-support-page .admin-table td { color:#142b45; font-size:16px; }
+.admin-support-page .admin-table th { background:#eaf1f8; color:#163858; font-size:calc(14px + 2px); }
+.admin-support-page .admin-table td { color:#142b45; font-size:calc(16px + 2px); }
 .admin-support-page .admin-filters button { border-color:#a9bed3; color:#153b68; }
 .admin-support-page .admin-filters button[aria-pressed=true] { background:#153b68; color:#fff; }
 .admin-support-page .admin-weather-panel { padding:20px; }
-.admin-support-page .admin-weather-panel h2 { color:#142d4a; font-size:20px; }
-.admin-support-page .admin-weather-panel p,.admin-support-page .admin-warning-list { font-size:16px; line-height:1.5; }
+.admin-support-page .admin-weather-panel h2 { color:#142d4a; font-size:calc(20px + 2px); }
+.admin-support-page .admin-weather-panel p,.admin-support-page .admin-warning-list { font-size:calc(16px + 2px); line-height:1.5; }
 .admin-support-page a { color:#164e8c; }

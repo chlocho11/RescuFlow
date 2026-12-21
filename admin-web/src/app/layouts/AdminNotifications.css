@@ -1,11 +1,11 @@
 .admin-alerts-link { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #dde0e4; border-radius: 12px; background: #fff; text-decoration: none; color: #191b1f; }
-.admin-alerts-link strong { border-radius: 10px; background: #eef2f7; padding: 2px 7px; font-size: 13px; }
+.admin-alerts-link strong { border-radius: 10px; background: #eef2f7; padding: 2px 7px; font-size: calc(13px + 2px); }
 .admin-alerts-link:focus-visible { outline: 3px solid #245da8; outline-offset: 3px; }
 .admin-notification-settings .ios-settings-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
 .admin-notification-settings .ios-settings-row > span:nth-child(2) { flex: 1; }
 .admin-notification-settings .ios-settings-icon { width: 32px; flex-shrink: 0; }
 .admin-notification-settings .ios-settings-icon img { width: 100%; height: auto; }
-.admin-notification-settings .ios-footer-copy { font-size: 14px; line-height: 1.5; }
+.admin-notification-settings .ios-footer-copy { font-size: calc(14px + 2px); line-height: 1.5; }
 .admin-notification-settings label { display: block; font-weight: 600; margin-block: 12px 6px; }
 .admin-notification-settings select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #d8dce1; border-radius: 10px; background: white; color: #191b1f; font: inherit; }
 .admin-notification-settings .rf-button { min-height: 44px; margin-top: 10px; padding: 8px 14px; border: 1px solid #d8dce1; border-radius: 10px; background: white; font: inherit; }

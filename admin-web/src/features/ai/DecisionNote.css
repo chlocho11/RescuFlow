@@ -1,6 +1,6 @@
 .admin-note { min-width:0; display:grid; gap:8px; }
 .admin-note > label { font-weight:650; }
-.admin-note > p { margin:0; color:var(--admin-muted,#5e6562); font-size:.94rem; }
+.admin-note > p { margin:0; color:var(--admin-muted,#5e6562); font-size:calc(.94rem + 2px); }
 .admin-record .admin-note textarea, .admin-note textarea { width:100%; min-width:0; min-height:160px; resize:vertical; padding:12px; border:1px solid #b9c0c7; border-radius:8px; color:var(--admin-ink,#171a19); background:white; font:inherit; line-height:1.5; }
 .admin-note textarea::placeholder { color:rgb(23 26 25 / .56); opacity:1; }
 .admin-note-suggestion { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; }
