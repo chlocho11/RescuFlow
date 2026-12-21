@@ -26,6 +26,9 @@ export function MissionReviewList({ selected, revision, status }: { selected: st
   }, [filter, revision]);
   return <aside className="admin-review-queue" aria-label="Mission list">
     <h2>Missions</h2>
+    <p className="admin-mission-list-hint">
+      Open a mission for its progress, locations, and conversations.
+    </p>
     <div className="admin-mission-tabs" aria-label="Mission status">
       {(["Ongoing", "Completed"] as const).map((value) => <button type="button" key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}
     </div>

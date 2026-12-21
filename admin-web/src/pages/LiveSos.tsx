@@ -5,6 +5,7 @@ import { MissionReviewList } from "./MissionReviewList";
 import { MissionProgress } from "./MissionProgress";
 import { MissionLiveMap } from "./MissionLiveMap";
 import { MissionContact } from "./MissionContact";
+import { OperationsCasePreview } from "./OperationsCasePreview";
 import { useMissionVolunteerNames } from "./useMissionVolunteerNames";
 import { operationCasePins } from "./operationCasePins";
 import { districtPolygonsFor, useWarningDistricts } from "../features/weather/useWarningDistricts";
@@ -19,7 +20,6 @@ import {
   MapPin,
   Radio,
   Search,
-  X,
 } from "lucide-react";
 import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
 import { supabase } from "../../../user-web/src/lib/supabase";
@@ -37,11 +37,7 @@ import {
   useLiveRescueLocations,
   type LiveRescueLocation,
 } from "./liveRescueLocations";
-import {
-  pickupMarker,
-  RouteEstimate,
-} from "../../../user-web/src/features/live-location/RescueRouteEstimate";
-import { useRescueRoute } from "../../../user-web/src/features/live-location/useRescueRoute";
+import { pickupMarker } from "../../../user-web/src/features/live-location/RescueRouteEstimate";
 
 import {
   PriorityBadge,
@@ -139,7 +135,11 @@ function ReviewWorkspace({
     mode === "missions" ? "Ongoing" : "All",
   );
   const [rows, setRows] = useState<Row[]>();
-  const volunteerNames = useMissionVolunteerNames(mode === "missions" ? (rows ?? []).map((row) => row.reference) : []);
+  const volunteerNames = useMissionVolunteerNames(
+    mode === "missions" || mode === "operations"
+      ? (rows ?? []).map((row) => row.reference)
+      : [],
+  );
   useEffect(() => {
     if (mode !== "queue" || !id || !rows?.some((row) => row.reference === id)) return;
     const ids = notifications.records.filter((item) => item.kind === "admin_review" && !item.read && item.reference === id).map((item) => item.id);
@@ -158,15 +158,6 @@ function ReviewWorkspace({
   const locationFeed = useLiveRescueLocations(mode === "operations");
   const warningState = useWarningDistricts(mode === "operations");
   const warningDistricts = useMemo(() => districtPolygonsFor(warningState.districts), [warningState.districts]);
-  const routeCase =
-    mode === "operations"
-      ? rows?.find(
-          (item) =>
-            item.reference === selected &&
-            ongoingStatuses.includes(item.status),
-        )
-      : undefined;
-  const route = useRescueRoute(routeCase?.reference);
   const refreshLocations = locationFeed.refresh;
   useEffect(() => {
     let disposed = false;
@@ -411,13 +402,12 @@ function ReviewWorkspace({
     // Handles stale for this feature.
     const stale = (fix: LiveRescueLocation) =>
       rescueLocationIsStale(fix, locationFeed.now);
-    const freshVolunteer = selectedLocations.some(
-      (fix) => fix.participant === "volunteer" && !stale(fix),
-    );
-    const activeRoute = freshVolunteer ? route?.route : undefined;
     const followed =
-      follow?.reference === selected &&
-      selectedLocations.find((fix) => fix.participant === follow?.participant);
+      follow && follow.reference === selected
+        ? selectedLocations.find(
+            (fix) => fix.participant === follow.participant,
+          )
+        : undefined;
     const followPoint = followed && {
       lat: followed.latitude,
       lng: followed.longitude,
@@ -447,7 +437,7 @@ function ReviewWorkspace({
       ].some((value) => value?.toLowerCase().includes(query)),
     );
     const metrics = [
-      { label: "Approved rescues", value: rows?.length, icon: Activity },
+      { label: "Rescues to monitor", value: rows?.length, icon: Activity },
       {
         label: "Awaiting Volunteer",
         value: rows?.filter((item) => item.status === "approved").length,
@@ -470,6 +460,9 @@ function ReviewWorkspace({
         <header className="admin-ops-heading">
           <div>
             <h1>Live Operations</h1>
+            <p className="admin-ops-heading-hint">
+              Map overview of approved rescues and active missions.
+            </p>
             {checkedAt && !error && (
               <small>
                 Cases checked{" "}
@@ -516,7 +509,7 @@ function ReviewWorkspace({
           ))}
         </dl>
         {rows?.length === 100 && (
-          <small>Showing the 100 newest approved rescues.</small>
+          <small>Showing the 100 most recent rescue cases.</small>
         )}
         <div className="admin-map-workspace">
           <aside
@@ -524,7 +517,7 @@ function ReviewWorkspace({
             aria-label="Approved rescue list"
           >
             <header>
-              <h2>Approved rescues</h2>
+              <h2>Rescue cases</h2>
             </header>
             <label className="admin-ops-search">
               <Search size={18} aria-hidden="true" />
@@ -539,7 +532,9 @@ function ReviewWorkspace({
             <div className="admin-ops-case-list">
               {error && <p role="alert">{error}</p>}
               {!rows && !error && <p role="status">Loading cases…</p>}
-              {rows?.length === 0 && <p>No approved rescues in progress.</p>}
+              {rows?.length === 0 && (
+                <p>No approved or ongoing rescues right now.</p>
+              )}
               {!!rows?.length && shown?.length === 0 && (
                 <p>No cases match your search.</p>
               )}
@@ -580,14 +575,12 @@ function ReviewWorkspace({
                 items={
                   !selected
                     ? [...casePins, ...markers]
-                    : assigned
-                    ? [...markers, ...pickupMarker(rescuePoint)]
-                    : markers
+                    : [...markers, ...pickupMarker(rescuePoint)]
                 }
                 center={followPoint || rescuePoint || center}
-                route={activeRoute?.encoded}
-                routeKey={routeCase?.reference}
-                fitItems={(!selected && casePins.length > 0) || (assigned && !followed && !activeRoute)}
+                fitItems={
+                  (!selected && casePins.length > 0) || (!!selected && !followed)
+                }
                 zoom={followed || rescuePoint ? 15 : 9}
                 mapLabel={selected ? "Shared GPS positions for the selected rescue" : "Submitted SOS locations for approved rescues"}
                 zoomControl
@@ -620,7 +613,8 @@ function ReviewWorkspace({
                 </i>{" "}
                 Citizen
               </span>
-              {((!selected && casePins.length > 0) || (assigned && rescuePoint)) && (
+              {((!selected && casePins.length > 0) ||
+                (!!selectedCase && !!rescuePoint)) && (
                 <span>
                   {!selected ? <MapPin size={18} aria-hidden="true" /> : <i
                     className="admin-location-pin is-pickup"
@@ -639,150 +633,38 @@ function ReviewWorkspace({
               </span>
             </div>
             {selected && (
-              <aside className="admin-case-detail" aria-label="Case details">
-                <section
-                  className="admin-ops-telemetry admin-dispatch-summary"
-                  aria-label="Rescue summary"
-                >
-                  <Link
-                    to="/operations"
-                    className="admin-heading-back"
-                    onClick={() => setFollow(undefined)}
-                  >
-                    <X size={17} aria-hidden="true" /> Close case
-                  </Link>
-                  {selectedCase ? (
-                    <>
-                      <h2>{selectedCase.original.emergency}</h2>
-                      <span
-                        className="admin-status"
-                        data-status={selectedCase.status}
-                        aria-live="polite"
-                      >
-                        {dispatchStatus(selectedCase.status)}
-                      </span>
-                      {assigned && (
-                        <section
-                          className="admin-dispatch-route"
-                          aria-label="Route overview"
-                        >
-                          <h3>Route to submitted SOS location</h3>
-                          <RouteEstimate
-                            result={
-                              route?.route && !activeRoute
-                                ? {
-                                    ...route,
-                                    state: "waiting_for_volunteer_gps",
-                                    route: undefined,
-                                  }
-                                : route
-                            }
-                          />
-                          <p>Live Volunteer GPS → submitted SOS location</p>
-                        </section>
-                      )}
-                      <dl className="admin-dispatch-facts">
-                        <div>
-                          <dt>Submitted SOS location</dt>
-                          <dd>{selectedCase.original.location.address}</dd>
-                        </div>
-                        <div>
-                          <dt>People reported</dt>
-                          <dd>{selectedCase.original.people}</dd>
-                        </div>
-                        <div>
-                          <dt>Case reference</dt>
-                          <dd>{selectedCase.reference}</dd>
-                        </div>
-                      </dl>
-                    </>
-                  ) : (
-                    <p role="status">
-                      {rows
-                        ? "This case is outside the current dispatch list."
-                        : error
-                          ? "Case details are unavailable."
-                          : "Checking case status…"}
-                    </p>
-                  )}
-                </section>
-                <section
-                  className="admin-ops-telemetry"
-                  aria-label="Live location status"
-                >
-                  <h2>Location status</h2>
-                  {locationFeed.error ? (
-                    <p role="status">Live GPS feed unavailable.</p>
-                  ) : !selectedCase ? (
-                    <p>Select an approved rescue to see its shared positions.</p>
-                  ) : !locationFeed.locations ? (
-                    <p role="status">Checking for shared locations…</p>
-                  ) : (
-                    (["volunteer", "citizen"] as const).map((participant) => {
-                      const fix = selectedLocations.find(
-                        (location) => location.participant === participant,
-                      );
-                      const label =
-                        participant === "volunteer" ? "Volunteer" : "Citizen";
-                      const following =
-                        !!followed && followed.participant === participant;
-                      return (
-                        <div className="admin-ops-fix" key={participant}>
-                          <strong>{label}</strong>
-                          {fix ? (
-                            <>
-                              <span
-                                className="admin-status"
-                                data-status={stale(fix) ? "stale" : "ready"}
-                              >
-                                {stale(fix) ? "Stale GPS" : "Recent GPS"}
-                              </span>
-                              <small>
-                                GPS fix at{" "}
-                                <time dateTime={fix.observed_at}>
-                                  {formatAdminTime(fix.observed_at)} MYT
-                                </time>{" "}
-                                · ±{Math.round(fix.accuracy)} m
-                              </small>
-                              <button
-                                type="button"
-                                aria-pressed={following}
-                                onClick={() => {
-                                  setFollow(
-                                    following
-                                      ? undefined
-                                      : {
-                                          reference: fix.reference,
-                                          participant,
-                                        },
-                                  );
-                                }}
-                              >
-                                {following
-                                  ? `Stop following ${label}`
-                                  : `Follow ${label}`}
-                              </button>
-                            </>
-                          ) : (
-                            <small>
-                              {participant === "volunteer" &&
-                              selectedCase.status === "approved"
-                                ? "Awaiting assignment"
-                                : "No recent location shared"}
-                            </small>
-                          )}
-                        </div>
-                      );
-                    })
-                  )}
-                  {selectedLocations.length > 0 && (
-                    <p>
-                      GPS shows a device position. Check in with the Volunteer
-                      to confirm their safety.
-                    </p>
-                  )}
-                </section>
-              </aside>
+            <OperationsCasePreview
+              reference={selected}
+              emergency={selectedCase?.original.emergency ?? "Rescue case"}
+              status={selectedCase?.status ?? ""}
+              statusLabel={
+                selectedCase
+                  ? dispatchStatus(selectedCase.status)
+                  : "Status unavailable"
+              }
+              priority={selectedCase?.priority_level}
+              address={
+                selectedCase?.original.location.address ??
+                "Location unavailable"
+              }
+              people={selectedCase?.original.people ?? ""}
+              volunteerName={selectedCase ? volunteerNames[selected] : undefined}
+              locations={selectedLocations}
+              feedUnavailable={locationFeed.error}
+              isStale={stale}
+              followedParticipant={followed?.participant}
+              onClose={() => {
+                setFollow(undefined);
+                navigate("/operations");
+              }}
+              onFollow={(participant) => {
+                setFollow(
+                  followed?.participant === participant
+                    ? undefined
+                    : { reference: selected, participant },
+                );
+              }}
+            />
             )}
           </section>
         </div>

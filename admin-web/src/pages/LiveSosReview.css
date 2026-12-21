@@ -57,6 +57,7 @@
 /* Rescue workspaces: readable, high-contrast operational hierarchy. */
 .admin-review-queue { padding:16px; border-color:#bccbdd; background:#f6f9fc; color:#102849; }
 .admin-review-queue h2 { font-size:calc(1.1rem + 2px); color:#102849; }
+.admin-review-queue .admin-mission-list-hint { margin:-6px 0 12px; color:#53677b; font-size:calc(.82rem + 2px); line-height:1.4; }
 .admin-review-queue li + li { margin-top:8px; }
 .admin-review-queue a { padding:13px; background:#fff; border:1px solid #c6d4e2; line-height:1.45; }
 .admin-review-queue a[aria-current="page"] { background:#e1f1ff; outline:2px solid #145aa2; }
@@ -79,7 +80,7 @@
 .admin-ops-metrics dt { color:#344e69; font-size:calc(.95rem + 2px); font-weight:650; }
 .admin-ops-metrics dd { color:#103f79; }
 .admin-active-cases, .admin-case-detail, .admin-ops-map { border-color:#b9cbdc; background:#fff; }
-.admin-active-cases h2, .admin-map-tools h2, .admin-ops-telemetry h2 { color:#102849; font-size:calc(1.1rem + 2px); }
+.admin-active-cases h2, .admin-map-tools h2 { color:#102849; font-size:calc(1.1rem + 2px); }
 .admin-ops-search input { color:#102849; font-size:calc(1rem + 2px); }
 .admin-ops-legend { color:#263e59; font-size:calc(.9rem + 2px); }
 .admin-review-workspace a:focus-visible, .admin-map-workspace a:focus-visible { outline:3px solid #1264ae; outline-offset:3px; }
