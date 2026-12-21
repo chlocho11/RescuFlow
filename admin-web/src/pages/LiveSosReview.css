@@ -100,6 +100,33 @@
 .admin-clickable-row:hover { background:#eff6fc; }
 .admin-review-queue a.is-unread { background:#e5f2ff; }
 .admin-review-queue a[aria-current="page"] { background:#fff; }
-.admin-mission-side { display:grid; gap:12px; align-content:start; min-width:0; overflow:auto; }
-.admin-mission-contact { padding:14px; background:#fff; border:1px solid #bdccda; border-radius:12px; }
+.admin-mission-side { display:flex; flex-direction:column; gap:10px; min-width:0; min-height:0; overflow:hidden; }
+.admin-mission-contact { display:flex; flex:1; flex-direction:column; min-width:0; min-height:0; padding:10px; overflow:hidden; background:#fff; border:1px solid #bdccda; border-radius:12px; }
 .admin-mission-contact h2 { margin:0 0 10px; font-size:1.08rem; }
+.admin-mission-contact .admin-mission-tabs { flex:none; margin-bottom:8px; }
+.admin-mission-contact .admin-mission-chat { display:flex; flex:1; flex-direction:column; min-height:0; padding:10px; overflow:hidden; }
+.admin-mission-contact .admin-mission-chat h3 { flex:none; margin-bottom:8px; }
+.admin-mission-contact .admin-mission-chat-messages { flex:1; min-height:0; max-height:none; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+.admin-mission-contact .admin-mission-chat form { flex:none; }
+.admin-mission-contact .admin-mission-chat textarea { min-height:48px; max-height:82px; resize:vertical; }
+.admin-mission-side .mission-progress ol { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+.admin-mission-side .mission-progress li { flex-direction:column; gap:4px; text-align:center; font-size:11px; }
+.admin-mission-side .mission-progress li span { width:22px; height:22px; }
+
+@media (min-width:1150px) and (min-height:720px) {
+  .admin-review-workspace:has(.admin-mission-side) .admin-review-layout { overflow:hidden; }
+  .admin-review-workspace:has(.admin-mission-side) .admin-mission-side { gap:8px; }
+  .admin-review-workspace:has(.admin-mission-side) .mission-progress .rf-section-body { padding:8px; }
+}
+
+@media (max-width:1149px), (max-height:719px) {
+  .admin-review-workspace:has(.admin-mission-side) .admin-review-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(80px,18dvh) minmax(0,1fr) minmax(180px,30dvh);
+    overflow:hidden;
+  }
+  .admin-review-workspace:has(.admin-mission-side) .admin-review-queue { max-height:none; min-height:0; }
+  .admin-review-workspace:has(.admin-mission-side) .admin-review-column { min-height:0; overflow:hidden; }
+  .admin-review-workspace:has(.admin-mission-side) .admin-mission-side { min-height:0; }
+}

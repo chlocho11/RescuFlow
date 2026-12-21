@@ -1,7 +1,14 @@
 // Logic and data helpers for live Rescue Locations.
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  rescueLocationAge,
+  rescueLocationIsExpired,
+  rescueLocationIsStale,
+} from "../../../user-web/src/features/live-location/locationFreshness";
 import { supabase } from "../../../user-web/src/lib/supabase";
 import type { RescueParticipant } from "../../../user-web/src/features/live-location/ShareRescueLocation";
+
+export { rescueLocationAge, rescueLocationIsStale };
 
 export type LiveRescueLocation = {
   reference: string;
@@ -11,18 +18,6 @@ export type LiveRescueLocation = {
   accuracy: number;
   observed_at: string;
 };
-
-const staleAfter = 30_000;
-const expiresAfter = 90_000;
-
-// Handles rescue Location Age for this feature.
-export function rescueLocationAge(fix: LiveRescueLocation, now: number) {
-  return Math.max(0, now - Date.parse(fix.observed_at));
-}
-// Handles rescue Location Is Stale for this feature.
-export function rescueLocationIsStale(fix: LiveRescueLocation, now: number) {
-  return rescueLocationAge(fix, now) >= staleAfter;
-}
 
 // Handles use Live Rescue Locations for this feature.
 export function useLiveRescueLocations(enabled: boolean) {
@@ -80,7 +75,6 @@ export function useLiveRescueLocations(enabled: boolean) {
         }
       } catch {
         if (!controller.signal.aborted) {
-          setSnapshot(undefined);
           setError(true);
         }
       } finally {
@@ -100,7 +94,6 @@ export function useLiveRescueLocations(enabled: boolean) {
     }
     // Handles on Offline for this feature.
     function onOffline() {
-      setSnapshot(undefined);
       setError(true);
     }
     request.current = schedule;
@@ -125,8 +118,6 @@ export function useLiveRescueLocations(enabled: boolean) {
     };
   }, [enabled]);
 
-  const locations = snapshot?.filter(
-    (fix) => rescueLocationAge(fix, now) < expiresAfter,
-  );
+  const locations = snapshot?.filter((fix) => !rescueLocationIsExpired(fix, now));
   return { locations, now, error, refresh };
 }

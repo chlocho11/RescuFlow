@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GoogleBasemap } from "../../components/maps/GoogleBasemap";
 import { supabase } from "../../lib/supabase";
+import { rescueLocationIsStale } from "./locationFreshness";
 import { useRescueRoute } from "./useRescueRoute";
 import { validPoint, type RescuePoint } from "../../pages/citizen/sosModel";
 import { findRouteGuidance, prepareRouteSteps } from "./routeGuidance";
@@ -242,7 +243,7 @@ export function RescueRouteEstimate({
                 sample: false,
                 liveMarker: fix.participant,
                 accuracy: fix.accuracy,
-                stale: Date.now() - Date.parse(fix.observed_at) >= 30_000,
+                stale: rescueLocationIsStale(fix, Date.now()),
                 position: { lat: fix.latitude, lng: fix.longitude },
                 summary: "",
                 meta: "",
