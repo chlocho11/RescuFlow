@@ -784,3 +784,7 @@ progress stages. Closed-tab browser push remains unverified.
 - Removed the Admin top alert bar. The operations map shades districts named in current MET rain/thunderstorm warnings using DOSM administrative boundaries; it does not imply a precise rain or flood footprint. The layer clears on expiry or unavailable data and shows warning times. Source and licence are recorded in `admin-web/src/features/weather/BOUNDARIES.md`.
 - Admin build and 23 focused map/selector checks passed, including synthetic active, stale and expired warnings and polygon cleanup. Signed-in local map showed no active-warning shade and no header bar; no real active-warning event, deployment or data write was tested. The illustrative demo is not included in the application.
 
+### Admin dashboard warnings — 21 December 2026
+- Local dashboard separates Subang Jaya pilot flood risk from published water and rainfall observations. Only moderate/high risk and fresh Warning/Danger station observations appear; unknown or old inputs are unavailable rather than treated as no danger. The existing classification and freshness checks are unchanged.
+- Admin build and three focused tests passed. Signed-in local desktop displayed unavailable states with current data; no live qualifying event, hosted deployment or data write was tested.
+
