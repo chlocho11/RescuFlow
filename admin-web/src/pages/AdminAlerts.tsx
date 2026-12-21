@@ -17,31 +17,22 @@ import {
 } from "../../../user-web/src/pages/citizen/homeAreas";
 import { loadLocationForecast } from "../../../user-web/src/pages/citizen/openMeteoForecast";
 import { formatAdminDateTime } from "./adminDateTime";
-import { AppNotificationFeed } from "../../../user-web/src/features/shared-notifications/AppNotificationViews";
-import { CitizenPushSettings } from "../../../user-web/src/pages/common/CitizenPushSettings";
-import { useOutletContext } from "react-router";
-
-// Handles towns for this feature.
 
 const towns = (Object.keys(homeAreas) as HomeArea[]).sort((a, b) =>
   a.localeCompare(b),
 );
 const warningDistricts = [...selangorDistricts, "Kuala Lumpur"];
-// Handles warning District for this feature.
 const warningDistrict = (area: HomeArea) =>
   area === "Kuala Lumpur" ? "Kuala Lumpur" : homeAreas[area].district;
-const representatives = warningDistricts.flatMap((district) =>
-  towns.filter((area) => warningDistrict(area) === district).slice(0, 1),
-);
+const districtForecasts = warningDistricts.flatMap((district) => {
+  const town = towns.find((area) => warningDistrict(area) === district);
+  return town ? [{ district, town }] : [];
+});
 
-// Handles Admin Alerts for this feature.
 export function AdminAlerts() {
-  const uid = useOutletContext<string | undefined>();
   const [snapshot, setSnapshot] = useState<unknown>();
   const [clock, setClock] = useState(Date.now);
   const [revision, setRevision] = useState(0);
-  const [district, setDistrict] = useState("");
-  const [town, setTown] = useState<HomeArea>("Subang Jaya");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -89,11 +80,8 @@ export function AdminAlerts() {
     };
   }, [revision]);
 
-  const areas = district
-    ? representatives.filter((area) => warningDistrict(area) === district)
-    : representatives;
-  const feeds = areas.map((area) =>
-    selectOfficialWeatherWarnings(snapshot, area, clock),
+  const feeds = districtForecasts.map(({ town }) =>
+    selectOfficialWeatherWarnings(snapshot, town, clock),
   );
   const stale = feeds.some((feed) => feed.status === "stale");
   const unavailable =
@@ -108,20 +96,19 @@ export function AdminAlerts() {
               .flatMap((feed) => feed.entries)
               .map((entry) => [entry.id, entry]),
           ).values(),
-        ];
-  const matchingTowns = district
-    ? towns.filter((area) => warningDistrict(area) === district)
-    : towns;
-
+        ].sort(
+          (left, right) =>
+            Date.parse(right.issuedAt) - Date.parse(left.issuedAt),
+        );
   // Expiry and cache freshness must change even if a subsequent read never resolves.
   useEffect(() => {
     const now = Date.now();
-    const entries = representatives.flatMap(
-      (area) => selectOfficialWeatherWarnings(snapshot, area, now).entries,
+    const entries = districtForecasts.flatMap(
+      ({ town }) => selectOfficialWeatherWarnings(snapshot, town, now).entries,
     );
-    const fetchedAt = representatives
+    const fetchedAt = districtForecasts
       .map(
-        (area) => selectOfficialWeatherWarnings(snapshot, area, now).fetchedAt,
+        ({ town }) => selectOfficialWeatherWarnings(snapshot, town, now).fetchedAt,
       )
       .find(Boolean);
     const boundaries = [
@@ -139,20 +126,10 @@ export function AdminAlerts() {
     return () => window.clearTimeout(timer);
   }, [snapshot, clock]);
 
-  // Handles select District for this feature.
-
-  function selectDistrict(value: string) {
-    setDistrict(value);
-    if (value && warningDistrict(town) !== value) {
-      const firstTown = towns.find((area) => warningDistrict(area) === value);
-      if (firstTown) setTown(firstTown);
-    }
-  }
-
   return (
     <section className="admin-page admin-support-page admin-alerts-page">
       <header className="admin-page-heading">
-        <h1>Weather &amp; Alerts</h1>
+        <h1>Data Source</h1>
         <button
           onClick={() => {
             setSnapshot(undefined);
@@ -163,40 +140,20 @@ export function AdminAlerts() {
         </button>
       </header>
       <div className="admin-content admin-weather">
-        <div className="admin-weather-filters">
-          <label className="admin-field">
-            Warning district
-            <select
-              value={district}
-              onChange={(event) => selectDistrict(event.target.value)}
-            >
-              <option value="">All Selangor districts and Kuala Lumpur</option>
-              {warningDistricts.map((area) => (
-                <option key={area} value={area}>
-                  {area === "Kuala Lumpur"
-                    ? "Kuala Lumpur (Federal Territory)"
-                    : area}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="admin-field">
-            Forecast town
-            <select
-              value={town}
-              onChange={(event) => setTown(event.target.value as HomeArea)}
-            >
-              {matchingTowns.map((area) => (
-                <option key={area}>{area}</option>
-              ))}
-            </select>
-          </label>
-        </div>
         <section
-          className="admin-weather-panel"
+          className="admin-weather-panel admin-warning-panel"
           aria-labelledby="admin-warnings"
         >
-          <h2 id="admin-warnings">Official weather warnings</h2>
+          <header className="admin-weather-panel-heading">
+            <h2 id="admin-warnings">Official weather warnings</h2>
+            <a
+              href="https://www.met.gov.my/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              MET Malaysia source ↗
+            </a>
+          </header>
           <UpdatedAt value={checkedAt} />
           {stale && (
             <p className="admin-weather-stale" role="status">
@@ -216,11 +173,23 @@ export function AdminAlerts() {
           ) : (
             <ul className="admin-warning-list">
               {visible.map((warning) => (
-                <li key={warning.id}>
+                <li
+                  key={warning.id}
+                  data-warning-kind={
+                    /continuous rain/i.test(warning.title)
+                      ? "rain"
+                      : "thunderstorm"
+                  }
+                >
                   <h3>{warning.title}</h3>
-                  <p className="admin-weather-source">
-                    {warningAreas(warning.detail).join(", ")}
-                  </p>
+                  <div className="admin-warning-area-block">
+                    <strong>Affected districts</strong>
+                    <ul aria-label="Affected districts">
+                      {warningAreas(warning.detail).map((area) => (
+                        <li key={area}>{area}</li>
+                      ))}
+                    </ul>
+                  </div>
                   <details>
                     <summary>Original bulletin</summary>
                     <p>{warning.detail}</p>
@@ -235,36 +204,78 @@ export function AdminAlerts() {
             </ul>
           )}
         </section>
-        <TownForecast key={town + ":" + revision} town={town} />
-        <section className="admin-weather-panel">
-          <h2>River and flood observations</h2>
+        <section className="admin-weather-panel admin-forecast-panel">
+          <header className="admin-weather-panel-heading">
+            <div>
+              <h2>Hourly forecast by district</h2>
+              <p>
+                Each district uses one listed town as a forecast point; weather
+                can vary elsewhere in the district.
+              </p>
+            </div>
+            <a
+              href="https://open-meteo.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open-Meteo source ↗
+            </a>
+          </header>
+          <div className="admin-district-forecasts">
+            {districtForecasts.map(({ district, town }) => (
+              <DistrictForecast
+                key={district}
+                district={district}
+                town={town}
+                revision={revision}
+              />
+            ))}
+          </div>
+        </section>
+        <section className="admin-weather-panel admin-source-panel">
+          <h2>River and flood data</h2>
           <p>
             <a
               href="https://publicinfobanjir.water.gov.my/"
               target="_blank"
               rel="noreferrer"
             >
-              Open JPS Public InfoBanjir ↗
+              JPS Public InfoBanjir source ↗
             </a>
           </p>
           <p className="admin-weather-source">
-            Check JPS directly for current river levels and flood warnings.
+            Check JPS for current river levels and flood information.
           </p>
         </section>
-        <section
-          className="admin-weather-panel admin-notification-settings"
-          aria-label="Browser notifications"
-        >
-          <h2>Browser notifications</h2>
-          <CitizenPushSettings uid={uid} role="admin" />
-        </section>
-        <AppNotificationFeed role="admin" includeMonitoring />
       </div>
     </section>
   );
 }
 
-// Handles Town Forecast for this feature.
+function DistrictForecast({
+  district,
+  town,
+  revision,
+}: {
+  district: string;
+  town: HomeArea;
+  revision: number;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <details
+      className="admin-forecast-district"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>
+        <span>{district}</span>
+        <small>Forecast point: {town}</small>
+      </summary>
+      {open && <TownForecast key={`${town}:${revision}`} town={town} />}
+    </details>
+  );
+}
 
 function TownForecast({ town }: { town: HomeArea }) {
   const [forecast, setForecast] = useState<Awaited<
@@ -283,8 +294,8 @@ function TownForecast({ town }: { town: HomeArea }) {
   }, [town]);
 
   return (
-    <section className="admin-weather-panel" aria-labelledby="admin-forecast">
-      <h2 id="admin-forecast">Hourly forecast · {town}</h2>
+    <div className="admin-forecast-content">
+      <h3>Hourly forecast · {town}</h3>
       <UpdatedAt value={forecast?.fetchedAt} forecastCredit />
       {forecast ? (
         <>
@@ -317,6 +328,6 @@ function TownForecast({ town }: { town: HomeArea }) {
             : "Forecast unavailable for this town."}
         </p>
       )}
-    </section>
+    </div>
   );
 }

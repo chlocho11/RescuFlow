@@ -2,13 +2,13 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AdminAlerts } from "../../../admin-web/src/pages/AdminAlerts";
-const fake = vi.hoisted(() => ({ load: vi.fn() }));
+const fake = vi.hoisted(() => ({ load: vi.fn(), forecast: vi.fn() }));
 vi.mock("../pages/citizen/officialWeatherWarnings", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   loadOfficialWarningCache: fake.load,
 }));
 vi.mock("../pages/citizen/openMeteoForecast", () => ({
-  loadLocationForecast: async () => null,
+  loadLocationForecast: fake.forecast,
 }));
 const start = Date.parse("2026-11-22T01:00:00+08:00");
 const warning = {
@@ -44,6 +44,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(start);
   fake.load.mockReset().mockResolvedValue(cache());
+  fake.forecast.mockReset().mockResolvedValue(null);
   visibility("visible");
 });
 afterEach(() => {
@@ -87,29 +88,54 @@ for (const fetched of ["invalid", new Date(start + 1).toISOString()])
     expect(screen.getByText("Warning feed unavailable.")).toBeVisible();
     expect(screen.queryByRole("heading", { name: warning.title })).toBeNull();
   });
-it("supports Kuala Lumpur separately, deduplicates and distinguishes no-match from failure", async () => {
+it("shows all affected districts as chips and loads each district forecast only when opened", async () => {
   fake.load.mockResolvedValue(cache(start, [warning, warning]));
-  render(<AdminAlerts />);
+  const { container } = render(<AdminAlerts />);
   await tick();
-  fireEvent.change(screen.getByLabelText("Warning district"), {
-    target: { value: "Kuala Lumpur" },
-  });
-  expect(screen.getByLabelText("Forecast town")).toHaveValue("Kuala Lumpur");
+  expect(screen.getByRole("heading", { name: "Data Source" })).toBeVisible();
   expect(screen.getAllByRole("heading", { name: warning.title })).toHaveLength(
     1,
   );
-  fireEvent.change(screen.getByLabelText("Warning district"), {
-    target: { value: "Sepang" },
-  });
+  const affected = screen.getByRole("list", { name: "Affected districts" });
+  expect(affected).toHaveTextContent("Petaling");
+  expect(affected).toHaveTextContent("Kuala Lumpur");
   expect(
-    screen.getByText("No active warnings in the latest check."),
-  ).toBeVisible();
-  fake.load.mockResolvedValue(null);
-  await act(async () => {
-    window.dispatchEvent(new Event("online"));
-  });
+    screen.getByRole("link", { name: "MET Malaysia source ↗" }),
+  ).toHaveAttribute("href", "https://www.met.gov.my/");
+  expect(
+    screen.getByRole("link", { name: "Open-Meteo source ↗" }),
+  ).toHaveAttribute("href", "https://open-meteo.com/");
+  expect(
+    screen.getByRole("link", { name: "JPS Public InfoBanjir source ↗" }),
+  ).toHaveAttribute("href", "https://publicinfobanjir.water.gov.my/");
+  expect(container.querySelectorAll(".admin-forecast-district")).toHaveLength(
+    10,
+  );
+  expect(
+    Array.from(
+      container.querySelectorAll<HTMLDetailsElement>(
+        ".admin-forecast-district",
+      ),
+    ).every((item) => !item.open),
+  ).toBe(true);
+  expect(fake.forecast).not.toHaveBeenCalled();
+  expect(
+    screen.queryByRole("heading", { name: "Browser notifications" }),
+  ).toBeNull();
+  expect(screen.queryByText("Messages & activity")).toBeNull();
+
+  const gombak = Array.from(
+    container.querySelectorAll<HTMLDetailsElement>(".admin-forecast-district"),
+  ).find((item) =>
+    item.querySelector("summary")?.textContent?.includes("Gombak"),
+  );
+  expect(gombak).toBeDefined();
+  fireEvent.click(gombak!.querySelector("summary")!);
   await tick();
-  expect(screen.getByText("Warning feed unavailable.")).toBeVisible();
+  expect(fake.forecast).toHaveBeenCalledWith("Batu", expect.any(AbortSignal));
+  expect(
+    screen.getByText("Forecast unavailable for this town."),
+  ).toBeVisible();
 });
 it("refreshes each visible minute, pauses hidden, resumes/reconnects and cleans up", async () => {
   const view = render(<AdminAlerts />);

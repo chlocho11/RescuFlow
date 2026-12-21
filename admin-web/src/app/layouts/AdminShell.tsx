@@ -43,7 +43,7 @@ const navigation = [
     icon: Users,
     permission: "volunteers",
   },
-  { path: "/alerts", label: "Weather & Alerts", icon: CloudRain },
+  { path: "/alerts", label: "Data Source", icon: CloudRain },
   {
     path: "/monitoring",
     label: "Monitoring data",

@@ -10,3 +10,38 @@
 .admin-support-page .admin-weather-panel h2 { color:#142d4a; font-size:calc(20px + 2px); }
 .admin-support-page .admin-weather-panel p,.admin-support-page .admin-warning-list { font-size:calc(16px + 2px); line-height:1.5; }
 .admin-support-page a { color:#164e8c; }
+
+.admin-alerts-page .admin-weather-panel { gap:14px; padding:22px; }
+.admin-alerts-page .admin-weather-panel h2 { font-size:calc(1.25rem + 2px); }
+.admin-alerts-page .admin-warning-panel { border-top:5px solid #986019; }
+.admin-alerts-page .admin-forecast-panel { border-top:5px solid #245f96; }
+.admin-alerts-page .admin-source-panel { border-top:5px solid #28734a; background:#f5fbf6; }
+.admin-weather-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; }
+.admin-weather-panel-heading > div { display:grid; gap:5px; }
+.admin-weather-panel-heading > div > p { margin:0; color:#40546a; }
+.admin-weather-panel-heading > a,.admin-source-panel > p > a { display:inline-flex; align-items:center; min-height:40px; padding:7px 11px; border:1px solid #9ab5d0; border-radius:8px; background:#fff; font-weight:700; text-decoration:none; }
+.admin-weather-panel-heading > a:hover,.admin-source-panel > p > a:hover { background:#eaf3fb; text-decoration:underline; }
+.admin-warning-list li[data-warning-kind=thunderstorm] { border-color:#a9c5e1; border-inline-start:5px solid #27639a; background:#f3f8fd; }
+.admin-warning-list li[data-warning-kind=rain] { border-color:#d6bf8d; border-inline-start:5px solid #8a640c; background:#fffbf0; }
+.admin-warning-area-block { display:grid; gap:7px; }
+.admin-warning-area-block > strong { color:#354d65; }
+.admin-warning-area-block > ul { display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none; }
+.admin-warning-area-block > ul > li { display:inline-flex; align-items:center; padding:4px 10px; border:1px solid #a9bed3; border-radius:999px; background:#eaf2f9; color:#153b5c; font-size:calc(.92rem + 2px); font-weight:700; }
+.admin-district-forecasts { display:grid; gap:9px; }
+.admin-forecast-district { min-width:0; overflow:hidden; border:1px solid #b8cce0; border-radius:10px; background:#fff; }
+.admin-forecast-district > summary { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px 16px; min-height:54px; padding:10px 14px; background:#edf4fb; color:#153b60; cursor:pointer; font-size:calc(1rem + 2px); font-weight:750; }
+.admin-forecast-district > summary::-webkit-details-marker { display:none; }
+.admin-forecast-district > summary::after { content:"+"; display:grid; place-items:center; width:28px; height:28px; border-radius:7px; background:#dceaf7; color:#163e64; font-size:1.25rem; }
+.admin-forecast-district[open] > summary::after { content:"−"; }
+.admin-forecast-district > summary > small { color:#354f68; font-size:calc(.92rem + 2px); font-weight:600; }
+.admin-forecast-district[open] > summary { border-bottom:1px solid #c5d5e4; background:#e5f0fa; }
+.admin-forecast-content { display:grid; gap:10px; padding:14px; }
+.admin-forecast-content > h3 { margin:0; color:#173d61; font-size:calc(1.05rem + 2px); }
+.admin-forecast-content .admin-forecast-hours li { min-width:145px; border:1px solid #c0d5e8; background:#eaf4fc; color:#173f64; }
+.admin-alerts-page :focus-visible { outline:3px solid #155a96; outline-offset:3px; }
+@media (max-width:640px) {
+  .admin-alerts-page .admin-weather-panel { padding:16px; }
+  .admin-forecast-district > summary { grid-template-columns:minmax(0,1fr) auto; }
+  .admin-forecast-district > summary > small { grid-column:1; grid-row:2; }
+  .admin-forecast-district > summary::after { grid-column:2; grid-row:1 / span 2; }
+}

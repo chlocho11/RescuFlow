@@ -793,3 +793,7 @@ progress stages. Closed-tab browser push remains unverified.
 - Admin build and three focused tests passed. Signed-in local desktop displayed unavailable states with current data; no live qualifying event, hosted deployment or data write was tested.
 - Flood-risk heading no longer hard-codes the location; an elevated alert names the area returned by the trusted risk result. Current risk coverage remains the Subang Jaya pilot.
 
+### Admin Data Source overview — 22 December 2026
+- Renamed the Admin Weather & Alerts navigation item to Data Source. Removed the browser notification settings and activity feed from this page; the existing navigation notifications remain. Active MET warnings now show parsed affected districts as separate labels. Hourly forecasts are grouped under collapsible district rows, each explicitly tied to one supported representative town and loaded only when opened. Added visible MET Malaysia, Open-Meteo and JPS source links. Shelter remains in Monitoring data, as decided.
+- Admin build and lint passed; seven Admin weather warning tests passed, including all-district warning labels and lazy forecast loading. Signed-in visual review, live warning/forecast checks and hosted deployment remain pending; no hosted data writes were made.
+
