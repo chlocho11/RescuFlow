@@ -801,3 +801,7 @@ progress stages. Closed-tab browser push remains unverified.
 - The selected Mission detail no longer shows the case list beside the map. Mission progress now sits above the map, the original submitted SOS point remains on the map, and two participant location cards show Citizen and Volunteer GPS state without claiming Live when data is stale or unavailable. Citizen and Volunteer conversations are visible together and retain their existing server-authorized read/send RPCs.
 - Admin build and lint passed; seven focused conversation and map tests passed. No live message was sent; hosted chat RPC availability, signed-in visual review, deployment and real-device layouts remain unverified. No hosted data was changed.
 
+### Admin mission conversations deployment — 22 December 2026
+- Applied and recorded migration `202612210002` on the linked Supabase production project. Other pending migrations were not applied.
+- A rollback-only check on an active mission verified Admin sends and Citizen/Volunteer reads and replies in separate channels; no test messages were retained. Local channel isolation/idempotency checks and five chat UI tests passed. Signed-in browser delivery and concurrent sends remain unverified; messages refresh while the chat is open.
+
