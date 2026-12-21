@@ -787,4 +787,5 @@ progress stages. Closed-tab browser push remains unverified.
 ### Admin dashboard warnings — 21 December 2026
 - Local dashboard separates Subang Jaya pilot flood risk from published water and rainfall observations. Only moderate/high risk and fresh Warning/Danger station observations appear; unknown or old inputs are unavailable rather than treated as no danger. The existing classification and freshness checks are unchanged.
 - Admin build and three focused tests passed. Signed-in local desktop displayed unavailable states with current data; no live qualifying event, hosted deployment or data write was tested.
+- Flood-risk heading no longer hard-codes the location; an elevated alert names the area returned by the trusted risk result. Current risk coverage remains the Subang Jaya pilot.
 

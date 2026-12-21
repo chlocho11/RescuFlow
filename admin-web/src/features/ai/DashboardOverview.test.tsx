@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { DashboardOverview } from "../../pages/DashboardOverview";
 import type { DashboardCase } from "../../pages/OperationsDashboard";
 
-vi.mock("../../../../user-web/src/features/flood-risk/useLocalFloodRisk", () => ({ useLocalFloodRisk: () => ({ status: "ready", data: { level: "high", observedAt: "2026-12-20T01:00:00Z" } }) }));
+vi.mock("../../../../user-web/src/features/flood-risk/useLocalFloodRisk", () => ({ useLocalFloodRisk: () => ({ status: "ready", data: { area: "Subang Jaya", level: "high", observedAt: "2026-12-20T01:00:00Z" } }) }));
 vi.mock("../../pages/dashboardWarnings", () => ({ loadDashboardWarnings: async () => ({ water: [], rainfall: null, waterValidUntil: Date.now() + 60000, rainfallValidUntil: null }) }));
 vi.mock("react-router", () => ({ Link: ({ to, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; children: ReactNode }) => <a href={to} {...props}>{children}</a> }));
 afterEach(cleanup);
@@ -19,8 +19,8 @@ it("counts rescue stages and shows separately labelled warning data", async () =
   const tableRows = within(screen.getByRole("table")).getAllByRole("row");
   expect(tableRows[1]).toHaveTextContent("Urgent request");
   expect(tableRows[2]).toHaveTextContent("Medium request");
-  expect(screen.getByText("high risk")).toBeVisible();
-  expect(screen.getByText("Subang Jaya pilot")).toBeVisible();
+  expect(screen.getByText("High flood risk · Subang Jaya")).toBeVisible();
+  expect(screen.queryByText("Subang Jaya pilot")).toBeNull();
   expect(await screen.findByText("No current warnings.")).toBeVisible();
   expect(screen.getByText("Recent data unavailable.")).toBeVisible();
 });
