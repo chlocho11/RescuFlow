@@ -26,6 +26,10 @@
   gap: 12px;
 }
 .admin-monitoring .am-header-tools .am-view { flex: 0 0 auto; }
+.admin-monitoring .am-header-tools .am-publish-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 .admin-monitoring .am-header-tools .am-filters {
   display: flex;
   flex: 1 1 420px;
@@ -55,6 +59,7 @@
     align-items: stretch;
   }
   .admin-monitoring .am-header-tools .am-view { width: 100%; }
+  .admin-monitoring .am-header-tools .am-publish-action { width: 100%; }
   .admin-monitoring .am-header-tools .am-filters {
     width: 100%;
     flex: 1 1 auto;

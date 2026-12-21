@@ -485,6 +485,27 @@ function Workspace({
                   </button>
                 </div>
               )}
+              {draft && (
+                <>
+                  <button
+                    className="am-primary am-publish-action"
+                    type="button"
+                    disabled={!!busy || !showingDraft}
+                    aria-describedby="monitoring-publish-guidance"
+                    onClick={() => setConfirm(true)}
+                  >
+                    Publish preview
+                  </button>
+                  <span
+                    id="monitoring-publish-guidance"
+                    className="admin-visually-hidden"
+                  >
+                    Publishing shares this snapshot with users and checks
+                    nearby notification thresholds. Older observations retain
+                    their original dates.
+                  </span>
+                </>
+              )}
               <div className="am-filters">
                 <form
                   onSubmit={(event) => {
@@ -525,22 +546,6 @@ function Workspace({
               </div>
             </div>
           </header>
-          {showingDraft && (
-            <div className="am-publish">
-              <p>
-                Publishing shares this snapshot with users and checks nearby
-                notification thresholds. Older observations retain their
-                original dates.
-              </p>
-              <button
-                className="am-primary"
-                disabled={!!busy}
-                onClick={() => setConfirm(true)}
-              >
-                Publish preview
-              </button>
-            </div>
-          )}
           <div className="am-districts" role="group" aria-label="Filter monitoring district">
             {["", ...areas].map(value => (
               <button key={value} type="button" aria-pressed={area === value} onClick={() => setArea(value)}>
@@ -598,7 +603,8 @@ function Workspace({
             <p>
               {records.length}{" "}
               {kind === "pps" ? "PPS records" : "station records"} will be
-              shared with users. Eligible notifications will be queued.
+              shared with users. Eligible notifications will be checked and
+              queued. Older observations retain their original dates.
             </p>
             {error && <p role="alert">{error}</p>}
             <div>
