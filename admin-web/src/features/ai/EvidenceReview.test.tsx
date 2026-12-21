@@ -38,6 +38,17 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+it("shows submission-time results without treating their later expiry as a new result", () => {
+  const rainfall = check("rainfall");
+  rainfall.coverage!.checked_at = iso(-120_000);
+  rainfall.coverage!.valid_until = iso(-60_000);
+  rainfall.coverage!.sources[0].timestamp = iso(-180_000);
+  render(<EvidenceReview checks={[rainfall]} simpleReview />);
+  expect(screen.getByText("Rainfall recorded")).toBeVisible();
+  expect(screen.queryByText("Stale")).toBeNull();
+  expect(screen.getAllByText("Data unavailable")).toHaveLength(3);
+});
+
 it("counts usable checks and keeps the disclosure in keyboard order", async () => {
   render(
     <EvidenceReview

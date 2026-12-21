@@ -1,6 +1,5 @@
 // UI component for Assessment Panel.
 import { AssessmentFallback } from "./AssessmentFallback";
-import { SavedDataComparison } from "./SavedDataComparison";
 import { EvidenceReview } from "./EvidenceReview";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { loadAssessment, reviewResources } from "./assessmentData";
@@ -25,7 +24,6 @@ type PanelProps = {
   attachments?: ReactNode;
   revision?: number;
   source?: typeof loadAssessment;
-  initialEvidenceMode?: "saved" | "live";
   showPriority?: boolean;
   reviewLayout?: boolean;
 };
@@ -37,7 +35,6 @@ export function AssessmentPanel({
   attachments,
   revision = 0,
   source = loadAssessment,
-  initialEvidenceMode = "saved",
   showPriority = true,
   reviewLayout = false,
 }: PanelProps) {
@@ -49,7 +46,6 @@ export function AssessmentPanel({
       priority={priority}
       attachments={attachments}
       source={source}
-      initialEvidenceMode={initialEvidenceMode}
       showPriority={showPriority}
       reviewLayout={reviewLayout}
     />
@@ -91,11 +87,9 @@ function AssessmentContent({
   priority,
   attachments,
   source,
-  initialEvidenceMode = "saved",
   showPriority = true,
   reviewLayout = false,
 }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
-  const [evidenceMode, setEvidenceMode] = useState(initialEvidenceMode);
   const [data, setData] = useState<Assessment>();
   const [loadError, setLoadError] = useState(false);
   const [refresh, setRefresh] = useState(0),
@@ -216,24 +210,6 @@ function AssessmentContent({
       if (!reviewController.signal.aborted) setBusy(false);
     }
   }
-  const sourceOptions = report && (
-    <div className="ai-evidence-mode" role="group" aria-label="Evidence source">
-      <button
-        type="button"
-        aria-pressed={evidenceMode === "saved"}
-        onClick={() => setEvidenceMode("saved")}
-      >
-        Saved monitoring
-      </button>
-      <button
-        type="button"
-        aria-pressed={evidenceMode === "live"}
-        onClick={() => setEvidenceMode("live")}
-      >
-        At SOS submission
-      </button>
-    </div>
-  );
   const ready = data?.state === "succeeded" ? data : undefined;
   const conciseReview = reviewLayout && !!report;
   const unavailableMessage =
@@ -283,15 +259,7 @@ function AssessmentContent({
       {report && (
         <CaseDetails report={report} assessment={ready?.assessment} />
       )}
-      {report && evidenceMode === "saved" ? (
-        <SavedDataComparison
-          report={report}
-          sourceOptions={sourceOptions}
-          simpleReview={conciseReview}
-        />
-      ) : (
-        <EvidenceReview
-          sourceOptions={sourceOptions}
+      <EvidenceReview
           checks={ready?.evidence_bundle.checks}
           simpleReview={conciseReview}
           availability={
@@ -418,7 +386,6 @@ function AssessmentContent({
             )
           }
         />
-      )}
       {!conciseReview && !data && <p role="status">Loading AI assessment…</p>}
       {!conciseReview && data?.state === "queued" && (
         <p role="status">

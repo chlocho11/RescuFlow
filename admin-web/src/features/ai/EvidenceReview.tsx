@@ -208,6 +208,7 @@ export function EvidenceReview({
         aria-busy={availability === "pending"}
       >
         <h2>Monitoring context</h2>
+        <p>Saved assessment-time context. The AI currently analyzes the SOS message only.</p>
         {sourceOptions}
         {availability === "pending" && (
           <p role="status">Checking monitoring evidence…</p>
@@ -218,26 +219,22 @@ export function EvidenceReview({
         <ul className="ai-evidence-findings">
           {categories.map(([kind, title]) => {
             const check = checks?.find((item) => item.kind === kind);
-            const freshness = coverageState(check, now);
+            // Judge the preserved evidence at assessment time, not when it is viewed.
+            const freshness = coverageState(check, Date.parse(check?.coverage?.checked_at ?? "") || now);
             const status = check?.status ?? "insufficient";
             const label =
-              freshness === "stale"
-                ? "Stale"
-                : freshness !== "usable"
-                  ? "Unavailable"
-                  : status === "supporting"
-                    ? "Supporting context"
-                    : status === "discrepancy"
-                      ? "Needs review"
-                      : "Inconclusive";
+              freshness !== "usable" ? "Data unavailable"
+                : status === "discrepancy" ? "Needs review"
+                : status !== "supporting" && kind === "rainfall" && /^0(?:\.0+)? mm\/hour\b/i.test(check?.detail ?? "") ? "No rainfall recorded"
+                : status !== "supporting" && kind === "water_level" && /below station warning level/i.test(check?.detail ?? "") ? "Below warning level"
+                : status !== "supporting" ? "No confirmed result"
+                : kind === "location" ? "Location checked"
+                : kind === "warning" ? "Warning recorded"
+                : kind === "rainfall" ? "Rainfall recorded"
+                : "Warning level reached";
             const tone =
-              freshness !== "usable"
-                ? freshness
-                : status === "supporting"
-                  ? "supporting"
-                  : status === "discrepancy"
-                    ? "discrepancy"
-                    : "insufficient";
+              freshness === "usable" && (status === "discrepancy" || (status === "supporting" && (kind === "warning" || kind === "water_level")))
+                ? "discrepancy" : "unavailable";
             return (
               <li key={kind} data-status={tone}>
                 <header>
@@ -246,7 +243,7 @@ export function EvidenceReview({
                 </header>
                 <p>{check?.detail ?? "No check was recorded for this report."}</p>
                 {check?.coverage && (
-                  <details>
+                  <details open>
                     <summary>Source and time</summary>
                     <p>
                       Checked: {displayTime(check.coverage.checked_at)}

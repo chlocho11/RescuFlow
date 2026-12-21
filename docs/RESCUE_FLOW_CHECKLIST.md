@@ -809,3 +809,8 @@ progress stages. Closed-tab browser push remains unverified.
 - Monitoring cards describe the actual location, warning, rainfall and water-level result with neutral, blue, warning and danger colours. Source details are expanded by default; previous warnings are not presented as active.
 - Admin build and 13 saved-context checks passed. The existing component test could not run from the Admin workspace because its testing-library dependency is absent; signed-in visual review remains pending. No deployment.
 
+### Single SOS monitoring view — 22 December 2026
+- Removed the monitoring source tabs and show the assessment's preserved evidence, with readable result labels and source times. Evidence expiry after assessment does not relabel the historical finding.
+- Limitation: the current saved-SOS worker analyzes only the SOS message; published weather is not supplied to the model, and the existing selector uses local monitoring files. Capturing the latest published monitoring data at submission and evaluating it in the AI pipeline remains unimplemented. Do not claim weather-aware AI processing.
+- Admin build and focused component checks passed using existing user-web test dependencies. No hosted deployment or signed-in browser verification.
+

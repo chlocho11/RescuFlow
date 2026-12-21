@@ -804,7 +804,6 @@ function ReviewWorkspace({
                     report={facts}
                     revision={revision}
                     showPriority={false}
-                    initialEvidenceMode="saved"
                     reviewLayout
                     priority={{
                       level: row.priority_level,
