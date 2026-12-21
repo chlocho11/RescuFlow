@@ -388,7 +388,6 @@ function Workspace({
       <header className="admin-page-heading">
         <div>
           <h1>Monitoring data</h1>
-          <p>Review source observations, then publish the shared update.</p>
         </div>
         <button
           onClick={() => setRevision((value) => value + 1)}
