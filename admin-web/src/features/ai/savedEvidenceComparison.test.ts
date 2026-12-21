@@ -56,6 +56,21 @@ const data: SavedComparisonData = {
   warnings: [{ warnings_fetched_at: at, selangor_warnings: [] }],
 };
 
+it("labels monitoring results by condition, not merely availability", () => {
+  const result = compareSavedData(report, { ...data, warnings: [{ warnings_fetched_at: new Date(now).toISOString(), selangor_warnings: [] }] }, now);
+  expect(result.checks.map(({ label, tone }) => [label, tone])).toEqual([
+    ["Nearest town found", "info"], ["No matching warning", "neutral"],
+    ["Rainfall recorded", "neutral"], ["Warning", "warning"],
+  ]);
+  const danger = compareSavedData(report, {
+    ...data,
+    rainfall: { status: "ready", records: [{ ...rain, rainfall: { ...rain.rainfall!, oneHourMm: 31 } }] },
+    water: { status: "ready", records: [{ ...water, waterLevel: { ...water.waterLevel!, levelM: 3 } }] },
+  }, now);
+  expect(danger.checks.slice(2).map(({ label, tone }) => [label, tone])).toEqual([["Danger", "danger"], ["Danger", "danger"]]);
+  expect(compareSavedData(report, { rainfall: null, water: null, warnings: null }, now).checks.slice(1).every((check) => check.label === "Data unavailable" && check.tone === "neutral")).toBe(true);
+});
+
 it("counts old numeric observations only in explicitly saved-data comparison and classifies using the same gauge thresholds", () => {
   const result = compareSavedData(report, data, now);
   expect(result.available).toBe(4);

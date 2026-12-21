@@ -13,3 +13,10 @@
 .ai-saved-comparison .ai-evidence-coverage header h2 { min-width:0; font-size:calc(1rem + 2px); }
 .ai-saved-comparison .ai-evidence-coverage header > strong { flex:none; }
 .ai-saved-comparison .ai-evidence-findings header > span { font-size:calc(.84rem + 2px); color:#515d6b; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=neutral] { border-color:#d6dce2; border-inline-start-color:#64748b; background:#f7f8fa; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=info] { border-color:#b8d0e9; border-inline-start-color:#2163a2; background:#f0f7ff; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=warning] { border-color:#e4cf9f; border-inline-start-color:#a16a00; background:#fffbf0; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=danger] { border-color:#e9b8b8; border-inline-start-color:#b42318; background:#fff4f3; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=info] header span { background:#dcecff; color:#174b7e; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=warning] header span { background:#fff0c8; color:#704900; }
+.ai-assessment-review .ai-saved-comparison .ai-evidence-findings > li[data-tone=danger] header span { background:#fde0dd; color:#912018; }

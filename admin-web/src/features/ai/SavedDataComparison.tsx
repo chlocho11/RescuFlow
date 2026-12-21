@@ -78,6 +78,8 @@ export function SavedDataComparison({
     ].map((check) => ({
       ...check,
       available: false,
+      label: "Data unavailable",
+      tone: "neutral" as const,
       detail: "Monitoring data unavailable.",
       sources: [],
     }));
@@ -99,17 +101,15 @@ export function SavedDataComparison({
               {checks.map((check) => (
                 <li
                   key={check.kind}
-                  data-available={check.available ? "true" : "false"}
+                  data-tone={check.tone}
                 >
                   <header>
                     <strong>{check.title}</strong>
-                    <span>
-                      {check.available ? "Context available" : "Unavailable"}
-                    </span>
+                    <span>{check.label}</span>
                   </header>
                   <p>{check.detail}</p>
                   {!!check.sources.length && (
-                    <details>
+                    <details open>
                       <summary>Source and time</summary>
                       <ul className="ai-evidence-sources">
                         {check.sources.map((sourceText, index) => (
@@ -155,10 +155,10 @@ export function SavedDataComparison({
         <div className="ai-evidence-details">
           <ul className="ai-evidence-findings">
             {checks.map((check) => (
-              <li key={check.kind}>
+              <li key={check.kind} data-tone={check.tone}>
                 <header>
                   <strong>{check.title}</strong>
-                  <span>{check.available ? "Available" : "Unavailable"}</span>
+                  <span>{check.label}</span>
                 </header>
                 <p>{check.detail}</p>
                 {check.sources.map((sourceText, index) => (

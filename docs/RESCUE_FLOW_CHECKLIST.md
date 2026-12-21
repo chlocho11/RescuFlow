@@ -805,3 +805,7 @@ progress stages. Closed-tab browser push remains unverified.
 - Applied and recorded migration `202612210002` on the linked Supabase production project. Other pending migrations were not applied.
 - A rollback-only check on an active mission verified Admin sends and Citizen/Volunteer reads and replies in separate channels; no test messages were retained. Local channel isolation/idempotency checks and five chat UI tests passed. Signed-in browser delivery and concurrent sends remain unverified; messages refresh while the chat is open.
 
+### SOS monitoring labels — 22 December 2026
+- Monitoring cards describe the actual location, warning, rainfall and water-level result with neutral, blue, warning and danger colours. Source details are expanded by default; previous warnings are not presented as active.
+- Admin build and 13 saved-context checks passed. The existing component test could not run from the Admin workspace because its testing-library dependency is absent; signed-in visual review remains pending. No deployment.
+

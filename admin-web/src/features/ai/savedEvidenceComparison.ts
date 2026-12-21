@@ -14,6 +14,7 @@ import { loadJpsRainfall } from "../../../../user-web/src/components/maps/jpsRai
 import { loadSelangorWaterLevels } from "../../../../user-web/src/components/maps/selangorWaterLevels";
 import { readPublishedMonitoring } from "../../../../user-web/src/features/monitoring-data/publishedMonitoring";
 import {
+  classifyRainfall,
   classifyWaterLevel,
   type CitizenMapRecord,
   type CitizenMapSnapshot,
@@ -31,6 +32,8 @@ export type SavedComparisonCheck = {
   kind: string;
   title: string;
   available: boolean;
+  label: string;
+  tone: "neutral" | "info" | "warning" | "danger";
   detail: string;
   sources: string[];
 };
@@ -106,6 +109,8 @@ export function compareSavedData(
     kind,
     title,
     available: false,
+    label: "Data unavailable",
+    tone: "neutral" as const,
     detail:
       "Unavailable: a confirmed location near a supported town is needed.",
     sources: [],
@@ -128,6 +133,8 @@ export function compareSavedData(
   checks[0] = {
     ...checks[0],
     available: true,
+    label: "Nearest town found",
+    tone: "info",
     detail: `Nearest supported town: ${town.area}, ${town.distance.toFixed(1)} km from the confirmed pin.`,
     sources: [
       "Saved confirmed report coordinates; app supported-town coordinate table. Proximity within 10 km; this does not verify district boundaries.",
@@ -138,6 +145,8 @@ export function compareSavedData(
   checks[1] = {
     ...checks[1],
     available: warning.status !== "unavailable",
+    label: warning.status === "unavailable" ? "Data unavailable" : warning.entries.length ? "Warning active" : entries.length ? "Previous warning" : warning.status === "ready" ? "No matching warning" : "Warning status unavailable",
+    tone: warning.entries.length ? "warning" : "neutral",
     detail:
       warning.status === "unavailable"
         ? "Warning cache unavailable or invalid."
@@ -162,9 +171,12 @@ export function compareSavedData(
     "No valid numeric saved rainfall observation within 30 km.";
   if (rain) {
     const value = rain.record.rainfall!;
+    const condition = classifyRainfall(value.oneHourMm);
     checks[2] = {
       ...checks[2],
       available: true,
+      label: condition === "Normal" ? (value.oneHourMm === 0 ? "No rainfall recorded" : "Rainfall recorded") : condition,
+      tone: condition === "Danger" ? "danger" : condition === "Warning" ? "warning" : "neutral",
       detail: `${value.oneHourMm! > 0 ? "Rainfall recorded" : "No rainfall recorded"}: ${value.oneHourMm!.toFixed(1)} mm in one hour at ${rain.record.title}, ${rain.distance.toFixed(1)} km away.`,
       sources: [
         `JPS Public Infobanjir · ${rain.record.title}; observed ${value.observedAt}; retrieved ${value.retrievedAt ?? "unknown"}`,
@@ -199,6 +211,8 @@ export function compareSavedData(
     checks[3] = {
       ...checks[3],
       available: true,
+      label: condition === "unknown" ? "Thresholds unavailable" : condition === "normal" ? "Below alert level" : condition === "alert" ? "Alert" : condition === "warning" ? "Warning" : "Danger",
+      tone: condition === "danger" ? "danger" : condition === "warning" || condition === "alert" ? "warning" : "neutral",
       detail: `Saved gauge: ${value.levelM!.toFixed(2)} m at station datum, ${label}, at ${water.record.title}, ${water.distance.toFixed(1)} km away.`,
       sources: [
         `JPS Public Infobanjir · ${water.record.title}; observed ${value.observedAt}; retrieved ${value.retrievedAt ?? "unknown"}`,
