@@ -89,56 +89,69 @@ export function MissionLiveMap({
       )}
       <div
         className="mission-live-map-locations"
-        aria-label="Mission location details"
+        aria-label="Citizen and Volunteer locations"
       >
-        <article>
-          <strong>Submitted SOS location</strong>
-          {submittedPoint ? (
-            <span>
-              Confirmed · {submittedPoint.lat.toFixed(5)},{" "}
-              {submittedPoint.lng.toFixed(5)}
-            </span>
-          ) : (
-            <span>Location not confirmed in the submitted report</span>
-          )}
-        </article>
         {(["citizen", "volunteer"] as const).map((participant) => {
+          const label = participant === "citizen" ? "Citizen" : "Volunteer";
           const fix = fixes.find((item) => item.participant === participant);
           if (!fix) {
+            const state = feed.error
+              ? "unavailable"
+              : feed.locations
+                ? "waiting"
+                : "checking";
             return (
-              <article key={participant}>
-                <strong>{participant === "citizen" ? "Citizen" : "Volunteer"} GPS</strong>
+              <article
+                key={participant}
+                data-participant={participant}
+                data-state={state}
+              >
+                <header>
+                  <strong>{label} location</strong>
+                  <span className="mission-location-status" data-state={state}>
+                    {state === "unavailable"
+                      ? "Unavailable"
+                      : state === "checking"
+                        ? "Checking"
+                        : "Waiting"}
+                  </span>
+                </header>
                 <span>
-                  {feed.locations
-                    ? "No position received"
-                    : feed.error
-                      ? "Position unavailable"
-                      : "Waiting for a position"}
+                  {state === "unavailable"
+                    ? "Location feed unavailable"
+                    : state === "checking"
+                      ? "Checking for GPS"
+                      : "Waiting for GPS"}
                 </span>
               </article>
             );
           }
           const age = rescueLocationAge(fix, feed.now);
           const stale = rescueLocationIsStale(fix, feed.now);
+          const state = stale ? "stale" : feed.error ? "recent" : "live";
           return (
-            <article key={participant}>
-              <strong>
-                {participant === "citizen" ? "Citizen" : "Volunteer"} GPS
-              </strong>
-              <span>
-                {stale
-                  ? "Stale"
-                  : feed.error
-                    ? "Recent"
-                    : "Live"}{" "}
-                · {formatLocationAge(age)}
-              </span>
+            <article
+              key={participant}
+              data-participant={participant}
+              data-state={state}
+            >
+              <header>
+                <strong>{label} location</strong>
+                <span className="mission-location-status" data-state={state}>
+                  {state === "live"
+                    ? "Live"
+                    : state === "recent"
+                      ? "Recent"
+                      : "Stale"}
+                </span>
+              </header>
               <span>
                 {fix.latitude.toFixed(5)}, {fix.longitude.toFixed(5)}
                 {Number.isFinite(fix.accuracy)
                   ? ` · accuracy ±${Math.round(fix.accuracy)} m`
                   : ""}
               </span>
+              <span>{formatLocationAge(age)}</span>
               <time dateTime={fix.observed_at}>
                 {new Date(fix.observed_at).toLocaleString("en-MY", {
                   timeZone: "Asia/Kuala_Lumpur",

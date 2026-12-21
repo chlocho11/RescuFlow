@@ -1,13 +1,9 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { MissionLiveMap } from "../../pages/MissionLiveMap";
+import { MissionLiveMap } from "../../../admin-web/src/pages/MissionLiveMap";
 
-const fixture = vi.hoisted(() => ({
-  stale: false,
-  error: false,
-  now: Date.parse("2026-01-01T12:00:00Z"),
-  routeState: "unavailable",
-  locations: [
+const fixture = vi.hoisted(() => {
+  const locations = [
     {
       reference: "case",
       participant: "citizen",
@@ -24,10 +20,18 @@ const fixture = vi.hoisted(() => ({
       accuracy: 12,
       observed_at: "2026-01-01T11:58:00Z",
     },
-  ],
-}));
+  ];
+  return {
+    stale: false,
+    error: false,
+    now: Date.parse("2026-01-01T12:00:00Z"),
+    routeState: "unavailable",
+    locations,
+    initialLocations: locations,
+  };
+});
 
-vi.mock("../../pages/liveRescueLocations", () => ({
+vi.mock("../../../admin-web/src/pages/liveRescueLocations", () => ({
   useLiveRescueLocations: () => ({
     error: fixture.error,
     now: fixture.now,
@@ -38,22 +42,19 @@ vi.mock("../../pages/liveRescueLocations", () => ({
   rescueLocationIsStale: () => fixture.stale,
 }));
 
-vi.mock("../../../../user-web/src/features/live-location/useRescueRoute", () => ({
+vi.mock("../features/live-location/useRescueRoute", () => ({
   useRescueRoute: () => ({ reference: "case", state: fixture.routeState }),
 }));
 
-vi.mock(
-  "../../../../user-web/src/features/live-location/RescueRouteEstimate",
-  () => ({
-    pickupMarker: (point?: { lat: number; lng: number }) =>
-      point ? [{ id: "confirmed-pickup" }] : [],
-    RouteEstimate: ({ result }: { result: { state: string } }) => (
-      <div>{result.state}</div>
-    ),
-  }),
-);
+vi.mock("../features/live-location/RescueRouteEstimate", () => ({
+  pickupMarker: (point?: { lat: number; lng: number }) =>
+    point ? [{ id: "confirmed-pickup" }] : [],
+  RouteEstimate: ({ result }: { result: { state: string } }) => (
+    <div>{result.state}</div>
+  ),
+}));
 
-vi.mock("../../../../user-web/src/components/maps/GoogleBasemap", () => ({
+vi.mock("../components/maps/GoogleBasemap", () => ({
   GoogleBasemap: ({ items }: { items: { id: string }[] }) => (
     <div data-testid="map-markers">
       {items.map((item) => item.id).join(" ")}
@@ -65,6 +66,7 @@ afterEach(() => {
   cleanup();
   fixture.stale = false;
   fixture.error = false;
+  fixture.locations = [...fixture.initialLocations];
 });
 
 it("shows route service failure with fresh volunteer GPS", () => {
@@ -90,10 +92,29 @@ it("shows submitted and participant positions when the location feed errors", ()
   expect(screen.getByTestId("map-markers")).toHaveTextContent(
     "confirmed-pickup citizen:case volunteer:case",
   );
-  expect(screen.getByText(/Confirmed · 3\.30000, 101\.70000/)).toBeVisible();
+  expect(
+    screen
+      .getByLabelText("Citizen and Volunteer locations")
+      .querySelectorAll("article"),
+  ).toHaveLength(2);
+  expect(screen.getByText("Citizen location")).toBeVisible();
+  expect(screen.getByText("Volunteer location")).toBeVisible();
+  expect(screen.queryByText("Submitted SOS location")).toBeNull();
+  expect(screen.getAllByText("Recent")).toHaveLength(2);
   expect(screen.getByText(/3\.10000, 101\.50000/)).toBeVisible();
   expect(screen.getByText(/3\.20000, 101\.60000/)).toBeVisible();
   expect(
     screen.getByText(/Any saved positions are shown only until they expire/),
   ).toBeVisible();
+});
+
+it("shows waiting and unavailable states when participant GPS is missing", () => {
+  fixture.locations = [];
+  render(<MissionLiveMap reference="case" />);
+  expect(screen.getAllByText("Waiting")).toHaveLength(2);
+
+  cleanup();
+  fixture.error = true;
+  render(<MissionLiveMap reference="case" />);
+  expect(screen.getAllByText("Unavailable")).toHaveLength(2);
 });

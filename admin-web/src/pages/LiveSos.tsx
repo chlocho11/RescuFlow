@@ -1,6 +1,5 @@
 // UI component for Live Sos.
 import { DashboardOverview } from "./DashboardOverview";
-import { MissionReviewList } from "./MissionReviewList";
 import { MissionProgress } from "./MissionProgress";
 import { MissionLiveMap } from "./MissionLiveMap";
 import { MissionContact } from "./MissionContact";
@@ -775,98 +774,122 @@ function ReviewWorkspace({
           </div>
         )}
         {id && row && facts && (
-          <div className={`admin-review-layout${mode === "missions" ? " admin-review-with-queue" : ""}`}>
-            {mode === "missions" && <MissionReviewList selected={id} status={row.status} revision={revision + broadcastRevision} />}
-            <div className="admin-review-column">
-              {mode === "missions" ? <MissionLiveMap reference={row.reference} point={row.original.location.confirmed ? row.original.location.point : undefined} /> : <>
-              <div
-                className="admin-review-scroll"
-                role="region"
-                aria-label="Case review content"
-                tabIndex={0}
-              >
-                <AssessmentPanel
+          <div
+            className={`admin-review-layout${
+              mode === "missions" ? " admin-mission-layout" : ""
+            }`}
+          >
+            {mode === "missions" ? (
+              <div className="admin-mission-map-column">
+                <MissionProgress status={row.status} />
+                <MissionLiveMap
                   reference={row.reference}
-                  report={facts}
-                  revision={revision}
-                  showPriority={false}
-                  initialEvidenceMode="saved"
-                  reviewLayout
-                  priority={{
-                    level: row.priority_level,
-                    reason: row.priority_reason,
-                    reviewed: row.status !== "under_review",
-                  }}
-                  attachments={
-                    row.citizen_sos_photos.length > 0 && (
-                      <div className="ai-case-photos">
-                        <h3>Photos</h3>
-                        <ReportPhotos
-                          photos={row.citizen_sos_photos.map((photo) => ({
-                            name: photo.name,
-                            async loadUrl(signal) {
-                              const { data, error: issue } = await supabase
-                                .from("citizen_sos_photos")
-                                .select("mime:mime_type,base64:image_base64")
-                                .eq("sos_id", row.reference)
-                                .eq("photo_sequence", photo.ordinal)
-                                .abortSignal(signal)
-                                .single();
-                              if (
-                                issue ||
-                                !data ||
-                                !["image/png", "image/jpeg"].includes(data.mime)
-                              )
-                                throw new Error("Photo unavailable.");
-                              return `data:${data.mime};base64,${data.base64}`;
-                            },
-                          }))}
-                        />
-                      </div>
-                    )
+                  point={
+                    row.original.location.confirmed
+                      ? row.original.location.point
+                      : undefined
                   }
                 />
               </div>
-              </>}
-            </div>
-            {mode === "missions" ? <aside className="admin-mission-side"><MissionProgress status={row.status} /><MissionContact reference={row.reference} /></aside> : <aside className="admin-review-decision" aria-label="Case decision">
-              <Section title="Decision">
-                {mode === "queue" && row.status === "under_review" ? (
-                  <>
-                    {decisionError && <p role="alert">{decisionError}</p>}
-                    <DecisionNote
-                      value={note}
-                      onChange={setNote}
-                      disabled={busy}
-                    />
-                    <div className="rf-toolbar">
-                      <button
+            ) : (
+              <div className="admin-review-column">
+                <div
+                  className="admin-review-scroll"
+                  role="region"
+                  aria-label="Case review content"
+                  tabIndex={0}
+                >
+                  <AssessmentPanel
+                    reference={row.reference}
+                    report={facts}
+                    revision={revision}
+                    showPriority={false}
+                    initialEvidenceMode="saved"
+                    reviewLayout
+                    priority={{
+                      level: row.priority_level,
+                      reason: row.priority_reason,
+                      reviewed: row.status !== "under_review",
+                    }}
+                    attachments={
+                      row.citizen_sos_photos.length > 0 && (
+                        <div className="ai-case-photos">
+                          <h3>Photos</h3>
+                          <ReportPhotos
+                            photos={row.citizen_sos_photos.map((photo) => ({
+                              name: photo.name,
+                              async loadUrl(signal) {
+                                const { data, error: issue } = await supabase
+                                  .from("citizen_sos_photos")
+                                  .select("mime:mime_type,base64:image_base64")
+                                  .eq("sos_id", row.reference)
+                                  .eq("photo_sequence", photo.ordinal)
+                                  .abortSignal(signal)
+                                  .single();
+                                if (
+                                  issue ||
+                                  !data ||
+                                  !["image/png", "image/jpeg"].includes(
+                                    data.mime,
+                                  )
+                                )
+                                  throw new Error("Photo unavailable.");
+                                return `data:${data.mime};base64,${data.base64}`;
+                              },
+                            }))}
+                          />
+                        </div>
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            )}
+            {mode === "missions" ? (
+              <MissionContact reference={row.reference} />
+            ) : (
+              <aside
+                className="admin-review-decision"
+                aria-label="Case decision"
+              >
+                <Section title="Decision">
+                  {mode === "queue" && row.status === "under_review" ? (
+                    <>
+                      {decisionError && <p role="alert">{decisionError}</p>}
+                      <DecisionNote
+                        value={note}
+                        onChange={setNote}
                         disabled={busy}
-                        onClick={() => void review(row.reference, "rejected")}
-                      >
-                        Reject
-                      </button>
-                      <button
-                        className="admin-primary"
-                        disabled={busy}
-                        onClick={() => void review(row.reference, "approved")}
-                      >
-                        Approve
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <span className="admin-status" data-status={row.status}>
-                      {labels[row.status]}
-                    </span>
-                    {row.review_note && (
-                      <p className="admin-report-text">{row.review_note}</p>
-                    )}
-                  </>
-                )}
-              </Section>
-            </aside>}
+                      />
+                      <div className="rf-toolbar">
+                        <button
+                          disabled={busy}
+                          onClick={() => void review(row.reference, "rejected")}
+                        >
+                          Reject
+                        </button>
+                        <button
+                          className="admin-primary"
+                          disabled={busy}
+                          onClick={() => void review(row.reference, "approved")}
+                        >
+                          Approve
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <span className="admin-status" data-status={row.status}>
+                        {labels[row.status]}
+                      </span>
+                      {row.review_note && (
+                        <p className="admin-report-text">{row.review_note}</p>
+                      )}
+                    </>
+                  )}
+                </Section>
+              </aside>
+            )}
           </div>
         )}
       </div>

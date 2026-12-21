@@ -52,29 +52,72 @@
 .mission-live-map-locations {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .mission-live-map-locations article {
   display: grid;
-  gap: 3px;
+  gap: 5px;
   min-width: 0;
-  padding: 7px;
+  padding: 9px;
   border: 1px solid #d6e0e9;
   border-radius: 7px;
   background: #f7f9fc;
-  font-size: 11px;
+  font-size: 13px;
   overflow-wrap: anywhere;
+}
+
+.mission-live-map-locations article[data-participant="citizen"] {
+  border-inline-start: 4px solid #176a9b;
+}
+
+.mission-live-map-locations article[data-participant="volunteer"] {
+  border-inline-start: 4px solid #28734e;
+}
+
+.mission-live-map-locations article header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .mission-live-map-locations strong {
   color: #193753;
+  font-size: 14px;
+}
+
+.mission-location-status {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e5f5eb;
+  color: #17633d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mission-location-status[data-state="stale"],
+.mission-location-status[data-state="recent"] {
+  background: #fff3d6;
+  color: #7a4a00;
+}
+
+.mission-location-status[data-state="waiting"],
+.mission-location-status[data-state="checking"] {
+  background: #eaf0f6;
+  color: #40566d;
+}
+
+.mission-location-status[data-state="unavailable"] {
+  background: #fde9e8;
+  color: #9c2925;
 }
 
 .mission-live-map-locations time {
   color: #53677b;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .mission-live-map .rf-rescue-map-card {
@@ -102,6 +145,10 @@
 
   .mission-live-map-locations article {
     padding: 5px;
-    font-size: 10px;
+    font-size: 12px;
+  }
+
+  .mission-live-map-locations strong {
+    font-size: 13px;
   }
 }
