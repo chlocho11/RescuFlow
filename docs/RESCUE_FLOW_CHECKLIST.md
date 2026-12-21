@@ -777,3 +777,6 @@ progress stages. Closed-tab browser push remains unverified.
 - Local Admin navigation, dashboard, rescue workspaces, Volunteers, Weather and Monitoring were restyled for stronger contrast and readability. Mission details show a list and progress derived from the confirmed status; no transition or AI logic changed. Manual capture/import and publish remain in place. Monitoring hides the stale label while retaining freshness rules.
 - Admin build passed; 9 focused dashboard/queue/mission tests and 13 monitoring/weather tests passed. Signed-in local desktop review covered dashboard, SOS, mission, map and monitoring controls without submitting decisions or publishing. Map loaded, but live movement, full publishing, narrow layouts and physical devices were not tested. No hosted deployment or data writes.
 
+### Admin operations case pins — 21 December 2026
+- The unselected operations map displays and fits confirmed submitted SOS locations from the existing approved/active case list, with clickable Google Maps pins. Signed-in local desktop view showed pins in multiple locations. The Admin build passed; focused case and live-location tests cover confirmed and unconfirmed coordinates. No hosted deployment or data writes.
+

@@ -114,6 +114,26 @@ afterEach(() => {
   visibility("visible");
 });
 
+it("shows confirmed SOS locations on the unselected operations map", async () => {
+  const makeCase = (reference: string, point: { lat: number; lng: number }, confirmed: boolean) => ({
+    ...fixture("approved"), reference,
+    original: { ...fixture().original, location: { address: reference, confirmed, point } },
+  });
+  fake.rows = [makeCase("klang", { lat: 3.04, lng: 101.45 }, true), makeCase("subang", { lat: 3.07, lng: 101.59 }, true), makeCase("unconfirmed", { lat: 3.1, lng: 101.6 }, false)];
+  render(<MemoryRouter><LiveSos mode="operations" /></MemoryRouter>);
+  await tick();
+  expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({
+    items: expect.arrayContaining([
+      expect.objectContaining({ id: "klang", position: { lat: 3.04, lng: 101.45 }, kind: "case" }),
+      expect.objectContaining({ id: "subang", position: { lat: 3.07, lng: 101.59 }, kind: "case" }),
+    ]),
+    fitItems: true,
+  }), undefined);
+  expect(fake.map).toHaveBeenLastCalledWith(expect.objectContaining({
+    items: expect.not.arrayContaining([expect.objectContaining({ id: "unconfirmed" })]),
+  }), undefined);
+});
+
 it("follows a fresh Volunteer fix, updates its position on broadcast and expires the pin", async () => {
   fake.rows = [{ ...fixture("en_route"), assigned_at: "2026-11-21T12:00:00Z" }];
   const fix = {
@@ -182,7 +202,7 @@ for (const mode of ["queue", "missions", "dashboard", "operations"] as const) {
     await tick(15_000);
     if (mode === "dashboard")
       expect(
-        screen.getByText("Counts cover the latest 1 SOS requests."),
+        screen.getByText("Showing the latest 1 SOS requests."),
       ).toBeVisible();
     else expect(screen.getByText("Controlled SOS")).toBeVisible();
     fake.rows = [fixture("en_route")];
@@ -195,7 +215,7 @@ for (const mode of ["queue", "missions", "dashboard", "operations"] as const) {
     else
       expect(
         within(
-          screen.getByRole("link", { name: /Ongoing missions/ }),
+          screen.getByRole("link", { name: /Active missions/ }),
         ).getByText("1"),
       ).toBeVisible();
     fake.error = true;
@@ -204,7 +224,7 @@ for (const mode of ["queue", "missions", "dashboard", "operations"] as const) {
       "Requests could not be loaded.",
     );
     expect(
-      screen.queryByText("Counts cover the latest 0 SOS requests."),
+      screen.queryByText("Showing the latest 0 SOS requests."),
     ).toBeNull();
     fake.error = false;
     fake.rows = [];
@@ -216,7 +236,7 @@ for (const mode of ["queue", "missions", "dashboard", "operations"] as const) {
     expect(
       screen.getByText(
         mode === "dashboard"
-          ? "Counts cover the latest 0 SOS requests."
+          ? "Showing the latest 0 SOS requests."
           : mode === "operations"
             ? "No approved rescues in progress."
             : mode === "missions"
@@ -244,7 +264,7 @@ for (const mode of ["queue", "missions", "dashboard", "operations"] as const) {
     if (mode === "dashboard")
       expect(
         within(
-          screen.getByRole("link", { name: /Completed missions/ }),
+          screen.getByRole("link", { name: /Completed/ }),
         ).getByText("1"),
       ).toBeVisible();
     else if (mode === "operations")

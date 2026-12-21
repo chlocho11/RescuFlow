@@ -2,10 +2,11 @@ import { DashboardOverview } from "./DashboardOverview";
 import { SosReviewQueue } from "./SosReviewQueue";
 import { MissionReviewList } from "./MissionReviewList";
 import { MissionProgress } from "./MissionProgress";
+import { operationCasePins } from "./operationCasePins";
 import { formatAdminDateTime, formatAdminTime } from "./adminDateTime";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { Activity, ArrowLeft, LocateFixed, Radio, Search, X } from "lucide-react";
+import { Activity, ArrowLeft, LocateFixed, MapPin, Radio, Search, X } from "lucide-react";
 import { GoogleBasemap } from "../../../user-web/src/components/maps/GoogleBasemap";
 import { supabase } from "../../../user-web/src/lib/supabase";
 import { Section } from "../../../user-web/src/components/ui";
@@ -214,6 +215,7 @@ function ReviewWorkspace({ id, selected, mode }: {
     const followed = follow?.reference === selected && selectedLocations.find(fix => fix.participant === follow?.participant);
     const followPoint = followed && { lat: followed.latitude, lng: followed.longitude };
     const rescuePoint = selectedCase?.original.location.point;
+    const casePins = selected ? [] : operationCasePins(rows ?? []);
     const markers = locations.map(fix => ({
       id: `${fix.participant}:${fix.reference}`, kind: "volunteer" as const, sample: false,
       title: `${fix.participant === "volunteer" ? "Volunteer" : "Citizen"} location${stale(fix) ? " (stale)" : ""}`,
@@ -275,11 +277,11 @@ function ReviewWorkspace({ id, selected, mode }: {
       </aside>
       <section className="admin-ops-map" aria-label="Operations map">
       <header className="admin-map-tools"><h2>Operations map</h2></header>
-      <div className="admin-basemap"><GoogleBasemap items={assigned ? [...markers, ...pickupMarker(rescuePoint)] : markers} center={followPoint || rescuePoint || center}
+      <div className="admin-basemap"><GoogleBasemap items={!selected ? [...casePins, ...markers] : assigned ? [...markers, ...pickupMarker(rescuePoint)] : markers} center={followPoint || rescuePoint || center}
         route={activeRoute?.encoded} routeKey={routeCase?.reference}
-        fitItems={assigned && !followed && !activeRoute}
+        fitItems={(!selected && casePins.length > 0) || (assigned && !followed && !activeRoute)}
         zoom={followed || rescuePoint ? 15 : 9}
-        mapLabel="Shared GPS positions for the selected rescue" zoomControl
+        mapLabel={selected ? "Shared GPS positions for the selected rescue" : "Submitted SOS locations for approved rescues"} zoomControl
         onSelect={id => {
           const [participant, reference] = id.split(":");
           if (participant === "volunteer" || participant === "citizen") {
@@ -290,7 +292,7 @@ function ReviewWorkspace({ id, selected, mode }: {
       <div className="admin-ops-legend" aria-label="Map legend">
         <span><i className="admin-location-pin is-volunteer" aria-hidden="true">V</i> Volunteer</span>
         <span><i className="admin-location-pin is-citizen" aria-hidden="true">C</i> Citizen</span>
-        {assigned && rescuePoint && <span><i className="admin-location-pin is-pickup" aria-hidden="true">P</i> Submitted SOS location</span>}
+        {((!selected && casePins.length > 0) || (assigned && rescuePoint)) && <span>{!selected ? <MapPin size={18} aria-hidden="true" /> : <i className="admin-location-pin is-pickup" aria-hidden="true">P</i>} Submitted SOS location</span>}
         <span><i className="admin-location-pin is-stale" aria-hidden="true">·</i> Stale GPS</span>
       </div>
       </section>
