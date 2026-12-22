@@ -10,6 +10,8 @@ import thirdReview from "../../../ai-service/evaluation/first-03-review.json";
 import thirdRetry from "../../../dev-mocks/first-03-saved-retry.json";
 import fourthLive from "../../../dev-mocks/first-04-saved-live.json";
 import { EvidenceReview } from "../features/ai/EvidenceReview";
+import { AiAssistedReview } from "../features/ai/AiAssistedReview";
+import type { EvidenceCheck } from "../features/ai/EvidenceReview";
 import { parseEvidenceChecks } from "../features/ai/assessmentData";
 import snapshotExamples from "../../../dev-mocks/panic-evidence.json";
 import {
@@ -49,6 +51,18 @@ export default function PanicReviewPreview() {
   const [snapshot, setSnapshot] = useState("example");
   const [override, setOverride] = useState<AssignedPriority | "">("");
   const [reason, setReason] = useState("");
+  if (new URLSearchParams(window.location.search).get("case") === "review-example") {
+    const coverage = { usable: true, checked_at: "2026-12-01T00:00:00Z", valid_until: "2026-12-01T01:00:00Z", reason: "Source checked", sources: [{ name: "Monitoring", timestamp: "2026-12-01T00:00:00Z" }] };
+    const checks: EvidenceCheck[] = [
+      { kind: "rainfall", status: "insufficient", detail: "0 mm/hour measured nearby", sources: [], coverage },
+      { kind: "water_level", status: "insufficient", detail: "0.5 m measured nearby · below station warning level 2 m", sources: [], coverage },
+      { kind: "warning", status: "insufficient", detail: "No active official warning matched Klang at SOS submission.", sources: [], coverage },
+    ];
+    return <main className="admin-content" style={{ maxWidth: "60rem", marginInline: "auto" }}>
+      <h1>SOS Review</h1>
+      <AiAssistedReview checks={checks} aiState="ready" action="contact_citizen" />
+    </main>;
+  }
   if (new URLSearchParams(window.location.search).get("case") === "COVERAGE") {
     return (
       <main

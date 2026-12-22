@@ -22,6 +22,6 @@ it("keeps saved monitoring visible with rule-based guidance when AI fails", asyn
   render(<AssessmentPanel reference="TEST-fallback" source={async () => failed} report={captured.original} reviewLayout />);
   expect(await screen.findByText("AI analysis unavailable. Showing rule-based guidance.")).toBeVisible();
   expect(screen.getByText("Rainfall recorded")).toBeVisible();
-  expect(screen.getByText(/may support the report but cannot confirm it/)).toBeVisible();
+  expect(screen.getByText(/may support the report, but cannot confirm/)).toBeVisible();
   expect(screen.queryByText("AI-suggested action")).toBeNull();
 });
