@@ -798,8 +798,8 @@ progress stages. Closed-tab browser push remains unverified.
 - Admin build and lint passed; seven Admin weather warning tests passed, including all-district warning labels and lazy forecast loading. Signed-in visual review, live warning/forecast checks and hosted deployment remain pending; no hosted data writes were made.
 
 ### Admin Mission detail refresh — 22 December 2026
-- The selected Mission detail no longer shows the case list beside the map. Mission progress now sits above the map, the original submitted SOS point remains on the map, and two participant location cards show Citizen and Volunteer GPS state without claiming Live when data is stale or unavailable. Citizen and Volunteer conversations are visible together and retain their existing server-authorized read/send RPCs.
-- Admin build and lint passed; seven focused conversation and map tests passed. No live message was sent; hosted chat RPC availability, signed-in visual review, deployment and real-device layouts remain unverified. No hosted data was changed.
+- The selected Mission detail no longer shows the case list beside the map. Mission progress now sits above the map and names the assigned Volunteer when the reviewer-only lookup is available. The original submitted SOS point remains on the map, and two participant location cards show Citizen and Volunteer GPS state without claiming Live when data is stale or unavailable. Citizen and Volunteer conversations are visible together and retain their existing server-authorized read/send RPCs.
+- Admin build and lint passed; nine focused conversation, map, and Volunteer-name tests passed. No live message was sent; hosted chat RPC availability, signed-in visual review, deployment and real-device layouts remain unverified. Migration `202612210001` for the reviewer-only Volunteer-name lookup remains unapplied to the hosted database; no hosted data or schema was changed.
 
 ### Admin mission conversations deployment — 22 December 2026
 - Applied and recorded migration `202612210002` on the linked Supabase production project. Other pending migrations were not applied.

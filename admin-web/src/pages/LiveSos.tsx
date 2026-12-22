@@ -782,7 +782,10 @@ function ReviewWorkspace({
           >
             {mode === "missions" ? (
               <div className="admin-mission-map-column">
-                <MissionProgress status={row.status} />
+                <MissionProgress
+                  status={row.status}
+                  volunteerName={volunteerNames[row.reference]}
+                />
                 <MissionLiveMap
                   reference={row.reference}
                   point={

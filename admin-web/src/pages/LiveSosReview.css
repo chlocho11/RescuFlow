@@ -104,6 +104,7 @@
 .admin-mission-layout { min-height:0; }
 .admin-mission-map-column { display:flex; flex-direction:column; gap:10px; min-width:0; min-height:0; overflow:hidden; }
 .admin-mission-map-column > .mission-progress { flex:none; }
+.mission-progress .mission-progress-volunteer { margin:0; color:#193753; font-size:14px; }
 .admin-mission-chats { display:grid; grid-template-rows:repeat(2,minmax(0,1fr)); gap:10px; min-width:0; min-height:0; overflow:hidden; }
 .admin-mission-chats .admin-mission-chat { display:flex; flex-direction:column; min-width:0; min-height:0; padding:12px; overflow:hidden; }
 .admin-mission-chats .admin-mission-chat h3 { flex:none; margin-bottom:8px; font-size:1rem; }
