@@ -50,6 +50,30 @@ it("shows submission-time results without treating their later expiry as a new r
   expect(screen.queryByText("Reported location")).toBeNull();
 });
 
+it("shows a published observation assessed at the instant of submission", () => {
+  const rainfall = check("rainfall");
+  rainfall.coverage!.valid_until = rainfall.coverage!.checked_at;
+  rainfall.coverage!.reason = "Latest published observation selected at SOS submission; see source time.";
+  render(<EvidenceReview checks={[rainfall]} simpleReview />);
+  expect(screen.getByText("Rainfall recorded")).toBeVisible();
+  expect(screen.getAllByText("Data unavailable")).toHaveLength(2);
+});
+
+it("labels a checked empty warning feed without presenting it as proof", () => {
+  const warning = check("warning");
+  warning.status = "insufficient";
+  warning.detail = "No active official warning matched Klang at SOS submission.";
+  render(<EvidenceReview checks={[warning]} simpleReview />);
+  expect(screen.getByText("No matching warning")).toBeVisible();
+});
+
+it("marks a recorded danger threshold in the concise view", () => {
+  const water = check("water_level");
+  water.detail = "3 m measured nearby · danger threshold reached";
+  render(<EvidenceReview checks={[water]} simpleReview />);
+  expect(screen.getByText("Danger").closest("li")).toHaveAttribute("data-status", "danger");
+});
+
 it("counts usable checks and keeps the disclosure in keyboard order", async () => {
   render(
     <EvidenceReview

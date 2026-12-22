@@ -185,6 +185,8 @@
 .ai-assessment-review .ai-evidence-findings > li[data-status=discrepancy] { border-color:#e4cf9f; border-inline-start-color:#a16a00; background:#fffbf0; }
 .ai-assessment-review .ai-evidence-findings > li[data-status=stale] { border-color:#e4cf9f; border-inline-start-color:#a16a00; background:#fffbf0; }
 .ai-assessment-review .ai-evidence-findings > li[data-status=unavailable] { border-color:#d6dce2; border-inline-start-color:#64748b; background:#f7f8fa; }
+.ai-assessment-review .ai-evidence-findings > li[data-status=danger] { border-color:#e9b8b8; border-inline-start-color:#b42318; background:#fff4f3; }
+.ai-assessment-review .ai-evidence-findings > li[data-status=danger] header span { background:#fde0dd; color:#912018; }
 .ai-assessment-review .ai-evidence-findings > li header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .ai-assessment-review .ai-evidence-findings > li header strong { color:#203850; font-size:calc(1rem + 2px); }
 .ai-assessment-review .ai-evidence-findings > li header span { flex:none; padding:4px 8px; border-radius:6px; background:#e9edf1; color:#334457; font-size:calc(.86rem + 2px); font-weight:700; }

@@ -59,6 +59,7 @@ function coverageState(check: EvidenceCheck | undefined, now: number) {
   ) {
     return "unavailable";
   }
+  if (now === checked && expiry === checked && coverage.usable && coverage.reason === "Latest published observation selected at SOS submission; see source time.") return "usable";
   if (now >= expiry) return "stale";
   return coverage.usable ? "usable" : "unavailable";
 }
@@ -225,15 +226,18 @@ export function EvidenceReview({
             const label =
               freshness !== "usable" ? "Data unavailable"
                 : status === "discrepancy" ? "Needs review"
+                : status !== "supporting" && kind === "warning" && /^No active official warning matched\b/i.test(check?.detail ?? "") ? "No matching warning"
                 : status !== "supporting" && kind === "rainfall" && /^0(?:\.0+)? mm\/hour\b/i.test(check?.detail ?? "") ? "No rainfall recorded"
                 : status !== "supporting" && kind === "water_level" && /below station warning level/i.test(check?.detail ?? "") ? "Below warning level"
                 : status !== "supporting" ? "No confirmed result"
+                : /danger threshold reached/i.test(check?.detail ?? "") ? "Danger"
                 : kind === "location" ? "Location checked"
                 : kind === "warning" ? "Warning recorded"
                 : kind === "rainfall" ? "Rainfall recorded"
                 : "Warning level reached";
             const tone =
-              freshness === "usable" && (status === "discrepancy" || (status === "supporting" && (kind === "warning" || kind === "water_level")))
+              freshness === "usable" && status === "supporting" && /danger threshold reached/i.test(check?.detail ?? "") ? "danger" :
+              freshness === "usable" && (status === "discrepancy" || (status === "supporting" && (kind === "warning" || kind === "rainfall" || kind === "water_level")))
                 ? "discrepancy" : "unavailable";
             return (
               <li key={kind} data-status={tone}>
@@ -247,14 +251,14 @@ export function EvidenceReview({
                     <summary>Source and time</summary>
                     <p>
                       Checked: {displayTime(check.coverage.checked_at)}
-                      {" · "}
-                      Valid until: {displayTime(check.coverage.valid_until)}
+                      {check.coverage.valid_until !== check.coverage.checked_at && <> · Valid until: {displayTime(check.coverage.valid_until)}</>}
                     </p>
                     {check.coverage.sources.map((source, index) => (
                       <p key={`${source.name}-${index}`}>
                         {source.name} · {displayTime(source.timestamp)}
                       </p>
                     ))}
+                    {check.sources.map((source, index) => <p key={`source-${index}`}>{source}</p>)}
                     {check.coverage.reason && (
                       <p>{check.coverage.reason}</p>
                     )}

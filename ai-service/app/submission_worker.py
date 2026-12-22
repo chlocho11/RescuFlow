@@ -25,7 +25,7 @@ class StoreError(Exception):
     """Safe code only: do not expose upstream response bodies or credentials."""
 
 
-def monitoring_evidence(job, warnings):
+def monitoring_evidence(job, snapshot):
     path = ROOT / 'scripts/ai-local-evidence.py'
     spec = importlib.util.spec_from_file_location('submission_monitoring', path)
     adapter = importlib.util.module_from_spec(spec)
@@ -34,9 +34,18 @@ def monitoring_evidence(job, warnings):
     if at.tzinfo is None:
         raise ValueError('aware_report_time_required')
     # Location remains inside this trusted selector and the private DB read.
+    snapshot = snapshot if isinstance(snapshot, dict) else {}
+    fetched = snapshot.get('warnings_fetched_at')
+    try:
+        warning_cache = (snapshot.get('warnings'), datetime.fromisoformat(fetched.replace('Z','+00:00'))) if fetched else None
+        if warning_cache and warning_cache[1].tzinfo is None:
+            warning_cache = None
+    except (ValueError, TypeError, AttributeError):
+        warning_cache = None
     return adapter.build_evidence_bundle({'location':job.get('location') or {},
                                          'description':job['report']['description']},at,ROOT,
-                                         adapter.warning_candidates(warnings,at))
+                                         adapter.warning_candidates(warning_cache,at), published=snapshot,
+                                         warning_cache=warning_cache)
 
 
 def verified_result(result, payload):
@@ -78,7 +87,8 @@ async def process_one(store, analyze, *, evidence_builder=monitoring_evidence):
         if job.get('prompt_version') != PROMPT_VERSION:
             raise AssessmentError('invalid_input')
         try:
-            bundle = evidence_builder(job,await store.warnings())
+            snapshot = await store.monitoring(job) if hasattr(store, 'monitoring') else None
+            bundle = evidence_builder(job,snapshot)
             bundle = EvidenceBundle.model_validate_json(json.dumps(bundle)).model_dump(mode='json')
         except Exception:
             bundle = {'items':[],'limitations':['Monitoring evidence unavailable. Review the original SOS.']}
@@ -137,7 +147,8 @@ class SupabaseSubmissionStore:
     async def rpc(self,name,payload):
         try:
             response = await self.client.post('/rest/v1/rpc/'+name,json=payload)
-            if response.status_code not in (200,204) or len(response.content)>262144:
+            limit = 4_194_304 if name == 'get_sos_submission_monitoring' else 262144
+            if response.status_code not in (200,204) or len(response.content)>limit:
                 raise StoreError('application_command_unavailable')
             if response.status_code==204:
                 return None
@@ -147,6 +158,9 @@ class SupabaseSubmissionStore:
 
     async def claim(self):
         return await self.rpc('claim_saved_sos_ai_job',{})
+
+    async def monitoring(self, job):
+        return await self.rpc('get_sos_submission_monitoring', {'p_job_id':job['id'], 'p_lease_token':job['lease_token']})
 
     async def seal(self,job,bundle):
         return await self.rpc('set_saved_sos_ai_evidence',{'p_job_id':job['id'],

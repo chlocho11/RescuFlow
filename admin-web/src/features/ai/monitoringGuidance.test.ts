@@ -9,5 +9,6 @@ it("requires recorded, usable monitoring rather than a location or missing data"
   expect(hasSupportingMonitoring([{ ...check, coverage: undefined }])).toBe(false);
   expect(hasSupportingMonitoring([{ ...check, status: "insufficient" }])).toBe(false);
   expect(hasSupportingMonitoring([{ ...check, coverage: { ...check.coverage!, valid_until: check.coverage!.checked_at } }])).toBe(false);
+  expect(hasSupportingMonitoring([{ ...check, kind: "rainfall", coverage: { ...check.coverage!, valid_until: check.coverage!.checked_at, reason: "Latest published observation selected at SOS submission; see source time." } }])).toBe(true);
   expect(hasSupportingMonitoring([{ ...check, coverage: { ...check.coverage!, sources: [{ name: "MET", timestamp: "2026-01-01T02:00:00Z" }] } }])).toBe(false);
 });

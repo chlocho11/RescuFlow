@@ -31,7 +31,7 @@ def _number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def monitoring_candidates(repo_root):
+def monitoring_candidates(repo_root, published=None):
     root = Path(repo_root)
     result = {'items': [], 'limitations': []}
     configs = [
@@ -41,7 +41,8 @@ def monitoring_candidates(repo_root):
     for catalogue, saved, kind, value_field, unit, with_state in configs:
         try:
             stations = _load(root / 'user-web/src/components/maps' / catalogue)
-            payload = _load(root / 'user-web/public/data' / saved)
+            payload = (_load(root / 'user-web/public/data' / saved) if published is None
+                       else published.get('water' if kind == 'river_level' else 'rainfall'))
             if not isinstance(stations, list) or payload.get('schemaVersion') != 1 or not isinstance(payload.get('stations'), list):
                 raise ValueError('Invalid local monitoring format')
             def key(row):
@@ -71,10 +72,13 @@ def monitoring_candidates(repo_root):
                     'lat': lat, 'lng': lng, 'value': value, 'unit': unit,
                     'observed_at': row['observedAt'], 'fetched_at': row['retrievedAt'],
                     'scope': station.get('district', ''),
+                    'station_name': station.get('name') or station['historyKey'],
                     'warning_threshold': (row.get('thresholds') or {}).get('warningM'),
+                    'alert_threshold': (row.get('thresholds') or {}).get('alertM'),
+                    'danger_threshold': (row.get('thresholds') or {}).get('dangerM'),
                 })
-        except (OSError, ValueError, TypeError, KeyError):
-            result['limitations'].append(f'Local {kind} observations unavailable or invalid.')
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            result['limitations'].append(f'{"Local" if published is None else "Published"} {kind} observations unavailable or invalid.')
     return result
 
 
@@ -111,7 +115,12 @@ def warning_candidates(cache, at):
     for n, bulletin in enumerate(cache[0]):
         if not isinstance(bulletin, dict) or not all(_time(bulletin.get(k)) for k in ('validFrom','validTo','issuedAt')):
             continue
-        if datetime.fromisoformat(bulletin['validFrom'].replace('Z','+00:00')) > at:
+        issued = datetime.fromisoformat(bulletin['issuedAt'].replace('Z','+00:00'))
+        valid_from = datetime.fromisoformat(bulletin['validFrom'].replace('Z','+00:00'))
+        valid_to = datetime.fromisoformat(bulletin['validTo'].replace('Z','+00:00'))
+        if issued > cache[1] or issued > at or valid_from >= valid_to:
+            continue
+        if valid_from > at:
             continue
         districts = bulletin.get('districts')
         if not isinstance(districts, list):
@@ -124,24 +133,27 @@ def warning_candidates(cache, at):
                                    fetched_at=cache[1].isoformat()))
     return result
 
-def build_evidence_bundle(original, now, repo_root, cache_candidates=None):
+def build_evidence_bundle(original, now, repo_root, cache_candidates=None, published=None, warning_cache=None):
     root = Path(repo_root)
     service = str(root / 'ai-service')
     if service not in sys.path:
         sys.path.insert(0, service)
     from app.evidence import select_evidence
-    candidates = monitoring_candidates(root)
+    candidates = monitoring_candidates(root, published)
     try:
         towns = load_towns(root)
         district = report_district(original, towns)
     except (OSError, ValueError):
         district = None
         towns = {}
-    point = original.get('location', {}).get('point', {})
+    location = original.get('location') or {}
+    point = location.get('point') or {} if location.get('confirmed') is True else {}
+    if not point:
+        district = None
     selected = select_evidence(
         candidates['items'] + list(cache_candidates or []),
         latitude=point.get('lat'), longitude=point.get('lng'), now=now,
-        areas=[district] if district else [],
+        areas=[district] if district else [], use_published=published is not None,
     )
     selected['limitations'] = list(dict.fromkeys([
         *selected.get('limitations', []), *candidates['limitations'],
@@ -149,18 +161,19 @@ def build_evidence_bundle(original, now, repo_root, cache_candidates=None):
         *([] if cache_candidates else ['No local forecast or official warning cache supplied; no new feed retrieval was attempted.']),
     ]))
     selected['checks'] = alignment_checks(original, district, towns, selected['items'],
-                                          candidates['items'] + list(cache_candidates or []), now=now)
+                                          candidates['items'] + list(cache_candidates or []), now=now,
+                                          use_published=published is not None, warning_cache=warning_cache)
     return selected
 
 
-def alignment_checks(original, district, towns, selected, raw, now=None):
+def alignment_checks(original, district, towns, selected, raw, now=None, use_published=False, warning_cache=None):
     from app.evidence import distance_km
     checks = []
 
     def coverage(reason, source_times=(), expiry=None):
         if now is None:
             return None
-        eligible = expiry is not None and expiry > now and bool(source_times)
+        eligible = expiry is not None and (expiry > now or (use_published and expiry == now)) and bool(source_times)
         return dict(usable=eligible, checked_at=now.isoformat(),
                     valid_until=(expiry if expiry is not None else now).isoformat(),
                     reason=reason, sources=[dict(name=name, timestamp=stamp)
@@ -185,6 +198,8 @@ def alignment_checks(original, district, towns, selected, raw, now=None):
         else:
             expires = min(expires, parsed[0] + timedelta(minutes=30))
         times = [(f"{item['source']} · {label.lower()}", stamp) for label, stamp in stamps]
+        if use_published and item['kind'] != 'warning':
+            return coverage('Latest published observation selected at SOS submission; see source time.', times, now)
         return coverage('Applicable source data is available within its freshness window.'
                         if expires > now else 'The source data is stale or expired.', times, expires)
 
@@ -222,7 +237,7 @@ def alignment_checks(original, district, towns, selected, raw, now=None):
             for item in selected:
                 if item['kind'] != kind:
                     continue
-                if item.get('historical'):
+                if item.get('historical') and not use_published:
                     unavailable_coverage = unavailable_coverage or reading_coverage(item)
                     continue
                 value = item['value']
@@ -240,17 +255,41 @@ def alignment_checks(original, district, towns, selected, raw, now=None):
                     continue
                 distance = distance_km(point['lat'], point['lng'], candidate['lat'], candidate['lng'])
                 threshold = candidate.get('warning_threshold')
-                support = value > 0 if kind == 'rainfall' else _number(threshold) and value >= threshold
+                danger = candidate.get('danger_threshold')
+                alert = candidate.get('alert_threshold')
+                if use_published and kind == 'river_level' and not (
+                    all(_number(x) for x in (alert, threshold, danger)) and alert < threshold < danger
+                ):
+                    threshold = danger = None
+                support = (value >= 11 if use_published else value > 0) if kind == 'rainfall' else _number(threshold) and value >= threshold
                 detail = f"{value:g} {item['unit']} measured nearby"
                 if kind == 'river_level':
                     detail += f" · {'at or above' if support else 'below'} station warning level {threshold:g} m" if _number(threshold) else ' · warning level unavailable'
+                    if use_published and _number(danger) and value >= danger:
+                        detail += ' · danger threshold reached'
                 if kind == 'rainfall' and support:
-                    detail += ' · supports nearby rainfall only'
-                findings.append((support, detail, f"{item['source']} · {item['id']} · {distance:.1f} km · {item['observed_at']}",
+                    detail += ' · danger threshold reached' if use_published and value > 30 else ' · supports nearby rainfall only'
+                findings.append((support, detail, f"{item['source']} · {candidate.get('station_name', item['id'])} · {distance:.1f} km · {item['observed_at']}",
                                  reading_coverage(item)))
         if findings:
             support, detail, source, data_coverage = next((f for f in findings if f[0]), findings[0])
             add(output, 'supporting' if support else 'insufficient', detail, [source], data_coverage)
+        elif (kind == 'warning' and confirmed and district and now is not None and warning_cache
+              and isinstance(warning_cache[0], list) and warning_cache[1] is not None
+              and timedelta(0) <= now - warning_cache[1] < timedelta(minutes=30)
+              and all(isinstance(entry, dict) and isinstance(entry.get('title'), str)
+                      and re.search(r'\b(?:heavy rain|continuous rain|flood|thunderstorms?)\b', entry['title'], re.I)
+                      and isinstance(entry.get('districts'), list) and len(entry['districts']) > 0
+                      and all(isinstance(area, str) for area in entry['districts'])
+                      and all(_time(entry.get(key)) for key in ('validFrom', 'validTo', 'issuedAt'))
+                      and datetime.fromisoformat(entry['validFrom'].replace('Z','+00:00')) < datetime.fromisoformat(entry['validTo'].replace('Z','+00:00'))
+                      and datetime.fromisoformat(entry['issuedAt'].replace('Z','+00:00')) <= warning_cache[1]
+                      for entry in warning_cache[0])):
+            fetched = warning_cache[1]
+            add(output, 'insufficient', f'No active official warning matched {district} at SOS submission.',
+                ['MET Malaysia warning cache'],
+                coverage('Official warning cache checked at submission.',
+                         [('MET Malaysia · fetched', fetched.isoformat())], fetched + timedelta(minutes=30)))
         else:
             add(output, 'insufficient', 'No applicable report-time evidence available.',
                 data_coverage=unavailable_coverage)

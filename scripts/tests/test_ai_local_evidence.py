@@ -87,7 +87,7 @@ class CachedEvidenceTests(unittest.TestCase):
     def test_normalized_bundle_uses_real_selector_and_retains_historical_limits(self):
         self.fixture()
         result = self.module.build_evidence_bundle(
-            {'location': {'point': {'lat': 3.04, 'lng': 101.45}, 'address': 'TEST ONLY unknown town'}},
+            {'location': {'confirmed': True, 'point': {'lat': 3.04, 'lng': 101.45}, 'address': 'TEST ONLY unknown town'}},
             datetime(2026, 11, 24, 0, tzinfo=timezone.utc), self.root)
         self.assertEqual(len(result['items']), 1)
         self.assertTrue(result['items'][0]['historical'])

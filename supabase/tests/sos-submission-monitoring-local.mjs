@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '../../.notification-test-runtime/node_modules/@electric-sql/pglite/dist/index.js';
+
+const db = new PGlite();
+const sos = '00000000-0000-4000-8000-000000000001';
+const job = '00000000-0000-4000-8000-000000000002';
+const lease = '00000000-0000-4000-8000-000000000003';
+try {
+  await db.exec(`create role anon; create role authenticated; create role service_role;
+    create table public.citizen_sos_requests(sos_id uuid primary key, received_at timestamptz not null);
+    create table public.monitoring_published_snapshots(source_type text primary key,snapshot_revision bigint,snapshot_data jsonb,published_at timestamptz);
+    create table public.weather_forecasts(district_id text primary key,selangor_warning_data jsonb,warnings_fetched_at timestamptz);
+    create table public.sos_ai_jobs(job_id uuid primary key,sos_id uuid,lease_token uuid,job_origin text,job_status text,lease_expires_at timestamptz);
+    insert into public.monitoring_published_snapshots values ('water',1,'{"value":1}','2026-01-01T00:00:00Z'),('rainfall',1,'{"value":2}','2026-01-01T00:00:00Z');
+    insert into public.weather_forecasts values ('Ds057','[{"title":"TEST"}]','2026-01-01T00:00:00Z');`);
+  await db.exec(await readFile(new URL('../migrations/202612210004_sos_submission_monitoring.sql', import.meta.url),'utf8'));
+  await db.exec(`insert into public.citizen_sos_requests values ('${sos}','2026-01-01T01:00:00Z');
+    insert into public.citizen_sos_requests values ('00000000-0000-4000-8000-000000000004','2026-01-01T01:00:00Z');
+    insert into public.sos_ai_jobs values ('${job}','${sos}','${lease}','submission','processing',clock_timestamp()+interval '1 hour');
+    update public.monitoring_published_snapshots set snapshot_revision=2,snapshot_data='{"value":99}';
+    update public.weather_forecasts set selangor_warning_data='[]';`);
+  const read = async () => (await db.query('select public.get_sos_submission_monitoring($1,$2) as data',[job,lease])).rows[0].data;
+  await db.exec('set role service_role');
+  const saved = await read();
+  assert.equal(saved.water.value,1);
+  assert.equal(saved.rainfall.value,2);
+  assert.equal(saved.warnings[0].title,'TEST');
+  await assert.rejects(() => db.query('select * from public.sos_submission_monitoring'),{code:'42501'});
+  await assert.rejects(() => db.query('select public.get_sos_submission_monitoring($1,$2)',[job,sos]),{code:'42501'});
+  await db.exec('reset role');
+  await db.exec(`update public.sos_ai_jobs set lease_expires_at=clock_timestamp()-interval '1 second' where job_id='${job}'; set role service_role`);
+  await assert.rejects(read,{code:'42501'});
+  await db.exec('reset role');
+  assert.equal((await db.query('select count(*)::int as count from public.sos_monitoring_versions')).rows[0].count, 2);
+  await db.exec(`drop table public.weather_forecasts;
+    insert into public.citizen_sos_requests values ('00000000-0000-4000-8000-000000000005','2026-01-01T01:00:00Z');`);
+  assert.equal((await db.query("select count(*)::int as count from public.citizen_sos_requests where sos_id='00000000-0000-4000-8000-000000000005'")).rows[0].count, 1);
+  assert.equal((await db.query("select count(*)::int as count from public.sos_submission_monitoring where sos_id='00000000-0000-4000-8000-000000000005'")).rows[0].count, 1);
+  await db.exec('set role authenticated');
+  await assert.rejects(read,{code:'42501'});
+  console.log('Submission snapshots, lease authorization and private access passed.');
+} finally { await db.close(); }

@@ -46,6 +46,23 @@ def extractor():
         {'field':'extra_help','value':'One cannot walk','excerpts':['One cannot walk']}]})
 
 
+def test_submission_worker_seals_captured_published_evidence():
+    from tests.test_submission_monitoring import JOB, SNAPSHOT
+    store, payloads = Store(), []
+    store.job['received_at'] = JOB['received_at']
+    store.job['location'] = deepcopy(JOB['location'])
+    async def monitoring(job):
+        return deepcopy(SNAPSHOT)
+    store.monitoring = monitoring
+    async def analyze(payload):
+        payloads.append(deepcopy(payload))
+        return await assess_saved_message(payload, extractor())
+    assert asyncio.run(process_one(store, analyze)) == {'state':'succeeded'}
+    checks = {check['kind']: check for check in payloads[0]['evidence_bundle']['checks']}
+    assert all(checks[kind]['status'] == 'supporting' for kind in ('rainfall','water_level','warning'))
+    assert store.sealed[0] == payloads[0]['evidence_bundle']
+
+
 def test_normal_saved_message_processed_once_without_private_sidecars():
     store, provider, payloads = Store(), extractor(), []
     async def analyze(payload):

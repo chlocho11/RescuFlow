@@ -10,15 +10,15 @@ def distance_km(lat1, lng1, lat2, lng2):
     return 6371.0088 * 2 * math.asin(min(1,math.sqrt(a)))
 
 
-def select_evidence(candidates, latitude, longitude, now, areas=None):
+def select_evidence(candidates, latitude, longitude, now, areas=None, use_published=False):
     areas = {area.strip().casefold() for area in (areas or [])}
     groups = {kind:[] for kind in ("river_level","rainfall","forecast","warning")}
     limitations = []
     for raw in candidates:
         try:
-            item = EvidenceItem.model_validate_json(__import__("json").dumps({k:v for k,v in raw.items() if k not in ("lat","lng","warning_threshold")}))
+            item = EvidenceItem.model_validate_json(__import__("json").dumps({k:v for k,v in raw.items() if k not in ("lat","lng","warning_threshold","alert_threshold","danger_threshold","station_name")}))
             age = now-item.fetched_at
-            if age < -timedelta(minutes=2):
+            if age < (timedelta(0) if use_published else -timedelta(minutes=2)):
                 continue
             distance = 0
             if item.kind in ("river_level","rainfall"):
@@ -27,7 +27,7 @@ def select_evidence(candidates, latitude, longitude, now, areas=None):
                 if not (-90 <= raw["lat"] <=90 and -180 <= raw["lng"] <=180):
                     continue
                 distance = distance_km(latitude,longitude,raw["lat"],raw["lng"])
-                if distance > 30 or item.observed_at is None or item.observed_at > now+timedelta(minutes=2):
+                if distance > 30 or item.observed_at is None or item.observed_at > now + (timedelta(0) if use_published else timedelta(minutes=2)):
                     continue
                 item.historical = now-item.observed_at >= timedelta(minutes=30)
             else:
@@ -49,9 +49,9 @@ def select_evidence(candidates, latitude, longitude, now, areas=None):
                 continue
             seen.add(item.id)
             selected.append(item.model_dump(mode="json"))
-    if any(x["historical"] for x in selected):
+    if any(x["historical"] for x in selected) and not use_published:
         limitations.append("Some readings are historical (30 minutes or older); they do not establish current conditions.")
-    if not any(not x["historical"] for x in selected):
+    if not selected or (not use_published and not any(not x["historical"] for x in selected)):
         limitations.append("No current applicable monitoring evidence is available; conditions are unknown.")
     if latitude is None or longitude is None:
         limitations.append("Confirmed rescue coordinates are missing; nearby station selection is unavailable.")
