@@ -843,3 +843,6 @@ progress stages. Closed-tab browser push remains unverified.
 - The Admin review now explains rainfall, water level and official warnings separately, distinguishes missing data from no warning, and recommends manual review when evidence does not confirm the report. A development-only local preview uses isolated example data and creates no SOS record.
 - Six focused UI checks passed; Admin build passed. No hosted changes, provider calls or live rescue records were created.
 
+### AI worker recheck — 22 December 2026
+- One labelled multilingual test SOS `fbf55ae3-2c09-474b-ad73-433f2cb55288` succeeded on the live worker in one attempt. It produced a cleaned message, four evidence checks and `review_promptly`; the authorized Admin assessment command returned the result. One provider call cost USD 0.000972 before tax. The test SOS remains under review. No signed-in browser or physical-device test was performed.
+
