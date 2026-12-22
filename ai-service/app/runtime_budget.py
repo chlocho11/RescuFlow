@@ -19,6 +19,19 @@ MODEL = 'gpt-5.4-mini-2026-03-17'
 REQUEST_RESERVE = Decimal('0.03')
 
 
+def valid_review_payload(payload):
+    if not isinstance(payload, dict) or not isinstance(payload.get('message'), str) or not payload['message'].strip():
+        return False
+    if set(payload) == {'message'}:
+        return True
+    if set(payload) != {'message', 'monitoring'} or not isinstance(payload['monitoring'], list) or len(payload['monitoring']) != 3:
+        return False
+    kinds = ('warning', 'rainfall', 'water_level')
+    return all(isinstance(item, dict) and set(item) == {'kind', 'result'} and item['kind'] == kind
+               and item['result'] in ('warning', 'danger', 'not_confirmed', 'unavailable')
+               for item, kind in zip(payload['monitoring'], kinds))
+
+
 class BudgetError(ValueError):
     """Static safe operational code; never include upstream data."""
 
@@ -158,8 +171,7 @@ class BudgetTransport(httpx.AsyncBaseTransport):
                     or data.get('model')!=MODEL or data.get('max_output_tokens')!=5000
                     or data.get('store') is not False or data.get('tools')
                     or data.get('service_tier','default')!='default'
-                    or set(payload)!={'message'} or not isinstance(payload['message'],str)
-                    or not payload['message'].strip() or len(raw)+1024>6000
+                    or not valid_review_payload(payload) or len(raw)+1024>6000
                     or cost(len(raw)+1024,5000)>REQUEST_RESERVE):
                 raise ValueError()
             reservation=self.ledger.reserve()

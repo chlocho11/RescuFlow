@@ -6,8 +6,8 @@ import json
 import httpx
 import pytest
 
-from app.runtime_budget import BudgetPolicy, BudgetLedger, BudgetedProvider, BudgetError, BudgetTransport
-from app.message_extraction import MessageExtraction, INSTRUCTIONS
+from app.runtime_budget import BudgetPolicy, BudgetLedger, BudgetedProvider, BudgetError, BudgetTransport, valid_review_payload
+from app.message_extraction import MessageExtraction, INSTRUCTIONS, REVIEW_INSTRUCTIONS
 
 
 def policy(**overrides):
@@ -79,13 +79,44 @@ def test_transport_blocks_extra_fields_and_oversize_without_reserving(tmp_path):
         with BudgetLedger(tmp_path/'budget.json',policy(),initialize=True) as ledger:
             transport=BudgetTransport(ledger,httpx.MockTransport(lambda r:pytest.fail('No paid request')))
             async with httpx.AsyncClient(transport=transport) as client:
-                for payload in [{'message':'help','phone':'PRIVATE'}, {'message':'求救'*4000}]:
+                for payload in [{'message':'help','phone':'PRIVATE'}, {'message':'求救'*4000},
+                                {'message':'help','monitoring':[{'kind':'warning','result':'warning','location':'PRIVATE'}]},
+                                {'message':'help','monitoring':[{'kind':'warning','result':'warning'}]*3}]:
                     with pytest.raises(Exception):
                         await client.post('https://api.openai.com/v1/responses',json={
                             'model':BudgetedProvider.model,'input':json.dumps(payload),
                             'max_output_tokens':5000,'store':False})
             assert ledger.status()['attempts']==0
     asyncio.run(run())
+
+
+def test_review_sdk_request_passes_budget_guard_once(tmp_path):
+    calls=[]
+    def upstream(request):
+        calls.append(request)
+        return httpx.Response(503,json={'error':{'message':'controlled unavailable'}})
+    async def run():
+        with BudgetLedger(tmp_path/'budget.json',policy(AI_BUDGET_USD='0.03'),initialize=True) as ledger:
+            provider=BudgetedProvider('TEST-KEY',ledger,httpx.MockTransport(upstream))
+            try:
+                payload={'message':'TEST ONLY trapped by floodwater','monitoring':[
+                    {'kind':'warning','result':'not_confirmed'}, {'kind':'rainfall','result':'warning'},
+                    {'kind':'water_level','result':'danger'}]}
+                with pytest.raises(Exception):
+                    await provider.generate(payload,MessageExtraction,REVIEW_INSTRUCTIONS)
+                assert ledger.status()['attempts']==1
+            finally: await provider.close()
+    asyncio.run(run())
+    assert len(calls)==1
+
+
+def test_review_payload_excludes_private_or_unrecognized_fields():
+    checks=[{'kind':'warning','result':'warning'}, {'kind':'rainfall','result':'danger'},
+            {'kind':'water_level','result':'unavailable'}]
+    assert valid_review_payload({'message':'help','monitoring':checks})
+    assert not valid_review_payload({'message':'help','monitoring':[checks[0] | {'station':'PRIVATE'},*checks[1:]]})
+    assert not valid_review_payload({'message':'help','monitoring':[checks[0],checks[1] | {'result':'approve'},checks[2]]})
+    assert not valid_review_payload({'message':'help','monitoring':[checks[1],checks[0],checks[2]]})
 
 
 def test_transport_counts_lost_reply_and_never_retries(tmp_path):
