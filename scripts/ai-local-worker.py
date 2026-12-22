@@ -71,12 +71,13 @@ def normalized_request(payload):
     return AssessmentRequest.model_validate_json(json.dumps(payload)).model_dump(mode="json")
 
 
-def input_hash(payload):
+def input_hash(payload, include_checks=False):
     from app.assessment import canonical_hash, redact
     normalized = normalized_request(payload)
     minimized = {"report": normalized["report"], "evidence_bundle": normalized["evidence_bundle"]}
     minimized["report"]["description"] = redact(minimized["report"]["description"])
-    minimized['evidence_bundle'].pop('checks', None)
+    if not include_checks:
+        minimized['evidence_bundle'].pop('checks', None)
     return canonical_hash(minimized)
 
 
@@ -91,7 +92,7 @@ def validate_result(result, payload):
     provenance = result["provenance"]
     if not isinstance(provenance, dict) or provenance.get("provider") != "openai" or provenance.get("schema_version") != "1" or provenance.get("prompt_version") != PROMPT_VERSION:
         raise ValueError("invalid_output")
-    if provenance.get("input_hash") != input_hash(payload) or result["evidence_bundle"] != request.evidence_bundle.model_dump(mode="json"):
+    if provenance.get("input_hash") != input_hash(payload, provenance.get("extraction_contract") == "message-evidence-v2") or result["evidence_bundle"] != request.evidence_bundle.model_dump(mode="json"):
         raise ValueError("invalid_output")
     if not isinstance(provenance.get("model"), str) or not 1 <= len(provenance["model"]) <= 160:
         raise ValueError("invalid_output")

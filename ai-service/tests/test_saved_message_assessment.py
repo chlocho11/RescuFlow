@@ -31,15 +31,16 @@ def fixture(case_id="FIRST-01"):
 
 
 @pytest.mark.parametrize("case_id", ["FIRST-01", "FIRST-02", "FIRST-03", "FIRST-04"])
-def test_saved_adapter_only_sends_message_and_is_accepted_by_worker(case_id):
+def test_saved_adapter_sends_minimal_monitoring_and_is_accepted_by_worker(case_id):
     request, model = fixture(case_id)
     provider = FixtureProvider(model)
     result = asyncio.run(assess_saved_message(request, provider))
-    assert provider.payloads == [{"message": request["report"]["description"]}]
+    assert provider.payloads[0]["message"] == request["report"]["description"]
+    assert all(item["result"] == "unavailable" for item in provider.payloads[0]["monitoring"])
     assert result["assessment"]["summary"] == model["summary"]
     assert result["assessment"]["context_assessment"] == []
     provenance = result["provenance"]
-    assert provenance["extraction_contract"] == "message-extraction-v1"
+    assert provenance["extraction_contract"] == "message-evidence-v2"
     assert provenance["prompt_version"] == "sos-v2"
     assert provenance["provider_input_hash"] == canonical_hash(provider.payloads[0])
     if case_id == "FIRST-02":
@@ -55,7 +56,7 @@ def test_saved_adapter_only_sends_message_and_is_accepted_by_worker(case_id):
     assert worker.validate_result(result, request) == result
 
 
-def test_monitoring_snapshot_is_preserved_but_not_sent_to_model():
+def test_monitoring_snapshot_is_preserved_and_unverified_checks_are_not_sent_as_support():
     request, model = fixture()
     request["evidence_bundle"] = {
         "items": [{"id": "rain-1", "kind": "rainfall", "source": "TEST gauge",
@@ -64,10 +65,37 @@ def test_monitoring_snapshot_is_preserved_but_not_sent_to_model():
         "limitations": ["Synthetic station snapshot."]}
     provider = FixtureProvider(model)
     result = asyncio.run(assess_saved_message(request, provider))
-    assert provider.payloads == [{"message": request["report"]["description"]}]
+    assert provider.payloads[0]["message"] == request["report"]["description"]
+    assert all(item["result"] == "unavailable" for item in provider.payloads[0]["monitoring"])
     assert result["evidence_bundle"]["checks"] == request["evidence_bundle"]["checks"]
     assert result["provenance"]["evidence_ids"] == ["rain-1"]
     assert "Synthetic station snapshot." in result["assessment"]["limitations"]
+
+
+def test_model_gets_only_classified_monitoring_and_returns_a_constrained_action():
+    request, model = fixture()
+    model['suggested_admin_action'] = 'contact_citizen'
+    request['evidence_bundle'] = {
+        'items': [{'id':'rain-1','kind':'rainfall','source':'PRIVATE STATION NAME',
+                   'fetched_at':'2026-11-30T00:00:00Z','value':12.0}],
+        'checks': [{'kind':'rainfall','status':'supporting','detail':'PRIVATE STATION DETAIL','sources':[],
+                    'coverage': {'usable':True,'checked_at':'2026-11-30T00:00:00Z',
+                      'valid_until':'2026-11-30T00:00:00Z','reason':'TEST',
+                      'sources':[{'name':'PRIVATE STATION NAME','timestamp':'2026-11-29T00:00:00Z'}]}}],
+        'limitations': []}
+    provider = FixtureProvider(model)
+    result = asyncio.run(assess_saved_message(request, provider))
+    assert result['assessment']['review_action'] == 'contact_citizen'
+    assert provider.payloads[0]['monitoring'][1] == {'kind':'rainfall','result':'warning'}
+    assert 'PRIVATE STATION' not in str(provider.payloads[0])
+    assert len(provider.payloads) == 1
+    request['evidence_bundle']['checks'][0]['detail'] = 'danger threshold reached'
+    danger_provider = FixtureProvider(model)
+    asyncio.run(assess_saved_message(request, danger_provider))
+    assert danger_provider.payloads[0]['monitoring'][1]['result'] == 'danger'
+    model['suggested_admin_action'] = 'approve'
+    with pytest.raises(AssessmentError):
+        asyncio.run(assess_saved_message(request, FixtureProvider(model)))
 
 
 @pytest.mark.parametrize(("selection", "fields"), [("Knee to waist", []), ("Above waist", ["water_level"]),

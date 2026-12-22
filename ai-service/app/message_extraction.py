@@ -21,6 +21,7 @@ class MessageFact(StrictModel):
 class MessageExtraction(StrictModel):
     summary: Annotated[str, Field(min_length=1, max_length=6000)]
     reported_facts: Annotated[list[MessageFact], Field(max_length=20)]
+    suggested_admin_action: Literal["review_details", "contact_citizen", "review_promptly"] | None = None
 
 
 INSTRUCTIONS = """Translate the Citizen's SOS message into clear natural English in summary.
@@ -40,7 +41,34 @@ Keep who reported a circumstance and whether the Citizen can confirm it in each 
 Use situation for reported water movement or injury status. Reserve water_level for
 depth and emergency for the requested rescue need, preserving any uncertainty.
 For example, "air sampai buku lali" supports "ankle-deep" with excerpt "air sampai buku lali".
-Omit unstated fields. Return only the summary and reported facts."""
+Omit unstated fields. Return the requested fields."""
+
+REVIEW_INSTRUCTIONS = INSTRUCTIONS + """
+The monitoring list contains rule-based results, not proof the report is true or false.
+Use the message and those results to select suggested_admin_action: review_details,
+contact_citizen, or review_promptly. Missing or non-supporting monitoring never means
+the report is false or that conditions are safe. The Admin makes the decision.
+Do not put monitoring claims in the message summary or reported facts.
+"""
+
+
+def extraction_payload(description, checks=None):
+    payload = {"message": redact(description)}
+    if checks is None:
+        return payload
+    projected = []
+    for kind in ("warning", "rainfall", "water_level"):
+        check = next((item for item in checks if item.kind == kind), None)
+        coverage = check.coverage if check else None
+        usable = bool(coverage and coverage.usable and coverage.sources
+                      and coverage.valid_until >= coverage.checked_at
+                      and all(source.timestamp <= coverage.checked_at for source in coverage.sources))
+        result = "unavailable"
+        if usable:
+            result = ("danger" if "danger threshold reached" in check.detail.lower() else "warning") if check.status == "supporting" else "not_confirmed"
+        projected.append({"kind": kind, "result": result})
+    payload["monitoring"] = projected
+    return payload
 
 
 def normalize_group_fact(fact, message):
@@ -125,14 +153,14 @@ def split_included_group(fact, message):
     return [fact.model_copy(update={'value':total,'excerpts':group_quotes}),child]
 
 
-async def assess_message(description, provider):
+async def assess_message(description, provider, checks=None):
     started = time.monotonic()
     if not isinstance(description, str) or not description.strip() or len(description) > 6000:
         raise AssessmentError("invalid_input")
     if provider is None:
         raise AssessmentError("provider_unavailable")
     message = redact(description)
-    payload = {"message": message}
+    payload = extraction_payload(message, checks)
     # The previous validator also checks numeric grounding, panic-language echoes,
     # operational claims and verbatim excerpts. Give it only the same message.
     source = AssessmentRequest.model_validate({
@@ -142,7 +170,7 @@ async def assess_message(description, provider):
         "evidence_bundle": {"items": [], "limitations": ["No current monitoring evidence."]},
     })
     try:
-        raw, usage = await asyncio.wait_for(provider.generate(payload, MessageExtraction, INSTRUCTIONS), timeout=45)
+        raw, usage = await asyncio.wait_for(provider.generate(payload, MessageExtraction, REVIEW_INSTRUCTIONS if checks is not None else INSTRUCTIONS), timeout=45)
         result = MessageExtraction.model_validate(raw)
         causal = r"\b(?:because|due to|caused by|therefore|as a result|sebab|kerana|oleh itu)\b"
         prose = " ".join([result.summary, *(fact.value for fact in result.reported_facts)])
@@ -170,6 +198,7 @@ async def assess_message(description, provider):
             "summary": result.summary, "reported_facts": facts, "conflicts": [], "unknowns": [],
             "resource_recommendations": [], "context_assessment": [], "clarification_questions": [],
             "limitations": source.evidence_bundle.limitations,
+            "review_action": result.suggested_admin_action if checks is not None else None,
         }, source)
     except (TimeoutError, asyncio.TimeoutError):
         raise AssessmentError("provider_timeout") from None
@@ -182,6 +211,6 @@ async def assess_message(description, provider):
         raise AssessmentError("provider_error") from None
     return {"assessment": checked.model_dump(), "evidence_bundle": source.evidence_bundle.model_dump(),
             "provenance": {"provider": "openai", "model": provider.model, "schema_version": "1",
-                           "prompt_version": "message-extraction-v1", "input_hash": canonical_hash(payload),
+                           "prompt_version": "message-evidence-v2" if checks is not None else "message-extraction-v1", "input_hash": canonical_hash(payload),
                            "evidence_ids": [], "generated_at": datetime.now(timezone.utc).isoformat(),
                            "duration_ms": int((time.monotonic()-started)*1000), "token_usage": usage}}

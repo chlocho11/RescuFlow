@@ -1,6 +1,7 @@
 // UI component for Assessment Panel.
 import { AssessmentFallback } from "./AssessmentFallback";
 import { EvidenceReview } from "./EvidenceReview";
+import { AiAssistedReview } from "./AiAssistedReview";
 import { hasSupportingMonitoring } from "./monitoringGuidance";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { loadAssessment, reviewResources } from "./assessmentData";
@@ -105,7 +106,7 @@ function AssessmentContent({
   const evidenceCallback = useRef(onEvidence);
   evidenceCallback.current = onEvidence;
   useEffect(() => {
-    const checks = data?.state === "succeeded" ? data.evidence_bundle.checks : [];
+    const checks = data?.state === "succeeded" ? data.evidence_bundle.checks : data?.evidence_checks ?? [];
     evidenceCallback.current?.(reference, hasSupportingMonitoring(checks));
   }, [data, reference]);
   useEffect(() => {
@@ -222,6 +223,7 @@ function AssessmentContent({
     }
   }
   const ready = data?.state === "succeeded" ? data : undefined;
+  const checks = ready?.evidence_bundle.checks ?? (data && data.state !== "succeeded" ? data.evidence_checks : undefined) ?? [];
   const conciseReview = reviewLayout && !!report;
   const unavailableMessage =
     data?.state === "queued"
@@ -264,6 +266,7 @@ function AssessmentContent({
           </section>
         ))}
       {conciseReview && <PrioritySummary level={priority?.level} />}
+      {conciseReview && <AiAssistedReview checks={checks} action={ready?.assessment.review_action} aiState={ready ? "ready" : !data || data.state === "queued" || data.state === "processing" ? "pending" : "unavailable"} />}
       {!conciseReview && showPriority && (
         <PriorityComparison reported={report?.reportedUrgency} {...priority} />
       )}
@@ -271,10 +274,10 @@ function AssessmentContent({
         <CaseDetails report={report} assessment={ready?.assessment} />
       )}
       <EvidenceReview
-          checks={ready?.evidence_bundle.checks}
+          checks={checks}
           simpleReview={conciseReview}
           availability={
-            ready
+            ready || checks.length > 0
               ? undefined
               : !data || data.state === "queued" || data.state === "processing"
                 ? "pending"

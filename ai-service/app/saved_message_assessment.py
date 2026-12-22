@@ -46,7 +46,7 @@ async def assess_saved_message(data, provider):
         request = AssessmentRequest.model_validate_json(json.dumps(data))
     except (ValidationError, ValueError, TypeError):
         raise AssessmentError("invalid_input") from None
-    result = await assess_message(request.report.description, provider)
+    result = await assess_message(request.report.description, provider, request.evidence_bundle.checks)
     assessment = result["assessment"]
     assessment["reported_facts"].extend(supported_urgency_facts(request.report.description))
     assessment["resource_recommendations"] = preparation_suggestions(
@@ -54,7 +54,7 @@ async def assess_saved_message(data, provider):
     compare_selections(assessment, request.report)
     assessment["limitations"] = list(request.evidence_bundle.limitations)
     if request.evidence_bundle.items:
-        assessment["limitations"].append("Monitoring evidence is retained for Admin review. The model processes only the SOS message.")
+        assessment["limitations"].append("Monitoring context does not verify the report or conditions inside the home.")
     elif not assessment["limitations"]:
         assessment["limitations"] = ["No current monitoring evidence."]
     request.report.description = redact(request.report.description)
@@ -65,7 +65,6 @@ async def assess_saved_message(data, provider):
         raise AssessmentError("invalid_output") from None
 
     minimized = request.model_dump(mode="json", exclude={"request_reference", "input_version", "schema_version"})
-    minimized["evidence_bundle"].pop("checks", None)
     provenance = result["provenance"]
     provenance.update(provider_input_hash=provenance["input_hash"],
                       extraction_contract=provenance["prompt_version"],

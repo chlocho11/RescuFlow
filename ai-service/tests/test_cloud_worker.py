@@ -155,4 +155,4 @@ def test_actual_private_http_analysis_and_persistence_with_controlled_provider()
         provider_factory=lambda *args:provider)
     assert asyncio.run(run())=={'state':'succeeded'}
     assert len(store.finished)==len(provider.payloads)==1 and provider.closed
-    assert set(provider.payloads[0])=={'message'}
+    assert set(provider.payloads[0])=={'message','monitoring'}

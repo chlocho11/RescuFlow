@@ -127,3 +127,11 @@ class Assessment(StrictModel):
     context_assessment: Annotated[list[ContextAssessment], Field(max_length=20)]
     resource_recommendations: Annotated[list[ResourceRecommendation], Field(max_length=12)]
     limitations: Texts
+    review_action: Literal["review_details", "contact_citizen", "review_promptly"] | None = None
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_review(self, handler):
+        data = handler(self)
+        if self.review_action is None:
+            data.pop("review_action", None)
+        return data

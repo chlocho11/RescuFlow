@@ -11,3 +11,17 @@ it("shows only the submission assessment without source tabs", async () => {
   expect(screen.queryByRole("button", { name: "Saved monitoring" })).toBeNull();
   expect(screen.queryByRole("button", { name: "At SOS submission" })).toBeNull();
 });
+
+it("keeps saved monitoring visible with rule-based guidance when AI fails", async () => {
+  const failed = parseAssessment({ state: "failed", error_code: "provider_unavailable", evidence_bundle: { checks: [{
+    kind: "rainfall", status: "supporting", detail: "12 mm/hour nearby", sources: [],
+    coverage: { usable: true, checked_at: "2026-12-01T00:00:00Z", valid_until: "2026-12-01T00:00:00Z",
+      reason: "Latest published observation selected at SOS submission; see source time.",
+      sources: [{ name: "TEST gauge", timestamp: "2026-11-30T00:00:00Z" }] },
+  }] } });
+  render(<AssessmentPanel reference="TEST-fallback" source={async () => failed} report={captured.original} reviewLayout />);
+  expect(await screen.findByText("AI analysis unavailable. Showing rule-based guidance.")).toBeVisible();
+  expect(screen.getByText("Rainfall recorded")).toBeVisible();
+  expect(screen.getByText(/may support the report but cannot confirm it/)).toBeVisible();
+  expect(screen.queryByText("AI-suggested action")).toBeNull();
+});

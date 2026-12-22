@@ -63,7 +63,8 @@ def test_saved_form_count_stays_separate_from_house_identifier_and_qualitative_d
     }
     provider = FixtureProvider(address_cleanup())
     card = asyncio.run(assess_saved_message(request, provider))['assessment']
-    assert provider.payloads == [{'message': request['report']['description']}]
+    assert provider.payloads[0]['message'] == request['report']['description']
+    assert all(item['result'] == 'unavailable' for item in provider.payloads[0]['monitoring'])
     assert not any(fact['field'] == 'people' for fact in card['reported_facts'])
     assert [fact['value'] for fact in card['reported_facts'] if fact['field'] == 'water_level'] == ['not high']
     assert card['conflicts'] == []

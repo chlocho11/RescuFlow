@@ -185,6 +185,7 @@ function completed(row: Record<string, unknown>) {
     provenance = object(row.provenance),
     usage = object(provenance.token_usage),
     bundle = object(row.evidence_bundle);
+  const reviewAction: "review_details" | "contact_citizen" | "review_promptly" | undefined = ai.review_action === "review_details" || ai.review_action === "contact_citizen" || ai.review_action === "review_promptly" ? ai.review_action : undefined;
   const result = {
     assessment_id: text(row.assessment_id, 100),
     input_version: count(row.input_version),
@@ -217,6 +218,7 @@ function completed(row: Record<string, unknown>) {
       }),
       resource_recommendations: list(ai.resource_recommendations, resource),
       limitations: texts(ai.limitations),
+      ...(reviewAction ? { review_action: reviewAction as "review_details" | "contact_citizen" | "review_promptly" } : {}),
     },
     provenance: {
       extraction_contract:
@@ -272,6 +274,7 @@ export type Assessment =
   | {
       state: "queued" | "processing" | "failed" | "unavailable";
       error_code?: string;
+      evidence_checks?: import("./EvidenceReview").EvidenceCheck[];
     }
   | ({ state: "succeeded" } & ReturnType<typeof completed>);
 // Handles parse Assessment for this feature.
@@ -279,8 +282,10 @@ export function parseAssessment(value: unknown): Assessment {
   const row = object(value);
   if (row.state === "succeeded")
     return { state: "succeeded", ...completed(row) };
+  const checks = row.evidence_bundle && typeof row.evidence_bundle === "object" && !Array.isArray(row.evidence_bundle)
+    ? parseEvidenceChecks((row.evidence_bundle as Record<string, unknown>).checks) : [];
   if (row.state === "queued" || row.state === "processing")
-    return { state: row.state };
+    return { state: row.state, ...(checks.length ? { evidence_checks: checks } : {}) };
   if (row.state === "failed" || row.state === "unavailable") {
     const allowed = [
       "invalid_input",
@@ -295,6 +300,7 @@ export function parseAssessment(value: unknown): Assessment {
     ];
     return {
       state: row.state,
+      ...(checks.length ? { evidence_checks: checks } : {}),
       ...(typeof row.error_code === "string" && allowed.includes(row.error_code)
         ? { error_code: row.error_code }
         : {}),

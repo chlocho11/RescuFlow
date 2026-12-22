@@ -15,6 +15,7 @@ import httpx
 from app.assessment import AssessmentError, PROMPT_VERSION, canonical_hash, redact, validate_assessment
 from app.contracts import AssessmentRequest, EvidenceBundle
 from app.diagnostics import log_failure
+from app.message_extraction import extraction_payload
 
 ROOT = Path(__file__).resolve().parents[2]
 SAFE_ERRORS = {'invalid_input','invalid_output','configuration_missing','authentication_failed',
@@ -57,13 +58,12 @@ def verified_result(result, payload):
     if checked.model_dump() != result['assessment']:
         raise ValueError('normalized_result_mismatch')
     minimized = request.model_dump(mode='json',exclude={'request_reference','input_version','schema_version'})
-    minimized['evidence_bundle'].pop('checks',None)
     provenance = result['provenance']
     if (not isinstance(provenance,dict) or provenance.get('provider') != 'openai'
         or provenance.get('schema_version') != '1' or provenance.get('prompt_version') != PROMPT_VERSION
-        or provenance.get('extraction_contract') != 'message-extraction-v1'
+        or provenance.get('extraction_contract') != 'message-evidence-v2'
         or provenance.get('input_hash') != canonical_hash(minimized)
-        or provenance.get('provider_input_hash') != canonical_hash({'message':request.report.description})
+        or provenance.get('provider_input_hash') != canonical_hash(extraction_payload(request.report.description, request.evidence_bundle.checks))
         or provenance.get('evidence_ids') != [item.id for item in request.evidence_bundle.items]
         or result['evidence_bundle'] != request.evidence_bundle.model_dump(mode='json')):
         raise ValueError('result_provenance')

@@ -209,7 +209,7 @@ export function EvidenceReview({
         aria-busy={availability === "pending"}
       >
         <h2>Monitoring context</h2>
-        <p>Saved assessment-time context. The AI currently analyzes the SOS message only.</p>
+        <p>Monitoring context saved at SOS submission.</p>
         {sourceOptions}
         {availability === "pending" && (
           <p role="status">Checking monitoring evidence…</p>
