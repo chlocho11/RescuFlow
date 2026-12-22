@@ -69,4 +69,5 @@ begin
 end $$;
 revoke all on function public.get_sos_submission_monitoring(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.get_sos_submission_monitoring(uuid,uuid) to service_role;
+notify pgrst,'reload schema';
 commit;
