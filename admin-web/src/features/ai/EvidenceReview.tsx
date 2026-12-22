@@ -268,10 +268,6 @@ export function EvidenceReview({
             );
           })}
         </ul>
-        <p className="ai-evidence-context-note">
-          Monitoring provides context only. It does not confirm the report or
-          measure conditions inside the home.
-        </p>
       </section>
     );
   }
