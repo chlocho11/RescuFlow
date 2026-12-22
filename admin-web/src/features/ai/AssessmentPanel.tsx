@@ -1,6 +1,7 @@
 // UI component for Assessment Panel.
 import { AssessmentFallback } from "./AssessmentFallback";
 import { EvidenceReview } from "./EvidenceReview";
+import { hasSupportingMonitoring } from "./monitoringGuidance";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { loadAssessment, reviewResources } from "./assessmentData";
 import type { Assessment } from "./assessmentData";
@@ -26,6 +27,7 @@ type PanelProps = {
   source?: typeof loadAssessment;
   showPriority?: boolean;
   reviewLayout?: boolean;
+  onEvidence?: (reference: string, available: boolean) => void;
 };
 // Handles Assessment Panel for this feature.
 export function AssessmentPanel({
@@ -37,6 +39,7 @@ export function AssessmentPanel({
   source = loadAssessment,
   showPriority = true,
   reviewLayout = false,
+  onEvidence,
 }: PanelProps) {
   return (
     <AssessmentContent
@@ -48,6 +51,7 @@ export function AssessmentPanel({
       source={source}
       showPriority={showPriority}
       reviewLayout={reviewLayout}
+      onEvidence={onEvidence}
     />
   );
 }
@@ -89,6 +93,7 @@ function AssessmentContent({
   source,
   showPriority = true,
   reviewLayout = false,
+  onEvidence,
 }: Omit<PanelProps, "source"> & { source: typeof loadAssessment }) {
   const [data, setData] = useState<Assessment>();
   const [loadError, setLoadError] = useState(false);
@@ -97,6 +102,12 @@ function AssessmentContent({
     [reviewError, setReviewError] = useState(""),
     [note, setNote] = useState("");
   const noteId = useId();
+  const evidenceCallback = useRef(onEvidence);
+  evidenceCallback.current = onEvidence;
+  useEffect(() => {
+    const checks = data?.state === "succeeded" ? data.evidence_bundle.checks : [];
+    evidenceCallback.current?.(reference, hasSupportingMonitoring(checks));
+  }, [data, reference]);
   useEffect(() => {
     let disposed = false,
       pending = false,

@@ -143,6 +143,7 @@ function ReviewWorkspace({
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [decisionError, setDecisionError] = useState("");
+  const [evidence, setEvidence] = useState<{ reference: string; available: boolean }>();
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
   const [broadcastRevision, setBroadcastRevision] = useState(0);
@@ -801,6 +802,7 @@ function ReviewWorkspace({
                 >
                   <AssessmentPanel
                     reference={row.reference}
+                    onEvidence={(reference, available) => setEvidence({ reference, available })}
                     report={facts}
                     revision={revision}
                     showPriority={false}
@@ -855,6 +857,11 @@ function ReviewWorkspace({
                   {mode === "queue" && row.status === "under_review" ? (
                     <>
                       {decisionError && <p role="alert">{decisionError}</p>}
+                      <p className="admin-evidence-guidance" data-supported={evidence?.reference === row.reference && evidence.available}>
+                        {evidence?.reference === row.reference && evidence.available
+                          ? "Nearby monitoring context was recorded. Review the report and evidence before deciding."
+                          : "Monitoring context is not confirmed. Review the report before deciding."}
+                      </p>
                       <DecisionNote
                         value={note}
                         onChange={setNote}

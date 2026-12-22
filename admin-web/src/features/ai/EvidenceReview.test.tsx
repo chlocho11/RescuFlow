@@ -46,7 +46,8 @@ it("shows submission-time results without treating their later expiry as a new r
   render(<EvidenceReview checks={[rainfall]} simpleReview />);
   expect(screen.getByText("Rainfall recorded")).toBeVisible();
   expect(screen.queryByText("Stale")).toBeNull();
-  expect(screen.getAllByText("Data unavailable")).toHaveLength(3);
+  expect(screen.getAllByText("Data unavailable")).toHaveLength(2);
+  expect(screen.queryByText("Reported location")).toBeNull();
 });
 
 it("counts usable checks and keeps the disclosure in keyboard order", async () => {

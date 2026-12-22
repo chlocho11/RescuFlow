@@ -6,6 +6,8 @@
 .admin-review-column { display:flex; flex-direction:column; gap:16px; min-width:0; min-height:0; }
 .admin-review-scroll { display:grid; gap:16px; align-content:start; min-width:0; }
 .admin-review-decision { min-width:0; }
+.admin-evidence-guidance { padding:12px; border:1px solid #b9c8d7; border-radius:8px; background:#f3f6fa; color:#203850; }
+.admin-evidence-guidance[data-supported=true] { border-color:#80b6e9; background:#edf7ff; color:#123e70; box-shadow:0 0 12px #9bd6ff80; }
 .admin-review-decision .rf-toolbar { display:grid; grid-template-columns:1fr 1.4fr; gap:10px; }
 .admin-review-decision .rf-toolbar button { min-height:48px; }
 .admin-review-scroll .ai-assessment { gap:16px; }

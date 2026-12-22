@@ -217,7 +217,7 @@ export function EvidenceReview({
           <p role="status">AI monitoring checks are unavailable.</p>
         )}
         <ul className="ai-evidence-findings">
-          {categories.map(([kind, title]) => {
+          {categories.filter(([kind]) => kind !== "location").map(([kind, title]) => {
             const check = checks?.find((item) => item.kind === kind);
             // Judge the preserved evidence at assessment time, not when it is viewed.
             const freshness = coverageState(check, Date.parse(check?.coverage?.checked_at ?? "") || now);

@@ -814,3 +814,7 @@ progress stages. Closed-tab browser push remains unverified.
 - Limitation: the current saved-SOS worker analyzes only the SOS message; published weather is not supplied to the model, and the existing selector uses local monitoring files. Capturing the latest published monitoring data at submission and evaluating it in the AI pipeline remains unimplemented. Do not claim weather-aware AI processing.
 - Admin build and focused component checks passed using existing user-web test dependencies. No hosted deployment or signed-in browser verification.
 
+### SOS evidence guidance — 22 December 2026
+- Removed the location-validation card from the concise evidence view. Decision guidance only indicates that monitoring context was recorded when an assessment contains usable supporting warning, rainfall or water-level evidence; it does not verify a report or recommend automatic approval.
+- The desired 10–30 km match against manually published submission-time snapshots is not yet implemented. Existing checks use the AI worker's local source files, so no claim is made that current published warnings or readings were evaluated. Admin build and focused UI and guidance tests passed; no deployment or live browser verification.
+
